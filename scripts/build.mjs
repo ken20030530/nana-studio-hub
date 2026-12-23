@@ -1124,6 +1124,8 @@ function buildSeoMetadata() {
     `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`,
     'utf-8'
   );
+  const indexNowKey = '8f4e2c9a1d7b6e3f5a0c8d2e4b6f9a1c';
+  fs.writeFileSync(path.join(DIST, `${indexNowKey}.txt`), indexNowKey, 'utf-8');
 }
 
 function packZip() {
