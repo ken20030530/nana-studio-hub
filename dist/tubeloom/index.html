@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TubeLoom — Local YouTube Transcript, Chapters &amp; Notes Studio</title>
+    <meta
+      name="description"
+      content="Extract YouTube transcripts, video chapters, bilingual subtitles, SRT, and Obsidian/Notion timestamped Markdown notes 100% locally in Chrome's Side Panel — zero AI API servers, zero subscriptions."
+    />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --rose: #e11d48;
+        --rose-dark: #be123c;
+        --rose-deep: #881337;
+        --rose-soft: #fff1f2;
+        --rose-border: #fecdd3;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans TC', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--rose); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+      header {
+        position: sticky;
+        top: 0;
+        background: rgba(248, 250, 252, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        z-index: 10;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .brand img { width: 32px; height: 32px; border-radius: 8px; }
+      .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+      .nav-links a { color: var(--muted); }
+      .nav-links a:hover { color: var(--text); text-decoration: none; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        border: 1px solid transparent;
+        transition: all 140ms ease;
+        text-decoration: none !important;
+      }
+      .btn-primary {
+        background: var(--rose);
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(225, 29, 72, 0.25);
+      }
+      .btn-primary:hover { background: var(--rose-dark); transform: translateY(-1px); }
+      .btn-outline {
+        background: var(--surface);
+        color: var(--text);
+        border-color: #cbd5e1;
+      }
+      .btn-outline:hover { background: #f1f5f9; }
+      .hero {
+        padding: 76px 0 60px;
+        text-align: center;
+      }
+      .pill {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--rose-soft);
+        border: 1px solid var(--rose-border);
+        color: var(--rose-deep);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        margin: 0 auto 18px;
+        max-width: 820px;
+      }
+      h1 span { color: var(--rose); }
+      .hero p {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 660px;
+        margin: 0 auto 30px;
+      }
+      .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+      .trust-bar {
+        margin-top: 24px;
+        font-size: 13px;
+        color: #64748b;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .section { padding: 56px 0; }
+      .section-title {
+        text-align: center;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+        margin: 0 0 10px;
+      }
+      .section-sub {
+        text-align: center;
+        color: var(--muted);
+        margin: 0 auto 36px;
+        max-width: 620px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .card h3 { margin: 0 0 8px; font-size: 16px; }
+      .card p { margin: 0; font-size: 14px; color: var(--muted); }
+      .card code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12.5px; }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      .price-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+      }
+      .price-card.featured {
+        border: 2px solid var(--rose);
+        box-shadow: 0 12px 32px rgba(225, 29, 72, 0.12);
+      }
+      .price-tag { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; margin: 10px 0 4px; }
+      .price-note { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 14px;
+        flex: 1;
+      }
+      .checklist li::before {
+        content: "✓ ";
+        color: var(--rose);
+        font-weight: 800;
+      }
+      .faq { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 28px 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .footer-links { display: flex; gap: 18px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="./index.html">
+          <img src="./icon.png" alt="TubeLoom icon" />
+          <span>TubeLoom</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms &amp; Refunds</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="pill">Chrome Side Panel Extension · 100% Local · Zero AI API Servers</div>
+        <h1>Turn any YouTube video into <span>clean transcripts, chapters &amp; notes</span>.</h1>
+        <p>
+          TubeLoom extracts YouTube captions, video chapters, and click-to-seek timelines right
+          inside Chrome's Side Panel. Build bilingual subtitles, Obsidian YAML notes, Notion templates,
+          and LLM summary prompts 100% locally — with zero subscriptions.
+        </p>
+        <div class="hero-cta">
+          <a
+            class="btn btn-primary"
+            href="https://buy.polar.sh/polar_cl_umXwIxE1GtLkeGFwjfIqJVyeubKiw4nm12aUU0mkkzH"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Get TubeLoom Pro · $9.99 One-Time
+          </a>
+          <a class="btn btn-outline" href="#pricing">Compare Free vs Pro</a>
+        </div>
+        <div class="trust-bar">
+          <span>✓ Zero monthly AI subscriptions</span>
+          <span>✓ Zero transcript uploads or tracking</span>
+          <span>✓ Works on activeTab only</span>
+          <span>✓ 14-day refund policy</span>
+        </div>
+      </section>
+
+      <section id="features" class="section container">
+        <h2 class="section-title">Engineered for YouTube learners &amp; researchers</h2>
+        <p class="section-sub">
+          Everything happens directly in your browser's Side Panel without sending video transcripts
+          or personal API keys to third-party proxy servers.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Instant Transcript &amp; Click-to-Seek</h3>
+            <p>
+              Search keywords in real time, toggle timestamps, jump straight to any chapter pill, or
+              click any cue to jump the YouTube player immediately.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Free Clean Text &amp; .SRT Subtitles</h3>
+            <p>
+              Copy clean plain text or download standard <code>.srt</code> subtitle files with full
+              cue timing — completely free with no video length limits.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Bilingual Subtitle Overlay (Pro)</h3>
+            <p>
+              Align a second language track (such as English + 繁體中文) chronologically alongside
+              your primary track for side-by-side study and bilingual <code>.srt</code> export.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Obsidian &amp; Notion Chapter Notes (Pro)</h3>
+            <p>
+              Segment transcripts automatically by video chapters with full Obsidian YAML
+              frontmatter, Notion callouts, and clickable <code>[MM:SS]</code> YouTube jump links.
+            </p>
+          </div>
+          <div class="card">
+            <h3>1-Click LLM Prompt Packager (Pro)</h3>
+            <p>
+              Package structured metadata, chapters, and transcript into customizable local prompt
+              templates ready to paste into ChatGPT, Claude, or Gemini — zero extra API cost.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Cross-Video Research Stash (Pro)</h3>
+            <p>
+              Stash multiple YouTube videos locally across your study session and export one combined
+              <code>.md</code> file or multi-video synthesis prompt.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section container">
+        <h2 class="section-title">Simple, honest one-time pricing</h2>
+        <p class="section-sub">
+          No token credits or recurring monthly subscriptions. Use core transcript &amp; SRT tools
+          free forever, or unlock Pro once for $9.99.
+        </p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <strong>TubeLoom Free</strong>
+            <div class="price-tag">$0</div>
+            <div class="price-note">Free forever · No account required</div>
+            <ul class="checklist">
+              <li>Full YouTube transcript &amp; chapter extraction</li>
+              <li>Keyword search, chapter pills &amp; click-to-seek</li>
+              <li>Switch between available caption tracks</li>
+              <li>1-click Copy Plain Text (with/without timestamps)</li>
+              <li>Unlimited .SRT subtitle file downloads</li>
+            </ul>
+            <a class="btn btn-outline" href="#faq">Included in Chrome Extension</a>
+          </div>
+
+          <div class="price-card featured">
+            <strong>TubeLoom Pro</strong>
+            <div class="price-tag">$9.99</div>
+            <div class="price-note">One-time lifetime unlock · Up to 3 devices</div>
+            <ul class="checklist">
+              <li>Everything in TubeLoom Free</li>
+              <li>Bilingual Subtitle Overlay (dual-track alignment + bilingual .SRT)</li>
+              <li>Obsidian YAML, Notion &amp; Standard chapter-segmented Markdown</li>
+              <li>Clickable <code>[MM:SS]</code> YouTube links inside exported notes</li>
+              <li>1-Click LLM Summary Prompt Packager with saved custom prompts</li>
+              <li>Cross-Video Research Stash (combined .md &amp; synthesis prompt)</li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              href="https://buy.polar.sh/polar_cl_umXwIxE1GtLkeGFwjfIqJVyeubKiw4nm12aUU0mkkzH"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Buy TubeLoom Pro · $9.99
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq">
+          <div class="card">
+            <h3>How does Pro activation work after purchase?</h3>
+            <p>
+              Right after checkout via Polar, you receive your personal TubeLoom Pro license key.
+              Open the TubeLoom Side Panel, click <strong>FREE</strong>, paste your key, and click
+              <strong>Activate</strong> (supports up to 3 devices with a 7-day offline grace window).
+            </p>
+          </div>
+          <div class="card">
+            <h3>Does TubeLoom send my transcripts or viewing history to any AI server?</h3>
+            <p>
+              No. TubeLoom runs 100% locally inside Chrome. We do not operate transcript scraping
+              servers, AI proxy backends, or analytics trackers. You paste the packaged prompt into
+              whichever AI assistant you already use.
+            </p>
+          </div>
+          <div class="card">
+            <h3>What is your refund policy?</h3>
+            <p>
+              We provide a straightforward 14-day refund policy if TubeLoom Pro does not meet your
+              expectations. Review our <a href="./terms.html">Terms &amp; Refund Policy</a> or
+              email <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a> with your
+              order details.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2026 TubeLoom. Independent software developed in Hong Kong.</div>
+        <div class="footer-links">
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms &amp; Refunds</a>
+          <a href="mailto:ku123912399asb@gmail.com">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

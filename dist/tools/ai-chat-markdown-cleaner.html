@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI Chat Markdown & KaTeX LaTeX Cleaner (Obsidian / Notion) | Nana Studio</title>
+  <meta name="description" content="Clean copied ChatGPT, Claude, Gemini & DeepSeek conversations: strip UI noise, fix unclosed code fences, normalize KaTeX math ($ / $$) and wrap Obsidian callouts." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/ai-chat-markdown-cleaner.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free AI Chat Markdown & KaTeX LaTeX Cleaner (Obsidian / Notion) | Nana Studio" />
+  <meta property="og:description" content="Clean copied ChatGPT, Claude, Gemini & DeepSeek conversations: strip UI noise, fix unclosed code fences, normalize KaTeX math ($ / $$) and wrap Obsidian callouts." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/ai-chat-markdown-cleaner.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free AI Chat Markdown & KaTeX LaTeX Cleaner (Obsidian / Notion)","url":"https://amiyaaa.com/tools/ai-chat-markdown-cleaner.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">Free Online Tools</a>
+        <a href="../#products">Extensions &amp; Apps</a>
+        <a href="../vaultloom/">VaultLoom</a>
+        <a href="../microloom/">MicroLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+        <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+          <span class="pill">Free AI Notes Utility &middot; KaTeX &amp; Obsidian Ready</span>
+          <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free AI Chat Markdown & KaTeX LaTeX Cleaner (Obsidian / Notion)</h1>
+          <p class="lead" style="margin-left:0;">Clean copied ChatGPT, Claude, Gemini & DeepSeek conversations: strip UI noise, fix unclosed code fences, normalize KaTeX math ($ / $$) and wrap Obsidian callouts.</p>
+        </section>
+        <section class="tool-workspace">
+          <div class="controls">
+            <label>Output Flavor:
+              <select id="optFmt" style="width:auto;">
+                <option value="standard">Clean Markdown</option>
+                <option value="obsidian">Obsidian Callouts + YAML</option>
+              </select>
+            </label>
+            <button id="btnSample" class="btn btn-secondary" type="button">Load Sample AI Chat</button>
+            <button id="btnCopy" class="btn btn-primary" type="button">Copy Clean Markdown</button>
+            <button id="btnDl" class="btn btn-secondary" type="button">Download .md</button>
+          </div>
+          <div id="status" class="status-msg"></div>
+          <div class="tool-grid">
+            <div>
+              <div class="field-label"><span>Paste Copied ChatGPT / Claude / Gemini Text</span></div>
+              <textarea id="inputBox" placeholder="You: Explain Bayes theorem&#10;ChatGPT: Bayes theorem is \(P(A|B) = ...\)"></textarea>
+            </div>
+            <div>
+              <div class="field-label"><span>Clean Markdown Output</span></div>
+              <textarea id="outBox" readonly></textarea>
+            </div>
+          </div>
+        </section>
+        
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with ChatLoom Extension</h3>
+        <p>Skip copy-paste forever — export full ChatGPT, Claude, Gemini & DeepSeek threads cleanly to Markdown, Obsidian, Notion & Print PDF in 1 click.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../chatloom/">Get ChatLoom Extension</a>
+        <a class="btn btn-secondary" href="../chatloom/">Learn More</a>
+      </div>
+    </section>
+  
+        <section class="seo-copy">
+          <h2>Fix Broken LaTeX &amp; Code Blocks Copied from AI Chats</h2>
+          <p>Automatically removes stray "Copy code" UI labels, converts <code>\(...\)</code> and <code>\[...\]</code> math delimiters into standard <code>$...$</code> / <code>$$...$$</code> Markdown math, closes dangling code fences, and formats speaker callouts for Obsidian.</p>
+        </section>
+        <script type="module">
+          import { cleanAiChatMarkdown } from './converters.js';
+          const inputBox = document.getElementById('inputBox');
+          const outBox = document.getElementById('outBox');
+          const optFmt = document.getElementById('optFmt');
+          const status = document.getElementById('status');
+          function run() {
+            outBox.value = cleanAiChatMarkdown(inputBox.value, { format: optFmt.value });
+            status.textContent = outBox.value ? 'Cleaned Markdown & normalized LaTeX locally.' : '';
+          }
+          document.getElementById('btnSample').addEventListener('click', () => {
+            inputBox.value = 'You: Write the quadratic formula in LaTeX.\nChatGPT: Sure! For \\(ax^2 + bx + c = 0\\), the roots are:\n\\[x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\]\nCopy code\n```python\nprint("Ready for Obsidian")\n```';
+            run();
+          });
+          inputBox.addEventListener('input', run);
+          optFmt.addEventListener('change', run);
+          document.getElementById('btnCopy').addEventListener('click', async () => {
+            await navigator.clipboard.writeText(outBox.value);
+            status.textContent = 'Copied clean Markdown to clipboard.';
+          });
+          document.getElementById('btnDl').addEventListener('click', () => {
+            const blob = new Blob([outBox.value], { type: 'text/markdown;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'ai-chat-clean.md';
+            a.click();
+            status.textContent = 'Downloaded ai-chat-clean.md.';
+          });
+        </script>
+      
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

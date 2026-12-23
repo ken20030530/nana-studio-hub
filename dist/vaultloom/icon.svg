@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="VaultLoom logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="55%" stop-color="#132238" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="55%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="docGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Rounded Vault Squircle -->
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#bgGrad)" />
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="none" stroke="#10b981" stroke-opacity="0.45" stroke-width="6" />
+
+  <!-- Subtle Vault Ring -->
+  <circle cx="256" cy="256" r="174" fill="none" stroke="#34d399" stroke-opacity="0.14" stroke-width="10" stroke-dasharray="18 14" />
+
+  <!-- Shield Frame -->
+  <path d="M256 76 L396 130 V248 C396 340 336 406 256 436 C176 406 116 340 116 248 V130 Z"
+        fill="#0b1526" fill-opacity="0.85" stroke="url(#shieldGrad)" stroke-width="14" stroke-linejoin="round" />
+
+  <!-- Layered Document Card inside Shield -->
+  <rect x="174" y="148" width="164" height="202" rx="20" fill="url(#docGrad)" />
+  <!-- Folded Corner Accent -->
+  <path d="M294 148 L338 192 H306 C299.4 192 294 186.6 294 180 Z" fill="#94a3b8" />
+
+  <!-- Document Lines & Redaction Black Bar -->
+  <rect x="200" y="184" width="74" height="16" rx="8" fill="#10b981" />
+  <rect x="200" y="218" width="112" height="14" rx="7" fill="#cbd5e1" />
+  <!-- Signature PII Blackout Redaction Bar -->
+  <rect x="196" y="248" width="120" height="26" rx="6" fill="#0f172a" />
+  <rect x="200" y="292" width="84" height="14" rx="7" fill="#cbd5e1" />
+
+  <!-- Emerald Lock Badge at Bottom Right of Document -->
+  <circle cx="324" cy="330" r="44" fill="url(#shieldGrad)" stroke="#0f172a" stroke-width="10" />
+  <path d="M308 326 V318 C308 309 315 302 324 302 C333 302 340 309 340 318 V326"
+        fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" />
+  <rect x="303" y="324" width="42" height="30" rx="8" fill="#ffffff" />
+  <circle cx="324" cy="339" r="4.5" fill="#059669" />
+</svg>

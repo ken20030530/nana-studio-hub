@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CellLoom — Web Table &amp; Grid Exporter for Chrome</title>
+    <meta
+      name="description"
+      content="Extract HTML tables, ARIA data grids, and repeating card lists on any webpage. Clean data 100% locally in Chrome's Side Panel and export to CSV, Excel (.xlsx), Markdown, or JSON."
+    />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --emerald: #059669;
+        --emerald-dark: #064e3b;
+        --emerald-soft: #ecfdf5;
+        --emerald-border: #a7f3d0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--emerald); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+      header {
+        position: sticky;
+        top: 0;
+        background: rgba(248, 250, 252, 0.9);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        z-index: 10;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .brand img { width: 32px; height: 32px; border-radius: 8px; }
+      .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+      .nav-links a { color: var(--muted); }
+      .nav-links a:hover { color: var(--text); text-decoration: none; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        border: 1px solid transparent;
+        transition: all 140ms ease;
+        text-decoration: none !important;
+      }
+      .btn-primary {
+        background: var(--emerald);
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(5, 150, 105, 0.25);
+      }
+      .btn-primary:hover { background: #047857; transform: translateY(-1px); }
+      .btn-outline {
+        background: var(--surface);
+        color: var(--text);
+        border-color: #cbd5e1;
+      }
+      .btn-outline:hover { background: #f1f5f9; }
+      .hero {
+        padding: 76px 0 60px;
+        text-align: center;
+      }
+      .pill {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--emerald-soft);
+        border: 1px solid var(--emerald-border);
+        color: var(--emerald-dark);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        margin: 0 auto 18px;
+        max-width: 780px;
+      }
+      .hero p {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 640px;
+        margin: 0 auto 30px;
+      }
+      .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+      .trust-bar {
+        margin-top: 24px;
+        font-size: 13px;
+        color: #64748b;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .section { padding: 56px 0; }
+      .section-title {
+        text-align: center;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+        margin: 0 0 10px;
+      }
+      .section-sub {
+        text-align: center;
+        color: var(--muted);
+        margin: 0 auto 36px;
+        max-width: 600px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .card h3 { margin: 0 0 8px; font-size: 16px; }
+      .card p { margin: 0; font-size: 14px; color: var(--muted); }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .price-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+      }
+      .price-card.featured {
+        border: 2px solid var(--emerald);
+        box-shadow: 0 12px 32px rgba(5, 150, 105, 0.12);
+      }
+      .price-tag { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; margin: 10px 0 4px; }
+      .price-note { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 14px;
+        flex: 1;
+      }
+      .checklist li::before {
+        content: "✓ ";
+        color: var(--emerald);
+        font-weight: 800;
+      }
+      .faq { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 28px 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .footer-links { display: flex; gap: 18px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="./index.html">
+          <img src="./icon.png" alt="CellLoom icon" />
+          <span>CellLoom</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms &amp; Refunds</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="pill">Chrome Side Panel Extension · 100% Local Processing</div>
+        <h1>Turn any web table or card grid into a clean spreadsheet in seconds.</h1>
+        <p>
+          CellLoom extracts semantic HTML tables (with merged cells), ARIA data grids, and repeating
+          card lists right inside Chrome's Side Panel. Clean columns locally and export to CSV,
+          Excel (.xlsx), Markdown, or JSON — with zero subscriptions.
+        </p>
+        <div class="hero-cta">
+          <a
+            class="btn btn-primary"
+            href="https://buy.polar.sh/polar_cl_qOzPNZP8ub10QcPO3pvOPOLyQsWPjsdtHqDYu2ZZn3Q"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Get CellLoom Pro · $9.99 One-Time
+          </a>
+          <a class="btn btn-outline" href="#pricing">Compare Free vs Pro</a>
+        </div>
+        <div class="trust-bar">
+          <span>✓ No subscriptions</span>
+          <span>✓ Zero cloud uploads or tracking</span>
+          <span>✓ Works on activeTab only</span>
+          <span>✓ 14-day refund policy</span>
+        </div>
+      </section>
+
+      <section id="features" class="section container">
+        <h2 class="section-title">Built for real-world messy webpages</h2>
+        <p class="section-sub">
+          Original first-party software engineered to solve the frustrations of legacy web scrapers.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>HTML Tables + Merged Cells</h3>
+            <p>
+              Properly expands complex <code>colspan</code> and <code>rowspan</code> structures and
+              multi-row grouped headers without shifting your columns.
+            </p>
+          </div>
+          <div class="card">
+            <h3>ARIA Grids &amp; Repeating Cards</h3>
+            <p>
+              Works on modern React/Tailwind <code>role="grid"</code> tables and repeating product
+              or job cards while automatically ignoring navigation bars and footers.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Visual Point-and-Click Picker</h3>
+            <p>
+              Click any element on the page to lock onto its repeating sibling container with a
+              live preview overlay.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Local Cleaning Studio (Pro)</h3>
+            <p>
+              Extract hidden link URLs into companion columns, clean currency/percentage numbers
+              (<code>$1,299.50 → 1299.5</code>), deduplicate rows, filter, and rename columns.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Native Excel (.xlsx) Export (Pro)</h3>
+            <p>
+              Generates styled, auto-sized Excel workbooks 100% locally in your browser — including
+              multi-sheet workbooks for all detected tables on a page.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Multi-Page Stash &amp; Merge (Pro)</h3>
+            <p>
+              Collect tables across Page 1, 2, 3+, automatically align headers, deduplicate across
+              pages, and export one clean spreadsheet.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section container">
+        <h2 class="section-title">Simple, honest pricing</h2>
+        <p class="section-sub">
+          No 250-row cripple on free CSV exports. Pay once if you need Excel, data cleaning, and
+          multi-page merging.
+        </p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <strong>CellLoom Free</strong>
+            <div class="price-tag">$0</div>
+            <div class="price-note">Free forever · No account required</div>
+            <ul class="checklist">
+              <li>Unlimited rows on HTML tables, ARIA grids &amp; repeating lists</li>
+              <li>Visual Element Picker &amp; live hover highlight</li>
+              <li>1-click Copy for Google Sheets / Excel (TSV)</li>
+              <li>UTF-8 BOM CSV export (CJK-safe, formula guard)</li>
+              <li>Clean Markdown table export for Notion &amp; Obsidian</li>
+            </ul>
+            <a class="btn btn-outline" href="#faq">Available via Chrome Extension</a>
+          </div>
+
+          <div class="price-card featured">
+            <strong>CellLoom Pro</strong>
+            <div class="price-tag">$9.99</div>
+            <div class="price-note">One-time purchase · Up to 3 devices · No recurring fees</div>
+            <ul class="checklist">
+              <li>Everything in CellLoom Free</li>
+              <li>Native Excel (.xlsx) export with styled headers &amp; frozen top row</li>
+              <li>Batch export all tables on a page into one multi-sheet .xlsx</li>
+              <li>Smart Data Cleaning Studio (extract URLs, clean numbers, dedupe, column editor)</li>
+              <li>Multi-Page Stash &amp; Merge across paginated websites</li>
+              <li>Structured JSON export with automatic numeric typing</li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              href="https://buy.polar.sh/polar_cl_qOzPNZP8ub10QcPO3pvOPOLyQsWPjsdtHqDYu2ZZn3Q"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Buy CellLoom Pro · $9.99
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq">
+          <div class="card">
+            <h3>How does activation work after purchase?</h3>
+            <p>
+              Immediately after checkout via Polar, you receive a personal CellLoom Pro key. Paste
+              it into the extension's Side Panel under <strong>Unlock Pro</strong> to activate
+              locally (supports up to 3 devices and includes a 7-day offline grace window).
+            </p>
+          </div>
+          <div class="card">
+            <h3>Does CellLoom upload my webpage data to any server?</h3>
+            <p>
+              No. All table extraction, data cleaning, and file generation run 100% locally inside
+              your Chrome browser. CellLoom uses <code>activeTab</code> only and never reads tabs
+              unless you click it.
+            </p>
+          </div>
+          <div class="card">
+            <h3>What is your refund policy?</h3>
+            <p>
+              We offer a straightforward 14-day refund policy if CellLoom Pro does not meet your
+              expectations. See our <a href="./terms.html">Terms &amp; Refund Policy</a> or contact
+              support with your order email.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2026 CellLoom. Independent software developed in Hong Kong.</div>
+        <div class="footer-links">
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms &amp; Refunds</a>
+          <a href="mailto:ku123912399asb@gmail.com">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

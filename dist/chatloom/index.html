@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatLoom — AI Chat to Markdown, Obsidian, Notion &amp; PDF for Chrome</title>
+    <meta
+      name="description"
+      content="Export ChatGPT, Claude, Gemini, and DeepSeek conversations 100% locally inside Chrome's Side Panel. Clean Markdown, code blocks, GFM tables, KaTeX/LaTeX, Obsidian, Notion, Print-Clean PDF, and multi-chat ZIP."
+    />
+    <link rel="canonical" href="https://ken20030530.github.io/chatloom/" />
+    <meta property="og:title" content="ChatLoom — AI Chat to Markdown &amp; PDF Exporter" />
+    <meta
+      property="og:description"
+      content="100% local Chrome Side Panel extension for exporting ChatGPT, Claude, Gemini, and DeepSeek with flawless code blocks, tables, and LaTeX."
+    />
+    <meta property="og:url" content="https://ken20030530.github.io/chatloom/" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --indigo: #4f46e5;
+        --indigo-dark: #312e81;
+        --indigo-soft: #eef2ff;
+        --indigo-border: #c7d2fe;
+        --teal: #0d9488;
+        --teal-soft: #f0fdfa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans TC', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--indigo); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+      header {
+        position: sticky;
+        top: 0;
+        background: rgba(248, 250, 252, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        z-index: 10;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .brand img { width: 32px; height: 32px; border-radius: 8px; }
+      .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 500; }
+      .nav-links a { color: var(--muted); }
+      .nav-links a:hover { color: var(--text); text-decoration: none; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        border: 1px solid transparent;
+        transition: all 140ms ease;
+        text-decoration: none !important;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--indigo), var(--teal));
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+      }
+      .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+      .btn-outline {
+        background: var(--surface);
+        color: var(--text);
+        border-color: #cbd5e1;
+      }
+      .btn-outline:hover { background: #f1f5f9; }
+      .hero {
+        padding: 74px 0 56px;
+        text-align: center;
+      }
+      .pill {
+        display: inline-block;
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: var(--indigo-soft);
+        border: 1px solid var(--indigo-border);
+        color: var(--indigo-dark);
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        margin: 0 auto 18px;
+        max-width: 800px;
+      }
+      .hero p {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 660px;
+        margin: 0 auto 30px;
+      }
+      .hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+      .trust-bar {
+        margin-top: 24px;
+        font-size: 13px;
+        color: #64748b;
+        display: flex;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      .section { padding: 54px 0; }
+      .section-title {
+        text-align: center;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+        margin: 0 0 10px;
+      }
+      .section-sub {
+        text-align: center;
+        color: var(--muted);
+        margin: 0 auto 34px;
+        max-width: 620px;
+      }
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .card h3 { margin: 0 0 8px; font-size: 16px; }
+      .card p { margin: 0; font-size: 14px; color: var(--muted); }
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        max-width: 780px;
+        margin: 0 auto;
+      }
+      .price-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+      }
+      .price-card.featured {
+        border: 2px solid var(--indigo);
+        box-shadow: 0 12px 32px rgba(79, 70, 229, 0.14);
+      }
+      .price-tag { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; margin: 10px 0 4px; }
+      .price-note { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 14px;
+        flex: 1;
+      }
+      .checklist li::before {
+        content: "✓ ";
+        color: var(--teal);
+        font-weight: 800;
+      }
+      .faq { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+      code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+      footer {
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 28px 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a class="brand" href="./index.html">
+          <img src="./icon.png" alt="ChatLoom icon" />
+          <span>ChatLoom</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms &amp; Refunds</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <div class="pill">Chrome Side Panel Extension · 100% Local Processing</div>
+        <h1>Weave AI conversations into clean Markdown, Obsidian, Notion &amp; PDF.</h1>
+        <p>
+          ChatLoom extracts ChatGPT, Claude, Gemini, and DeepSeek threads right inside Chrome's Side
+          Panel — preserving code language tags, nested lists, GFM tables, and LaTeX math with
+          zero cloud uploads.
+        </p>
+        <div class="hero-cta">
+          <a
+            class="btn btn-primary"
+            href="https://buy.polar.sh/polar_cl_OMEhDo7eaMXWZV3EbzIT2l9kxbeQfWRnr4KWN0pB2zy"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Get ChatLoom Pro · $9.99 One-Time
+          </a>
+          <a class="btn btn-outline" href="#pricing">Compare Free vs Pro</a>
+        </div>
+        <div class="trust-bar">
+          <span>✓ No subscriptions</span>
+          <span>✓ Zero cloud uploads or tracking</span>
+          <span>✓ Works on activeTab only</span>
+          <span>✓ 14-day refund policy</span>
+        </div>
+      </section>
+
+      <section id="features" class="section container">
+        <h2 class="section-title">Engineered for real-world AI knowledge work</h2>
+        <p class="section-sub">
+          Stop fighting broken copy-paste math, missing code fences, and messy HTML UI buttons.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>4 Platforms + Universal Fallback</h3>
+            <p>
+              Dedicated DOM extractors for ChatGPT, Claude, Gemini, and DeepSeek — plus a Universal
+              Semantic Fallback that detects alternating chat turns on other AI tools.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Flawless Code, Tables &amp; LaTeX</h3>
+            <p>
+              Extracts KaTeX <code>application/x-tex</code> and Gemini <code>data-math</code>
+              without duplicating visual glyphs, strips UI copy buttons, and formats clean GFM
+              tables and nested lists.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Reasoning &amp; Thinking Blocks</h3>
+            <p>
+              Optionally include or hide DeepSeek and Claude thinking/reasoning blocks cleanly so
+              your exported notes stay readable.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Selective Turn Checkboxes (Pro)</h3>
+            <p>
+              Check exact user or assistant turns to export, use 1-click presets (All / Assistant
+              Only / None), and hover or click to highlight turns directly on the webpage.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Print-Clean 3-Theme PDF / HTML (Pro)</h3>
+            <p>
+              Switch between Light Reading, Academic Paper, and Dark themes, save crisp PDFs via
+              Chrome Print, or download a self-contained standalone <code>.html</code> file.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Obsidian, Notion &amp; Multi-Chat ZIP (Pro)</h3>
+            <p>
+              Export with Obsidian YAML Frontmatter, Notion callout blocks, or stash multiple AI
+              chats across tabs and download one organized <code>.zip</code> archive with an
+              <code>INDEX.md</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section container">
+        <h2 class="section-title">Simple, honest pricing</h2>
+        <p class="section-sub">
+          Full-conversation Markdown and JSON exports are free forever with zero watermarks. Pay
+          once if you want templates, Print-Clean PDF, selective turns, and multi-chat ZIP packs.
+        </p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <strong>ChatLoom Free</strong>
+            <div class="price-tag">$0</div>
+            <div class="price-note">Free forever · No account · Zero watermarks</div>
+            <ul class="checklist">
+              <li>ChatGPT, Claude, Gemini, DeepSeek + Universal Fallback</li>
+              <li>Clean code blocks with language tags &amp; adaptive fences</li>
+              <li>Nested lists, task items, GFM tables &amp; LaTeX ($ / $$)</li>
+              <li>Optional metadata header &amp; thinking block toggle</li>
+              <li>1-click Copy Markdown, Download .md &amp; Download .json</li>
+            </ul>
+            <a class="btn btn-outline" href="#faq">Available via Chrome Extension</a>
+          </div>
+
+          <div class="price-card featured">
+            <strong>ChatLoom Pro</strong>
+            <div class="price-tag">$9.99</div>
+            <div class="price-note">One-time purchase · Up to 3 devices · No recurring fees</div>
+            <ul class="checklist">
+              <li>Everything in ChatLoom Free</li>
+              <li>Selective Turn Checkboxes + live webpage turn highlighting</li>
+              <li>Print-Clean 3-theme viewer (Light, Academic, Dark) → PDF / .html</li>
+              <li>Obsidian YAML Frontmatter &amp; Notion Callout templates</li>
+              <li>Multi-Chat Stash &amp; ZIP Archive export with auto INDEX.md</li>
+              <li>Bilingual English &amp; 繁體中文 Side Panel interface</li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              href="https://buy.polar.sh/polar_cl_OMEhDo7eaMXWZV3EbzIT2l9kxbeQfWRnr4KWN0pB2zy"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Buy ChatLoom Pro · $9.99
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq">
+          <div class="card">
+            <h3>How does activation work after purchase?</h3>
+            <p>
+              Immediately after checkout via Polar, you receive a personal ChatLoom Pro license key.
+              Paste it into the Side Panel under <strong>Unlock Pro</strong> to activate locally
+              (supports up to 3 devices and includes a 7-day offline grace window).
+            </p>
+          </div>
+          <div class="card">
+            <h3>Does ChatLoom upload my AI chats to any server?</h3>
+            <p>
+              No. All DOM extraction, HTML-to-Markdown/LaTeX conversion, Print-Clean rendering, and
+              ZIP creation happen 100% locally inside your browser. ChatLoom uses
+              <code>activeTab</code> only and never reads any page unless you trigger it.
+            </p>
+          </div>
+          <div class="card">
+            <h3>What is your refund policy?</h3>
+            <p>
+              We offer a straightforward 14-day refund policy if ChatLoom Pro does not meet your
+              expectations. See our <a href="./terms.html">Terms &amp; Refund Policy</a> or contact
+              support at <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© 2026 ChatLoom · <a href="https://ken20030530.github.io/chatloom/">ken20030530.github.io/chatloom</a></div>
+        <div class="footer-links">
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms &amp; Refunds</a>
+          <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

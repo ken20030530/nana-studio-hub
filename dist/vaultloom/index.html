@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VaultLoom — 100% Client-Side PDF, Image &amp; PII Redaction Workbench</title>
+    <meta
+      name="description"
+      content="Merge, split, rotate, and convert PDFs, batch-compress and watermark images, and permanently black out sensitive PII with rasterized flattening — 100% locally in your browser with zero uploads."
+    />
+    <link rel="canonical" href="https://ken20030530.github.io/vaultloom/" />
+    <meta property="og:title" content="VaultLoom — 100% Client-Side PDF, Image &amp; PII Redaction Workbench" />
+    <meta
+      property="og:description"
+      content="Process confidential PDFs and images locally in your browser. Merge, split, compress, watermark, and permanently redact PII offline — zero cloud uploads."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ken20030530.github.io/vaultloom/" />
+    <meta property="og:image" content="https://ken20030530.github.io/vaultloom/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="VaultLoom — Offline-First PDF, Image &amp; PII Redaction Workbench" />
+    <meta
+      name="twitter:description"
+      content="100% client-side PDF merge/split/rotate, image batch compression &amp; watermarking, and irreversible rasterized PII blackout redaction. $9.99 one-time Pro upgrade."
+    />
+    <meta name="twitter:image" content="https://ken20030530.github.io/vaultloom/icon-512.png" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "VaultLoom",
+        "url": "https://ken20030530.github.io/vaultloom/",
+        "image": "https://ken20030530.github.io/vaultloom/icon-512.png",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "description": "100% client-side privacy PDF and image batch workbench with offline execution, ZIP packaging, and irreversible rasterized PII blackout redaction.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "VaultLoom Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "VaultLoom Pro (One-Time License)",
+            "price": "9.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-DG8y7d8h.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-Be78LQNz.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a class="brand-link" href="./index.html">
+          <img src="./icon.png" alt="VaultLoom logo" />
+          <span>VaultLoom</span>
+          <span class="brand-tag" data-i18n="brandTag">Local Vault</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#workbench" data-jump-tool="image" data-i18n="navImages">Images</a>
+          <a href="#workbench" data-jump-tool="pdf-merge" data-i18n="navPdfMerge">PDF Merge</a>
+          <a href="#workbench" data-jump-tool="pdf-tools" data-i18n="navPdfTools">Split &amp; Rotate</a>
+          <a href="#workbench" data-jump-tool="pdf-to-image" data-i18n="navPdfToImg">PDF to Image</a>
+          <a href="#workbench" data-jump-tool="redact" data-i18n="navRedact">PII Redact</a>
+          <a href="#pricing" data-i18n="navPricing">Free vs Pro</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            id="lang-toggle"
+            class="lang-toggle"
+            type="button"
+            aria-label="Switch language"
+          >
+            EN / 繁中
+          </button>
+          <button id="license-btn" class="license-pill is-free" type="button">
+            Upgrade Pro · $9.99
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-band">
+        <div class="container hero-top">
+          <button id="privacy-shield-btn" class="privacy-shield-btn" type="button">
+            <span id="shield-dot" class="shield-dot"></span>
+            <span id="shield-label" data-i18n="shieldBadge">
+              100% Client-Side Offline Privacy Shield · Zero File Uploads
+            </span>
+          </button>
+
+          <h1 class="hero-title" data-i18n="heroTitle">
+            Process confidential PDFs &amp; images without ever leaving your device.
+          </h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            Compress &amp; watermark image batches, merge or split PDFs, convert pages to images,
+            and permanently redact sensitive PII using flattened rasterization — ready immediately
+            with zero sign-up.
+          </p>
+
+          <div class="hero-badges">
+            <span class="hero-badge-item"><strong>✓</strong> <span data-i18n="heroBullet1">Runs offline in browser memory</span></span>
+            <span class="hero-badge-item"><strong>✓</strong> <span data-i18n="heroBullet2">Irreversible PII blackout flattening</span></span>
+            <span class="hero-badge-item"><strong>✓</strong> <span data-i18n="heroBullet3">Zero subscriptions ($9.99 one-time Pro)</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="workbench" class="workbench-section">
+        <div class="container">
+          <div id="workbench-root" class="workbench-shell">
+            <div class="workbench-body">
+              <div class="empty-pane">
+                <strong>Loading VaultLoom Privacy Workbench…</strong>
+                <p>If JavaScript is disabled, enable scripts to run local PDF &amp; image tools.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="landing-section alt-bg">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow" data-i18n="archEyebrow">100% Client-Side Architecture</span>
+            <h2 class="section-title" data-i18n="archTitle">Built for confidential documents and real offline work</h2>
+            <p class="section-sub" data-i18n="archSub">
+              Every byte stays in your browser RAM. Even if you disconnect Wi-Fi or pull your Ethernet cable,
+              every tool in VaultLoom keeps executing at native speed.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="info-card">
+              <h3 data-i18n="feat1Title">Zero Server Uploads</h3>
+              <p data-i18n="feat1Body">
+                Unlike online PDF converters that queue your tax returns, IDs, or contracts on remote
+                servers, VaultLoom processes everything inside local JavaScript &amp; Canvas engines.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3 data-i18n="feat2Title">Irreversible PII Redaction</h3>
+              <p data-i18n="feat2Body">
+                Draw blackout boxes over sensitive text, IDs, or faces. Export renders each page to
+                pixels, paints solid black masks, and strips all underlying text layers so nothing can
+                ever be copy-pasted or uncovered.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3 data-i18n="feat3Title">Precision Image Batching</h3>
+              <p data-i18n="feat3Body">
+                Convert PNG, JPG, and WebP locally with quality tuning, uniform contain/cover/exact
+                resizing, configurable diagonal watermarks, and instant ZIP download.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3 data-i18n="feat4Title">Visual PDF Organization</h3>
+              <p data-i18n="feat4Body">
+                Merge multiple PDFs, inspect page thumbnails, rotate pages by 90°, reorder or remove
+                unwanted pages, and split by exact ranges like 1-3, 5.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3 data-i18n="feat5Title">Zero Trackers or CDN Leaks</h3>
+              <p data-i18n="feat5Body">
+                No Google Fonts, no analytics beacons, no third-party ad pixels. Every font fallback
+                and PDF worker script is self-hosted locally in the bundle.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3 data-i18n="feat6Title">Honest One-Time Licensing</h3>
+              <p data-i18n="feat6Body">
+                Use core single-file tools free without an account. Unlock unlimited batches, PDF
+                editing, and permanent PII redaction exports once for $9.99.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="landing-section">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow" data-i18n="pricingEyebrow">Simple Pricing</span>
+            <h2 class="section-title" data-i18n="pricingTitle">Free core utilities. $9.99 one-time for power workflows.</h2>
+            <p class="section-sub" data-i18n="pricingSub">
+              Test the entire interface — including interactive redaction and PDF page preview —
+              right away with zero account walls.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="price-card">
+              <strong data-i18n="freePlanName">VaultLoom Free</strong>
+              <div class="price-amount">$0</div>
+              <div class="price-note" data-i18n="freePlanNote">Free forever · No sign-up required</div>
+              <ul class="checklist" id="free-checklist">
+                <li>Single image compress &amp; convert (PNG / JPG / WebP)</li>
+                <li>Merge up to 2 PDF files locally</li>
+                <li>Convert PDF pages to individual PNG or JPG images</li>
+                <li>Interactive page preview &amp; PII blackout canvas sandbox</li>
+                <li>100% offline client-side processing</li>
+              </ul>
+              <a class="btn btn-outline btn-block" href="#workbench" data-i18n="freePlanCta">
+                Start Using Free
+              </a>
+            </div>
+
+            <div class="price-card featured">
+              <span class="price-badge" data-i18n="proPopular">One-Time Purchase</span>
+              <strong data-i18n="proPlanName">VaultLoom Pro</strong>
+              <div class="price-amount">$9.99</div>
+              <div class="price-note" data-i18n="proPlanNote">Pay once · Up to 3 devices · 7-day offline grace</div>
+              <ul class="checklist" id="pro-checklist">
+                <li>Unlimited image batch compression, resize (contain/cover/exact) &amp; watermarks</li>
+                <li>Unlimited multi-PDF merge &amp; visual page reordering</li>
+                <li>PDF Split (all pages or custom ranges), 90° rotate, delete &amp; ZIP</li>
+                <li>One-click ZIP archive download for PDF-to-Image batches</li>
+                <li>Full irreversible rasterized PII blackout export (flat PDF &amp; image ZIP)</li>
+              </ul>
+              <button id="pricing-upgrade-btn" class="btn btn-pro btn-block" type="button" data-i18n="proPlanCta">
+                Unlock VaultLoom Pro · $9.99
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="landing-section alt-bg">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow" data-i18n="faqEyebrow">FAQ</span>
+            <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <article class="faq-item">
+              <h3 data-i18n="faq1Q">Do my files ever touch a remote server?</h3>
+              <p data-i18n="faq1A">
+                Never. You can verify this by opening your browser DevTools Network tab or turning on
+                Airplane Mode after the page loads — all image and PDF operations run purely in
+                local memory.
+              </p>
+            </article>
+            <article class="faq-item">
+              <h3 data-i18n="faq2Q">Why is VaultLoom PII Redaction truly irreversible?</h3>
+              <p data-i18n="faq2A">
+                Many tools simply place a vector black rectangle on top of existing PDF text, which
+                anyone can delete or copy underneath. VaultLoom rasterizes each page to a flat
+                bitmap canvas, paints solid black over your selected coordinates, and rebuilds a brand
+                new image-only PDF with zero hidden text objects.
+              </p>
+            </article>
+            <article class="faq-item">
+              <h3 data-i18n="faq3Q">How does the $9.99 Pro license activation work?</h3>
+              <p data-i18n="faq3A">
+                Checkout is processed securely via Polar.sh. You receive a license key instantly and
+                can activate it on up to 3 browsers/devices. Once activated, VaultLoom works offline
+                with a 7-day offline grace period between automatic validations.
+              </p>
+            </article>
+            <article class="faq-item">
+              <h3 data-i18n="faq4Q">What is your refund policy?</h3>
+              <p data-i18n="faq4A">
+                We offer a 14-day refund policy if VaultLoom Pro does not meet your needs. Email
+                ku123912399asb@gmail.com with your order email or reference ID.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div data-i18n="footerCopy">© 2026 VaultLoom · 100% Client-Side Privacy Workbench</div>
+        <div class="footer-links">
+          <a href="./privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+          <a href="./terms.html" data-i18n="footerTerms">Terms &amp; Refunds</a>
+          <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- License / Pro Modal -->
+    <div id="license-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="license-modal-title" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <h2 id="license-modal-title">VaultLoom Pro</h2>
+            <p id="license-modal-sub">$9.99 One-Time · Local Privacy Workbench</p>
+          </div>
+          <button id="license-modal-close" class="modal-close" type="button" aria-label="Close">×</button>
+        </div>
+        <div id="license-modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Offline Privacy Shield Modal -->
+    <div id="privacy-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <h2 id="privacy-modal-title">Offline Privacy Shield</h2>
+            <p id="privacy-modal-sub">100% Client-Side Execution Guarantee</p>
+          </div>
+          <button id="privacy-modal-close" class="modal-close" type="button" aria-label="Close">×</button>
+        </div>
+        <div id="privacy-modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  </body>
+</html>

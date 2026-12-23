@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — TubeLoom</title>
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #f8fafc;
+        color: #0f172a;
+        line-height: 1.7;
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 40px auto;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 36px;
+      }
+      a { color: #e11d48; }
+      h1 { margin-top: 0; }
+      h2 { margin-top: 28px; font-size: 18px; }
+      code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p><a href="./index.html">← Back to TubeLoom</a></p>
+      <h1>TubeLoom Privacy Policy</h1>
+      <p><em>Last updated: December 2026</em></p>
+      <p>
+        <strong>TubeLoom</strong> is engineered as a 100% local-first Chrome Side Panel extension
+        with zero external AI API servers. Your video transcripts, chapters, prompts, and exported
+        Markdown notes stay inside your browser.
+      </p>
+
+      <h2>1. Data We Do NOT Collect</h2>
+      <ul>
+        <li>
+          TubeLoom does <strong>not</strong> collect, transmit, upload, sell, or store your YouTube
+          watch history, extracted transcripts, bilingual subtitles, custom prompts, or exported
+          Markdown/SRT files on any external server.
+        </li>
+        <li>
+          TubeLoom runs <strong>zero AI API servers</strong> — prompt packaging happens purely on
+          your device so you stay in control of what you paste into external AI tools.
+        </li>
+        <li>TubeLoom does <strong>not</strong> include analytics, ads, trackers, or telemetry.</li>
+        <li>TubeLoom does <strong>not</strong> require creating an account or signing in.</li>
+      </ul>
+
+      <h2>2. How Chrome Permissions Are Used</h2>
+      <ul>
+        <li>
+          <code>activeTab</code> &amp; <code>scripting</code>: Used strictly on demand when you
+          click Capture Video, the TubeLoom toolbar icon, or the context menu to inspect captions,
+          chapters, and playback controls on the currently active tab.
+        </li>
+        <li>
+          <code>sidePanel</code>: Renders the local transcript search, bilingual overlay, Markdown
+          note builder, prompt packager, and research stash beside your active browser tab.
+        </li>
+        <li>
+          <code>storage</code>: Saves your UI language preference, timestamp toggle, Markdown flavor
+          choice, custom LLM prompt template, local Cross-Video Research Stash, and (if upgraded to
+          Pro) your cached license activation record in <code>chrome.storage.local</code>.
+        </li>
+        <li>
+          <code>contextMenus</code>: Adds a right-click context menu shortcut to capture the active
+          tab in TubeLoom.
+        </li>
+        <li>
+          <code>https://api.polar.sh/*</code>: Contacted exclusively when you enter a TubeLoom Pro
+          key to activate, periodically validate, or deactivate your license via Polar's public
+          Customer Portal License Key API.
+        </li>
+      </ul>
+
+      <h2>3. Payment Processing</h2>
+      <p>
+        Pro upgrade purchases are processed securely by our Merchant of Record,
+        <strong>Polar (polar.sh)</strong>. TubeLoom never receives or stores your credit card or
+        billing details.
+      </p>
+
+      <h2>4. Data Deletion</h2>
+      <p>
+        Clearing your Research Stash inside the extension or uninstalling TubeLoom permanently
+        deletes all locally stored extension data from Chrome.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        For privacy questions or support, email:
+        <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a>
+      </p>
+    </main>
+  </body>
+</html>

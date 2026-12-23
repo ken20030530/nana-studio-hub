@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free HTML Table & TSV to CSV / Markdown Converter | Nana Studio</title>
+  <meta name="description" content="Paste any HTML table or spreadsheet cells to convert instantly into Excel-safe UTF-8 CSV, TSV, and clean GitHub/Obsidian Markdown tables — 100% locally in your browser." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/html-table-to-csv-markdown.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free HTML Table & TSV to CSV / Markdown Converter | Nana Studio" />
+  <meta property="og:description" content="Paste any HTML table or spreadsheet cells to convert instantly into Excel-safe UTF-8 CSV, TSV, and clean GitHub/Obsidian Markdown tables — 100% locally in your browser." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/html-table-to-csv-markdown.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free HTML Table & TSV to CSV / Markdown Converter","url":"https://amiyaaa.com/tools/html-table-to-csv-markdown.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">Free Online Tools</a>
+        <a href="../#products">Extensions &amp; Apps</a>
+        <a href="../vaultloom/">VaultLoom</a>
+        <a href="../microloom/">MicroLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+        <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+          <span class="pill">Free Online Utility &middot; 100% Local Processing</span>
+          <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free HTML Table & TSV to CSV / Markdown Converter</h1>
+          <p class="lead" style="margin-left:0;">Paste any HTML table or spreadsheet cells to convert instantly into Excel-safe UTF-8 CSV, TSV, and clean GitHub/Obsidian Markdown tables — 100% locally in your browser.</p>
+        </section>
+        <section class="tool-workspace">
+          <div class="controls">
+            <button id="btnSample" class="btn btn-secondary" type="button">Load Sample HTML Table</button>
+            <button id="btnConvert" class="btn btn-primary" type="button">Convert Now</button>
+            <button id="btnCopyMd" class="btn btn-secondary" type="button">Copy Markdown</button>
+            <button id="btnCopyTsv" class="btn btn-secondary" type="button">Copy for Excel/Sheets (TSV)</button>
+            <button id="btnDownloadCsv" class="btn btn-secondary" type="button">Download UTF-8 CSV</button>
+          </div>
+          <div id="status" class="status-msg"></div>
+          <div class="tool-grid">
+            <div>
+              <div class="field-label"><span>Paste HTML &lt;table&gt;, CSV, or TSV</span></div>
+              <textarea id="inputBox" placeholder="<table><tr><th>Plan</th><th>Price</th></tr><tr><td>Free</td><td>$0</td></tr></table>"></textarea>
+            </div>
+            <div>
+              <div class="field-label"><span>Markdown Output</span></div>
+              <textarea id="mdOut" readonly></textarea>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="field-label"><span>Excel-Safe UTF-8 CSV Output</span></div>
+            <textarea id="csvOut" readonly style="min-height:140px;"></textarea>
+          </div>
+        </section>
+        
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with CellLoom Extension</h3>
+        <p>Want 1-click live webpage table extraction, React/ARIA grid scraping, multi-page merge & native .xlsx export?</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/jjoegflcmcjndalnihcnhngkdpoaifdd" target="_blank" rel="noopener noreferrer">Get CellLoom Extension</a>
+        <a class="btn btn-secondary" href="../cellloom/">Learn More</a>
+      </div>
+    </section>
+  
+        <section class="seo-copy">
+          <h2>How This Free HTML Table Converter Works</h2>
+          <p>Everything runs inside your browser tab using pure JavaScript. No pasted spreadsheet data, HTML markup, or business metrics ever leave your computer.</p>
+          <h3>Features Included</h3>
+          <ul>
+            <li>Expands <code>colspan</code> headers cleanly into aligned spreadsheet columns.</li>
+            <li>Adds UTF-8 BOM and formula-injection protection so CJK characters open cleanly in Microsoft Excel.</li>
+            <li>Escapes pipe characters (<code>|</code>) automatically for GitHub, Notion, and Obsidian Markdown tables.</li>
+          </ul>
+        </section>
+        <script type="module">
+          import { htmlOrTsvToCsvAndMarkdown } from './converters.js';
+          const inputBox = document.getElementById('inputBox');
+          const mdOut = document.getElementById('mdOut');
+          const csvOut = document.getElementById('csvOut');
+          const status = document.getElementById('status');
+          let last = { csv: '', tsv: '', markdown: '' };
+          function run() {
+            last = htmlOrTsvToCsvAndMarkdown(inputBox.value);
+            mdOut.value = last.markdown;
+            csvOut.value = last.csv.replace(/^\uFEFF/, '');
+            status.textContent = last.headers.length ? 'Converted ' + (last.rows.length + 1) + ' rows x ' + last.headers.length + ' columns locally.' : '';
+          }
+          document.getElementById('btnSample').addEventListener('click', () => {
+            inputBox.value = '<table>\n  <tr><th>Tool</th><th>Price</th><th>Privacy</th></tr>\n  <tr><td>CellLoom Free</td><td>$0</td><td>100% Local</td></tr>\n  <tr><td>CellLoom Pro</td><td>$9.99 One-Time</td><td>Zero Cloud Uploads</td></tr>\n</table>';
+            run();
+          });
+          document.getElementById('btnConvert').addEventListener('click', run);
+          inputBox.addEventListener('input', run);
+          document.getElementById('btnCopyMd').addEventListener('click', async () => {
+            if (!last.markdown) run();
+            await navigator.clipboard.writeText(last.markdown);
+            status.textContent = 'Copied Markdown table to clipboard.';
+          });
+          document.getElementById('btnCopyTsv').addEventListener('click', async () => {
+            if (!last.tsv) run();
+            await navigator.clipboard.writeText(last.tsv);
+            status.textContent = 'Copied TSV — paste directly into Excel or Google Sheets.';
+          });
+          document.getElementById('btnDownloadCsv').addEventListener('click', () => {
+            if (!last.csv) run();
+            const blob = new Blob([last.csv], { type: 'text/csv;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'table-export.csv';
+            a.click();
+            status.textContent = 'Downloaded table-export.csv (UTF-8 BOM).';
+          });
+        </script>
+      
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>
