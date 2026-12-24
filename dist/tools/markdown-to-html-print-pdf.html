@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Markdown to Clean Print-Ready PDF & Standalone HTML Exporter | Nana Studio</title>
+  <meta name="description" content="Preview and print Markdown documents in Light, Academic Paper, or Dark themes — export crisp PDFs via browser Print or download a zero-script standalone .html file." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/markdown-to-html-print-pdf.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Markdown to Clean Print-Ready PDF & Standalone HTML Exporter | Nana Studio" />
+  <meta property="og:description" content="Preview and print Markdown documents in Light, Academic Paper, or Dark themes — export crisp PDFs via browser Print or download a zero-script standalone .html file." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/markdown-to-html-print-pdf.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Markdown to Clean Print-Ready PDF & Standalone HTML Exporter","url":"https://amiyaaa.com/tools/markdown-to-html-print-pdf.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">12 Free Tools</a>
+        <a href="../#products">Extensions &amp; Apps</a>
+        <a href="../vaultloom/">VaultLoom</a>
+        <a href="../microloom/">MicroLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Print-Clean Markdown Studio &middot; Zero Scripts Export</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free Markdown to Clean Print-Ready PDF & Standalone HTML Exporter</h1>
+        <p class="lead" style="margin-left:0;">Preview and print Markdown documents in Light, Academic Paper, or Dark themes — export crisp PDFs via browser Print or download a zero-script standalone .html file.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Theme:
+            <select id="themeSel" style="width:auto;">
+              <option value="academic">Academic Paper</option>
+              <option value="light">Clean Light</option>
+              <option value="dark">Dark Mode</option>
+            </select>
+          </label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Markdown</button>
+          <button id="btnPrint" class="btn btn-primary" type="button">Print / Save as PDF</button>
+          <button id="btnDlHtml" class="btn btn-secondary" type="button">Download Standalone .html</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste Markdown Content</span></div>
+            <textarea id="inputBox" placeholder="# Research Summary&#10;&#10;- Bullet point&#10;> Key insight"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Live Print-Clean Preview</span></div>
+            <iframe id="previewFrame" class="preview-iframe" title="Print preview"></iframe>
+          </div>
+        </div>
+      </section>
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with ChatLoom Extension</h3>
+        <p>Export entire ChatGPT, Claude, Gemini & DeepSeek conversations with selective turns, LaTeX math & 3-theme Print-Clean PDF in 1 click.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../chatloom/">Get ChatLoom Extension</a>
+        <a class="btn btn-secondary" href="../chatloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner.html">AI Chat & LaTeX Cleaner</a>
+<a href="./svg-to-png-webp-square-pad.html">SVG/Image → PNG/WebP & Square Pad</a>
+<a href="./json-to-csv-excel-markdown.html">JSON → CSV, Excel & Markdown</a></div>
+    </section>
+  
+      <script type="module">
+        import { markdownToCleanHtml } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const themeSel = document.getElementById('themeSel');
+        const previewFrame = document.getElementById('previewFrame');
+        const status = document.getElementById('status');
+        let lastHtml = '';
+        function run() {
+          lastHtml = markdownToCleanHtml(inputBox.value, themeSel.value);
+          previewFrame.srcdoc = lastHtml;
+          status.textContent = inputBox.value.trim() ? 'Rendered print-ready HTML (' + themeSel.value + ' theme).' : '';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = '# Local-First Architecture Brief\n\n> Zero cloud uploads, instant speed, predictable one-time pricing.\n\n## Core Benefits\n- **Privacy**: sensitive text never leaves the browser\n- **Speed**: sub-millisecond rendering\n\n```ts\nexport const localFirst = true;\n```';
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        themeSel.addEventListener('change', run);
+        document.getElementById('btnPrint').addEventListener('click', () => {
+          if (!lastHtml) run();
+          previewFrame.contentWindow?.focus();
+          previewFrame.contentWindow?.print();
+        });
+        document.getElementById('btnDlHtml').addEventListener('click', () => {
+          if (!lastHtml) run();
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([lastHtml], { type: 'text/html;charset=utf-8' }));
+          a.download = 'print-clean-document.html';
+          a.click();
+          status.textContent = 'Downloaded print-clean-document.html.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

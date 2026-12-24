@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free YouTube Chapter Formatter & AI Study Prompt Builder | Nana Studio</title>
+  <meta name="description" content="Normalize messy timestamps into valid YouTube 00:00 chapters, clickable [MM:SS] Markdown jump links, and a structured AI summary prompt — zero server calls." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/youtube-timestamp-chapter-formatter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free YouTube Chapter Formatter & AI Study Prompt Builder | Nana Studio" />
+  <meta property="og:description" content="Normalize messy timestamps into valid YouTube 00:00 chapters, clickable [MM:SS] Markdown jump links, and a structured AI summary prompt — zero server calls." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/youtube-timestamp-chapter-formatter.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free YouTube Chapter Formatter & AI Study Prompt Builder","url":"https://amiyaaa.com/tools/youtube-timestamp-chapter-formatter.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">12 Free Tools</a>
+        <a href="../#products">Extensions &amp; Apps</a>
+        <a href="../vaultloom/">VaultLoom</a>
+        <a href="../microloom/">MicroLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free YouTube Creator &amp; Study Utility</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free YouTube Chapter Formatter & AI Study Prompt Builder</h1>
+        <p class="lead" style="margin-left:0;">Normalize messy timestamps into valid YouTube 00:00 chapters, clickable [MM:SS] Markdown jump links, and a structured AI summary prompt — zero server calls.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="urlBox" type="url" placeholder="Optional YouTube URL (https://www.youtube.com/watch?v=...)" style="max-width:420px;" />
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Timestamps</button>
+          <button id="btnCopyCh" class="btn btn-primary" type="button">Copy YouTube Chapters</button>
+          <button id="btnCopyMd" class="btn btn-secondary" type="button">Copy Clickable Markdown</button>
+          <button id="btnCopyPrompt" class="btn btn-secondary" type="button">Copy AI Study Prompt</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste Rough Timestamps &amp; Topic Labels</span></div>
+            <textarea id="inputBox" placeholder="0:45 Key Architecture&#10;3:20 Live Demo&#10;8:10 Final Takeaways"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Formatted Chapters, Links &amp; AI Prompt</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with TubeLoom Extension</h3>
+        <p>Auto-extract YouTube transcripts, chapter pills, bilingual overlays & cross-video research stashes right inside Chrome Side Panel.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ncgebjbnmcfciaipjbalihhoblgjolln" target="_blank" rel="noopener noreferrer">Get TubeLoom Extension</a>
+        <a class="btn btn-secondary" href="../tubeloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner.html">AI Chat & LaTeX Cleaner</a>
+<a href="./svg-to-png-webp-square-pad.html">SVG/Image → PNG/WebP & Square Pad</a>
+<a href="./json-to-csv-excel-markdown.html">JSON → CSV, Excel & Markdown</a></div>
+    </section>
+  
+      <script type="module">
+        import { formatYoutubeChaptersAndPrompt } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const urlBox = document.getElementById('urlBox');
+        const outBox = document.getElementById('outBox');
+        const status = document.getElementById('status');
+        let last = { youtubeChapters: '', clickableMarkdown: '', studyPrompt: '', count: 0 };
+        function run() {
+          last = formatYoutubeChaptersAndPrompt(inputBox.value, urlBox.value);
+          outBox.value = last.count
+            ? '=== YouTube Description Chapters ===\n' + last.youtubeChapters + '\n\n=== Obsidian / Notion Links ===\n' + last.clickableMarkdown + '\n\n=== 1-Click AI Study Prompt ===\n' + last.studyPrompt
+            : '';
+          status.textContent = last.count ? 'Formatted ' + last.count + ' chapters (auto-ensured 00:00 Intro).' : '';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          urlBox.value = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+          inputBox.value = '0:35 Why Local-First Browser Tools Win\n4:12 Manifest V3 Side Panel Architecture\n11:05 Zero-Backend SEO Growth Strategy';
+          run();
+        });
+        [inputBox, urlBox].forEach((el) => el.addEventListener('input', run));
+        document.getElementById('btnCopyCh').addEventListener('click', async () => { await navigator.clipboard.writeText(last.youtubeChapters); status.textContent = 'Copied YouTube chapters.'; });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { await navigator.clipboard.writeText(last.clickableMarkdown); status.textContent = 'Copied clickable Markdown.'; });
+        document.getElementById('btnCopyPrompt').addEventListener('click', async () => { await navigator.clipboard.writeText(last.studyPrompt); status.textContent = 'Copied AI study prompt.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

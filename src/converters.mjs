@@ -1,5 +1,5 @@
 /**
- * Pure client-side & Node-compatible converters for Nana Studio (amiyaaa.com) free SEO tools.
+ * Pure client-side & Node-compatible converters for Nana Studio (amiyaaa.com) 12 free SEO tools.
  * Zero external dependencies, 100% local execution.
  */
 
@@ -19,6 +19,15 @@ function escapeMdCell(val) {
     .replace(/\r?\n/g, ' ')
     .replace(/\|/g, '\\|')
     .trim();
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function decodeHtmlEntities(str) {
@@ -99,15 +108,7 @@ function parseDelimitedRows(text) {
   });
 }
 
-/**
- * 1. HTML Table or TSV/CSV -> Clean UTF-8 CSV, TSV, and GFM Markdown Table
- */
-export function htmlOrTsvToCsvAndMarkdown(input) {
-  const raw = String(input ?? '').trim();
-  if (!raw) {
-    return { headers: [], rows: [], csv: '', tsv: '', markdown: '' };
-  }
-  const matrix = /<tr\b/i.test(raw) ? parseHtmlTableRows(raw) : parseDelimitedRows(raw);
+function matrixToOutputs(matrix) {
   if (!matrix.length) {
     return { headers: [], rows: [], csv: '', tsv: '', markdown: '' };
   }
@@ -119,13 +120,11 @@ export function htmlOrTsvToCsvAndMarkdown(input) {
   });
   const headers = normalized[0];
   const rows = normalized.slice(1);
-
   const csvLines = normalized.map((r) => r.map(escapeCsvCell).join(','));
   const tsvLines = normalized.map((r) => r.map((c) => String(c).replace(/\t/g, ' ')).join('\t'));
   const mdHeader = '| ' + headers.map(escapeMdCell).join(' | ') + ' |';
   const mdSep = '| ' + headers.map(() => '---').join(' | ') + ' |';
   const mdRows = rows.map((r) => '| ' + r.map(escapeMdCell).join(' | ') + ' |');
-
   return {
     headers,
     rows,
@@ -133,6 +132,16 @@ export function htmlOrTsvToCsvAndMarkdown(input) {
     tsv: tsvLines.join('\n'),
     markdown: [mdHeader, mdSep, ...mdRows].join('\n'),
   };
+}
+
+/**
+ * 1. HTML Table or TSV/CSV -> Clean UTF-8 CSV, TSV, and GFM Markdown Table
+ */
+export function htmlOrTsvToCsvAndMarkdown(input) {
+  const raw = String(input ?? '').trim();
+  if (!raw) return { headers: [], rows: [], csv: '', tsv: '', markdown: '' };
+  const matrix = /<tr\b/i.test(raw) ? parseHtmlTableRows(raw) : parseDelimitedRows(raw);
+  return matrixToOutputs(matrix);
 }
 
 function formatShortTimestamp(rawTime) {
@@ -160,10 +169,7 @@ export function srtOrVttToMarkdown(input, options = {}) {
   let prevText = '';
 
   for (const block of blocks) {
-    const lines = block
-      .split('\n')
-      .map((l) => l.trim())
-      .filter(Boolean);
+    const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
     if (!lines.length) continue;
     if (/^WEBVTT\b/i.test(lines[0]) || /^NOTE\b/i.test(lines[0]) || /^STYLE\b/i.test(lines[0])) {
       continue;
@@ -392,22 +398,18 @@ export function cleanAiChatMarkdown(rawText, options = {}) {
   let text = String(rawText ?? '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
   if (!text) return '';
 
-  // Remove standalone UI button noise lines copied from ChatGPT / Claude / Gemini
   const uiNoise = new Set(['copy code', 'copy', 'edit', 'retry', 'share', 'good response', 'bad response', 'regenerate']);
   const lines = text.split('\n').filter((line) => !uiNoise.has(line.trim().toLowerCase()));
   text = lines.join('\n');
 
-  // Normalize \[ ... \] and \( ... \) LaTeX delimiters to Markdown KaTeX syntax
   text = text.replace(/\\\[([\s\S]*?)\\\]/g, (_, inner) => `\n$$\n${inner.trim()}\n$$\n`);
   text = text.replace(/\\\((.+?)\\\)/g, (_, inner) => `$${inner.trim()}$`);
 
-  // Ensure balanced triple-backtick code fences
   const fenceMatches = text.match(/^```/gm) || [];
   if (fenceMatches.length % 2 === 1) {
     text += '\n```';
   }
 
-  // Normalize common speaker prefixes
   if (format === 'obsidian') {
     const blocks = text.split(/\n(?=(?:You|User|Human|ChatGPT|Claude|Gemini|DeepSeek|Assistant)\s*[:：])/i);
     const out = ['---', 'source: ai-chat-export', 'tags: [ai-notes]', '---', ''];
@@ -428,4 +430,376 @@ export function cleanAiChatMarkdown(rawText, options = {}) {
 
   text = text.replace(/^(You|User|Human|ChatGPT|Claude|Gemini|DeepSeek|Assistant)\s*[:：]\s*/gim, (_, sp) => `### ${sp}\n\n`);
   return text.replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function flattenObject(obj, prefix = '', out = {}) {
+  if (obj === null || obj === undefined) {
+    if (prefix) out[prefix] = '';
+    return out;
+  }
+  if (typeof obj !== 'object' || Array.isArray(obj)) {
+    out[prefix || 'value'] = Array.isArray(obj) ? JSON.stringify(obj) : String(obj);
+    return out;
+  }
+  for (const [k, v] of Object.entries(obj)) {
+    const key = prefix ? `${prefix}.${k}` : k;
+    if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
+      flattenObject(v, key, out);
+    } else if (Array.isArray(v)) {
+      out[key] = v.every((x) => x === null || typeof x !== 'object') ? v.join('; ') : JSON.stringify(v);
+    } else {
+      out[key] = v === null || v === undefined ? '' : String(v);
+    }
+  }
+  return out;
+}
+
+/**
+ * 5. JSON Array/Object -> Flattened CSV (UTF-8 BOM), Excel TSV & Markdown Table
+ */
+export function jsonToCsvAndMarkdown(jsonInput) {
+  const raw = String(jsonInput ?? '').trim();
+  if (!raw) return { headers: [], rows: [], csv: '', tsv: '', markdown: '', error: '' };
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch (err) {
+    return { headers: [], rows: [], csv: '', tsv: '', markdown: '', error: `Invalid JSON: ${err.message}` };
+  }
+  let items = Array.isArray(parsed) ? parsed : [parsed];
+  if (!Array.isArray(parsed) && parsed && typeof parsed === 'object') {
+    const arrayField = Object.values(parsed).find((v) => Array.isArray(v) && v.length > 0 && typeof v[0] === 'object');
+    if (arrayField) items = arrayField;
+  }
+  if (!items.length) return { headers: [], rows: [], csv: '', tsv: '', markdown: '', error: '' };
+  const flatRows = items.map((item) => flattenObject(item));
+  const headerSet = [];
+  for (const row of flatRows) {
+    for (const k of Object.keys(row)) {
+      if (!headerSet.includes(k)) headerSet.push(k);
+    }
+  }
+  const matrix = [headerSet, ...flatRows.map((r) => headerSet.map((h) => r[h] ?? ''))];
+  return { ...matrixToOutputs(matrix), error: '' };
+}
+
+function autoTypeValue(val) {
+  const s = String(val ?? '').trim();
+  if (s === '') return '';
+  if (s === 'true') return true;
+  if (s === 'false') return false;
+  if (/^-?\d+(?:\.\d+)?$/.test(s)) return Number(s);
+  return s;
+}
+
+/**
+ * 6. CSV / Excel TSV -> Markdown Table, Semantic HTML <table> & Typed JSON Array
+ */
+export function csvOrTsvToMarkdownHtmlJson(text) {
+  const raw = String(text ?? '').trim();
+  if (!raw) return { headers: [], rows: [], markdown: '', htmlTable: '', jsonString: '[]' };
+  const matrix = parseDelimitedRows(raw);
+  const base = matrixToOutputs(matrix);
+  if (!base.headers.length) return { headers: [], rows: [], markdown: '', htmlTable: '', jsonString: '[]' };
+
+  const thead = `  <thead>\n    <tr>${base.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr>\n  </thead>`;
+  const tbody = `  <tbody>\n${base.rows
+    .map((r) => `    <tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`)
+    .join('\n')}\n  </tbody>`;
+  const htmlTable = `<table>\n${thead}\n${tbody}\n</table>`;
+
+  const jsonRecords = base.rows.map((r) => {
+    const obj = {};
+    base.headers.forEach((h, i) => {
+      obj[h || `col_${i + 1}`] = autoTypeValue(r[i] ?? '');
+    });
+    return obj;
+  });
+
+  return {
+    headers: base.headers,
+    rows: base.rows,
+    markdown: base.markdown,
+    htmlTable,
+    jsonString: JSON.stringify(jsonRecords, null, 2),
+  };
+}
+
+function parseTimestampSeconds(ts) {
+  const parts = String(ts).trim().split(':').map((n) => parseInt(n, 10));
+  if (parts.some(Number.isNaN)) return 0;
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return parts[0] || 0;
+}
+
+function formatSecondsCanonical(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+/**
+ * 7. YouTube Timestamp Chapter Formatter & AI Study Prompt Builder
+ */
+export function formatYoutubeChaptersAndPrompt(rawNotes, videoUrl = '') {
+  const lines = String(rawNotes ?? '')
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+  const items = [];
+  for (const line of lines) {
+    const m = line.match(/^[\-\*\s\[\(]*((?:\d{1,2}:)?\d{1,2}:\d{2})[\]\)\s\-–—:|]*(.+)$/);
+    if (!m) continue;
+    const sec = parseTimestampSeconds(m[1]);
+    items.push({ sec, label: m[2].trim() });
+  }
+  if (!items.length) {
+    return { youtubeChapters: '', clickableMarkdown: '', studyPrompt: '', count: 0 };
+  }
+  items.sort((a, b) => a.sec - b.sec);
+  if (items[0].sec > 0) {
+    items.unshift({ sec: 0, label: 'Intro' });
+  }
+
+  const cleanUrl = String(videoUrl || '').trim();
+  const makeJumpUrl = (sec) => {
+    if (!cleanUrl) return '';
+    const sep = cleanUrl.includes('?') ? '&' : '?';
+    return `${cleanUrl}${sep}t=${sec}s`;
+  };
+
+  const youtubeChapters = items.map((it) => `${formatSecondsCanonical(it.sec)} ${it.label}`).join('\n');
+  const clickableMarkdown = items
+    .map((it) => {
+      const ts = formatSecondsCanonical(it.sec);
+      const link = makeJumpUrl(it.sec);
+      return link ? `- [${ts}](${link}) **${it.label}**` : `- \`[${ts}]\` **${it.label}**`;
+    })
+    .join('\n');
+
+  const studyPrompt = [
+    'Summarize the following YouTube video chapters into structured study notes with key takeaways, concrete examples, and 5 self-test questions:',
+    cleanUrl ? `Video URL: ${cleanUrl}` : '',
+    '',
+    'Chapters:',
+    youtubeChapters,
+  ]
+    .filter((l, i) => i !== 1 || l !== '')
+    .join('\n');
+
+  return { youtubeChapters, clickableMarkdown, studyPrompt, count: items.length };
+}
+
+/**
+ * 8. CSS px -> rem & Tailwind Spacing / Typography Scale Converter
+ */
+export function pxToRemAndTailwind(input, basePx = 16) {
+  const base = Math.max(1, Number(basePx) || 16);
+  const raw = String(input ?? '').trim();
+  if (!raw) return { convertedCss: '', tableMarkdown: '', count: 0 };
+
+  const found = [];
+  const convertedCss = raw.replace(/(-?\d+(?:\.\d+)?)px\b/gi, (_, numStr) => {
+    const px = parseFloat(numStr);
+    const remNum = Number((px / base).toFixed(4));
+    const remStr = remNum === 0 ? '0' : `${remNum}rem`;
+    const key = `${Math.abs(px)}px`;
+    const twSpacing = SPACING_SCALE[key] !== undefined ? `p-${SPACING_SCALE[key]} / gap-${SPACING_SCALE[key]}` : `p-[${px}px]`;
+    const twFont = FONT_SIZE_MAP[key] || `text-[${px}px]`;
+    found.push({ px: `${px}px`, rem: remStr, twSpacing, twFont });
+    return remStr;
+  });
+
+  // Also handle bare numbers list like "12, 16, 24, 32"
+  if (!found.length) {
+    const nums = raw.match(/-?\d+(?:\.\d+)?/g) || [];
+    for (const n of nums) {
+      const px = parseFloat(n);
+      const remNum = Number((px / base).toFixed(4));
+      const remStr = remNum === 0 ? '0' : `${remNum}rem`;
+      const key = `${Math.abs(px)}px`;
+      const twSpacing = SPACING_SCALE[key] !== undefined ? `p-${SPACING_SCALE[key]} / gap-${SPACING_SCALE[key]}` : `p-[${px}px]`;
+      const twFont = FONT_SIZE_MAP[key] || `text-[${px}px]`;
+      found.push({ px: `${px}px`, rem: remStr, twSpacing, twFont });
+    }
+  }
+
+  const seen = new Set();
+  const unique = found.filter((f) => {
+    if (seen.has(f.px)) return false;
+    seen.add(f.px);
+    return true;
+  });
+
+  const tableLines = [
+    '| Pixels | REM (base ' + base + 'px) | Tailwind Spacing | Tailwind Font Size |',
+    '| --- | --- | --- | --- |',
+    ...unique.map((f) => `| \`${f.px}\` | \`${f.rem}\` | \`${f.twSpacing}\` | \`${f.twFont}\` |`),
+  ];
+
+  return {
+    convertedCss: found.length ? convertedCss : unique.map((f) => `${f.px} = ${f.rem}`).join('\n'),
+    tableMarkdown: unique.length ? tableLines.join('\n') : '',
+    count: unique.length,
+  };
+}
+
+const SVG_JSX_ATTRS = {
+  class: 'className',
+  'stroke-width': 'strokeWidth',
+  'stroke-linecap': 'strokeLinecap',
+  'stroke-linejoin': 'strokeLinejoin',
+  'stroke-dasharray': 'strokeDasharray',
+  'stroke-dashoffset': 'strokeDashoffset',
+  'stroke-opacity': 'strokeOpacity',
+  'fill-rule': 'fillRule',
+  'fill-opacity': 'fillOpacity',
+  'clip-rule': 'clipRule',
+  'clip-path': 'clipPath',
+  'stop-color': 'stopColor',
+  'stop-opacity': 'stopOpacity',
+  'xlink:href': 'xlinkHref',
+  'xml:space': 'xmlSpace',
+};
+
+/**
+ * 9. SVG Minifier, Base64/UTF-8 Data URI & React JSX/TSX Component Converter
+ */
+export function svgToJsxAndDataUri(svgText, componentName = 'CustomIcon') {
+  const raw = String(svgText ?? '').trim();
+  if (!raw || !/<svg\b/i.test(raw)) {
+    return { minifiedSvg: '', dataUri: '', cssBg: '', jsxComponent: '' };
+  }
+  const minifiedSvg = raw
+    .replace(/<\?xml[\s\S]*?\?>/gi, '')
+    .replace(/<!DOCTYPE[\s\S]*?>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/>\s+</g, '><')
+    .trim();
+
+  const dataUri = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(minifiedSvg)}`;
+  const cssBg = `background-image: url("${dataUri}");`;
+
+  let jsxBody = minifiedSvg;
+  for (const [kebab, camel] of Object.entries(SVG_JSX_ATTRS)) {
+    const re = new RegExp(`\\b${kebab.replace(':', '\\:')}=`, 'g');
+    jsxBody = jsxBody.replace(re, `${camel}=`);
+  }
+  jsxBody = jsxBody.replace(/<svg\b([^>]*)>/i, '<svg$1 {...props}>');
+
+  const safeName = String(componentName || 'CustomIcon').replace(/[^A-Za-z0-9_]/g, '') || 'CustomIcon';
+  const jsxComponent = `import type { SVGProps } from 'react';\n\nexport function ${safeName}(props: SVGProps<SVGSVGElement>) {\n  return (\n    ${jsxBody}\n  );\n}`;
+
+  return { minifiedSvg, dataUri, cssBg, jsxComponent };
+}
+
+function renderInlineMarkdown(line) {
+  let s = escapeHtml(line);
+  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  return s;
+}
+
+/**
+ * 10. Zero-Dependency GFM Markdown -> Self-Contained Print-Clean HTML (Light / Academic / Dark)
+ */
+export function markdownToCleanHtml(mdText, theme = 'academic') {
+  const raw = String(mdText ?? '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
+  const lines = raw ? raw.split('\n') : [];
+  const out = [];
+  let inCode = false;
+  let codeBuf = [];
+  let inList = false;
+
+  const closeList = () => {
+    if (inList) {
+      out.push('</ul>');
+      inList = false;
+    }
+  };
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (line.trim().startsWith('```')) {
+      closeList();
+      if (!inCode) {
+        inCode = true;
+        codeBuf = [];
+      } else {
+        out.push(`<pre><code>${escapeHtml(codeBuf.join('\n'))}</code></pre>`);
+        inCode = false;
+      }
+      continue;
+    }
+    if (inCode) {
+      codeBuf.push(line);
+      continue;
+    }
+    if (!line.trim()) {
+      closeList();
+      continue;
+    }
+    const hm = line.match(/^(#{1,4})\s+(.+)$/);
+    if (hm) {
+      closeList();
+      const lvl = hm[1].length;
+      out.push(`<h${lvl}>${renderInlineMarkdown(hm[2])}</h${lvl}>`);
+      continue;
+    }
+    if (/^\s*[-*]\s+/.test(line)) {
+      if (!inList) {
+        out.push('<ul>');
+        inList = true;
+      }
+      out.push(`<li>${renderInlineMarkdown(line.replace(/^\s*[-*]\s+/, ''))}</li>`);
+      continue;
+    }
+    if (line.trim().startsWith('>')) {
+      closeList();
+      out.push(`<blockquote>${renderInlineMarkdown(line.replace(/^\s*>\s?/, ''))}</blockquote>`);
+      continue;
+    }
+    closeList();
+    out.push(`<p>${renderInlineMarkdown(line)}</p>`);
+  }
+  if (inCode) out.push(`<pre><code>${escapeHtml(codeBuf.join('\n'))}</code></pre>`);
+  closeList();
+
+  const palettes = {
+    light: { bg: '#ffffff', fg: '#0f172a', codeBg: '#f1f5f9', font: 'system-ui, -apple-system, sans-serif' },
+    academic: { bg: '#fffdf9', fg: '#1e293b', codeBg: '#f3f4f6', font: 'Georgia, "Times New Roman", serif' },
+    dark: { bg: '#0f172a', fg: '#e2e8f0', codeBg: '#1e293b', font: 'system-ui, -apple-system, sans-serif' },
+  };
+  const pal = palettes[theme] || palettes.academic;
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Print-Clean Document — Nana Studio</title>
+<style>
+  body { margin: 0; padding: 32px 24px; background: ${pal.bg}; color: ${pal.fg}; font-family: ${pal.font}; line-height: 1.7; }
+  article { max-width: 760px; margin: 0 auto; }
+  pre { background: ${pal.codeBg}; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  code { background: ${pal.codeBg}; padding: 2px 5px; border-radius: 4px; font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; }
+  pre code { background: none; padding: 0; }
+  blockquote { border-left: 3px solid #6366f1; margin: 14px 0; padding: 4px 14px; opacity: 0.9; }
+  @media print { body { background: #fff; color: #000; padding: 0; } }
+</style>
+</head>
+<body>
+<article>
+${out.join('\n')}
+</article>
+</body>
+</html>`;
 }

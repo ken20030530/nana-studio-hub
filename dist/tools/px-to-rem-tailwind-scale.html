@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free CSS px to rem & Tailwind Spacing / Typography Scale Converter | Nana Studio</title>
+  <meta name="description" content="Batch-convert pixel lists or full CSS stylesheets into scalable rem units and exact Tailwind CSS spacing and typography classes in your browser." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/px-to-rem-tailwind-scale.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free CSS px to rem & Tailwind Spacing / Typography Scale Converter | Nana Studio" />
+  <meta property="og:description" content="Batch-convert pixel lists or full CSS stylesheets into scalable rem units and exact Tailwind CSS spacing and typography classes in your browser." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/px-to-rem-tailwind-scale.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free CSS px to rem & Tailwind Spacing / Typography Scale Converter","url":"https://amiyaaa.com/tools/px-to-rem-tailwind-scale.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">12 Free Tools</a>
+        <a href="../#products">Extensions &amp; Apps</a>
+        <a href="../vaultloom/">VaultLoom</a>
+        <a href="../microloom/">MicroLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free CSS &amp; Tailwind Calculator</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free CSS px to rem & Tailwind Spacing / Typography Scale Converter</h1>
+        <p class="lead" style="margin-left:0;">Batch-convert pixel lists or full CSS stylesheets into scalable rem units and exact Tailwind CSS spacing and typography classes in your browser.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Root Base Font Size: <input id="basePx" type="number" min="8" max="32" value="16" style="width:74px;" />px</label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample CSS</button>
+          <button id="btnCopyCss" class="btn btn-primary" type="button">Copy Converted rem CSS</button>
+          <button id="btnCopyTable" class="btn btn-secondary" type="button">Copy Tailwind Scale Table</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste CSS or Pixel Values (e.g. 12, 16, 24, 32)</span></div>
+            <textarea id="inputBox" placeholder="font-size: 18px;&#10;padding: 16px 24px;&#10;gap: 12px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Converted REM &amp; Tailwind Mapping</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with StyleLoom Extension</h3>
+        <p>Inspect live webpage typography, spacing, box model & full-page Design Tokens directly inside Chrome & Edge Side Panel.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../styleloom/">Get StyleLoom Extension</a>
+        <a class="btn btn-secondary" href="../styleloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner.html">AI Chat & LaTeX Cleaner</a>
+<a href="./svg-to-png-webp-square-pad.html">SVG/Image → PNG/WebP & Square Pad</a>
+<a href="./json-to-csv-excel-markdown.html">JSON → CSV, Excel & Markdown</a></div>
+    </section>
+  
+      <script type="module">
+        import { pxToRemAndTailwind } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const basePx = document.getElementById('basePx');
+        const outBox = document.getElementById('outBox');
+        const status = document.getElementById('status');
+        let last = { convertedCss: '', tableMarkdown: '', count: 0 };
+        function run() {
+          last = pxToRemAndTailwind(inputBox.value, Number(basePx.value || 16));
+          outBox.value = last.count ? last.convertedCss + '\n\n' + last.tableMarkdown : '';
+          status.textContent = last.count ? 'Converted ' + last.count + ' pixel values using ' + basePx.value + 'px root.' : '';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = '.panel {\n  font-size: 14px;\n  padding: 16px 24px;\n  gap: 12px;\n  border-radius: 12px;\n}';
+          run();
+        });
+        [inputBox, basePx].forEach((el) => el.addEventListener('input', run));
+        document.getElementById('btnCopyCss').addEventListener('click', async () => { await navigator.clipboard.writeText(last.convertedCss); status.textContent = 'Copied rem CSS.'; });
+        document.getElementById('btnCopyTable').addEventListener('click', async () => { await navigator.clipboard.writeText(last.tableMarkdown); status.textContent = 'Copied Tailwind mapping table.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

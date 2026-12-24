@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 100% Offline Browser Image Compressor & Resizer (PNG / WebP / JPG) | Nana Studio</title>
+  <meta name="description" content="Compress and resize PNG, JPG, and WebP photos strictly inside your browser with aspect-ratio lock, quality slider, and instant byte-savings readout — zero uploads." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/image-compressor-resizer-offline.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free 100% Offline Browser Image Compressor & Resizer (PNG / WebP / JPG) | Nana Studio" />
+  <meta property="og:description" content="Compress and resize PNG, JPG, and WebP photos strictly inside your browser with aspect-ratio lock, quality slider, and instant byte-savings readout — zero uploads." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/image-compressor-resizer-offline.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free 100% Offline Browser Image Compressor & Resizer (PNG / WebP / JPG)","url":"https://amiyaaa.com/tools/image-compressor-resizer-offline.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">12 Free Tools</a>
+        <a href="../#products">Extensions &amp; Apps</a>
+        <a href="../vaultloom/">VaultLoom</a>
+        <a href="../microloom/">MicroLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">100% Offline Image Compressor &middot; Zero Server Uploads</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free 100% Offline Browser Image Compressor & Resizer (PNG / WebP / JPG)</h1>
+        <p class="lead" style="margin-left:0;">Compress and resize PNG, JPG, and WebP photos strictly inside your browser with aspect-ratio lock, quality slider, and instant byte-savings readout — zero uploads.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" accept="image/*" style="max-width:260px;" />
+          <label>Format:
+            <select id="fmt" style="width:auto;">
+              <option value="image/webp">WebP (Smallest)</option>
+              <option value="image/jpeg">JPG</option>
+              <option value="image/png">PNG</option>
+            </select>
+          </label>
+          <label>Max Width: <input id="maxW" type="number" min="64" max="6000" value="1600" style="width:92px;" />px</label>
+          <label>Quality: <input id="qual" type="number" min="10" max="100" value="82" style="width:74px;" />%</label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Photo</button>
+          <button id="btnDownload" class="btn btn-primary" type="button">Download Compressed Image</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="preview-canvas-wrap"><canvas id="outCanvas" width="600" height="360"></canvas></div>
+      </section>
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with VaultLoom Offline Workbench</h3>
+        <p>Need batch offline PDF merge/split/redaction and multi-image ZIP conversion with zero cloud uploads? Launch VaultLoom free.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../vaultloom/">Get VaultLoom Offline Workbench</a>
+        <a class="btn btn-secondary" href="../vaultloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner.html">AI Chat & LaTeX Cleaner</a>
+<a href="./svg-to-png-webp-square-pad.html">SVG/Image → PNG/WebP & Square Pad</a>
+<a href="./json-to-csv-excel-markdown.html">JSON → CSV, Excel & Markdown</a></div>
+    </section>
+  
+      <script>
+        const canvas = document.getElementById('outCanvas');
+        const ctx = canvas.getContext('2d');
+        const fmtEl = document.getElementById('fmt');
+        const maxWEl = document.getElementById('maxW');
+        const qualEl = document.getElementById('qual');
+        const status = document.getElementById('status');
+        let loadedImg = null;
+        let origBytes = 0;
+        let baseName = 'compressed-image';
+        let lastBlob = null;
+
+        function compress() {
+          if (!loadedImg) return;
+          const iw = loadedImg.naturalWidth || loadedImg.width;
+          const ih = loadedImg.naturalHeight || loadedImg.height;
+          const maxW = Math.max(64, Number(maxWEl.value || 1600));
+          const scale = iw > maxW ? maxW / iw : 1;
+          const dw = Math.max(1, Math.round(iw * scale));
+          const dh = Math.max(1, Math.round(ih * scale));
+          canvas.width = dw; canvas.height = dh;
+          if (fmtEl.value === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, dw, dh); } else { ctx.clearRect(0, 0, dw, dh); }
+          ctx.drawImage(loadedImg, 0, 0, dw, dh);
+          const q = Math.max(0.1, Math.min(1, Number(qualEl.value || 82) / 100));
+          canvas.toBlob((blob) => {
+            if (!blob) return;
+            lastBlob = blob;
+            const kbOut = (blob.size / 1024).toFixed(1);
+            if (origBytes > 0) {
+              const kbIn = (origBytes / 1024).toFixed(1);
+              const pct = Math.round((1 - blob.size / origBytes) * 100);
+              status.textContent = 'Compressed ' + dw + 'x' + dh + ' px: ' + kbIn + ' KB -> ' + kbOut + ' KB (' + (pct >= 0 ? '-' + pct + '% saved' : '+' + Math.abs(pct) + '%') + ').';
+            } else {
+              status.textContent = 'Ready: ' + dw + 'x' + dh + ' px (' + kbOut + ' KB).';
+            }
+          }, fmtEl.value, q);
+        }
+
+        document.getElementById('filePick').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          origBytes = f.size;
+          baseName = f.name.replace(/\.[^.]+$/, '');
+          const img = new Image();
+          img.onload = () => { loadedImg = img; compress(); };
+          img.src = URL.createObjectURL(f);
+        });
+        document.getElementById('btnSample').addEventListener('click', () => {
+          const c = document.createElement('canvas'); c.width = 1600; c.height = 1000;
+          const g = c.getContext('2d');
+          const grad = g.createLinearGradient(0, 0, 1600, 1000);
+          grad.addColorStop(0, '#4f46e5'); grad.addColorStop(1, '#059669');
+          g.fillStyle = grad; g.fillRect(0, 0, 1600, 1000);
+          g.fillStyle = 'rgba(255,255,255,0.22)';
+          for (let i = 0; i < 18; i++) g.fillRect(80 * i, 120 + (i % 4) * 180, 220, 140);
+          c.toBlob((b) => {
+            origBytes = b.size; baseName = 'sample-banner';
+            const img = new Image(); img.onload = () => { loadedImg = img; compress(); };
+            img.src = URL.createObjectURL(b);
+          }, 'image/png');
+        });
+        [fmtEl, maxWEl, qualEl].forEach((el) => el.addEventListener('change', compress));
+        document.getElementById('btnDownload').addEventListener('click', () => {
+          if (!lastBlob) { status.textContent = 'Select an image or click Load Sample Photo first.'; return; }
+          const ext = fmtEl.value === 'image/png' ? 'png' : fmtEl.value === 'image/webp' ? 'webp' : 'jpg';
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(lastBlob);
+          a.download = baseName + '-compressed.' + ext;
+          a.click();
+          status.textContent = 'Downloaded ' + a.download + ' locally.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free CSV & Excel TSV to Markdown Table, HTML & JSON Converter | Nana Studio</title>
+  <meta name="description" content="Paste CSV or Excel/Google Sheets tabs to generate clean GitHub/Notion Markdown tables, semantic HTML <table> markup, and auto-typed JSON arrays locally." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/csv-to-markdown-html-json.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free CSV & Excel TSV to Markdown Table, HTML & JSON Converter | Nana Studio" />
+  <meta property="og:description" content="Paste CSV or Excel/Google Sheets tabs to generate clean GitHub/Notion Markdown tables, semantic HTML <table> markup, and auto-typed JSON arrays locally." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/csv-to-markdown-html-json.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free CSV & Excel TSV to Markdown Table, HTML & JSON Converter","url":"https://amiyaaa.com/tools/csv-to-markdown-html-json.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">12 Free Tools</a>
+        <a href="../#products">Extensions &amp; Apps</a>
+        <a href="../vaultloom/">VaultLoom</a>
+        <a href="../microloom/">MicroLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Spreadsheet Utility &middot; Zero Uploads</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free CSV & Excel TSV to Markdown Table, HTML & JSON Converter</h1>
+        <p class="lead" style="margin-left:0;">Paste CSV or Excel/Google Sheets tabs to generate clean GitHub/Notion Markdown tables, semantic HTML <table> markup, and auto-typed JSON arrays locally.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample CSV</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Markdown</button>
+          <button id="btnCopyHtml" class="btn btn-secondary" type="button">Copy HTML &lt;table&gt;</button>
+          <button id="btnCopyJson" class="btn btn-secondary" type="button">Copy Typed JSON</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste CSV or Excel / Sheets Rows (TSV)</span></div>
+            <textarea id="inputBox" placeholder="Metric,Q1,Q2&#10;Users,120,450"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Markdown / HTML / JSON Preview</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with CellLoom Extension</h3>
+        <p>Extract tables straight from any webpage without copying messy HTML — includes Data Cleaning Studio and multi-page merge.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/jjoegflcmcjndalnihcnhngkdpoaifdd" target="_blank" rel="noopener noreferrer">Get CellLoom Extension</a>
+        <a class="btn btn-secondary" href="../cellloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner.html">AI Chat & LaTeX Cleaner</a>
+<a href="./svg-to-png-webp-square-pad.html">SVG/Image → PNG/WebP & Square Pad</a>
+<a href="./json-to-csv-excel-markdown.html">JSON → CSV, Excel & Markdown</a></div>
+    </section>
+  
+      <script type="module">
+        import { csvOrTsvToMarkdownHtmlJson } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const outBox = document.getElementById('outBox');
+        const status = document.getElementById('status');
+        let last = { markdown: '', htmlTable: '', jsonString: '[]', headers: [], rows: [] };
+        function run() {
+          last = csvOrTsvToMarkdownHtmlJson(inputBox.value);
+          outBox.value = last.headers.length
+            ? '### Markdown\n' + last.markdown + '\n\n### HTML\n' + last.htmlTable + '\n\n### Typed JSON\n' + last.jsonString
+            : '';
+          status.textContent = last.headers.length ? 'Parsed ' + last.rows.length + ' data rows locally.' : '';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = 'Product,Price,LocalOnly\nCellLoom,9.99,true\nTubeLoom,9.99,true\nStyleLoom,12.99,true';
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { await navigator.clipboard.writeText(last.markdown); status.textContent = 'Copied Markdown table.'; });
+        document.getElementById('btnCopyHtml').addEventListener('click', async () => { await navigator.clipboard.writeText(last.htmlTable); status.textContent = 'Copied HTML table.'; });
+        document.getElementById('btnCopyJson').addEventListener('click', async () => { await navigator.clipboard.writeText(last.jsonString); status.textContent = 'Copied typed JSON.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

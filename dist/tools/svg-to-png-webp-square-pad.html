@@ -22,7 +22,7 @@
         <span>Nana Studio</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="../#tools">Free Online Tools</a>
+        <a href="../#tools">12 Free Tools</a>
         <a href="../#products">Extensions &amp; Apps</a>
         <a href="../vaultloom/">VaultLoom</a>
         <a href="../microloom/">MicroLoom</a>
@@ -31,38 +31,36 @@
   </header>
   <main class="container">
     
-        <section class="hero" style="padding: 36px 0 12px; text-align: left;">
-          <span class="pill">Free Local Canvas Converter &middot; Zero Server Uploads</span>
-          <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free SVG / Image to PNG & WebP Converter + 1000x1000 E-Commerce Square Padder</h1>
-          <p class="lead" style="margin-left:0;">Convert SVG, PNG, JPG, or WebP locally on HTML5 Canvas with quality control and optional 1000x1000 / 1200x1200 white marketplace square padding — zero server uploads.</p>
-        </section>
-        <section class="tool-workspace">
-          <div class="controls">
-            <input id="filePick" type="file" accept="image/*,.svg" style="max-width:260px;" />
-            <label>Output Format:
-              <select id="fmt" style="width:auto;">
-                <option value="image/png">PNG</option>
-                <option value="image/webp">WebP</option>
-                <option value="image/jpeg">JPG</option>
-              </select>
-            </label>
-            <label>Canvas Mode:
-              <select id="padMode" style="width:auto;">
-                <option value="original">Original Dimensions</option>
-                <option value="1000">1000x1000 White Square Pad (E-Commerce)</option>
-                <option value="1200">1200x1200 White Square Pad (HD)</option>
-              </select>
-            </label>
-            <label>Quality: <input id="qual" type="number" min="10" max="100" value="92" style="width:74px;" />%</label>
-            <button id="btnSample" class="btn btn-secondary" type="button">Load Sample SVG</button>
-            <button id="btnDownload" class="btn btn-primary" type="button">Download Converted Image</button>
-          </div>
-          <div id="status" class="status-msg"></div>
-          <div class="preview-canvas-wrap">
-            <canvas id="outCanvas" width="600" height="400"></canvas>
-          </div>
-        </section>
-        
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Local Canvas Converter &middot; Zero Server Uploads</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free SVG / Image to PNG & WebP Converter + 1000x1000 E-Commerce Square Padder</h1>
+        <p class="lead" style="margin-left:0;">Convert SVG, PNG, JPG, or WebP locally on HTML5 Canvas with quality control and optional 1000x1000 / 1200x1200 white marketplace square padding — zero server uploads.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" accept="image/*,.svg" style="max-width:260px;" />
+          <label>Format:
+            <select id="fmt" style="width:auto;">
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+              <option value="image/jpeg">JPG</option>
+            </select>
+          </label>
+          <label>Canvas Mode:
+            <select id="padMode" style="width:auto;">
+              <option value="original">Original Dimensions</option>
+              <option value="1000">1000x1000 White Square Pad</option>
+              <option value="1200">1200x1200 White Square Pad</option>
+            </select>
+          </label>
+          <label>Quality: <input id="qual" type="number" min="10" max="100" value="92" style="width:74px;" />%</label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample SVG</button>
+          <button id="btnDownload" class="btn btn-primary" type="button">Download Converted Image</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="preview-canvas-wrap"><canvas id="outCanvas" width="600" height="400"></canvas></div>
+      </section>
+      
     <section class="cta-banner">
       <div>
         <h3>Upgrade Your Workflow with AssetLoom & VaultLoom</h3>
@@ -73,92 +71,66 @@
         <a class="btn btn-secondary" href="../assetloom/">Learn More</a>
       </div>
     </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner.html">AI Chat & LaTeX Cleaner</a>
+<a href="./json-to-csv-excel-markdown.html">JSON → CSV, Excel & Markdown</a>
+<a href="./csv-to-markdown-html-json.html">CSV / Excel → Markdown, HTML & JSON</a></div>
+    </section>
   
-        <section class="seo-copy">
-          <h2>Privacy-First Local Image Conversion &amp; Marketplace Square Padding</h2>
-          <p>Perfect for Amazon, Shopify, Etsy, and Shopee sellers who need clean 1000&times;1000 or 1200&times;1200 white-padded square product images without uploading unreleased product photos to third-party servers.</p>
-        </section>
-        <script>
-          const canvas = document.getElementById('outCanvas');
-          const ctx = canvas.getContext('2d');
-          const fmtEl = document.getElementById('fmt');
-          const padEl = document.getElementById('padMode');
-          const qualEl = document.getElementById('qual');
-          const status = document.getElementById('status');
-          let loadedImg = null;
-          let baseName = 'nana-converted';
-
-          function renderCanvas() {
-            if (!loadedImg) return;
-            const mode = padEl.value;
-            const iw = loadedImg.naturalWidth || loadedImg.width || 600;
-            const ih = loadedImg.naturalHeight || loadedImg.height || 600;
-            if (mode === 'original') {
-              canvas.width = iw;
-              canvas.height = ih;
-              if (fmtEl.value === 'image/jpeg') {
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, iw, ih);
-              } else {
-                ctx.clearRect(0, 0, iw, ih);
-              }
-              ctx.drawImage(loadedImg, 0, 0, iw, ih);
-            } else {
-              const sz = parseInt(mode, 10);
-              canvas.width = sz;
-              canvas.height = sz;
-              ctx.fillStyle = '#ffffff';
-              ctx.fillRect(0, 0, sz, sz);
-              const margin = Math.round(sz * 0.08);
-              const avail = sz - margin * 2;
-              const scale = Math.min(avail / iw, avail / ih);
-              const dw = Math.round(iw * scale);
-              const dh = Math.round(ih * scale);
-              ctx.drawImage(loadedImg, Math.round((sz - dw) / 2), Math.round((sz - dh) / 2), dw, dh);
-            }
-            status.textContent = 'Ready: ' + canvas.width + 'x' + canvas.height + ' px (' + fmtEl.value.replace('image/', '').toUpperCase() + ').';
+      <script>
+        const canvas = document.getElementById('outCanvas');
+        const ctx = canvas.getContext('2d');
+        const fmtEl = document.getElementById('fmt');
+        const padEl = document.getElementById('padMode');
+        const qualEl = document.getElementById('qual');
+        const status = document.getElementById('status');
+        let loadedImg = null;
+        let baseName = 'nana-converted';
+        function renderCanvas() {
+          if (!loadedImg) return;
+          const mode = padEl.value;
+          const iw = loadedImg.naturalWidth || loadedImg.width || 600;
+          const ih = loadedImg.naturalHeight || loadedImg.height || 600;
+          if (mode === 'original') {
+            canvas.width = iw; canvas.height = ih;
+            if (fmtEl.value === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, iw, ih); } else { ctx.clearRect(0, 0, iw, ih); }
+            ctx.drawImage(loadedImg, 0, 0, iw, ih);
+          } else {
+            const sz = parseInt(mode, 10);
+            canvas.width = sz; canvas.height = sz;
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, sz, sz);
+            const margin = Math.round(sz * 0.08);
+            const avail = sz - margin * 2;
+            const scale = Math.min(avail / iw, avail / ih);
+            const dw = Math.round(iw * scale); const dh = Math.round(ih * scale);
+            ctx.drawImage(loadedImg, Math.round((sz - dw) / 2), Math.round((sz - dh) / 2), dw, dh);
           }
-
-          function loadFromUrl(url, name) {
-            const img = new Image();
-            img.onload = () => {
-              loadedImg = img;
-              baseName = name;
-              renderCanvas();
-            };
-            img.src = url;
-          }
-
-          document.getElementById('filePick').addEventListener('change', (e) => {
-            const f = e.target.files?.[0];
-            if (!f) return;
-            const reader = new FileReader();
-            reader.onload = () => loadFromUrl(reader.result, f.name.replace(/\.[^.]+$/, ''));
-            reader.readAsDataURL(f);
-          });
-
-          document.getElementById('btnSample').addEventListener('click', () => {
-            const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320"><rect width="480" height="320" rx="28" fill="#4f46e5"/><circle cx="150" cy="160" r="68" fill="#eef2ff"/><rect x="245" y="106" width="140" height="108" rx="18" fill="#ffffff" fill-opacity="0.9"/></svg>';
-            loadFromUrl('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), 'sample-badge');
-          });
-
-          [fmtEl, padEl, qualEl].forEach((el) => el.addEventListener('change', renderCanvas));
-          document.getElementById('btnDownload').addEventListener('click', () => {
-            if (!loadedImg) {
-              status.textContent = 'Please upload an image or click Load Sample SVG first.';
-              return;
-            }
-            const mime = fmtEl.value;
-            const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
-            const q = Math.max(0.1, Math.min(1, Number(qualEl.value || 92) / 100));
-            const a = document.createElement('a');
-            a.href = canvas.toDataURL(mime, q);
-            a.download = baseName + '-' + canvas.width + 'x' + canvas.height + '.' + ext;
-            a.click();
-            status.textContent = 'Downloaded ' + a.download + ' locally.';
-          });
-        </script>
-      
+          status.textContent = 'Ready: ' + canvas.width + 'x' + canvas.height + ' px (' + fmtEl.value.replace('image/', '').toUpperCase() + ').';
+        }
+        function loadFromUrl(url, name) { const img = new Image(); img.onload = () => { loadedImg = img; baseName = name; renderCanvas(); }; img.src = url; }
+        document.getElementById('filePick').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => loadFromUrl(r.result, f.name.replace(/\.[^.]+$/, '')); r.readAsDataURL(f); });
+        document.getElementById('btnSample').addEventListener('click', () => {
+          const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320"><rect width="480" height="320" rx="28" fill="#4f46e5"/><circle cx="150" cy="160" r="68" fill="#eef2ff"/><rect x="245" y="106" width="140" height="108" rx="18" fill="#ffffff" fill-opacity="0.9"/></svg>';
+          loadFromUrl('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), 'sample-badge');
+        });
+        [fmtEl, padEl, qualEl].forEach((el) => el.addEventListener('change', renderCanvas));
+        document.getElementById('btnDownload').addEventListener('click', () => {
+          if (!loadedImg) { status.textContent = 'Please upload an image or click Load Sample SVG first.'; return; }
+          const mime = fmtEl.value;
+          const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+          const q = Math.max(0.1, Math.min(1, Number(qualEl.value || 92) / 100));
+          const a = document.createElement('a');
+          a.href = canvas.toDataURL(mime, q);
+          a.download = baseName + '-' + canvas.width + 'x' + canvas.height + '.' + ext;
+          a.click();
+          status.textContent = 'Downloaded ' + a.download + ' locally.';
+        });
+      </script>
+    
   </main>
   <footer class="site-footer">
     <div class="container footer-row">

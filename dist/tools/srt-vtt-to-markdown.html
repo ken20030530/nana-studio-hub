@@ -22,7 +22,7 @@
         <span>Nana Studio</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="../#tools">Free Online Tools</a>
+        <a href="../#tools">12 Free Tools</a>
         <a href="../#products">Extensions &amp; Apps</a>
         <a href="../vaultloom/">VaultLoom</a>
         <a href="../microloom/">MicroLoom</a>
@@ -31,39 +31,39 @@
   </header>
   <main class="container">
     
-        <section class="hero" style="padding: 36px 0 12px; text-align: left;">
-          <span class="pill">Free Subtitle Utility &middot; Obsidian &amp; Notion Ready</span>
-          <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free SRT & WebVTT Subtitle to Markdown Transcript Converter</h1>
-          <p class="lead" style="margin-left:0;">Convert YouTube .srt or .vtt subtitle files into clean, deduplicated timestamped Markdown, Obsidian YAML notes, or plain text — zero uploads, zero AI fees.</p>
-        </section>
-        <section class="tool-workspace">
-          <div class="controls">
-            <input id="filePick" type="file" accept=".srt,.vtt,.txt" style="max-width:240px;" />
-            <label><input id="optTs" type="checkbox" checked /> Keep [MM:SS] Timestamps</label>
-            <label>Format:
-              <select id="optFmt" style="width:auto;">
-                <option value="markdown">Markdown List</option>
-                <option value="obsidian">Obsidian YAML Note</option>
-                <option value="plain">Plain Text</option>
-              </select>
-            </label>
-            <button id="btnSample" class="btn btn-secondary" type="button">Load Sample SRT</button>
-            <button id="btnCopy" class="btn btn-primary" type="button">Copy Output</button>
-            <button id="btnDl" class="btn btn-secondary" type="button">Download .md</button>
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Subtitle Utility &middot; Obsidian &amp; Notion Ready</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free SRT & WebVTT Subtitle to Markdown Transcript Converter</h1>
+        <p class="lead" style="margin-left:0;">Convert YouTube .srt or .vtt subtitle files into clean, deduplicated timestamped Markdown, Obsidian YAML notes, or plain text — zero uploads, zero AI fees.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" accept=".srt,.vtt,.txt" style="max-width:240px;" />
+          <label><input id="optTs" type="checkbox" checked /> Keep [MM:SS] Timestamps</label>
+          <label>Format:
+            <select id="optFmt" style="width:auto;">
+              <option value="markdown">Markdown List</option>
+              <option value="obsidian">Obsidian YAML Note</option>
+              <option value="plain">Plain Text</option>
+            </select>
+          </label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample SRT</button>
+          <button id="btnCopy" class="btn btn-primary" type="button">Copy Output</button>
+          <button id="btnDl" class="btn btn-secondary" type="button">Download .md</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste .SRT or .VTT Subtitles</span></div>
+            <textarea id="inputBox" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;Welcome to the lecture."></textarea>
           </div>
-          <div id="status" class="status-msg"></div>
-          <div class="tool-grid">
-            <div>
-              <div class="field-label"><span>Paste .SRT or .VTT Subtitles</span></div>
-              <textarea id="inputBox" placeholder="1&#10;00:00:01,000 --> 00:00:04,000&#10;Welcome to the lecture."></textarea>
-            </div>
-            <div>
-              <div class="field-label"><span>Clean Transcript Output</span></div>
-              <textarea id="outBox" readonly></textarea>
-            </div>
+          <div>
+            <div class="field-label"><span>Clean Transcript Output</span></div>
+            <textarea id="outBox" readonly></textarea>
           </div>
-        </section>
-        
+        </div>
+      </section>
+      
     <section class="cta-banner">
       <div>
         <h3>Upgrade Your Workflow with TubeLoom Extension</h3>
@@ -74,49 +74,45 @@
         <a class="btn btn-secondary" href="../tubeloom/">Learn More</a>
       </div>
     </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner.html">AI Chat & LaTeX Cleaner</a>
+<a href="./svg-to-png-webp-square-pad.html">SVG/Image → PNG/WebP & Square Pad</a>
+<a href="./json-to-csv-excel-markdown.html">JSON → CSV, Excel & Markdown</a>
+<a href="./csv-to-markdown-html-json.html">CSV / Excel → Markdown, HTML & JSON</a></div>
+    </section>
   
-        <section class="seo-copy">
-          <h2>Turn Raw YouTube Subtitles into Clean Study Notes</h2>
-          <p>Auto-generated WebVTT and SRT files contain repetitive timing cues and inline HTML tags. This free local tool strips tag noise, deduplicates adjacent repeated lines, and formats clean Markdown ready for Obsidian, Notion, or pasting into ChatGPT / Claude / Gemini.</p>
-        </section>
-        <script type="module">
-          import { srtOrVttToMarkdown } from './converters.js';
-          const inputBox = document.getElementById('inputBox');
-          const outBox = document.getElementById('outBox');
-          const optTs = document.getElementById('optTs');
-          const optFmt = document.getElementById('optFmt');
-          const status = document.getElementById('status');
-          function run() {
-            const res = srtOrVttToMarkdown(inputBox.value, { includeTimestamps: optTs.checked, format: optFmt.value });
-            outBox.value = res.output;
-            status.textContent = res.cues.length ? 'Parsed ' + res.cues.length + ' clean subtitle cues locally.' : '';
-          }
-          document.getElementById('filePick').addEventListener('change', async (e) => {
-            const f = e.target.files?.[0];
-            if (!f) return;
-            inputBox.value = await f.text();
-            run();
-          });
-          document.getElementById('btnSample').addEventListener('click', () => {
-            inputBox.value = '1\n00:00:02,000 --> 00:00:06,000\nWelcome to this deep dive on local-first browser apps.\n\n2\n00:00:06,200 --> 00:00:11,500\n<i>Every computation happens inside your own device.</i>\n\n3\n00:01:15,000 --> 00:01:20,000\nExport clean Markdown directly to Obsidian or Notion.';
-            run();
-          });
-          [inputBox, optTs, optFmt].forEach((el) => el.addEventListener('input', run));
-          optFmt.addEventListener('change', run);
-          document.getElementById('btnCopy').addEventListener('click', async () => {
-            await navigator.clipboard.writeText(outBox.value);
-            status.textContent = 'Copied transcript to clipboard.';
-          });
-          document.getElementById('btnDl').addEventListener('click', () => {
-            const blob = new Blob([outBox.value], { type: 'text/markdown;charset=utf-8' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'transcript-notes.md';
-            a.click();
-            status.textContent = 'Downloaded transcript-notes.md.';
-          });
-        </script>
-      
+      <script type="module">
+        import { srtOrVttToMarkdown } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const outBox = document.getElementById('outBox');
+        const optTs = document.getElementById('optTs');
+        const optFmt = document.getElementById('optFmt');
+        const status = document.getElementById('status');
+        function run() {
+          const res = srtOrVttToMarkdown(inputBox.value, { includeTimestamps: optTs.checked, format: optFmt.value });
+          outBox.value = res.output;
+          status.textContent = res.cues.length ? 'Parsed ' + res.cues.length + ' clean subtitle cues locally.' : '';
+        }
+        document.getElementById('filePick').addEventListener('change', async (e) => { const f = e.target.files?.[0]; if (!f) return; inputBox.value = await f.text(); run(); });
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = '1\n00:00:02,000 --> 00:00:06,000\nWelcome to local-first browser apps.\n\n2\n00:01:15,000 --> 00:01:20,000\nExport clean Markdown directly to Obsidian or Notion.';
+          run();
+        });
+        [inputBox, optTs, optFmt].forEach((el) => el.addEventListener('input', run));
+        optFmt.addEventListener('change', run);
+        document.getElementById('btnCopy').addEventListener('click', async () => { await navigator.clipboard.writeText(outBox.value); status.textContent = 'Copied transcript.'; });
+        document.getElementById('btnDl').addEventListener('click', () => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([outBox.value], { type: 'text/markdown;charset=utf-8' }));
+          a.download = 'transcript-notes.md';
+          a.click();
+          status.textContent = 'Downloaded transcript-notes.md.';
+        });
+      </script>
+    
   </main>
   <footer class="site-footer">
     <div class="container footer-row">
