@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EvalLoom Studio - Offline LLM and Search Benchmark Lab</title>
+    <meta
+      name="description"
+      content="Run 100% offline LLM and search evaluations with Bradley-Terry Elo leaderboards, 95% bootstrap CIs, ROUGE-L, NDCG, MRR, and Cohen or Fleiss Kappa."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://amiyaaa.com/evalloom/" />
+    <meta property="og:title" content="EvalLoom Studio - Offline LLM and Search Benchmark Lab" />
+    <meta
+      property="og:description"
+      content="Run 100% offline LLM and search evaluations with Bradley-Terry Elo leaderboards, 95% bootstrap CIs, ROUGE-L, NDCG, MRR, and Cohen or Fleiss Kappa."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/evalloom/" />
+    <meta property="og:site_name" content="EvalLoom Studio" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="EvalLoom Studio - Offline LLM and Search Benchmark Lab" />
+    <meta
+      name="twitter:description"
+      content="Run 100% offline LLM and search evaluations with Bradley-Terry Elo leaderboards, 95% bootstrap CIs, ROUGE-L, NDCG, MRR, and Cohen or Fleiss Kappa."
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "EvalLoom Studio",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "url": "https://amiyaaa.com/evalloom/",
+        "description": "100% Offline LLM and Search Benchmark Studio featuring order-invariant Bradley-Terry and Elo leaderboards with 95% bootstrap confidence intervals, ROUGE-1/2/L, SQuAD F1, NDCG, MRR, and Cohen or Fleiss Kappa.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Nana Studio"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-DkY2sOMh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BVpHEC1W.css">
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/llm-arena-bradley-terry-elo-rouge-kappa-calculator.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Bradley-Terry & ROUGE Calc &rarr;</a>
+</div>
+    <div id="app" class="app-shell">
+      <header class="top-bar">
+        <div class="brand-block">
+          <img src="./icon.svg" alt="EvalLoom Studio logo" width="36" height="36" class="brand-icon" />
+          <div>
+            <div class="brand-title-row">
+              <h1>EvalLoom Studio</h1>
+              <span class="version-pill">v1.0.0</span>
+              <span class="offline-pill">100% Offline</span>
+            </div>
+            <p class="brand-subtitle">
+              Deterministic LLM &amp; Search Benchmark Lab — Bradley-Terry MLE, ROUGE/NDCG/MRR &amp; Kappa
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btn-export-md" class="btn btn-primary">
+            Export Markdown Report
+          </button>
+          <a href="./privacy.html" class="nav-link">Privacy Policy</a>
+        </div>
+      </header>
+
+      <nav class="tab-bar" role="tablist" aria-label="Evaluation modules">
+        <button
+          type="button"
+          class="tab-btn is-active"
+          role="tab"
+          id="tab-arena"
+          aria-selected="true"
+          aria-controls="panel-arena"
+          data-tab="arena"
+        >
+          Bradley-Terry / Elo Arena
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-nlp-ir"
+          aria-selected="false"
+          aria-controls="panel-nlp-ir"
+          data-tab="nlp-ir"
+        >
+          ROUGE / F1 / NDCG Batch Scorer
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-kappa"
+          aria-selected="false"
+          aria-controls="panel-kappa"
+          data-tab="kappa"
+        >
+          Cohen &amp; Fleiss Kappa
+        </button>
+      </nav>
+
+      <main class="main-content">
+        <!-- TAB 1: ARENA -->
+        <section id="panel-arena" class="tab-panel" role="tabpanel" aria-labelledby="tab-arena">
+          <div class="panel-grid arena-layout">
+            <div class="card">
+              <div class="card-header">
+                <h2>Pairwise Match Logs (JSONL / JSON / CSV)</h2>
+                <div class="btn-group">
+                  <button type="button" id="btn-arena-preset" class="btn btn-ghost">Load Preset</button>
+                  <button type="button" id="btn-arena-shuffle" class="btn btn-ghost">Shuffle Order</button>
+                  <button type="button" id="btn-arena-run" class="btn btn-accent">Evaluate Arena</button>
+                </div>
+              </div>
+              <label for="arena-input" class="sr-only">Pairwise match log data</label>
+              <textarea
+                id="arena-input"
+                class="code-input"
+                rows="10"
+                spellcheck="false"
+                placeholder='{"model_a":"Model-Alpha","model_b":"Model-Beta","winner":"a"}'
+              ></textarea>
+              <div class="controls-row">
+                <label class="field">
+                  <span>Bootstrap Resamples</span>
+                  <input type="number" id="arena-bootstrap" value="250" min="50" max="1000" step="50" />
+                </label>
+                <label class="field">
+                  <span>Mulberry32 Seed</span>
+                  <input type="number" id="arena-seed" value="42" step="1" />
+                </label>
+                <label class="field">
+                  <span>Elo K-Factor</span>
+                  <input type="number" id="arena-k" value="32" min="4" max="64" step="4" />
+                </label>
+                <label class="field">
+                  <span>Confidence Level</span>
+                  <select id="arena-ci">
+                    <option value="0.90">90% CI</option>
+                    <option value="0.95" selected>95% CI</option>
+                    <option value="0.99">99% CI</option>
+                  </select>
+                </label>
+              </div>
+              <p id="arena-status" class="status-line" aria-live="polite"></p>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Leaderboard Summary</h2>
+                <div class="btn-group">
+                  <button type="button" id="btn-dl-lb-svg" class="btn btn-ghost">Save Chart SVG</button>
+                  <button type="button" id="btn-dl-hm-svg" class="btn btn-ghost">Save Heatmap SVG</button>
+                </div>
+              </div>
+              <div id="arena-kpis" class="kpi-strip"></div>
+              <div class="table-wrap">
+                <table class="data-table" id="arena-table">
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Model</th>
+                      <th>BT Rating</th>
+                      <th>95% CI</th>
+                      <th>Rank Band</th>
+                      <th>Seq Elo</th>
+                      <th>W-L-T</th>
+                      <th>Win Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody id="arena-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <h3>Bradley-Terry Error-Bar Chart (Order-Invariant vs Sequential Elo)</h3>
+              <div id="arena-chart-host" class="svg-host"></div>
+            </div>
+            <div class="card">
+              <h3>Head-to-Head Win-Rate Heatmap</h3>
+              <div id="arena-heatmap-host" class="svg-host"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: NLP & IR -->
+        <section
+          id="panel-nlp-ir"
+          class="tab-panel is-hidden"
+          role="tabpanel"
+          aria-labelledby="tab-nlp-ir"
+        >
+          <div class="panel-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2>NLP Generation &amp; JSON Compliance (JSONL)</h2>
+                <div class="btn-group">
+                  <button type="button" id="btn-nlp-preset" class="btn btn-ghost">Load Preset</button>
+                  <button type="button" id="btn-nlp-run" class="btn btn-accent">Score NLP Batch</button>
+                </div>
+              </div>
+              <label for="nlp-input" class="sr-only">NLP evaluation JSONL</label>
+              <textarea
+                id="nlp-input"
+                class="code-input"
+                rows="9"
+                spellcheck="false"
+                placeholder='{"id":"1","prediction":"...","reference":"..."}'
+              ></textarea>
+              <div class="controls-row">
+                <label class="field field-wide">
+                  <span>Optional Default Required JSON Keys (comma-separated)</span>
+                  <input type="text" id="nlp-json-keys" placeholder="e.g. label, confidence, rationale" />
+                </label>
+              </div>
+              <p id="nlp-status" class="status-line" aria-live="polite"></p>
+              <div id="nlp-kpis" class="kpi-strip"></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>ROUGE-1</th>
+                      <th>ROUGE-2</th>
+                      <th>ROUGE-L</th>
+                      <th>Token F1</th>
+                      <th>EM</th>
+                      <th>Lev Sim</th>
+                      <th>JSON Keys</th>
+                    </tr>
+                  </thead>
+                  <tbody id="nlp-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>IR Ranking Metrics: NDCG@k, MRR, P@k &amp; R@k</h2>
+                <div class="btn-group">
+                  <button type="button" id="btn-ir-preset" class="btn btn-ghost">Load Preset</button>
+                  <button type="button" id="btn-ir-run" class="btn btn-accent">Score IR Queries</button>
+                </div>
+              </div>
+              <label for="ir-input" class="sr-only">IR ranking query JSONL</label>
+              <textarea
+                id="ir-input"
+                class="code-input"
+                rows="9"
+                spellcheck="false"
+                placeholder='{"id":"q1","relevances":[3,2,0,1,0],"totalRelevant":3}'
+              ></textarea>
+              <div class="controls-row">
+                <label class="field">
+                  <span>Cutoff k</span>
+                  <input type="number" id="ir-k" value="5" min="1" max="100" step="1" />
+                </label>
+                <label class="field">
+                  <span>DCG Gain Formula</span>
+                  <select id="ir-gain">
+                    <option value="exponential" selected>Exponential (2^rel - 1)</option>
+                    <option value="linear">Linear (rel)</option>
+                  </select>
+                </label>
+              </div>
+              <p id="ir-status" class="status-line" aria-live="polite"></p>
+              <div id="ir-kpis" class="kpi-strip"></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Query ID</th>
+                      <th>NDCG@k</th>
+                      <th>MRR</th>
+                      <th>P@k</th>
+                      <th>R@k</th>
+                      <th>AP@k</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ir-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: KAPPA -->
+        <section
+          id="panel-kappa"
+          class="tab-panel is-hidden"
+          role="tabpanel"
+          aria-labelledby="tab-kappa"
+        >
+          <div class="panel-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2>Cohen's Kappa (2 Raters + Confusion Matrix)</h2>
+                <div class="btn-group">
+                  <button type="button" id="btn-cohen-preset" class="btn btn-ghost">Load Preset</button>
+                  <button type="button" id="btn-cohen-run" class="btn btn-accent">Compute Cohen κ</button>
+                </div>
+              </div>
+              <label for="cohen-input" class="sr-only">Two-rater CSV or JSON annotations</label>
+              <textarea
+                id="cohen-input"
+                class="code-input"
+                rows="9"
+                spellcheck="false"
+                placeholder="item,rater_a,rater_b"
+              ></textarea>
+              <div class="controls-row">
+                <label class="field">
+                  <span>Primary Weighting</span>
+                  <select id="cohen-weight">
+                    <option value="unweighted">Unweighted (Nominal)</option>
+                    <option value="linear">Linear Weighted (Ordinal)</option>
+                    <option value="quadratic" selected>Quadratic Weighted (Ordinal)</option>
+                  </select>
+                </label>
+              </div>
+              <p id="cohen-status" class="status-line" aria-live="polite"></p>
+              <div id="cohen-kpis" class="kpi-strip"></div>
+              <h3>Confusion Matrix (Rows = Rater A, Cols = Rater B)</h3>
+              <div id="cohen-matrix-host" class="table-wrap"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Fleiss' Kappa (M &ge; 2 Raters)</h2>
+                <div class="btn-group">
+                  <button type="button" id="btn-fleiss-preset" class="btn btn-ghost">Load Preset</button>
+                  <button type="button" id="btn-fleiss-run" class="btn btn-accent">Compute Fleiss κ</button>
+                </div>
+              </div>
+              <label for="fleiss-input" class="sr-only">Multi-rater CSV or JSON annotations</label>
+              <textarea
+                id="fleiss-input"
+                class="code-input"
+                rows="9"
+                spellcheck="false"
+                placeholder="item,rater_1,rater_2,rater_3,rater_4"
+              ></textarea>
+              <p id="fleiss-status" class="status-line" aria-live="polite"></p>
+              <div id="fleiss-kpis" class="kpi-strip"></div>
+              <h3>Per-Category Proportion &amp; Agreement</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Proportion (p_j)</th>
+                      <th>Category κ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fleiss-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- REPORT OUTPUT CARD -->
+        <section class="card report-card" aria-label="Markdown Model-Card Report">
+          <div class="card-header">
+            <h2>Markdown Model-Card / Benchmark Report</h2>
+            <div class="btn-group">
+              <button type="button" id="btn-copy-md" class="btn btn-ghost">Copy Markdown</button>
+              <button type="button" id="btn-dl-md" class="btn btn-accent">Download .md</button>
+            </div>
+          </div>
+          <label for="report-output" class="sr-only">Generated Markdown report</label>
+          <textarea id="report-output" class="code-input report-preview" rows="8" readonly></textarea>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>EvalLoom Studio v1.0.0 by Nana Studio — 100% client-side, deterministic, zero uploads.</span>
+        <a href="./privacy.html">Privacy &amp; Offline Guarantee</a>
+      </footer>
+    </div>
+  </body>
+</html>

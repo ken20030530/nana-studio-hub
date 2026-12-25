@@ -3,13 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>StyleLoom — CSS &amp; Tailwind Visual Component Inspector for Chrome</title>
-    <meta
-      name="description"
-      content="Inspect any webpage element's CSS box model, typography, colors, Tailwind CSS classes, React JSX, and Design Tokens 100% locally in Chrome's Side Panel."
-    />
+    <title>StyleLoom — CSS &amp; Tailwind Visual Inspector for Chrome</title>
+    <meta name="description" content="Inspect CSS box models, WCAG 2.1 and APCA contrast, Tailwind v4 @theme tokens, and React JSX 100% locally in Chrome and Edge with StyleLoom." />
     <link rel="icon" type="image/png" href="./icon.png" />
     <link rel="canonical" href="https://amiyaaa.com/styleloom/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StyleLoom" />
+    <meta property="og:url" content="https://amiyaaa.com/styleloom/" />
+    <meta property="og:title" content="StyleLoom — CSS &amp; Tailwind Visual Inspector for Chrome" />
+    <meta property="og:description" content="Inspect CSS box models, WCAG 2.1 and APCA contrast, Tailwind v4 @theme tokens, and React JSX 100% locally in Chrome and Edge with StyleLoom." />
+    <meta property="og:image" content="https://amiyaaa.com/styleloom/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="StyleLoom — CSS &amp; Tailwind Visual Inspector for Chrome" />
+    <meta name="twitter:description" content="Inspect CSS box models, WCAG 2.1 and APCA contrast, Tailwind v4 @theme tokens, and React JSX 100% locally in Chrome and Edge with StyleLoom." />
+    <meta name="twitter:image" content="https://amiyaaa.com/styleloom/icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "StyleLoom",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Chrome, Edge",
+        "softwareVersion": "1.1.0",
+        "url": "https://amiyaaa.com/styleloom/",
+        "image": "https://amiyaaa.com/styleloom/icon.png",
+        "description": "Inspect CSS box models, WCAG 2.1 and APCA contrast, Tailwind v4 @theme tokens, and React JSX 100% locally in Chrome and Edge with StyleLoom.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "description": "Free forever core inspector with optional StyleLoom Pro one-time upgrade ($12.99)."
+        }
+      }
+    </script>
     <style>
       :root {
         --bg: #f8fafc;
@@ -212,16 +239,12 @@
       }
       .footer-links { display: flex; gap: 18px; }
     </style>
-    <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://amiyaaa.com/styleloom/" />
-  <meta property="og:site_name" content="Nana Studio" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StyleLoom","applicationCategory":"DeveloperApplication","operatingSystem":"Chrome, Edge, Web","url":"https://amiyaaa.com/styleloom/","description":"Visual CSS box-model inspector, Tailwind CSS / React JSX converter & full-page Design Token extractor.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
-</head>
+  </head>
   <body>
 <div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
   <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
   <span style="opacity:0.4;">|</span>
-  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">12 Free Online Tools</a>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
   <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/css-to-tailwind.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free CSS → Tailwind Tool &rarr;</a>
 </div>
     <header>
@@ -241,12 +264,13 @@
 
     <main>
       <section class="hero container">
-        <div class="pill">Chrome Side Panel Extension · 100% Local Processing</div>
+        <div class="pill">v1.1.0 · Chrome &amp; Edge Side Panel Extension · 100% Local Processing</div>
         <h1>Inspect any webpage component and export clean CSS, Tailwind &amp; React JSX.</h1>
         <p>
-          StyleLoom gives frontend developers an instant visual CSS box model overlay, clickable
-          color swatches, computed style explorer, Tailwind HTML / React JSX converter, and page-wide
-          Design Token extractor — 100% local in Chrome's Side Panel.
+          StyleLoom v1.1.0 pairs a live visual CSS box model overlay with a built-in WCAG 2.1 &amp;
+          APCA contrast auditor, automatic nearest accessible color suggester, modern CSS Grid &amp;
+          logical property Tailwind / React JSX converter, and Tailwind v4 <code>@theme</code> &amp;
+          W3C DTCG Design Token exporter — 100% locally in Chrome &amp; Edge.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://amiyaaa.com/tools/css-to-tailwind.html">
@@ -267,6 +291,40 @@
           <span>✓ 100% client-side, zero cloud uploads</span>
           <span>✓ Works on activeTab only</span>
           <span>✓ 14-day refund policy</span>
+        </div>
+      </section>
+
+      <section id="whats-new" class="section container">
+        <h2 class="section-title">What's New in v1.1.0</h2>
+        <p class="section-sub">
+          Built for modern design systems, accessibility workflows, and Tailwind CSS v4 teams.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>WCAG 2.1 + APCA Contrast Auditor (Free)</h3>
+            <p>
+              Instantly calculate WCAG 2.1 AA/AAA ratios (normal &amp; large text) alongside APCA
+              (<code>Lc</code>) perceptual contrast — plus 1-click nearest accessible foreground
+              color suggestions via minimal HSL lightness shifts.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Tailwind v4 <code>@theme</code> &amp; W3C DTCG Export</h3>
+            <p>
+              Export page-wide Design Tokens as CSS-first Tailwind CSS v4 <code>@theme { ... }</code>
+              blocks and W3C Design Tokens Community Group JSON (<code>$value</code> /
+              <code>$type</code>), in addition to CSS Variables and <code>tailwind.config.js</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Modern CSS &rarr; Tailwind v1.1 Mapper</h3>
+            <p>
+              Native conversion for CSS Grid (<code>grid-cols-*</code>, <code>grid-rows-*</code>),
+              logical spacing (<code>padding-inline</code>, <code>margin-block</code>),
+              <code>aspect-ratio</code>, <code>backdrop-filter: blur()</code>, and fluid
+              <code>clamp()</code> arbitrary utilities.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -302,14 +360,16 @@
             <h3>Tailwind HTML &amp; React JSX (Pro)</h3>
             <p>
               Convert any inspected element or nested component subtree into clean Tailwind utility
-              classes, self-closing JSX, and optional named React component wrappers.
+              classes — including CSS Grid, logical properties, <code>aspect-ratio</code>,
+              <code>backdrop-blur-*</code>, and <code>clamp()</code> — plus self-closing React JSX.
             </p>
           </div>
           <div class="card">
             <h3>Page Design Token Extractor (Pro)</h3>
             <p>
               Scan visible page styles to extract color palettes, typography scales, radii, and
-              shadows — exportable as CSS Variables, <code>tailwind.config.js</code>, or JSON.
+              shadows — exportable as CSS Variables, Tailwind v4 <code>@theme</code>,
+              <code>tailwind.config.js</code>, W3C DTCG JSON, or Raw JSON.
             </p>
           </div>
           <div class="card">
@@ -336,8 +396,8 @@
             <ul class="checklist">
               <li>Live hover CSS Box Model &amp; typography HUD overlay</li>
               <li>Interactive ancestor breadcrumbs &amp; page highlight</li>
-              <li>Categorized Computed CSS property explorer</li>
-              <li>Clickable color swatches (1-click hex copy)</li>
+              <li>WCAG 2.1 AA/AAA + APCA (Lc) contrast audit &amp; auto-fix color suggester</li>
+              <li>Categorized Computed CSS property explorer &amp; clickable swatches</li>
               <li>Clean Compact CSS viewer, copy &amp; <code>.css</code> download</li>
             </ul>
             <a class="btn btn-outline" href="https://amiyaaa.com/tools/css-to-tailwind.html">
@@ -351,9 +411,9 @@
             <div class="price-note">One-time purchase · Up to 3 devices · No recurring fees</div>
             <ul class="checklist">
               <li>Everything in StyleLoom Free</li>
-              <li>1-click Subtree → Clean Tailwind CSS HTML converter</li>
+              <li>1-click Subtree &rarr; Clean Tailwind CSS HTML converter (Grid, logical, <code>clamp()</code>)</li>
               <li>React JSX converter with optional component wrapper</li>
-              <li>Full Page Design Token export (CSS Vars, <code>tailwind.config.js</code>, JSON)</li>
+              <li>Full Page Design Token export (CSS Vars, Tailwind v4 <code>@theme</code>, W3C DTCG, v3 config, JSON)</li>
               <li>Local Component Snippets library &amp; JSON export</li>
               <li>Bilingual English &amp; 繁體中文 Side Panel UI</li>
             </ul>

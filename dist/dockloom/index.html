@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DockLoom Studio — Offline Container &amp; Proxy Auditor</title>
+    <meta
+      name="description"
+      content="Offline Dockerfile, Docker Compose, and Kubernetes YAML security linter with multi-stage builder and hardened Nginx, Caddy, and systemd compiler."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0b1120" />
+    <link rel="canonical" href="https://amiyaaa.com/dockloom/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DockLoom Studio" />
+    <meta property="og:title" content="DockLoom Studio — Offline Container &amp; Proxy Auditor" />
+    <meta
+      property="og:description"
+      content="Offline Dockerfile, Docker Compose, and Kubernetes YAML security linter with multi-stage builder and hardened Nginx, Caddy, and systemd compiler."
+    />
+    <meta property="og:url" content="https://amiyaaa.com/dockloom/" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="DockLoom Studio — Offline Container &amp; Proxy Auditor" />
+    <meta
+      name="twitter:description"
+      content="Offline Dockerfile, Docker Compose, and Kubernetes YAML security linter with multi-stage builder and hardened Nginx, Caddy, and systemd compiler."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DockLoom Studio",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "softwareVersion": "1.0.0",
+        "url": "https://amiyaaa.com/dockloom/",
+        "description": "Offline Dockerfile, Docker Compose, and Kubernetes YAML security linter with multi-stage builder and hardened Nginx, Caddy, and systemd compiler.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Nana Studio",
+          "url": "https://amiyaaa.com/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-DPmXBDnd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/styles-UtPb_Fd1.css">
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/dockerfile-docker-compose-security-linter.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Dockerfile & Compose Linter &rarr;</a>
+</div>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="2" />
+            <rect x="10" y="14" width="18" height="14" rx="3" fill="#22d3ee" />
+            <rect x="32" y="14" width="22" height="14" rx="3" fill="#38bdf8" opacity="0.85" />
+            <rect x="10" y="32" width="28" height="14" rx="3" fill="#10b981" opacity="0.9" />
+            <path
+              d="M44 33 L54 37 V45 C54 50 49 54 44 56 C39 54 34 50 34 45 V37 Z"
+              fill="#070c17"
+              stroke="#22d3ee"
+              stroke-width="2.5"
+            />
+            <path
+              d="M40 44 L43 47 L49 41"
+              fill="none"
+              stroke="#10b981"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <div>
+            <h1 class="brand-title">DockLoom Studio</h1>
+            <p class="brand-sub">Offline Dockerfile, Compose, K8s &amp; Hardened Proxy/Systemd Workbench</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="pill pill-offline"><span class="dot-live" aria-hidden="true"></span>100% Local · Zero Uploads</span>
+          <span class="pill">v1.0.0</span>
+          <a class="pill" href="./privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <nav class="tab-nav" role="tablist" aria-label="DockLoom Studio tools">
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-dockerfile"
+          aria-selected="true"
+          aria-controls="panel-dockerfile"
+          data-tab="dockerfile"
+        >
+          1. Dockerfile Linter &amp; Multi-Stage
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-compose-k8s"
+          aria-selected="false"
+          aria-controls="panel-compose-k8s"
+          data-tab="compose-k8s"
+        >
+          2. Compose &amp; K8s Security
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-compiler"
+          aria-selected="false"
+          aria-controls="panel-compiler"
+          data-tab="compiler"
+        >
+          3. Nginx / Caddy / Systemd Compiler
+        </button>
+      </nav>
+
+      <!-- TAB 1: DOCKERFILE LINTER & MULTI-STAGE -->
+      <section
+        id="panel-dockerfile"
+        class="tab-panel active"
+        role="tabpanel"
+        aria-labelledby="tab-dockerfile"
+      >
+        <div class="workspace-grid">
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Dockerfile Source</h2>
+                  <p class="card-subtitle">Audits 21 security, layer-cache, size &amp; reliability rules offline.</p>
+                </div>
+                <div class="action-bar">
+                  <button type="button" class="btn btn-sm" id="df-copy-btn">Copy</button>
+                  <button type="button" class="btn btn-sm" id="df-dl-btn">Download</button>
+                </div>
+              </div>
+              <div class="preset-row" id="df-presets"></div>
+              <textarea
+                id="df-editor"
+                class="code-editor"
+                spellcheck="false"
+                aria-label="Dockerfile input"
+              ></textarea>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">1-Click Hardened Multi-Stage Generator</h2>
+                  <p class="card-subtitle">Generates pinned, non-root, cache-optimal Dockerfiles scoring 100/100.</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="df-gen-stack">Runtime Stack</label>
+                  <select id="df-gen-stack" class="field-select">
+                    <option value="node-ts">Node.js / TypeScript</option>
+                    <option value="python">Python (venv slim)</option>
+                    <option value="go">Go (static Alpine)</option>
+                    <option value="rust">Rust (release Debian slim)</option>
+                    <option value="static-nginx">Static SPA (Unprivileged Nginx)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="df-gen-app">App Name</label>
+                  <input id="df-gen-app" class="field-input" type="text" value="dockloom-api" />
+                </div>
+                <div class="field">
+                  <label for="df-gen-port">Container Port</label>
+                  <input id="df-gen-port" class="field-input" type="number" min="1024" max="65535" value="8080" />
+                </div>
+                <div class="field">
+                  <label for="df-gen-health">Health Path</label>
+                  <input id="df-gen-health" class="field-input" type="text" value="/healthz" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" id="df-gen-btn">
+                Generate Hardened Multi-Stage Dockerfile
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Live Security &amp; Layer Audit</h2>
+                <p class="card-subtitle">Deterministic pure-TypeScript AST &amp; multi-stage analyzer.</p>
+              </div>
+            </div>
+            <div id="df-score-banner" class="score-banner"></div>
+            <div id="df-stages" class="stage-strip"></div>
+            <div id="df-findings" class="findings-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: COMPOSE & K8S SECURITY -->
+      <section
+        id="panel-compose-k8s"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-compose-k8s"
+      >
+        <div class="workspace-grid">
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Docker Compose / Kubernetes YAML</h2>
+                  <p class="card-subtitle">Auto-detects Compose services or multi-document Kubernetes manifests.</p>
+                </div>
+              </div>
+              <div class="preset-row" id="ck-presets"></div>
+              <textarea
+                id="ck-editor"
+                class="code-editor"
+                spellcheck="false"
+                aria-label="Docker Compose or Kubernetes YAML input"
+              ></textarea>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Compose &rarr; Hardened Kubernetes Converter</h2>
+                  <p class="card-subtitle">Emits non-root, read-only Deployments &amp; ClusterIP Services.</p>
+                </div>
+                <div class="action-bar">
+                  <button type="button" class="btn btn-sm" id="ck-copy-btn">Copy YAML</button>
+                  <button type="button" class="btn btn-sm" id="ck-dl-btn">Download</button>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="ck-namespace">Target Namespace</label>
+                  <input id="ck-namespace" class="field-input" type="text" value="production" />
+                </div>
+              </div>
+              <div class="checkbox-row">
+                <label class="checkbox-label">
+                  <input id="ck-autopin" type="checkbox" checked />
+                  Auto-pin :latest image tags to :1.0.0 placeholder
+                </label>
+              </div>
+              <div class="action-bar" style="margin-bottom:0.75rem;">
+                <button type="button" class="btn btn-primary" id="ck-convert-btn">Convert to Kubernetes YAML</button>
+                <div id="ck-k8s-score"></div>
+              </div>
+              <pre id="ck-k8s-output" class="code-output"></pre>
+              <div id="ck-k8s-warnings"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Manifest Security Findings</h2>
+                <p class="card-subtitle">Checks privileged flags, hostNetwork, probes, limits &amp; exposed DB ports.</p>
+              </div>
+            </div>
+            <div id="ck-score-banner" class="score-banner"></div>
+            <div id="ck-findings" class="findings-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: NGINX / CADDY / SYSTEMD COMPILER -->
+      <section
+        id="panel-compiler"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tab-compiler"
+      >
+        <div class="workspace-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Hardened Config Compiler</h2>
+                <p class="card-subtitle">Zero-boilerplate reverse proxy &amp; Linux systemd unit generator.</p>
+              </div>
+            </div>
+
+            <div class="target-pills" role="group" aria-label="Compiler target">
+              <button type="button" class="target-pill active" data-target="nginx">Nginx Reverse Proxy</button>
+              <button type="button" class="target-pill" data-target="caddy">Caddyfile (v2)</button>
+              <button type="button" class="target-pill" data-target="systemd">Linux systemd Unit</button>
+            </div>
+
+            <div id="compiler-proxy-fields">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="px-domain">Public Domain</label>
+                  <input id="px-domain" class="field-input" type="text" value="app.example.com" />
+                </div>
+                <div class="field">
+                  <label for="px-host">Upstream Host</label>
+                  <input id="px-host" class="field-input" type="text" value="127.0.0.1" />
+                </div>
+                <div class="field">
+                  <label for="px-port">Upstream Port</label>
+                  <input id="px-port" class="field-input" type="number" min="1" max="65535" value="8080" />
+                </div>
+                <div class="field">
+                  <label for="px-preset">CSP &amp; Header Preset</label>
+                  <select id="px-preset" class="field-select">
+                    <option value="strict">Strict (default-src none)</option>
+                    <option value="balanced">Balanced (SPA / Web App)</option>
+                    <option value="api-only">API Only (JSON endpoint)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="px-rps">Rate Limit (req/sec)</label>
+                  <input id="px-rps" class="field-input" type="number" min="1" max="1000" value="30" />
+                </div>
+                <div class="field">
+                  <label for="px-body">Max Body Size (MB)</label>
+                  <input id="px-body" class="field-input" type="number" min="1" max="500" value="10" />
+                </div>
+              </div>
+              <div class="checkbox-row">
+                <label class="checkbox-label">
+                  <input id="px-hsts" type="checkbox" checked />
+                  HSTS Preload (2 years)
+                </label>
+                <label class="checkbox-label">
+                  <input id="px-rl" type="checkbox" checked />
+                  Rate &amp; Connection Limit
+                </label>
+                <label class="checkbox-label">
+                  <input id="px-ws" type="checkbox" />
+                  WebSocket Upgrade Headers
+                </label>
+              </div>
+            </div>
+
+            <div id="compiler-systemd-fields" style="display: none">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="sd-name">Service Name</label>
+                  <input id="sd-name" class="field-input" type="text" value="dockloom-api" />
+                </div>
+                <div class="field">
+                  <label for="sd-user">System User</label>
+                  <input id="sd-user" class="field-input" type="text" value="appuser" />
+                </div>
+                <div class="field">
+                  <label for="sd-workdir">WorkingDirectory</label>
+                  <input id="sd-workdir" class="field-input" type="text" value="/opt/dockloom-api" />
+                </div>
+                <div class="field">
+                  <label for="sd-exec">ExecStart Command</label>
+                  <input
+                    id="sd-exec"
+                    class="field-input"
+                    type="text"
+                    value="/usr/bin/node /opt/dockloom-api/dist/server.js"
+                  />
+                </div>
+                <div class="field">
+                  <label for="sd-port">APP_PORT</label>
+                  <input id="sd-port" class="field-input" type="number" min="1" max="65535" value="8080" />
+                </div>
+                <div class="field">
+                  <label for="sd-mem">MemoryMax</label>
+                  <input id="sd-mem" class="field-input" type="text" value="512M" />
+                </div>
+                <div class="field">
+                  <label for="sd-cpu">CPUQuota</label>
+                  <input id="sd-cpu" class="field-input" type="text" value="100%" />
+                </div>
+              </div>
+              <div class="checkbox-row">
+                <label class="checkbox-label">
+                  <input id="sd-harden" type="checkbox" checked />
+                  Full Kernel &amp; FS Sandboxing (NoNewPrivileges, ProtectSystem=strict, PrivateTmp)
+                </label>
+                <label class="checkbox-label">
+                  <input id="sd-jit" type="checkbox" />
+                  Allow JIT Runtime (disable MemoryDenyWriteExecute for Node/V8)
+                </label>
+              </div>
+            </div>
+
+            <div id="compiler-controls" class="controls-list"></div>
+            <div id="compiler-warnings"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Compiled Output: <span id="compiler-filename">nginx-app.conf</span></h2>
+                <p class="card-subtitle">Ready to copy or save directly to your deployment repository.</p>
+              </div>
+              <div class="action-bar">
+                <div id="compiler-score-badge"></div>
+                <button type="button" class="btn btn-sm" id="compiler-copy-btn">Copy</button>
+                <button type="button" class="btn btn-sm btn-primary" id="compiler-dl-btn">Download</button>
+              </div>
+            </div>
+            <pre id="compiler-output" class="code-output"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>DockLoom Studio v1.0.0 · Nana Studio · 100% Client-Side DevOps Security Workbench</span>
+        <nav aria-label="Footer navigation">
+          <a href="./privacy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

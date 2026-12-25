@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVG to Favicon .ico & PWA Icon Kit | Nana Studio</title>
+  <meta name="description" content="Generate a real multi-size binary favicon.ico (16/32/48), Apple Touch 180px, PWA 192/512 PNGs, manifest.webmanifest, and HTML tags in one local ZIP." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/svg-to-favicon-pwa-icon-kit.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SVG to Favicon .ico & PWA Icon Kit | Nana Studio" />
+  <meta property="og:description" content="Generate a real multi-size binary favicon.ico (16/32/48), Apple Touch 180px, PWA 192/512 PNGs, manifest.webmanifest, and HTML tags in one local ZIP." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/svg-to-favicon-pwa-icon-kit.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SVG to Favicon .ico & PWA Icon Kit","url":"https://amiyaaa.com/tools/svg-to-favicon-pwa-icon-kit.html","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this generate a genuine binary favicon.ico containing multiple icon resolutions?","acceptedAnswer":{"@type":"Answer","text":"Yes. It renders crisp 16x16, 32x32, and 48x48 PNGs on HTML5 Canvas and encodes a spec-compliant Microsoft ICONDIR + ICONDIRENTRY binary .ico container directly in pure JavaScript."}},{"@type":"Question","name":"What is included in the 1-click PWA Icon Kit ZIP archive?","acceptedAnswer":{"@type":"Answer","text":"The local ZIP includes favicon.ico (16/32/48), favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png (180x180), icon-192.png, icon-512.png, icon-512-maskable.png (with safe-zone padding), manifest.webmanifest, head-tags.html, and favicon.svg when your source is an SVG."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Binary .ICO &amp; PWA Kit Studio &middot; 100% Local Canvas + ZIP</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">SVG to Favicon .ico & PWA Icon Kit</h1>
+        <p class="lead" style="margin-left:0;">Generate a real multi-size binary favicon.ico (16/32/48), Apple Touch 180px, PWA 192/512 PNGs, manifest.webmanifest, and HTML tags in one local ZIP.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" accept=".svg,image/svg+xml,image/png,image/webp,image/jpeg" style="max-width:250px;" />
+          <label>App Name: <input id="appName" type="text" value="Nana Web App" style="width:155px;" /></label>
+          <label>Base Path: <input id="basePath" type="text" value="/" style="width:88px;" /></label>
+          <label>Theme: <input id="themeColor" type="color" value="#4f46e5" /></label>
+          <label>Bg: <input id="bgColor" type="color" value="#ffffff" /></label>
+          <label><input id="optMask" type="checkbox" checked /> Maskable 512</label>
+        </div>
+        <div class="controls">
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Brand SVG</button>
+          <button id="btnDlIco" class="btn btn-primary" type="button">Download favicon.ico</button>
+          <button id="btnDlZip" class="btn btn-primary" type="button">Download Full PWA Kit .zip</button>
+          <button id="btnCopyHead" class="btn btn-secondary" type="button">Copy &lt;head&gt; Tags</button>
+          <button id="btnCopyManifest" class="btn btn-secondary" type="button">Copy manifest.webmanifest</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="previewGrid" class="icon-preview-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>HTML &lt;head&gt; Favicon &amp; PWA Snippet</span></div>
+            <textarea id="headOut" readonly style="min-height:190px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>manifest.webmanifest JSON</span></div>
+            <textarea id="manifestOut" readonly style="min-height:190px;"></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Does this generate a genuine binary favicon.ico containing multiple icon resolutions?</h4>
+        <p>Yes. It renders crisp 16x16, 32x32, and 48x48 PNGs on HTML5 Canvas and encodes a spec-compliant Microsoft ICONDIR + ICONDIRENTRY binary .ico container directly in pure JavaScript.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What is included in the 1-click PWA Icon Kit ZIP archive?</h4>
+        <p>The local ZIP includes favicon.ico (16/32/48), favicon-16x16.png, favicon-32x32.png, apple-touch-icon.png (180x180), icon-192.png, icon-512.png, icon-512-maskable.png (with safe-zone padding), manifest.webmanifest, head-tags.html, and favicon.svg when your source is an SVG.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with AssetLoom & VaultLoom</h3>
+        <p>Scrape high-res webpage SVGs/images & batch-export React/Vue components or Favicon Kits with AssetLoom, or run offline batch media workflows in VaultLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../assetloom/">Get AssetLoom & VaultLoom</a>
+        <a class="btn btn-secondary" href="../vaultloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./curl-to-fetch-python-typescript.html">cURL → TS, Python, Go & Rust</a>
+<a href="./regex-explainer-redos-checker.html">Regex Explainer & ReDoS Audit</a>
+<a href="./prompt-template-token-counter.html">Prompt Template & Token Counter</a>
+<a href="./csv-diff-comparison-offline.html">Offline CSV / TSV Dataset Diff</a>
+<a href="./jwt-decoder-csp-security-auditor.html">JWT Decoder & CSP Auditor</a>
+<a href="./sql-to-erd-mermaid-svg-diagram.html">SQL DDL → ERD Mermaid & SVG</a></div>
+    </section>
+  
+      <script type="module">
+        import { buildIcoFromPngBuffers, generateFaviconManifestSnippet, buildStoredZipBytes } from './converters.js';
+        const filePick = document.getElementById('filePick');
+        const appName = document.getElementById('appName');
+        const basePath = document.getElementById('basePath');
+        const themeColor = document.getElementById('themeColor');
+        const bgColor = document.getElementById('bgColor');
+        const optMask = document.getElementById('optMask');
+        const previewGrid = document.getElementById('previewGrid');
+        const headOut = document.getElementById('headOut');
+        const manifestOut = document.getElementById('manifestOut');
+        const status = document.getElementById('status');
+
+        let loadedImg = null;
+        let rawSvgText = '';
+        let renderedPngs = new Map();
+        let lastSnippet = null;
+
+        function updateSnippets() {
+          lastSnippet = generateFaviconManifestSnippet({
+            appName: appName.value,
+            themeColor: themeColor.value,
+            backgroundColor: bgColor.value,
+            basePath: basePath.value,
+            includeSvg: Boolean(rawSvgText),
+            includeMaskable: optMask.checked,
+          });
+          headOut.value = lastSnippet.headHtml;
+          manifestOut.value = lastSnippet.manifestJson;
+        }
+
+        async function canvasToPngBytes(canvas) {
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+          return new Uint8Array(await blob.arrayBuffer());
+        }
+
+        async function renderAllSizes() {
+          updateSnippets();
+          if (!loadedImg) return;
+          renderedPngs = new Map();
+          previewGrid.innerHTML = '';
+          const specs = [
+            { key: '16', size: 16, label: '16x16 ICO/PNG', maskable: false },
+            { key: '32', size: 32, label: '32x32 ICO/PNG', maskable: false },
+            { key: '48', size: 48, label: '48x48 ICO', maskable: false },
+            { key: '180', size: 180, label: '180x180 Apple', maskable: false },
+            { key: '192', size: 192, label: '192x192 PWA', maskable: false },
+            { key: '512', size: 512, label: '512x512 PWA', maskable: false },
+            ...(optMask.checked ? [{ key: '512-maskable', size: 512, label: '512 Maskable', maskable: true }] : []),
+          ];
+
+          for (const sp of specs) {
+            const c = document.createElement('canvas');
+            c.width = sp.size;
+            c.height = sp.size;
+            const ctx = c.getContext('2d');
+            if (sp.maskable) {
+              ctx.fillStyle = bgColor.value || '#ffffff';
+              ctx.fillRect(0, 0, sp.size, sp.size);
+              const pad = Math.round(sp.size * 0.14);
+              const inner = sp.size - pad * 2;
+              ctx.drawImage(loadedImg, pad, pad, inner, inner);
+            } else {
+              ctx.clearRect(0, 0, sp.size, sp.size);
+              ctx.drawImage(loadedImg, 0, 0, sp.size, sp.size);
+            }
+            const pngBytes = await canvasToPngBytes(c);
+            renderedPngs.set(sp.key, pngBytes);
+
+            const tile = document.createElement('div');
+            tile.className = 'icon-tile';
+            tile.appendChild(c);
+            const lbl = document.createElement('span');
+            lbl.textContent = sp.label;
+            tile.appendChild(lbl);
+            previewGrid.appendChild(tile);
+          }
+          status.textContent = 'Rendered ' + specs.length + ' icon assets locally — ready to export favicon.ico or full PWA ZIP.';
+        }
+
+        function loadFromDataUrl(url) {
+          const img = new Image();
+          img.onload = () => { loadedImg = img; renderAllSizes(); };
+          img.src = url;
+        }
+
+        filePick.addEventListener('change', async (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          if (/\.svg$/i.test(f.name) || f.type === 'image/svg+xml') {
+            rawSvgText = await f.text();
+            loadFromDataUrl('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(rawSvgText));
+          } else {
+            rawSvgText = '';
+            const r = new FileReader();
+            r.onload = () => loadFromDataUrl(r.result);
+            r.readAsDataURL(f);
+          }
+        });
+
+        document.getElementById('btnSample').addEventListener('click', () => {
+          rawSvgText = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#3730a3"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><path d="M150 370V142h52l110 144V142h50v228h-50L200 226v144z" fill="#ffffff"/></svg>';
+          loadFromDataUrl('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(rawSvgText));
+        });
+
+        [appName, basePath, themeColor, bgColor, optMask].forEach((el) => {
+          el.addEventListener('input', () => { if (loadedImg) renderAllSizes(); else updateSnippets(); });
+          el.addEventListener('change', () => { if (loadedImg) renderAllSizes(); else updateSnippets(); });
+        });
+
+        document.getElementById('btnDlIco').addEventListener('click', () => {
+          if (!renderedPngs.has('16')) { status.textContent = 'Upload an SVG/PNG or click Load Sample Brand SVG first.'; return; }
+          const icoBytes = buildIcoFromPngBuffers([renderedPngs.get('16'), renderedPngs.get('32'), renderedPngs.get('48')]);
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([icoBytes], { type: 'image/x-icon' }));
+          a.download = 'favicon.ico';
+          a.click();
+          status.textContent = 'Generated multi-size binary favicon.ico (' + icoBytes.length + ' bytes) locally.';
+        });
+
+        document.getElementById('btnDlZip').addEventListener('click', () => {
+          if (!renderedPngs.has('16')) { status.textContent = 'Upload an SVG/PNG or click Load Sample Brand SVG first.'; return; }
+          const icoBytes = buildIcoFromPngBuffers([renderedPngs.get('16'), renderedPngs.get('32'), renderedPngs.get('48')]);
+          const zipEntries = [
+            { name: 'favicon.ico', data: icoBytes },
+            { name: 'favicon-16x16.png', data: renderedPngs.get('16') },
+            { name: 'favicon-32x32.png', data: renderedPngs.get('32') },
+            { name: 'apple-touch-icon.png', data: renderedPngs.get('180') },
+            { name: 'icon-192.png', data: renderedPngs.get('192') },
+            { name: 'icon-512.png', data: renderedPngs.get('512') },
+            ...(renderedPngs.has('512-maskable') ? [{ name: 'icon-512-maskable.png', data: renderedPngs.get('512-maskable') }] : []),
+            ...(rawSvgText ? [{ name: 'favicon.svg', data: rawSvgText }] : []),
+            { name: 'manifest.webmanifest', data: lastSnippet.manifestJson },
+            { name: 'head-tags.html', data: lastSnippet.headHtml },
+          ];
+          const zipBytes = buildStoredZipBytes(zipEntries);
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([zipBytes], { type: 'application/zip' }));
+          a.download = 'favicon-pwa-icon-kit.zip';
+          a.click();
+          status.textContent = 'Packed ' + zipEntries.length + ' files into favicon-pwa-icon-kit.zip (' + zipBytes.length + ' bytes) locally.';
+        });
+
+        document.getElementById('btnCopyHead').addEventListener('click', async () => { await navigator.clipboard.writeText(headOut.value); status.textContent = 'Copied <head> favicon HTML snippet.'; });
+        document.getElementById('btnCopyManifest').addEventListener('click', async () => { await navigator.clipboard.writeText(manifestOut.value); status.textContent = 'Copied manifest.webmanifest JSON.'; });
+        updateSnippets();
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — JsonLoom Offline JSON Schema Studio</title>
+    <meta name="description" content="JsonLoom runs 100% client-side in your browser. Zero tracking, zero telemetry, and zero server uploads for JSON, YAML, TOML, Patch, and CSV data." />
+    <meta name="theme-color" content="#6366f1" />
+    <link rel="canonical" href="https://amiyaaa.com/jsonloom/privacy.html" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+
+    <meta property="og:title" content="Privacy Policy — JsonLoom Offline JSON Schema Studio" />
+    <meta property="og:description" content="JsonLoom runs 100% client-side in your browser. Zero tracking, zero telemetry, and zero server uploads for JSON, YAML, TOML, Patch, and CSV data." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/jsonloom/privacy.html" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1020;
+        --surface: #121a30;
+        --border: #253052;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #818cf8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+      .brand img {
+        width: 32px;
+        height: 32px;
+      }
+      a.back {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+      a.back:hover {
+        text-decoration: underline;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.75rem;
+      }
+      h2 {
+        margin: 24px 0 8px;
+        font-size: 1.15rem;
+        color: #c7d2fe;
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      strong {
+        color: var(--text);
+      }
+      footer {
+        margin-top: 28px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="./index.html">
+          <img src="./icon.svg" alt="JsonLoom icon" />
+          <span>JsonLoom Studio</span>
+        </a>
+        <a class="back" href="./index.html">&larr; Back to Studio</a>
+      </header>
+
+      <article class="card">
+        <h1>Privacy Policy</h1>
+        <p><strong>Effective version:</strong> JsonLoom v1.2.0 (Nana Studio)</p>
+
+        <h2>1. 100% Client-Side Local Processing</h2>
+        <p>
+          Every conversion (JSON, YAML, TOML), RFC-9535 JSONPath query, JSON Schema inference and
+          validation, structural tree diff, RFC-6902/7396 patch computation and atomic apply,
+          structured field projection to CSV/Markdown, and 5-language code generation runs
+          exclusively in memory inside your browser. Your payloads never leave your device.
+        </p>
+
+        <h2>2. Zero Tracking &amp; Zero Telemetry</h2>
+        <ul>
+          <li>No analytics scripts, advertising pixels, or session replay tools.</li>
+          <li>No backend API requests or payload uploads of any kind.</li>
+          <li>No account registration, sign-in, or personal data collection.</li>
+        </ul>
+
+        <h2>3. Local Browser Preferences</h2>
+        <p>
+          JsonLoom stores only your chosen UI display language (English or Traditional Chinese) in
+          <code>localStorage</code> under a single key so your preference persists across reloads.
+          You can clear browser storage at any time without affecting functionality.
+        </p>
+
+        <h2>4. Offline Operation</h2>
+        <p>
+          Once loaded, JsonLoom requires zero network access. It is safe for inspecting internal API
+          schemas, configuration files, and developer fixtures locally.
+        </p>
+
+        <footer>
+          <a class="back" href="./index.html">Return to JsonLoom Studio</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

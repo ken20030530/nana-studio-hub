@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReadLoom — Bionic and RSVP Speed-Reader Side Panel</title>
+  <meta name="description" content="Read faster locally in Chrome and Edge with Bionic fixation, RSVP speed-reading, Flesch readability scores, marginalia notes, and Obsidian export.">
+  <link rel="canonical" href="https://amiyaaa.com/readloom/">
+  <meta property="og:title" content="ReadLoom — Bionic and RSVP Speed-Reader Side Panel">
+  <meta property="og:description" content="Read faster locally in Chrome and Edge with Bionic fixation, RSVP speed-reading, Flesch readability scores, marginalia notes, and Obsidian export.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amiyaaa.com/readloom/">
+  <meta property="og:site_name" content="ReadLoom by Nana Studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ReadLoom",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Chrome, Microsoft Edge",
+    "softwareVersion": "1.0.0",
+    "url": "https://amiyaaa.com/readloom/",
+    "description": "100% local Chrome and Edge Side Panel Bionic and RSVP speed-reader, Flesch-Kincaid readability analyzer, marginalia notes manager, and Obsidian Markdown or printable HTML exporter.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #475569;
+      --indigo: #4F46E5;
+      --indigo-soft: #EEF2FF;
+      --coral: #E11D48;
+      --emerald: #059669;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--indigo); }
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.12;
+      margin: 0 auto 18px;
+      max-width: 780px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .btn-primary { background: var(--indigo); color: #FFFFFF; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .orp-banner {
+      margin: 40px auto 0;
+      max-width: 560px;
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 16px;
+      padding: 24px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 32px;
+      font-weight: 700;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+    }
+    .orp-pivot { color: #FB7185; }
+    .orp-caption {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #94A3B8;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+    .section { padding: 56px 0; }
+    .section h2 {
+      font-size: 28px;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 36px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .trust-strip {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 16px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .trust-item strong { display: block; font-size: 16px; margin-bottom: 4px; color: #FFFFFF; }
+    .trust-item span { font-size: 13.5px; color: #CBD5E1; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--indigo); text-decoration: none; }
+  </style>
+</head>
+<body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/bionic-speed-reader-flesch-readability-score.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Bionic & Readability Tool &rarr;</a>
+</div>
+  <nav aria-label="Primary navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./index.html">
+        <span class="logo-box" aria-hidden="true">RL</span>
+        <span>ReadLoom</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="../tools/bionic-speed-reader-flesch-readability-score.html">Interactive Demo</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Chrome &amp; Edge MV3 Side Panel · v1.0.0 · 100% Local</span>
+      <h1>Read Deeply, Sprint Faster, Export Clean Study Notes.</h1>
+      <p class="lead">
+        ReadLoom turns any cluttered article into a calm side-panel studio with configurable Bionic fixation,
+        Optimal-Recognition-Point RSVP speed-reading, Flesch-Kincaid analytics, and Obsidian Markdown export.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../tools/bionic-speed-reader-flesch-readability-score.html">Try Live Offline Demo</a>
+        <a class="btn btn-secondary" href="./privacy.html">Zero-Tracking Privacy Policy</a>
+      </div>
+      <div class="orp-banner" aria-label="Optimal Recognition Point preview">
+        comp<span class="orp-pivot">r</span>ehension.
+        <div class="orp-caption">ORP Coral Pivot · 200–800 WPM · Automatic Punctuation Pauses</div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Four Local Engines in One Lightweight Side Panel</h2>
+      <p class="section-sub">
+        Zero cloud servers, zero external API calls, and zero host permissions required.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <h3>Clean Article Extractor</h3>
+          <p>Strips navigation chrome, ads, cookie overlays, popups, and scripts into clean headings, paragraphs, quotes, and code blocks.</p>
+        </article>
+        <article class="card">
+          <h3>Bionic &amp; RSVP ORP Engine</h3>
+          <p>Tune fixation strength (30%–60%) for English, Unicode, and CJK text, or launch 200–800 WPM RSVP sprints with smart punctuation pauses.</p>
+        </article>
+        <article class="card">
+          <h3>Readability Analyzer</h3>
+          <p>Compute Flesch Reading Ease, Flesch-Kincaid Grade Level, lexical density, top keywords, and an extractive key-sentence summary instantly.</p>
+        </article>
+        <article class="card">
+          <h3>Marginalia &amp; Obsidian Export</h3>
+          <p>Capture color-coded highlights and margin notes, then export YAML frontmatter Obsidian callouts or XSS-safe printable reader HTML.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <div class="trust-strip">
+        <div class="trust-item">
+          <strong>Strict MV3 Least Privilege</strong>
+          <span>Only 4 standard permissions (sidePanel, storage, activeTab, scripting) and 0 host_permissions.</span>
+        </div>
+        <div class="trust-item">
+          <strong>100% On-Device Execution</strong>
+          <span>Every article parse, syllable count, highlight, and export runs purely inside your browser.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Obsidian &amp; Print Ready</strong>
+          <span>One-click copy or download to Markdown (&gt; [!quote]) and clean print-styled HTML documents.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>&copy; 2026 Nana Studio · ReadLoom v1.0.0</span>
+    <div>
+      <a href="./index.html">Home</a> &middot;
+      <a href="../tools/bionic-speed-reader-flesch-readability-score.html">Demo</a> &middot;
+      <a href="./privacy.html">Privacy Policy</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SqlLoom Logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#134e4a" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)" />
+  <ellipse cx="64" cy="34" rx="34" ry="12" fill="none" stroke="url(#accent)" stroke-width="5" />
+  <path d="M30 34v28c0 6.6 15.2 12 34 12s34-5.4 34-12V34" fill="none" stroke="url(#accent)" stroke-width="5" />
+  <path d="M30 62v28c0 6.6 15.2 12 34 12s34-5.4 34-12V62" fill="none" stroke="#99f6e4" stroke-width="5" stroke-opacity="0.85" />
+  <path d="M44 50l10 10-10 10M60 70h24" fill="none" stroke="#f8fafc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

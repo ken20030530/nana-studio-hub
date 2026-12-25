@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="StreamLoom icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#162447"/>
+    </linearGradient>
+    <linearGradient id="loomTeal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="loomAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <path d="M22 40 C44 40, 48 64, 70 64 C90 64, 92 40, 106 40" fill="none" stroke="url(#loomTeal)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M22 64 L106 64" fill="none" stroke="#60a5fa" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round" opacity="0.85"/>
+  <path d="M22 88 C44 88, 50 64, 72 64 C90 64, 92 88, 106 88" fill="none" stroke="url(#loomAmber)" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="34" cy="40" r="5" fill="#22d3ee"/>
+  <circle cx="70" cy="64" r="6" fill="#f8fafc"/>
+  <circle cx="96" cy="88" r="5" fill="#fb7185"/>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "PerfLoom Studio",
+  "short_name": "PerfLoom",
+  "description": "100% offline HAR 1.2 waterfall, Core Web Vitals diagnostics, and Vite/Webpack bundle treemap analyzer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "categories": ["developer", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

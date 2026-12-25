@@ -1,0 +1,19 @@
+{
+  "name": "SchemaLoom Studio",
+  "short_name": "SchemaLoom",
+  "description": "100% Offline Polyglot Data-Model Compiler and Semver Breaking-Change Auditor for TypeScript, Zod, JSON Schema, GraphQL, Protobuf v3, Prisma, and PostgreSQL.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0ea5e9",
+  "categories": ["developer tools", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

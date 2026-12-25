@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArchLoom Studio — Capacity, M/M/c Queueing &amp; SLO Lab</title>
+    <meta
+      name="description"
+      content="100% offline system-design capacity estimator, M/M/1 &amp; M/M/c Erlang-C p99 queueing simulator, multi-window SLO burn-rate calculator, and MADR exporter."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://amiyaaa.com/archloom/" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ArchLoom Studio" />
+    <meta property="og:title" content="ArchLoom Studio — Capacity, M/M/c Queueing &amp; SLO Lab" />
+    <meta
+      property="og:description"
+      content="100% offline system-design capacity estimator, M/M/1 &amp; M/M/c Erlang-C p99 queueing simulator, multi-window SLO burn-rate calculator, and MADR exporter."
+    />
+    <meta property="og:url" content="https://amiyaaa.com/archloom/" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ArchLoom Studio — Capacity, M/M/c Queueing &amp; SLO Lab" />
+    <meta
+      name="twitter:description"
+      content="100% offline system-design capacity estimator, M/M/1 &amp; M/M/c Erlang-C p99 queueing simulator, multi-window SLO burn-rate calculator, and MADR exporter."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ArchLoom Studio",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "url": "https://amiyaaa.com/archloom/",
+        "description": "100% offline system-design capacity estimator, M/M/1 & M/M/c Erlang-C p99 queueing simulator, multi-window SLO burn-rate calculator, and MADR exporter.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Nana Studio",
+          "url": "https://amiyaaa.com/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-UjUhEIEw.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/styles-kFso0MML.js">
+    <link rel="stylesheet" crossorigin href="./assets/styles-BuGn2-FJ.css">
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/erlang-c-queueing-latency-slo-burn-rate-calculator.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Erlang-C & SLO Calculator &rarr;</a>
+</div>
+    <div id="app" class="app-shell">
+      <header class="top-bar">
+        <div class="brand-row">
+          <div class="brand-identity">
+            <img src="./icon.svg" alt="ArchLoom Studio logo" width="40" height="40" class="brand-icon" />
+            <div>
+              <div class="brand-title-line">
+                <h1>ArchLoom Studio</h1>
+                <span class="badge badge-cyan">v1.0.0</span>
+                <span class="badge badge-emerald">100% Offline</span>
+              </div>
+              <p class="brand-subtitle">
+                Distributed-Systems Capacity, M/M/c Erlang-C Tail Latency, Multi-Window SLO Burn-Rate &amp; MADR Workbench
+              </p>
+            </div>
+          </div>
+          <div class="preset-bar" role="group" aria-label="System-Design Presets">
+            <span class="preset-label">Presets:</span>
+            <div id="preset-buttons" class="preset-buttons"></div>
+          </div>
+        </div>
+      </header>
+
+      <nav class="tab-nav" role="tablist" aria-label="ArchLoom Studio Modules">
+        <button
+          type="button"
+          class="tab-btn is-active"
+          role="tab"
+          id="tab-btn-capacity"
+          aria-selected="true"
+          aria-controls="panel-capacity"
+          data-tab="capacity"
+        >
+          1. Capacity Sizing
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-btn-queueing"
+          aria-selected="false"
+          aria-controls="panel-queueing"
+          data-tab="queueing"
+        >
+          2. M/M/c Queueing &amp; p99 Curve
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-btn-slo"
+          aria-selected="false"
+          aria-controls="panel-slo"
+          data-tab="slo"
+        >
+          3. SLO Error Budget &amp; Prometheus
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-btn-adr"
+          aria-selected="false"
+          aria-controls="panel-adr"
+          data-tab="adr"
+        >
+          4. ADR Trade-Off Builder
+        </button>
+      </nav>
+
+      <main class="studio-main">
+        <!-- TAB 1: CAPACITY SIZING -->
+        <section
+          id="panel-capacity"
+          class="tab-panel is-active"
+          role="tabpanel"
+          aria-labelledby="tab-btn-capacity"
+        >
+          <div class="panel-header">
+            <div>
+              <h2>Back-of-the-Envelope Capacity Sizing</h2>
+              <p class="panel-desc">
+                Compute average &amp; peak QPS, 1-year / 5-year replicated storage, ingress/egress bandwidth, 80/20 hot-set RAM cache, and shard partitioning.
+              </p>
+            </div>
+            <div class="panel-actions">
+              <button type="button" id="btn-sync-qps" class="btn btn-primary">
+                Sync QPS to Queueing &amp; SLO
+              </button>
+            </div>
+          </div>
+
+          <div id="capacity-error" class="alert-banner alert-error" hidden></div>
+
+          <div class="split-grid">
+            <div class="card">
+              <h3>Workload &amp; Storage Parameters</h3>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Daily Active Users (DAU)</span>
+                  <input type="number" id="cap-dau" min="1" step="100000" />
+                </label>
+                <label class="field">
+                  <span>Actions / User / Day</span>
+                  <input type="number" id="cap-actions" min="0.1" step="1" />
+                </label>
+                <label class="field">
+                  <span>Read : Write Ratio (reads per 1 write)</span>
+                  <input type="number" id="cap-rw" min="0" step="0.5" />
+                </label>
+                <label class="field">
+                  <span>Peak Burst Multiplier (&times; Avg)</span>
+                  <input type="number" id="cap-burst" min="1" step="0.5" />
+                </label>
+                <label class="field">
+                  <span>Avg Read Payload (KB)</span>
+                  <input type="number" id="cap-read-kb" min="0" step="0.1" />
+                </label>
+                <label class="field">
+                  <span>Avg Write Payload (KB)</span>
+                  <input type="number" id="cap-write-kb" min="0" step="0.1" />
+                </label>
+                <label class="field">
+                  <span>Replication Factor (RF)</span>
+                  <input type="number" id="cap-rf" min="1" max="15" step="1" />
+                </label>
+                <label class="field">
+                  <span>Compression Ratio (e.g. 2.0 = 2:1)</span>
+                  <input type="number" id="cap-comp" min="1" step="0.1" />
+                </label>
+                <label class="field">
+                  <span>Storage Headroom (%)</span>
+                  <input type="number" id="cap-headroom" min="0" max="200" step="5" />
+                </label>
+                <label class="field">
+                  <span>Hot-Set Cache Fraction (0.2 = 80/20)</span>
+                  <input type="number" id="cap-hotset" min="0" max="1" step="0.05" />
+                </label>
+                <label class="field">
+                  <span>Max Peak QPS / Shard</span>
+                  <input type="number" id="cap-shard-qps" min="1" step="500" />
+                </label>
+                <label class="field">
+                  <span>Max Storage (GB) / Shard</span>
+                  <input type="number" id="cap-shard-gb" min="1" step="100" />
+                </label>
+              </div>
+            </div>
+
+            <div class="stack-col">
+              <div id="capacity-kpis" class="kpi-grid"></div>
+              <div class="card">
+                <h3>Traffic Split, Storage Footprint &amp; Sharding Breakdown</h3>
+                <div id="capacity-breakdown" class="breakdown-list"></div>
+              </div>
+              <div class="card">
+                <h3>Architecture Advisories</h3>
+                <ul id="capacity-advisories" class="advisory-list"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: M/M/c QUEUEING & P99 CURVE -->
+        <section
+          id="panel-queueing"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-btn-queueing"
+          hidden
+        >
+          <div class="panel-header">
+            <div>
+              <h2>M/M/1 &amp; M/M/c Erlang-C Queueing &amp; p99 Saturation</h2>
+              <p class="panel-desc">
+                Exact Little&apos;s Law (L = &lambda;W), Erlang-C probability of queueing P(wait), exact p50 / p95 / p99 response percentiles, and saturation knee diagnostics.
+              </p>
+            </div>
+            <div class="panel-actions">
+              <button type="button" id="btn-set-mm1" class="btn btn-secondary">Switch to M/M/1 (c=1)</button>
+              <button type="button" id="btn-apply-rec-c" class="btn btn-secondary">Apply Target p99 Servers</button>
+              <button type="button" id="btn-download-svg" class="btn btn-primary">Download SVG Curve</button>
+            </div>
+          </div>
+
+          <div id="queueing-error" class="alert-banner alert-error" hidden></div>
+          <div id="queueing-status" class="alert-banner"></div>
+
+          <div class="split-grid">
+            <div class="stack-col">
+              <div class="card">
+                <h3>Queueing Model Parameters</h3>
+                <div class="form-grid form-grid-2">
+                  <label class="field">
+                    <span>Arrival Rate &lambda; (req/s)</span>
+                    <input type="number" id="q-lambda" min="0.1" step="10" />
+                  </label>
+                  <label class="field">
+                    <span>Service Rate &mu; per Server (req/s)</span>
+                    <input type="number" id="q-mu" min="0.1" step="5" />
+                    <small id="q-service-ms-hint" class="field-hint"></small>
+                  </label>
+                  <label class="field">
+                    <span>Parallel Servers c (1 = M/M/1)</span>
+                    <input type="number" id="q-servers" min="1" max="5000" step="1" />
+                  </label>
+                  <label class="field">
+                    <span>Target p99 Latency SLO (ms)</span>
+                    <input type="number" id="q-target-p99" min="1" step="5" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>Little&apos;s Law &amp; Queue State Verification</h3>
+                <div id="queueing-littles-law" class="breakdown-list"></div>
+              </div>
+            </div>
+
+            <div class="stack-col">
+              <div id="queueing-kpis" class="kpi-grid"></div>
+              <div class="card svg-card">
+                <h3>Latency vs. Utilization Saturation Curve</h3>
+                <div id="queueing-svg-container" class="svg-container"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: SLO ERROR BUDGET & PROMETHEUS -->
+        <section
+          id="panel-slo"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-btn-slo"
+          hidden
+        >
+          <div class="panel-header">
+            <div>
+              <h2>Multi-Window SLO Error Budget &amp; Prometheus Alerts</h2>
+              <p class="panel-desc">
+                Calculate monthly, quarterly, and annual error budgets alongside Google SRE Workbook multi-window multi-burn-rate Prometheus YAML rules.
+              </p>
+            </div>
+            <div class="panel-actions">
+              <button type="button" id="btn-copy-yaml" class="btn btn-secondary">Copy YAML</button>
+              <button type="button" id="btn-download-yaml" class="btn btn-primary">Download alerts.yml</button>
+            </div>
+          </div>
+
+          <div id="slo-error" class="alert-banner alert-error" hidden></div>
+
+          <div class="split-grid">
+            <div class="stack-col">
+              <div class="card">
+                <h3>SLO Specification</h3>
+                <div class="form-grid form-grid-2">
+                  <label class="field">
+                    <span>Service Name</span>
+                    <input type="text" id="slo-service" maxlength="48" />
+                  </label>
+                  <label class="field">
+                    <span>Team Label</span>
+                    <input type="text" id="slo-team" maxlength="48" />
+                  </label>
+                  <label class="field">
+                    <span>Availability Target (%)</span>
+                    <input type="number" id="slo-target" min="90.1" max="99.9999" step="0.01" />
+                  </label>
+                  <label class="field">
+                    <span>Average Traffic (QPS)</span>
+                    <input type="number" id="slo-qps" min="0" step="100" />
+                  </label>
+                  <label class="field">
+                    <span>Primary Window (Days)</span>
+                    <input type="number" id="slo-window" min="1" max="365" step="1" />
+                  </label>
+                </div>
+                <div class="chip-row" aria-label="Quick SLO Nines">
+                  <span class="chip-label">Quick Nines:</span>
+                  <button type="button" class="chip-btn" data-slo-preset="99">99%</button>
+                  <button type="button" class="chip-btn" data-slo-preset="99.5">99.5%</button>
+                  <button type="button" class="chip-btn" data-slo-preset="99.9">99.9%</button>
+                  <button type="button" class="chip-btn" data-slo-preset="99.95">99.95%</button>
+                  <button type="button" class="chip-btn" data-slo-preset="99.99">99.99%</button>
+                  <button type="button" class="chip-btn" data-slo-preset="99.999">99.999%</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>Downtime &amp; Failed-Request Error Budgets</h3>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Window</th>
+                        <th>Budget (min)</th>
+                        <th>Duration</th>
+                        <th>Allowed Failed Reqs</th>
+                      </tr>
+                    </thead>
+                    <tbody id="slo-windows-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>Google SRE Multi-Window Burn-Rate Rules</h3>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Rule</th>
+                        <th>Severity</th>
+                        <th>Budget / Window</th>
+                        <th>Short</th>
+                        <th>Burn</th>
+                        <th>Error Trigger</th>
+                      </tr>
+                    </thead>
+                    <tbody id="slo-rules-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="card code-card">
+              <div class="code-card-head">
+                <h3>Prometheus Alerting Rules YAML</h3>
+                <span class="badge badge-slate">PromQL Ready</span>
+              </div>
+              <pre id="slo-yaml-preview" class="code-block" tabindex="0"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: ADR TRADE-OFF BUILDER -->
+        <section
+          id="panel-adr"
+          class="tab-panel"
+          role="tabpanel"
+          aria-labelledby="tab-btn-adr"
+          hidden
+        >
+          <div class="panel-header">
+            <div>
+              <h2>Architecture Decision Record (MADR) &amp; Trade-Off Matrix</h2>
+              <p class="panel-desc">
+                Score candidate architectures against weighted decision drivers and export an audit-ready MADR file pre-populated with your capacity, queueing, and SLO targets.
+              </p>
+            </div>
+            <div class="panel-actions">
+              <button type="button" id="btn-copy-adr" class="btn btn-secondary">Copy Markdown</button>
+              <button type="button" id="btn-download-adr" class="btn btn-primary">Download ADR-0001.md</button>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="stack-col">
+              <div class="card">
+                <h3>ADR Metadata &amp; Drivers</h3>
+                <div class="form-grid form-grid-2">
+                  <label class="field">
+                    <span>ADR Number</span>
+                    <input type="number" id="adr-number" min="1" max="9999" step="1" />
+                  </label>
+                  <label class="field">
+                    <span>Status</span>
+                    <select id="adr-status">
+                      <option value="Proposed">Proposed</option>
+                      <option value="Accepted">Accepted</option>
+                      <option value="Deprecated">Deprecated</option>
+                      <option value="Superseded">Superseded</option>
+                    </select>
+                  </label>
+                  <label class="field field-span-2">
+                    <span>Decision Title</span>
+                    <input type="text" id="adr-title" maxlength="120" />
+                  </label>
+                  <label class="field field-span-2">
+                    <span>Deciders</span>
+                    <input type="text" id="adr-deciders" maxlength="120" />
+                  </label>
+                  <label class="field field-span-2">
+                    <span>Context &amp; Problem Statement</span>
+                    <textarea id="adr-context" rows="3"></textarea>
+                  </label>
+                  <label class="field field-span-2">
+                    <span>Decision Drivers (one per line)</span>
+                    <textarea id="adr-drivers" rows="3"></textarea>
+                  </label>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>Weighted Trade-Off Matrix (Weights &amp; Scores 1&ndash;5)</h3>
+                <div id="adr-matrix-container" class="table-wrap"></div>
+                <div id="adr-winner-banner" class="winner-banner"></div>
+              </div>
+            </div>
+
+            <div class="card code-card">
+              <div class="code-card-head">
+                <h3 id="adr-preview-heading">ADR-0001.md Preview</h3>
+                <span class="badge badge-emerald">MADR 3.0</span>
+              </div>
+              <pre id="adr-markdown-preview" class="code-block" tabindex="0"></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div id="toast-banner" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <footer class="site-footer">
+        <p>
+          <strong>ArchLoom Studio v1.0.0</strong> by Nana Studio &middot; Runs 100% locally in your browser with zero external requests.
+        </p>
+        <p>
+          <a href="./privacy.html">Privacy Policy</a>
+        </p>
+      </footer>
+    </div>
+
+  </body>
+</html>

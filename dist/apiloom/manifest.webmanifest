@@ -1,0 +1,20 @@
+{
+  "name": "ApiLoom Studio",
+  "short_name": "ApiLoom",
+  "description": "100% offline cURL to TS/Python/Go/Rust converter, HAR waterfall + PII sanitizer, OpenAPI 3.x SDK generator, and seeded TS/Zod mock workbench.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "categories": ["developer", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

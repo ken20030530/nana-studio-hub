@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogLoom Studio — Offline Log Forensics and Scrubber</title>
+  <meta name="description" content="Offline multi-format log forensics studio for JSONL, Nginx, Syslog, and stack traces with template clustering, PII redaction, and postmortems." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://amiyaaa.com/logloom/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta property="og:title" content="LogLoom Studio — Offline Log Forensics and Scrubber" />
+  <meta property="og:description" content="Offline multi-format log forensics studio for JSONL, Nginx, Syslog, and stack traces with template clustering, PII redaction, and postmortems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://amiyaaa.com/logloom/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LogLoom Studio",
+    "softwareVersion": "1.0.0",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any (Web Browser, 100% Offline)",
+    "url": "https://amiyaaa.com/logloom/",
+    "description": "Offline multi-format log forensics studio for JSONL, Nginx, Syslog, and stack traces with template clustering, PII redaction, and postmortems.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "Nana Studio",
+      "url": "https://amiyaaa.com/"
+    }
+  }
+  </script>
+  <script type="module" crossorigin src="./assets/main-oSN6Y-Hy.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/styles-BSWrgBFq.css">
+</head>
+<body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/log-parser-template-cluster-pii-redactor.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Log Cluster & PII Scrubber &rarr;</a>
+</div>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <rect width="32" height="32" rx="7" fill="#0f172a" stroke="#334155" />
+            <path d="M8 22 V11 M13 22 V15 M18 22 V9 M23 22 V13" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="18" cy="9" r="2.2" fill="#f43f5e" />
+          </svg>
+        </div>
+        <div>
+          <h1>LogLoom Studio <span class="version-pill">v1.0.0</span></h1>
+          <p class="subtitle">100% Offline Multi-Format Log Forensics, Template Clustering, PII Scrubber &amp; Postmortem Studio</p>
+        </div>
+      </div>
+      <nav class="header-actions" aria-label="Primary utilities">
+        <span class="offline-badge">Zero Cloud · Local Only</span>
+        <button type="button" id="btn-export-json" class="btn btn-secondary">Export JSON</button>
+        <button type="button" id="btn-export-md" class="btn btn-primary">Download Postmortem .md</button>
+        <a href="./privacy.html" class="nav-link">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <section class="ingest-panel" aria-labelledby="ingest-heading">
+        <div class="panel-header">
+          <h2 id="ingest-heading">Log Input &amp; Presets</h2>
+          <div class="ingest-controls">
+            <label for="preset-select" class="sr-only">Incident sample preset</label>
+            <select id="preset-select" class="control-select" aria-label="Choose incident sample preset"></select>
+            <label class="btn btn-secondary file-upload-label" for="file-input">
+              Load .log / .jsonl
+              <input type="file" id="file-input" accept=".log,.txt,.jsonl,.json,.out" hidden />
+            </label>
+            <button type="button" id="btn-clear-logs" class="btn btn-ghost">Clear</button>
+            <button type="button" id="btn-analyze" class="btn btn-primary">Analyze Logs</button>
+          </div>
+        </div>
+        <div id="dropzone" class="dropzone">
+          <label for="log-input" class="sr-only">Paste raw logs here</label>
+          <textarea
+            id="log-input"
+            class="log-textarea"
+            rows="7"
+            spellcheck="false"
+            placeholder="Paste JSONL, Nginx/Apache Combined Access, RFC-5424/3164 Syslog, or multi-line stack traces here — or drop a local log file..."
+          ></textarea>
+        </div>
+        <div id="kpi-strip" class="kpi-strip" aria-live="polite"></div>
+      </section>
+
+      <section class="workspace-panel" aria-label="Forensics workspace">
+        <div class="tab-bar" role="tablist" aria-label="Forensics analysis views">
+          <button type="button" role="tab" id="tab-btn-explorer" aria-selected="true" aria-controls="tab-explorer" class="tab-btn active" data-tab="explorer">Log Explorer &amp; Filter</button>
+          <button type="button" role="tab" id="tab-btn-clusters" aria-selected="false" aria-controls="tab-clusters" class="tab-btn" data-tab="clusters">Template Clusters &amp; Spikes</button>
+          <button type="button" role="tab" id="tab-btn-scrubber" aria-selected="false" aria-controls="tab-scrubber" class="tab-btn" data-tab="scrubber">PII/Secret Scrubber</button>
+          <button type="button" role="tab" id="tab-btn-postmortem" aria-selected="false" aria-controls="tab-postmortem" class="tab-btn" data-tab="postmortem">Postmortem Report</button>
+        </div>
+
+        <div id="tab-explorer" role="tabpanel" aria-labelledby="tab-btn-explorer" class="tab-panel active">
+          <div class="filter-bar">
+            <input type="search" id="filter-search" class="control-input" placeholder="Search message, service, or stack trace..." aria-label="Search log messages" />
+            <select id="filter-severity" class="control-select" aria-label="Filter by severity">
+              <option value="ALL">All Severities</option>
+              <option value="FATAL">FATAL</option>
+              <option value="ERROR">ERROR</option>
+              <option value="WARN">WARN</option>
+              <option value="INFO">INFO</option>
+              <option value="DEBUG">DEBUG</option>
+            </select>
+            <select id="filter-service" class="control-select" aria-label="Filter by service">
+              <option value="ALL">All Services</option>
+            </select>
+            <select id="filter-format" class="control-select" aria-label="Filter by log format">
+              <option value="ALL">All Formats</option>
+              <option value="jsonl">JSONL</option>
+              <option value="access">Access Log</option>
+              <option value="syslog">Syslog</option>
+              <option value="plain">Plain / Stack</option>
+            </select>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="filter-stack-only" />
+              <span>Stack Traces Only</span>
+            </label>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="filter-scrub-view" />
+              <span>Mask PII in View</span>
+            </label>
+          </div>
+          <div id="explorer-meta" class="meta-line"></div>
+          <div id="explorer-table-wrap" class="table-wrap"></div>
+        </div>
+
+        <div id="tab-clusters" role="tabpanel" aria-labelledby="tab-btn-clusters" class="tab-panel" hidden>
+          <div class="subpanel">
+            <div class="subpanel-header">
+              <h2>Incident Timeline Burst Histogram</h2>
+              <button type="button" id="btn-export-svg" class="btn btn-secondary">Download SVG</button>
+            </div>
+            <div id="timeline-svg-host" class="svg-host"></div>
+          </div>
+          <div class="subpanel">
+            <h3>Detected Burst Anomalies (Z-Score)</h3>
+            <div id="spike-cards" class="spike-grid"></div>
+          </div>
+          <div class="subpanel">
+            <h3>Drain-Style Canonical Log Templates</h3>
+            <div id="cluster-table-wrap" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <div id="tab-scrubber" role="tabpanel" aria-labelledby="tab-btn-scrubber" class="tab-panel" hidden>
+          <div class="subpanel">
+            <div class="subpanel-header">
+              <h2>Zero-Cloud PII &amp; Secret Redactor Controls</h2>
+              <div class="button-group">
+                <button type="button" id="btn-copy-sanitized" class="btn btn-secondary">Copy Scrubbed Logs</button>
+                <button type="button" id="btn-download-sanitized" class="btn btn-primary">Download Scrubbed .log</button>
+              </div>
+            </div>
+            <div id="redactor-toggles" class="toggle-grid"></div>
+            <div id="redactor-summary" class="kpi-strip compact"></div>
+          </div>
+          <div class="subpanel">
+            <h3>Sanitized Output Preview</h3>
+            <pre id="sanitized-preview" class="code-preview"></pre>
+          </div>
+        </div>
+
+        <div id="tab-postmortem" role="tabpanel" aria-labelledby="tab-btn-postmortem" class="tab-panel" hidden>
+          <div class="subpanel">
+            <div class="subpanel-header">
+              <h2>Blameless Incident Postmortem Generator</h2>
+              <div class="button-group">
+                <button type="button" id="btn-copy-md" class="btn btn-secondary">Copy Markdown</button>
+                <button type="button" id="btn-download-md-tab" class="btn btn-primary">Download .md</button>
+              </div>
+            </div>
+            <div class="meta-form-grid">
+              <label class="field-group">
+                <span>Incident Title</span>
+                <input type="text" id="pm-title" class="control-input" value="Production Service Degradation &amp; Elevated 5xx Rate" />
+              </label>
+              <label class="field-group">
+                <span>Incident ID</span>
+                <input type="text" id="pm-id" class="control-input" value="INC-2026-1225" />
+              </label>
+              <label class="field-group">
+                <span>Severity Tier</span>
+                <select id="pm-severity" class="control-select">
+                  <option value="SEV-1">SEV-1 (Critical)</option>
+                  <option value="SEV-2" selected>SEV-2 (High)</option>
+                  <option value="SEV-3">SEV-3 (Moderate)</option>
+                  <option value="SEV-4">SEV-4 (Low)</option>
+                </select>
+              </label>
+              <label class="field-group">
+                <span>Incident Commander / Team</span>
+                <input type="text" id="pm-owner" class="control-input" value="Platform Reliability" />
+              </label>
+            </div>
+            <label class="field-group full-width">
+              <span>Context &amp; Blameless Summary Notes</span>
+              <textarea id="pm-notes" class="control-textarea" rows="2" placeholder="Optional context about trigger, mitigation steps, or customer impact..."></textarea>
+            </label>
+          </div>
+          <div class="subpanel">
+            <h3>Generated Postmortem Markdown (PII-Scrubbed)</h3>
+            <pre id="postmortem-preview" class="code-preview"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>LogLoom Studio v1.0.0 by Nana Studio · 100% Client-Side Offline Forensics · <a href="./privacy.html">Privacy Policy</a></p>
+    </footer>
+  </div>
+</body>
+</html>

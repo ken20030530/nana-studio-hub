@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matrix LU/QR/SVD & Simplex LP Solver | Nana Studio</title>
+  <meta name="description" content="Solve Ax=b linear systems with partial-pivoting LU, Householder QR, and SVD condition numbers, or Two-Phase Simplex LP with shadow prices offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/matrix-qr-svd-simplex-linear-programming-solver.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Matrix LU/QR/SVD & Simplex LP Solver | Nana Studio" />
+  <meta property="og:description" content="Solve Ax=b linear systems with partial-pivoting LU, Householder QR, and SVD condition numbers, or Two-Phase Simplex LP with shadow prices offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/matrix-qr-svd-simplex-linear-programming-solver.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Matrix LU/QR/SVD & Simplex LP Solver","url":"https://amiyaaa.com/tools/matrix-qr-svd-simplex-linear-programming-solver.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which linear algebra factorizations and condition numbers are computed locally?","acceptedAnswer":{"@type":"Answer","text":"In Matrix mode, the solver runs Partial-Pivoting LU (PA = LU), Householder QR (A = QR) with orthogonality and reconstruction residual checks, and Jacobi SVD singular values to compute the exact 2-norm and infinity-norm condition numbers offline."}},{"@type":"Question","name":"Does the Two-Phase Simplex LP solver handle >= and = constraints and compute shadow prices?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs Phase I with artificial variables to locate a feasible basis (or prove infeasibility), then Phase II with Bland anti-cycling to find the optimal vertex and exact dual shadow prices for every constraint."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Numerical Linear Algebra &amp; Optimization &middot; LU + Householder QR + SVD + Two-Phase Simplex</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Matrix LU/QR/SVD & Simplex LP Solver</h1>
+        <p class="lead" style="margin-left:0;">Solve Ax=b linear systems with partial-pivoting LU, Householder QR, and SVD condition numbers, or Two-Phase Simplex LP with shadow prices offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect</option>
+              <option value="matrix">Linear System (LU / QR / SVD)</option>
+              <option value="lp">Two-Phase Simplex LP</option>
+            </select>
+          </label>
+          <button id="btnSampleMatrix" class="btn btn-secondary" type="button">Load 3x3 Ax=b System</button>
+          <button id="btnSampleLp" class="btn btn-secondary" type="button">Load Two-Phase Simplex LP</button>
+          <button id="btnCopyLatex" class="btn btn-primary" type="button">Copy LaTeX bmatrix</button>
+          <button id="btnCopyNumpy" class="btn btn-secondary" type="button">Copy NumPy / SciPy</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="mathStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter Matrix A &amp; b or Simplex LP Specification</span></div>
+            <textarea id="inputBox" placeholder="A:&#10;4, 1, 2&#10;3, 5, 1&#10;1, 1, 3&#10;b: 4, 7, 3"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Decomposition / Optimal Vertex &amp; Shadow Prices (Markdown)</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div class="tool-grid" style="margin-top:16px;">
+          <div>
+            <div class="field-label"><span>LaTeX bmatrix Output</span></div>
+            <textarea id="latexOut" readonly style="min-height:170px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Python NumPy / SciPy Reproduction</span></div>
+            <textarea id="numpyOut" readonly style="min-height:170px;"></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which linear algebra factorizations and condition numbers are computed locally?</h4>
+        <p>In Matrix mode, the solver runs Partial-Pivoting LU (PA = LU), Householder QR (A = QR) with orthogonality and reconstruction residual checks, and Jacobi SVD singular values to compute the exact 2-norm and infinity-norm condition numbers offline.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does the Two-Phase Simplex LP solver handle &gt;= and = constraints and compute shadow prices?</h4>
+        <p>Yes. It runs Phase I with artificial variables to locate a feasible basis (or prove infeasibility), then Phase II with Bland anti-cycling to find the optimal vertex and exact dual shadow prices for every constraint.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with MathLoom Studio</h3>
+        <p>Compute LU, QR, Jacobi SVD, Cholesky decompositions, Two-Phase Simplex LP optimization, and least-squares curve fitting 100% offline in MathLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../mathloom/">Get MathLoom Studio</a>
+        <a class="btn btn-secondary" href="../mathloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./token-bucket-rate-limiter-kafka-partition-calculator.html">Token Bucket & Kafka Partition Calc</a>
+<a href="./i18n-json-missing-key-icu-plural-auditor.html">i18n JSON Diff & ICU Plural Auditor</a>
+<a href="./html-broken-link-noopener-seo-meta-auditor.html">HTML Link, noopener & SEO Auditor</a>
+<a href="./factory-conveyor-belt-splitter-throughput-calculator.html">Conveyor Belt & Factory Throughput</a>
+<a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a></div>
+    </section>
+  
+      <script type="module">
+        import { solveLinearSystemAndSimplexLp } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const mathStats = document.getElementById('mathStats');
+        const outBox = document.getElementById('outBox');
+        const latexOut = document.getElementById('latexOut');
+        const numpyOut = document.getElementById('numpyOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { mathStats.innerHTML = ''; outBox.value = ''; latexOut.value = ''; numpyOut.value = ''; status.textContent = ''; return; }
+          last = solveLinearSystemAndSimplexLp(inputBox.value, modeSel.value);
+          if (!last.ok) { mathStats.innerHTML = ''; outBox.value = last.error; latexOut.value = ''; numpyOut.value = ''; status.textContent = last.error; return; }
+          if (last.mode === 'matrix') {
+            const m = last.matrix;
+            mathStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Shape / Rank</div><div class="stat-val">' + m.rows + 'x' + m.cols + ' (rank ' + m.svd.rank + ')</div></div>' +
+              '<div class="stat-card"><div class="stat-label">det(A)</div><div class="stat-val">' + (m.lu ? m.lu.det : 'N/A') + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Cond2(A)</div><div class="stat-val">' + (Number.isFinite(m.svd.cond2) ? m.svd.cond2 : '∞') + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Residual ||Ax-b||</div><div class="stat-val">' + (m.residualNorm !== null ? m.residualNorm : '—') + '</div></div>';
+          } else {
+            const lp = last.lp;
+            mathStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">LP Status</div><div class="stat-val">' + lp.status + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Optimal z*</div><div class="stat-val">' + (lp.optimalValue !== null ? lp.optimalValue : '—') + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Variables / Pivots</div><div class="stat-val">' + lp.variables.length + ' vars · ' + lp.iterations + ' pivots</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Binding Constraints</div><div class="stat-val">' + lp.constraints.filter((c) => c.binding).length + ' / ' + lp.constraints.length + '</div></div>';
+          }
+          outBox.value = last.markdownReport;
+          latexOut.value = last.latex;
+          numpyOut.value = last.numpy;
+          status.textContent = 'Solved ' + last.mode.toUpperCase() + ' problem and generated LaTeX + NumPy locally.';
+        }
+        document.getElementById('btnSampleMatrix').addEventListener('click', () => {
+          modeSel.value = 'matrix';
+          inputBox.value = ['A:', '4, 1, 2', '3, 5, 1', '1, 1, 3', 'b: 4, 7, 3'].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleLp').addEventListener('click', () => {
+          modeSel.value = 'lp';
+          inputBox.value = [
+            'maximize: 3x1 + 5x2',
+            'subject to:',
+            'x1 <= 4',
+            '2x2 <= 12',
+            '3x1 + 2x2 <= 18',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyLatex').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.latex); status.textContent = 'Copied LaTeX bmatrix snippet.'; });
+        document.getElementById('btnCopyNumpy').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.numpy); status.textContent = 'Copied Python NumPy/SciPy script.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

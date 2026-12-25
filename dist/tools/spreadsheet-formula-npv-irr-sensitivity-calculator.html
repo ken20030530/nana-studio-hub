@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spreadsheet DAG, NPV, IRR & What-If Tool | Nana Studio</title>
+  <meta name="description" content="Evaluate A1 spreadsheet formulas with Kahn DAG cycle detection, compute exact NPV, IRR, and PMT payments, and build 1D What-If tables 100% offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/spreadsheet-formula-npv-irr-sensitivity-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Spreadsheet DAG, NPV, IRR & What-If Tool | Nana Studio" />
+  <meta property="og:description" content="Evaluate A1 spreadsheet formulas with Kahn DAG cycle detection, compute exact NPV, IRR, and PMT payments, and build 1D What-If tables 100% offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/spreadsheet-formula-npv-irr-sensitivity-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Spreadsheet DAG, NPV, IRR & What-If Tool","url":"https://amiyaaa.com/tools/spreadsheet-formula-npv-irr-sensitivity-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the A1 spreadsheet formula evaluator stay safe without using eval()?","acceptedAnswer":{"@type":"Answer","text":"It uses a pure-JavaScript recursive-descent parser and Kahn topological sort over cell dependencies (including ranges like A1:A4), detecting circular references with #CYCLE! diagnostics and never calling eval() or new Function()."}},{"@type":"Question","name":"How are NPV, IRR, and monthly PMT payments computed?","acceptedAnswer":{"@type":"Answer","text":"NPV discounts each cash flow at t = 0..n by (1 + r)^t, IRR solves NPV(r) = 0 via damped Newton-Raphson with a bracketed bisection fallback, and PMT computes exact fixed-rate loan installments alongside a 1D What-If sensitivity Markdown table."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Spreadsheet &amp; Finance Tool &middot; Zero-Eval A1 DAG + NPV/IRR/PMT + 1D What-If</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Spreadsheet DAG, NPV, IRR & What-If Tool</h1>
+        <p class="lead" style="margin-left:0;">Evaluate A1 spreadsheet formulas with Kahn DAG cycle detection, compute exact NPV, IRR, and PMT payments, and build 1D What-If tables 100% offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSampleModel" class="btn btn-secondary" type="button">Load A1 + NPV/IRR/PMT Model</button>
+          <button id="btnSampleCycle" class="btn btn-secondary" type="button">Load Cycle Detection Demo</button>
+          <button id="btnCopyReport" class="btn btn-primary" type="button">Copy Full Report (MD)</button>
+          <button id="btnCopyWhatIf" class="btn btn-secondary" type="button">Copy What-If Table</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="sheetStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter A1 Cells, Cashflows, Discount Rate &amp; Loan Params</span></div>
+            <textarea id="inputBox" placeholder="A1: 12000&#10;A2: =A1 * 1.15&#10;A3: =SUM(A1:A2)&#10;rate: 10%&#10;cashflows: -10000, 3500, 4200, 4800, 5200&#10;principal: 360000&#10;annualRate: 6.25%&#10;years: 30"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Evaluated DAG, NPV/IRR/PMT &amp; 1D Sensitivity Report</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How does the A1 spreadsheet formula evaluator stay safe without using eval()?</h4>
+        <p>It uses a pure-JavaScript recursive-descent parser and Kahn topological sort over cell dependencies (including ranges like A1:A4), detecting circular references with #CYCLE! diagnostics and never calling eval() or new Function().</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How are NPV, IRR, and monthly PMT payments computed?</h4>
+        <p>NPV discounts each cash flow at t = 0..n by (1 + r)^t, IRR solves NPV(r) = 0 via damped Newton-Raphson with a bracketed bisection fallback, and PMT computes exact fixed-rate loan installments alongside a 1D What-If sensitivity Markdown table.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with SheetLoom Studio</h3>
+        <p>Build full reactive A1 grids with 20+ Excel functions, 2D What-If sensitivity SVG heatmaps, and CSV/Markdown/LaTeX/HTML/SQL export offline in SheetLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../sheetloom/">Get SheetLoom Studio</a>
+        <a class="btn btn-secondary" href="../sheetloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./llm-arena-bradley-terry-elo-rouge-kappa-calculator.html">Bradley-Terry Elo, ROUGE & Kappa</a>
+<a href="./erlang-c-queueing-latency-slo-burn-rate-calculator.html">Erlang-C M/M/c & SLO Burn-Rate</a>
+<a href="./synthetic-qa-form-test-data-playwright-locator.html">QA Form Fixtures & Playwright</a>
+<a href="./metro-transit-line-transfer-dijkstra-capacity-calculator.html">Metro Dijkstra & Capacity Map</a>
+<a href="./matrix-qr-svd-simplex-linear-programming-solver.html">Matrix LU/QR/SVD & Simplex LP</a>
+<a href="./token-bucket-rate-limiter-kafka-partition-calculator.html">Token Bucket & Kafka Partition Calc</a></div>
+    </section>
+  
+      <script type="module">
+        import { evaluateSpreadsheetDagAndNpv } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const sheetStats = document.getElementById('sheetStats');
+        const outBox = document.getElementById('outBox');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { sheetStats.innerHTML = ''; outBox.value = ''; status.textContent = ''; return; }
+          last = evaluateSpreadsheetDagAndNpv(inputBox.value);
+          if (!last.ok) { sheetStats.innerHTML = ''; outBox.value = last.error; status.textContent = last.error; return; }
+          const f = last.finance || {};
+          sheetStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">A1 DAG Status</div><div class="stat-val">' + (last.dag.hasCycle ? 'CYCLE (' + last.dag.cycleCells.join(',') + ')' : last.dag.cellCount + ' cells OK') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Project NPV</div><div class="stat-val">' + (f.npv !== null ? f.npv.toLocaleString('en-US') : '—') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Exact IRR</div><div class="stat-val">' + (f.irrPct !== null ? f.irrPct + '%' : '—') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Monthly PMT</div><div class="stat-val">' + (f.pmt ? '$' + f.pmt.monthlyPayment.toLocaleString('en-US') : '—') + '</div></div>';
+          outBox.value = last.markdownReport;
+          status.textContent = 'Evaluated ' + last.dag.cellCount + ' A1 cell(s) and ' + last.sensitivityRows.length + ' What-If sensitivity row(s) locally.';
+        }
+        document.getElementById('btnSampleModel').addEventListener('click', () => {
+          inputBox.value = [
+            'A1: 12000',
+            'A2: =A1 * 1.15',
+            'A3: =A2 * 1.15',
+            'B1: =SUM(A1:A3)',
+            'B2: =ROUND(AVERAGE(A1:A3), 2)',
+            'rate: 10%',
+            'cashflows: -10000, 3500, 4200, 4800, 5200',
+            'principal: 360000',
+            'annualRate: 6.25%',
+            'years: 30',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleCycle').addEventListener('click', () => {
+          inputBox.value = [
+            'A1: 500',
+            'B1: =A1 + C1',
+            'C1: =B1 * 1.1',
+            'D1: =A1 * 2',
+          ].join('\n');
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        document.getElementById('btnCopyReport').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied full spreadsheet & finance report.'; });
+        document.getElementById('btnCopyWhatIf').addEventListener('click', async () => { if (!last || !last.ok || !last.sensitivityMarkdown) return; await navigator.clipboard.writeText(last.sensitivityMarkdown); status.textContent = 'Copied 1D What-If sensitivity Markdown table.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Erlang-C Queueing & SLO Burn-Rate Calc | Nana Studio</title>
+  <meta name="description" content="Calculate Little Law, overflow-safe M/M/c Erlang-C queueing p50/p95/p99 latency, and Google SRE multi-window SLO burn-rate Prometheus YAML offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/erlang-c-queueing-latency-slo-burn-rate-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Erlang-C Queueing & SLO Burn-Rate Calc | Nana Studio" />
+  <meta property="og:description" content="Calculate Little Law, overflow-safe M/M/c Erlang-C queueing p50/p95/p99 latency, and Google SRE multi-window SLO burn-rate Prometheus YAML offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/erlang-c-queueing-latency-slo-burn-rate-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Erlang-C Queueing & SLO Burn-Rate Calc","url":"https://amiyaaa.com/tools/erlang-c-queueing-latency-slo-burn-rate-calculator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the M/M/c Erlang-C formula avoid factorial overflow at high server counts?","acceptedAnswer":{"@type":"Answer","text":"Instead of computing a^c / c! directly (which overflows IEEE-754 Infinity around c = 171), the calculator evaluates all Erlang-C terms in log-space with log-sum-exp stabilization, remaining accurate up to thousands of servers."}},{"@type":"Question","name":"What Google SRE multi-window SLO burn-rate alerts are generated in Prometheus YAML?","acceptedAnswer":{"@type":"Answer","text":"It produces ready-to-deploy multi-window Prometheus alerting rules for 14.4x critical fast burn (1h/5m), 6x high burn (6h/30m), and 1x slow budget drain (3d/6h) derived directly from your SLO target and rolling window."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free SRE &amp; System Design Tool &middot; Little&apos;s Law + Overflow-Safe Erlang-C p99 + Prometheus YAML</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Erlang-C Queueing & SLO Burn-Rate Calc</h1>
+        <p class="lead" style="margin-left:0;">Calculate Little Law, overflow-safe M/M/c Erlang-C queueing p50/p95/p99 latency, and Google SRE multi-window SLO burn-rate Prometheus YAML offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSampleApi" class="btn btn-secondary" type="button">Load API Cluster (c=4)</button>
+          <button id="btnSampleHighC" class="btn btn-secondary" type="button">Load High-Scale Fleet (c=250)</button>
+          <button id="btnCopyYaml" class="btn btn-primary" type="button">Copy Prometheus YAML</button>
+          <button id="btnCopyMd" class="btn btn-secondary" type="button">Copy Queueing Report</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="sreStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter Arrival Rate, Service Time, Servers &amp; SLO Target</span></div>
+            <textarea id="inputBox" placeholder="serviceName: checkout-api&#10;arrivalRate: 120&#10;serviceTimeMs: 25&#10;servers: 4&#10;sloTarget: 99.9%&#10;windowDays: 30"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>M/M/c Erlang-C, Little&apos;s Law &amp; SLO Burn-Rate Report</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Multi-Window Prometheus Alerting Rules YAML (14.4x / 6x / 1x)</span></div>
+          <textarea id="yamlOut" readonly style="min-height:190px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How does the M/M/c Erlang-C formula avoid factorial overflow at high server counts?</h4>
+        <p>Instead of computing a^c / c! directly (which overflows IEEE-754 Infinity around c = 171), the calculator evaluates all Erlang-C terms in log-space with log-sum-exp stabilization, remaining accurate up to thousands of servers.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What Google SRE multi-window SLO burn-rate alerts are generated in Prometheus YAML?</h4>
+        <p>It produces ready-to-deploy multi-window Prometheus alerting rules for 14.4x critical fast burn (1h/5m), 6x high burn (6h/30m), and 1x slow budget drain (3d/6h) derived directly from your SLO target and rolling window.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with ArchLoom Studio</h3>
+        <p>Model back-of-the-envelope storage/bandwidth/cache capacity, interactive M/M/c p99 knee curves, SLO error budgets & MADR docs offline in ArchLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../archloom/">Get ArchLoom Studio</a>
+        <a class="btn btn-secondary" href="../archloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./synthetic-qa-form-test-data-playwright-locator.html">QA Form Fixtures & Playwright</a>
+<a href="./metro-transit-line-transfer-dijkstra-capacity-calculator.html">Metro Dijkstra & Capacity Map</a>
+<a href="./matrix-qr-svd-simplex-linear-programming-solver.html">Matrix LU/QR/SVD & Simplex LP</a>
+<a href="./token-bucket-rate-limiter-kafka-partition-calculator.html">Token Bucket & Kafka Partition Calc</a>
+<a href="./i18n-json-missing-key-icu-plural-auditor.html">i18n JSON Diff & ICU Plural Auditor</a>
+<a href="./html-broken-link-noopener-seo-meta-auditor.html">HTML Link, noopener & SEO Auditor</a></div>
+    </section>
+  
+      <script type="module">
+        import { calculateErlangCQueueingAndSloBurn } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const sreStats = document.getElementById('sreStats');
+        const outBox = document.getElementById('outBox');
+        const yamlOut = document.getElementById('yamlOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { sreStats.innerHTML = ''; outBox.value = ''; yamlOut.value = ''; status.textContent = ''; return; }
+          last = calculateErlangCQueueingAndSloBurn(inputBox.value);
+          if (!last.ok) { sreStats.innerHTML = ''; outBox.value = last.error; yamlOut.value = ''; status.textContent = last.error; return; }
+          const q = last.queueing;
+          const s = last.slo;
+          sreStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Utilization (ρ)</div><div class="stat-val">' + q.utilizationPct + '% (' + (q.stable ? 'Stable' : 'Overloaded') + ')</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Erlang-C P(wait)</div><div class="stat-val">' + q.queueProbabilityPct + '%</div></div>' +
+            '<div class="stat-card"><div class="stat-label">p50 / p95 / p99</div><div class="stat-val">' + (q.stable ? q.p50Ms + ' / ' + q.p95Ms + ' / ' + q.p99Ms + ' ms' : '∞ (Add ≥' + q.minStableServers + 'c)') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">SLO Budget (' + s.windowDays + 'd)</div><div class="stat-val">' + s.errorBudgetMinutes + ' min</div></div>';
+          outBox.value = last.markdownReport;
+          yamlOut.value = last.prometheusYaml;
+          status.textContent = 'Computed M/M/' + q.servers + ' Erlang-C latency and ' + s.sloTargetPct + '% SLO burn-rate Prometheus rules locally.';
+        }
+        document.getElementById('btnSampleApi').addEventListener('click', () => {
+          inputBox.value = [
+            'serviceName: checkout-api',
+            'arrivalRate: 120',
+            'serviceTimeMs: 25',
+            'servers: 4',
+            'sloTarget: 99.9%',
+            'windowDays: 30',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleHighC').addEventListener('click', () => {
+          inputBox.value = [
+            'serviceName: edge-gateway',
+            'arrivalRate: 9200',
+            'serviceTimeMs: 24',
+            'servers: 250',
+            'sloTarget: 99.95%',
+            'windowDays: 30',
+          ].join('\n');
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        document.getElementById('btnCopyYaml').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.prometheusYaml); status.textContent = 'Copied Prometheus SLO burn-rate YAML.'; });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied Erlang-C & SLO Markdown report.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

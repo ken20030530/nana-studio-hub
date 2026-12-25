@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy - StreamLoom Offline Engineering Studio</title>
+    <meta
+      name="description"
+      content="StreamLoom runs 100% offline inside your browser with zero telemetry, zero analytics, zero cookies, and no external API requests or data collection."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://amiyaaa.com/streamloom/privacy.html" />
+    <meta property="og:title" content="Privacy Policy - StreamLoom Offline Engineering Studio" />
+    <meta
+      property="og:description"
+      content="StreamLoom runs 100% offline inside your browser with zero telemetry, zero analytics, zero cookies, and no external API requests or data collection."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/streamloom/privacy.html" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top right, #162447 0%, #090e1a 60%);
+        color: #e2e8f0;
+        line-height: 1.65;
+      }
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 4rem;
+      }
+      .card {
+        background: rgba(15, 23, 42, 0.88);
+        border: 1px solid #1e293b;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: #38bdf8;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 1.25rem;
+      }
+      .back-link:hover {
+        text-decoration: underline;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.85rem;
+        color: #f8fafc;
+      }
+      .meta {
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin-bottom: 1.75rem;
+      }
+      h2 {
+        margin-top: 1.75rem;
+        margin-bottom: 0.5rem;
+        font-size: 1.15rem;
+        color: #34d399;
+      }
+      p,
+      li {
+        color: #cbd5e1;
+      }
+      ul {
+        padding-left: 1.25rem;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        background: #0b1220;
+        border: 1px solid #1e293b;
+        padding: 0.12rem 0.38rem;
+        border-radius: 5px;
+        color: #38bdf8;
+      }
+      footer {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid #1e293b;
+        color: #64748b;
+        font-size: 0.85rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back-link" href="./index.html">&larr; Return to StreamLoom Studio</a>
+      <article class="card">
+        <h1>Privacy Policy</h1>
+        <p class="meta">StreamLoom v1.0.0 &middot; 100% Local Offline Architecture</p>
+
+        <h2>1. Zero Data Collection</h2>
+        <p>
+          StreamLoom executes every rate-limiter simulation, Kafka partition &amp; lag calculation,
+          webhook retry storm projection, SVG chart render, and configuration export strictly inside
+          your browser memory. No input parameters, topic names, endpoints, or generated files ever
+          leave your device.
+        </p>
+
+        <h2>2. No Tracking, Telemetry, or Cookies</h2>
+        <ul>
+          <li>No analytics beacons, crash reporters, or third-party tracking scripts.</li>
+          <li>No advertising cookies, fingerprinting, or cross-site storage.</li>
+          <li>No external font CDNs, remote API calls, or background sync transmissions.</li>
+        </ul>
+
+        <h2>3. Secret-Safe Configuration Exports</h2>
+        <p>
+          All exported AsyncAPI 3.0 YAML, Redis Token-Bucket Lua scripts, Envoy Local Rate-Limit
+          YAML snippets, and Markdown decision records use non-sensitive placeholders such as
+          <code>&lt;WEBHOOK_SIGNATURE&gt;</code>, <code>&lt;IDEMPOTENCY_KEY&gt;</code>, and
+          <code>&lt;KAFKA_BOOTSTRAP_SERVERS&gt;</code>. Never enter live API keys, PEM private
+          keys, or production tokens into any architecture planning tool.
+        </p>
+
+        <h2>4. Local Exports &amp; Clipboard Access</h2>
+        <p>
+          When you click <strong>Copy</strong> or <strong>Download</strong>, StreamLoom only writes
+          the exported snippet to your local system clipboard or triggers an offline browser
+          <code>Blob</code> download.
+        </p>
+
+        <footer>
+          <span>StreamLoom Rate-Limiter, Kafka Partition &amp; Webhook Retry Designer v1.0.0</span>
+          <a href="./index.html" style="color:#38bdf8;text-decoration:none;">Open Studio</a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

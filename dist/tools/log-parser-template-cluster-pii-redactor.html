@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log Parser, Cluster & PII Scrubber | Nana Studio</title>
+  <meta name="description" content="Parse JSONL, Nginx, and Syslog lines into Drain-style canonical templates (IP, UUID, NUM, EMAIL) and scrub emails, IPs, and tokens 100% offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/log-parser-template-cluster-pii-redactor.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Log Parser, Cluster & PII Scrubber | Nana Studio" />
+  <meta property="og:description" content="Parse JSONL, Nginx, and Syslog lines into Drain-style canonical templates (IP, UUID, NUM, EMAIL) and scrub emails, IPs, and tokens 100% offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/log-parser-template-cluster-pii-redactor.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Log Parser, Cluster & PII Scrubber","url":"https://amiyaaa.com/tools/log-parser-template-cluster-pii-redactor.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which log formats are automatically detected and clustered?","acceptedAnswer":{"@type":"Answer","text":"It auto-detects JSONL structured logs, Nginx/Apache Combined access logs, RFC-5424 and RFC-3164 Syslog lines, and generic timestamped application logs, collapsing variable tokens into Drain-style \u003cIP>, \u003cUUID>, \u003cEMAIL>, and \u003cNUM> templates."}},{"@type":"Question","name":"Is it safe to paste production incident logs containing customer emails, IPs, or Bearer tokens?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything runs 100% locally in your browser with zero network requests — emails, IPv4/IPv6 addresses, Bearer tokens, and key-value secrets are replaced with [REDACTED_*] markers so you can safely share scrubbed logs in tickets."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Log Forensics Tool &middot; JSONL / Nginx / Syslog Drain Clustering + Local PII Scrubber</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Log Parser, Cluster & PII Scrubber</h1>
+        <p class="lead" style="margin-left:0;">Parse JSONL, Nginx, and Syslog lines into Drain-style canonical templates (IP, UUID, NUM, EMAIL) and scrub emails, IPs, and tokens 100% offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="both">Cluster Templates + Scrub PII</option>
+              <option value="cluster">Drain-Style Template Clusters</option>
+              <option value="redact">PII &amp; Token Redactor</option>
+            </select>
+          </label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Mixed Incident Logs</button>
+          <button id="btnCopyReport" class="btn btn-primary" type="button">Copy Cluster Report</button>
+          <button id="btnCopyScrubbed" class="btn btn-secondary" type="button">Copy Scrubbed Logs</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="logStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste JSONL, Nginx Access, or Syslog Lines</span></div>
+            <textarea id="inputBox" placeholder='{"level":"error","msg":"Auth failed for alice@example.com from 192.0.2.42 req 550e8400-e29b-41d4-a716-446655440000"}'></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Drain-Style Template Clusters (Markdown)</span></div>
+            <textarea id="clusterOut" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Scrubbed PII &amp; Token-Safe Logs</span></div>
+          <textarea id="scrubOut" readonly style="min-height:150px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which log formats are automatically detected and clustered?</h4>
+        <p>It auto-detects JSONL structured logs, Nginx/Apache Combined access logs, RFC-5424 and RFC-3164 Syslog lines, and generic timestamped application logs, collapsing variable tokens into Drain-style &lt;IP&gt;, &lt;UUID&gt;, &lt;EMAIL&gt;, and &lt;NUM&gt; templates.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Is it safe to paste production incident logs containing customer emails, IPs, or Bearer tokens?</h4>
+        <p>Yes. Everything runs 100% locally in your browser with zero network requests — emails, IPv4/IPv6 addresses, Bearer tokens, and key-value secrets are replaced with [REDACTED_*] markers so you can safely share scrubbed logs in tickets.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with LogLoom Studio</h3>
+        <p>Investigate multi-format JSONL, Nginx, Syslog & stack-trace incidents with spike timelines, PII scrubbing & Markdown postmortems offline in LogLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../logloom/">Get LogLoom Studio</a>
+        <a class="btn btn-secondary" href="../logloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./git-merge-conflict-resolver-unified-diff.html">Git Conflict Resolver & Unified Diff</a>
+<a href="./url-tracking-stripper-bibtex-apa-citations.html">URL Cleaner → Obsidian, BibTeX & APA</a>
+<a href="./har-waterfall-core-web-vitals-analyzer.html">HAR 1.2 & Core Web Vitals Grader</a>
+<a href="./typescript-zod-json-schema-graphql-converter.html">TypeScript → Zod, GraphQL & Proto</a>
+<a href="./fluid-clamp-typography-font-cls-calculator.html">Fluid clamp() & Zero-CLS Font CSS</a>
+<a href="./vscode-snippet-generator-shell-parameterizer.html">VS Code Snippets & Tabstop Expander</a></div>
+    </section>
+  
+      <script type="module">
+        import { clusterLogsAndRedactPii } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const logStats = document.getElementById('logStats');
+        const clusterOut = document.getElementById('clusterOut');
+        const scrubOut = document.getElementById('scrubOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { logStats.innerHTML = ''; clusterOut.value = ''; scrubOut.value = ''; status.textContent = ''; return; }
+          last = clusterLogsAndRedactPii(inputBox.value, modeSel.value);
+          if (!last.ok) { logStats.innerHTML = ''; clusterOut.value = last.error; scrubOut.value = ''; status.textContent = last.error; return; }
+          const st = last.stats;
+          logStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Log Lines</div><div class="stat-val">' + st.totalLines + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Templates</div><div class="stat-val">' + st.clusterCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Errors / Warns</div><div class="stat-val">' + st.errorCount + ' / ' + st.warnCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">PII Scrubbed</div><div class="stat-val">' + st.redactionCount + '</div></div>';
+          clusterOut.value = last.markdownReport;
+          scrubOut.value = last.redactedText;
+          status.textContent = 'Clustered ' + st.totalLines + ' lines into ' + st.clusterCount + ' template(s) and scrubbed ' + st.redactionCount + ' sensitive item(s) locally.';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = [
+            '{"level":"error","msg":"Upstream timeout for alice@example.com from 192.0.2.42 trace 550e8400-e29b-41d4-a716-446655440000 after 5012 ms"}',
+            '{"level":"error","msg":"Upstream timeout for bob@example.com from 198.51.100.17 trace 660e8400-e29b-41d4-a716-446655440111 after 5048 ms"}',
+            '203.0.113.9 - - [25/Dec/2026:06:15:10 +0000] "POST /v1/checkout HTTP/1.1" 502 642 "-" "curl/8.4.0"',
+            '203.0.113.21 - - [25/Dec/2026:06:15:11 +0000] "POST /v1/checkout HTTP/1.1" 502 618 "-" "curl/8.4.0"',
+            'Dec 25 06:15:12 edge-gw authd[412]: Rejected Authorization: Bearer demo_session_token_998127 for user ops@example.com from 192.0.2.88',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyReport').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied Drain template cluster report.'; });
+        document.getElementById('btnCopyScrubbed').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.redactedText); status.textContent = 'Copied PII-scrubbed log output.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

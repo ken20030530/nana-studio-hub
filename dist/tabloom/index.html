@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabLoom — Local Tab Vault, Deduper &amp; Citation Exporter</title>
+    <meta
+      name="description"
+      content="TabLoom is a 100% local Chrome &amp; Edge Side Panel tab vault. Strip tracking URLs, dedupe tabs, cluster domains, and export Obsidian, BibTeX &amp; APA."
+    />
+    <link rel="canonical" href="https://amiyaaa.com/tabloom/" />
+    <meta property="og:title" content="TabLoom — Local Tab Vault, Deduper &amp; Citation Exporter" />
+    <meta
+      property="og:description"
+      content="TabLoom is a 100% local Chrome &amp; Edge Side Panel tab vault. Strip tracking URLs, dedupe tabs, cluster domains, and export Obsidian, BibTeX &amp; APA."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/tabloom/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TabLoom",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Google Chrome, Microsoft Edge",
+        "softwareVersion": "1.0.1",
+        "url": "https://amiyaaa.com/tabloom/",
+        "description": "100% local Chrome & Edge Side Panel tab session vault, duplicate/domain clusterer, and Obsidian, BibTeX & APA 7th citation exporter.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Nana Studio",
+          "url": "https://amiyaaa.com/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #0b1120;
+        --surface: #111b31;
+        --card: #172440;
+        --border: #253659;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --indigo: #6366f1;
+        --indigo-soft: #818cf8;
+        --teal: #2dd4bf;
+        --amber: #fbbf24;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+      }
+      a { color: var(--teal); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: rgba(11, 17, 32, 0.92);
+        position: sticky;
+        top: 0;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .brand { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+      .brand span { color: var(--teal); }
+      .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.95rem; }
+      .hero { padding: 72px 0 48px; text-align: center; }
+      .badge {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid rgba(45, 212, 191, 0.4);
+        color: var(--teal);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.15; margin: 18px 0 16px; }
+      .lead { max-width: 720px; margin: 0 auto 28px; color: var(--muted); font-size: 1.1rem; }
+      .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 700;
+        border: 1px solid var(--border);
+      }
+      .btn-primary { background: var(--indigo); color: #ffffff; border-color: var(--indigo); }
+      .btn-secondary { background: var(--surface); color: var(--text); }
+      section { padding: 48px 0; }
+      h2 { font-size: 1.75rem; margin: 0 0 18px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .card h3 { margin: 0 0 8px; color: var(--indigo-soft); font-size: 1.1rem; }
+      .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      pre {
+        background: #070c18;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        overflow-x: auto;
+        color: #cbd5e1;
+        font-family: "Cascadia Code", Consolas, monospace;
+        font-size: 0.86rem;
+      }
+      table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 12px; overflow: hidden; }
+      th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+      th { color: var(--teal); font-size: 0.9rem; }
+      footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
+      .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    </style>
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/url-tracking-stripper-bibtex-apa-citations.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free URL Stripper & Citations &rarr;</a>
+</div>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top">Tab<span>Loom</span> v1.0.1</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#exports">Exports</a>
+          <a href="#permissions">Privacy</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://amiyaaa.com/tools/url-tracking-stripper-bibtex-apa-citations.html">Online Tool</a>
+          <a href="./privacy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <section class="hero">
+        <span class="badge">Manifest V3 · 100% Local · Chrome &amp; Edge Side Panel</span>
+        <h1>Weave Tab Overload Into Structured Research Vaults</h1>
+        <p class="lead">
+          TabLoom stashes browser sessions locally in your Side Panel, strips tracking parameters,
+          catches exact and canonical duplicate tabs, clusters domains by research topic, and
+          exports Obsidian reading lists, BibTeX, APA 7th citations, Netscape bookmarks, and JSON
+          backups with zero servers.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://amiyaaa.com/tools/url-tracking-stripper-bibtex-apa-citations.html">Launch Interactive Web Tool</a>
+          <a class="btn btn-secondary" href="./privacy.html">Read Privacy &amp; Permissions</a>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Built for Deep Research &amp; Engineering Workflows</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Canonical URL &amp; Tracker Audit</h3>
+            <p>
+              Automatically removes <code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>,
+              <code>ref</code>, and <code>mc_cid</code> parameters, normalizes trailing slashes and
+              hash anchors, and highlights both exact and canonical duplicate clusters.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Domain &amp; Research Topic Clustering</h3>
+            <p>
+              Groups stashed snapshots by root domain and heuristic research category
+              (Papers/Academic, Docs/API, Code/Git, Design/Media, General) alongside estimated
+              Chromium memory savings.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Merge, Diff &amp; Lossless Vault Backup</h3>
+            <p>
+              Combine two research workspaces without losing annotations, diff added or removed
+              tabs between sessions, and back up your entire vault as validated schema-v1 JSON.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Zero-Install-Warning MV3 Security</h3>
+            <p>
+              Install-time permissions are strictly <code>sidePanel</code>, <code>storage</code>,
+              and <code>activeTab</code> — zero install warnings! Full-window capture uses
+              on-demand <code>optional_permissions: ["tabs"]</code>, zero host permissions, and
+              strict <code>script-src 'self'</code> CSP enforcement.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="exports">
+        <h2>Publication-Ready Export Formats</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Obsidian Reading Lists</h3>
+            <pre>---
+title: "Transformer Survey"
+tab_count: 14
+estimated_ram_saved_mb: 1190
+tags: [tabloom, reading-list]
+---
+## Papers/Academic (8)
+- [ ] [Attention Is All You Need](https://arxiv.org/abs/1706.03762) #papers-academic</pre>
+          </article>
+          <article class="card">
+            <h3>LaTeX-Safe BibTeX &amp; APA 7th</h3>
+            <pre>@online{arxiv2026attention,
+  title = {{Attention \&amp; Scaling: 100\% Local}},
+  author = {{arXiv}},
+  year = {2026},
+  url = {https://arxiv.org/abs/1706.03762},
+  urldate = {2026-12-25}
+}</pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="permissions">
+        <h2>Minimal Permission Footprint</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Why TabLoom Needs It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sidePanel</code> (Install-time)</td>
+              <td>Renders the TabLoom workspace cleanly beside your active research tabs.</td>
+            </tr>
+            <tr>
+              <td><code>storage</code> (Install-time)</td>
+              <td>Persists saved session vaults strictly inside local browser storage.</td>
+            </tr>
+            <tr>
+              <td><code>activeTab</code> (Install-time)</td>
+              <td>Captures the current active tab immediately on click with zero install-time warnings.</td>
+            </tr>
+            <tr>
+              <td><code>tabs</code> (Optional, on-demand)</td>
+              <td>Requested only when you click &ldquo;Capture All Window Tabs&rdquo; to scan, dedupe, and stash every tab in the current window; URL list paste works with zero extra permissions.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Does TabLoom send my URLs to any server?</h3>
+            <p>
+              Never. TabLoom runs 100% locally in Chrome and Microsoft Edge with zero network calls,
+              zero accounts, and zero telemetry.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Can I test TabLoom before installing?</h3>
+            <p>
+              Yes — open our <a href="https://amiyaaa.com/tools/url-tracking-stripper-bibtex-apa-citations.html">interactive web tool</a> to test URL
+              normalization, duplicate detection, topic clustering, and citation exports right
+              in your browser.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-row">
+        <span>TabLoom v1.0.1 · Crafted by Nana Studio</span>
+        <div>
+          <a href="./privacy.html">Privacy Policy</a> ·
+          <a href="https://amiyaaa.com/tools/url-tracking-stripper-bibtex-apa-citations.html">Interactive Web Tool</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

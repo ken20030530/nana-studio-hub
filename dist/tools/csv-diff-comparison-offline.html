@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline CSV & TSV Primary-Key Diff | Nana Studio</title>
+  <meta name="description" content="Compare two CSV or TSV datasets locally by primary key to pinpoint added or removed rows, modified cells, and schema drift — zero cloud uploads." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/csv-diff-comparison-offline.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Offline CSV & TSV Primary-Key Diff | Nana Studio" />
+  <meta property="og:description" content="Compare two CSV or TSV datasets locally by primary key to pinpoint added or removed rows, modified cells, and schema drift — zero cloud uploads." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/csv-diff-comparison-offline.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Offline CSV & TSV Primary-Key Diff","url":"https://amiyaaa.com/tools/csv-diff-comparison-offline.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does primary-key CSV diffing differ from plain line-by-line text diff?","acceptedAnswer":{"@type":"Answer","text":"Line-based text diff breaks whenever rows are reordered or a new column is inserted. Primary-key diff indexes both datasets by your chosen key column (such as id or sku), accurately isolating added rows, removed rows, exact cell-level modifications, and schema drift."}},{"@type":"Question","name":"Can I compare sensitive financial spreadsheets or customer tables safely here?","acceptedAnswer":{"@type":"Answer","text":"Yes. All CSV/TSV parsing and comparison run strictly in your browser tab with zero server uploads. For multi-table SQL JOINs, 2D pivot tables, and SVG charts on larger local datasets, launch DataLoom Studio at /dataloom/."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">100% Offline Data Diff &middot; Primary-Key Deltas + Schema Drift &middot; Zero Uploads</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Offline CSV & TSV Primary-Key Diff</h1>
+        <p class="lead" style="margin-left:0;">Compare two CSV or TSV datasets locally by primary key to pinpoint added or removed rows, modified cells, and schema drift — zero cloud uploads.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Primary Key Column (blank = auto): <input id="keyBox" type="text" placeholder="e.g. id or sku" style="width:170px;" /></label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Baseline vs Updated CSV</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Markdown Diff Table</button>
+          <button id="btnCopyJson" class="btn btn-secondary" type="button">Copy JSON Summary</button>
+          <button id="btnDlJson" class="btn btn-secondary" type="button">Download diff.json</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="diffStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Baseline CSV / TSV (Before)</span></div>
+            <textarea id="baseBox" placeholder="sku,name,price,stock&#10;A1,CellLoom,9.99,100"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Updated CSV / TSV (After)</span></div>
+            <textarea id="updBox" placeholder="sku,name,price,stock&#10;A1,CellLoom,12.99,95"></textarea>
+          </div>
+        </div>
+        <div class="tool-grid" style="margin-top:16px;">
+          <div>
+            <div class="field-label"><span>Markdown Delta Table Output</span></div>
+            <textarea id="mdOut" readonly style="min-height:190px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Structured JSON Diff Summary</span></div>
+            <textarea id="jsonOut" readonly style="min-height:190px;"></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How does primary-key CSV diffing differ from plain line-by-line text diff?</h4>
+        <p>Line-based text diff breaks whenever rows are reordered or a new column is inserted. Primary-key diff indexes both datasets by your chosen key column (such as id or sku), accurately isolating added rows, removed rows, exact cell-level modifications, and schema drift.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Can I compare sensitive financial spreadsheets or customer tables safely here?</h4>
+        <p>Yes. All CSV/TSV parsing and comparison run strictly in your browser tab with zero server uploads. For multi-table SQL JOINs, 2D pivot tables, and SVG charts on larger local datasets, launch DataLoom Studio at /dataloom/.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with DataLoom & CellLoom</h3>
+        <p>Run offline SQL JOIN queries, 2D pivot tables & crisp SVG charts in DataLoom Studio, or scrape live web tables directly to Excel & SQL with CellLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../dataloom/">Get DataLoom & CellLoom</a>
+        <a class="btn btn-secondary" href="../cellloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./jwt-decoder-csp-security-auditor.html">JWT Decoder & CSP Auditor</a>
+<a href="./sql-to-erd-mermaid-svg-diagram.html">SQL DDL → ERD Mermaid & SVG</a>
+<a href="./cron-expression-explainer-timezone.html">Cron Explainer & Next UTC Runs</a>
+<a href="./oklch-tailwind-palette-generator.html">OKLCH 50-950 Tailwind Palette</a>
+<a href="./json-yaml-toml-schema-converter.html">JSON / YAML / TOML & Schema</a>
+<a href="./markdown-to-html-slides-deck.html">Markdown → HTML5 Slide Deck</a></div>
+    </section>
+  
+      <script type="module">
+        import { diffCsvDatasets } from './converters.js';
+        const baseBox = document.getElementById('baseBox');
+        const updBox = document.getElementById('updBox');
+        const keyBox = document.getElementById('keyBox');
+        const diffStats = document.getElementById('diffStats');
+        const mdOut = document.getElementById('mdOut');
+        const jsonOut = document.getElementById('jsonOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!baseBox.value.trim() && !updBox.value.trim()) {
+            diffStats.innerHTML = ''; mdOut.value = ''; jsonOut.value = ''; status.textContent = ''; return;
+          }
+          last = diffCsvDatasets(baseBox.value, updBox.value, keyBox.value);
+          if (!last.ok) {
+            diffStats.innerHTML = ''; mdOut.value = ''; jsonOut.value = ''; status.textContent = last.error; return;
+          }
+          const s = last.summary;
+          diffStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Key Column</div><div class="stat-val">' + String(s.keyColumn).replace(/</g, '&lt;') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Added Rows</div><div class="stat-val">+' + s.addedRowCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Removed Rows</div><div class="stat-val">-' + s.removedRowCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Modified Rows</div><div class="stat-val">' + s.modifiedRowCount + ' (' + s.totalCellChanges + ' cells)</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Unchanged</div><div class="stat-val">' + s.unchangedRowCount + '</div></div>';
+          mdOut.value = last.markdownTable;
+          jsonOut.value = last.jsonSummary;
+          status.textContent = 'Compared ' + s.baselineRowCount + ' vs ' + s.updatedRowCount + ' rows locally on key "' + s.keyColumn + '".';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          keyBox.value = 'sku';
+          baseBox.value = 'sku,product,price,status\nSKU-01,CellLoom,9.99,active\nSKU-02,TubeLoom,9.99,active\nSKU-03,LegacyTool,4.99,deprecated';
+          updBox.value = 'sku,product,price,status,tier\nSKU-01,CellLoom,9.99,active,pro\nSKU-02,TubeLoom,11.99,active,pro\nSKU-04,DataLoom,0.00,active,free';
+          run();
+        });
+        [baseBox, updBox, keyBox].forEach((el) => el.addEventListener('input', run));
+        document.getElementById('btnCopyMd').addEventListener('click', async () => {
+          if (!mdOut.value) return;
+          await navigator.clipboard.writeText(mdOut.value);
+          status.textContent = 'Copied Markdown diff table.';
+        });
+        document.getElementById('btnCopyJson').addEventListener('click', async () => {
+          if (!jsonOut.value) return;
+          await navigator.clipboard.writeText(jsonOut.value);
+          status.textContent = 'Copied JSON diff summary.';
+        });
+        document.getElementById('btnDlJson').addEventListener('click', () => {
+          if (!jsonOut.value) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([jsonOut.value], { type: 'application/json;charset=utf-8' }));
+          a.download = 'csv-diff-summary.json';
+          a.click();
+          status.textContent = 'Downloaded csv-diff-summary.json.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

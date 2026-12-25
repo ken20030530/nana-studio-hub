@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="RegexLoom &amp; Log Studio">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#131c31"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#233048" stroke-width="10"/>
+  <!-- Regex delimiters / ... / -->
+  <path d="M138 358L192 154" stroke="#334155" stroke-width="24" stroke-linecap="round"/>
+  <path d="M374 358L428 154" stroke="#334155" stroke-width="24" stroke-linecap="round"/>
+  <!-- Stylized Loom / AST node monogram -->
+  <path d="M174 354L244 166h46l70 188h-44l-14-42h-70l-14 42h-44zm72-80h42l-21-62-21 62z" fill="url(#cyan)"/>
+  <!-- ReDoS shield / quantifier spark dot -->
+  <circle cx="378" cy="148" r="34" fill="url(#violet)"/>
+  <circle cx="378" cy="148" r="14" fill="#f5f3ff"/>
+</svg>

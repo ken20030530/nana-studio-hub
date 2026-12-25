@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVG Optimizer & CSS Keyframe Tool | Nana Studio</title>
+  <meta name="description" content="Optimize SVG paths by rounding floats and stripping editor bloat or scripts, inspect byte savings %, and inject zero-JS CSS @keyframes locally." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/svg-path-optimizer-sprite-animator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SVG Optimizer & CSS Keyframe Tool | Nana Studio" />
+  <meta property="og:description" content="Optimize SVG paths by rounding floats and stripping editor bloat or scripts, inspect byte savings %, and inject zero-JS CSS @keyframes locally." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/svg-path-optimizer-sprite-animator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SVG Optimizer & CSS Keyframe Tool","url":"https://amiyaaa.com/tools/svg-path-optimizer-sprite-animator.html","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What editor bloat and unsafe markup does the SVG optimizer remove?","acceptedAnswer":{"@type":"Answer","text":"It strips XML prologs, DOCTYPE headers, comments, \u003cmetadata>, Inkscape/Sodipodi/Sketch namespaces and attributes, \u003cscript> tags, and inline on* event handlers while rounding high-precision path floats."}},{"@type":"Question","name":"Do the injected CSS @keyframes animations respect reduced-motion accessibility?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every stroke-draw, pulse, float, and spin preset emits pure CSS @keyframes with zero JavaScript plus a @media (prefers-reduced-motion: reduce) safeguard."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free SVG Studio Tool &middot; Float Rounding + Bloat Strip + CSS @keyframes</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">SVG Optimizer & CSS Keyframe Tool</h1>
+        <p class="lead" style="margin-left:0;">Optimize SVG paths by rounding floats and stripping editor bloat or scripts, inspect byte savings %, and inject zero-JS CSS @keyframes locally.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Animation Preset:
+            <select id="presetSel" style="width:auto;">
+              <option value="stroke-draw">Stroke Draw (@keyframes)</option>
+              <option value="pulse">Pulse</option>
+              <option value="float">Float</option>
+              <option value="spin">Spin</option>
+              <option value="none">Optimize Only (No Animation)</option>
+            </select>
+          </label>
+          <label>Decimal Precision: <input id="precBox" type="number" min="0" max="4" value="2" style="width:68px;" /></label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Bloated Sample SVG</button>
+          <button id="btnCopyAnim" class="btn btn-primary" type="button">Copy Animated SVG</button>
+          <button id="btnCopyOpt" class="btn btn-secondary" type="button">Copy Optimized SVG</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="svgStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste Raw SVG Markup</span></div>
+            <textarea id="inputBox" placeholder='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M8.0001 32.0002 L56.0003 32.0002"/></svg>'></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Optimized &amp; Animated SVG Output</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Sandboxed Live CSS Animation Preview (Zero JS)</span></div>
+          <iframe id="svgPreviewFrame" class="preview-iframe" sandbox="" title="Animated SVG preview" style="min-height:200px;"></iframe>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>What editor bloat and unsafe markup does the SVG optimizer remove?</h4>
+        <p>It strips XML prologs, DOCTYPE headers, comments, &lt;metadata&gt;, Inkscape/Sodipodi/Sketch namespaces and attributes, &lt;script&gt; tags, and inline on* event handlers while rounding high-precision path floats.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Do the injected CSS @keyframes animations respect reduced-motion accessibility?</h4>
+        <p>Yes. Every stroke-draw, pulse, float, and spin preset emits pure CSS @keyframes with zero JavaScript plus a @media (prefers-reduced-motion: reduce) safeguard.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with SvgLoom & AssetLoom</h3>
+        <p>Build typed React/HTML SVG sprite sheets & animated vector assets offline in SvgLoom, or scrape live page SVGs & images in 1 click with AssetLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../svgloom/">Get SvgLoom & AssetLoom</a>
+        <a class="btn btn-secondary" href="../assetloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./ipv4-ipv6-cidr-vlsm-subnet-calculator.html">IPv4/IPv6 CIDR & VLSM Calculator</a>
+<a href="./dijkstra-shortest-path-dp-table-visualizer.html">Dijkstra & 0/1 Knapsack DP Trace</a>
+<a href="./markdown-kanban-gantt-critical-path.html">Markdown Kanban → CPM Gantt SVG</a>
+<a href="./totp-uri-http-security-headers-auditor.html">TOTP URI & Security Headers Audit</a>
+<a href="./prisma-sql-state-machine-mermaid-svg.html">Prisma Schema & FSM → Mermaid SVG</a>
+<a href="./fighting-game-frame-data-punish-calculator.html">Fighting Game Frame Data & Punish</a></div>
+    </section>
+  
+      <script type="module">
+        import { optimizeSvgPathAndAnimate } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const presetSel = document.getElementById('presetSel');
+        const precBox = document.getElementById('precBox');
+        const svgStats = document.getElementById('svgStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreviewFrame = document.getElementById('svgPreviewFrame');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { svgStats.innerHTML = ''; outBox.value = ''; svgPreviewFrame.srcdoc = ''; status.textContent = ''; return; }
+          last = optimizeSvgPathAndAnimate(inputBox.value, presetSel.value, Number(precBox.value || 2));
+          if (!last.ok) { svgStats.innerHTML = ''; outBox.value = ''; svgPreviewFrame.srcdoc = ''; status.textContent = last.error; return; }
+          svgStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Original Size</div><div class="stat-val">' + last.originalBytes + ' B</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Optimized Size</div><div class="stat-val">' + last.optimizedBytes + ' B</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Byte Savings</div><div class="stat-val">' + last.savingsPct + '%</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Floats Rounded</div><div class="stat-val">' + last.roundedFloatsCount + '</div></div>';
+          outBox.value = last.animatedSvg;
+          svgPreviewFrame.srcdoc = '<!doctype html><html><body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:180px;background:#f8fafc;">' + last.animatedSvg + '</body></html>';
+          status.textContent = 'Saved ' + last.savedBytes + ' bytes (' + last.savingsPct + '%), rounded ' + last.roundedFloatsCount + ' float(s), preset: ' + last.preset + '.';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Exported by Vector Editor -->\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="120.000" height="120.000" viewBox="0 0 120.000 120.000" data-name="Layer 1">\n  <metadata>Editor metadata bloat</metadata>\n  <circle cx="60.0004" cy="60.0002" r="46.0009" fill="none" stroke="#4f46e5" stroke-width="6.000"/>\n  <path inkscape:label="check" d="M36.0001 62.5004 L52.0008 78.0002 L86.0009 42.0001" fill="none" stroke="#059669" stroke-width="7.000" stroke-linecap="round" stroke-linejoin="round"/>\n</svg>';
+          run();
+        });
+        [inputBox, presetSel, precBox].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyAnim').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.animatedSvg); status.textContent = 'Copied animated SVG.'; });
+        document.getElementById('btnCopyOpt').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.optimizedSvg); status.textContent = 'Copied optimized SVG.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.animatedSvg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'optimized-animated.svg';
+          a.click();
+          status.textContent = 'Downloaded optimized-animated.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

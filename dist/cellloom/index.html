@@ -6,10 +6,47 @@
     <title>CellLoom — Web Table &amp; Grid Exporter for Chrome</title>
     <meta
       name="description"
-      content="Extract HTML tables, ARIA data grids, and repeating card lists on any webpage. Clean data 100% locally in Chrome's Side Panel and export to CSV, Excel (.xlsx), Markdown, or JSON."
+      content="Extract HTML tables, ARIA grids, and card lists 100% locally in Chrome Side Panel. Export CSV, Excel (.xlsx), Markdown, JSON, SQL, and Zod."
     />
     <link rel="icon" type="image/png" href="./icon.png" />
     <link rel="canonical" href="https://amiyaaa.com/cellloom/" />
+    <meta property="og:title" content="CellLoom — Web Table &amp; Grid Exporter for Chrome" />
+    <meta
+      property="og:description"
+      content="Extract HTML tables, ARIA grids, and card lists 100% locally in Chrome Side Panel. Export CSV, Excel (.xlsx), Markdown, JSON, SQL, and Zod."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/cellloom/" />
+    <meta property="og:site_name" content="CellLoom" />
+    <meta property="og:image" content="https://amiyaaa.com/cellloom/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="CellLoom — Web Table &amp; Grid Exporter for Chrome" />
+    <meta
+      name="twitter:description"
+      content="Extract HTML tables, ARIA grids, and card lists 100% locally in Chrome Side Panel. Export CSV, Excel (.xlsx), Markdown, JSON, SQL, and Zod."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "CellLoom",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Edge",
+        "softwareVersion": "1.1.0",
+        "url": "https://amiyaaa.com/cellloom/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/jjoegflcmcjndalnihcnhngkdpoaifdd",
+        "installUrl": "https://chromewebstore.google.com/detail/jjoegflcmcjndalnihcnhngkdpoaifdd",
+        "image": "https://amiyaaa.com/cellloom/icon.png",
+        "description": "Extract HTML tables, ARIA grids, and card lists 100% locally in Chrome Side Panel. Export CSV, Excel (.xlsx), Markdown, JSON, SQL, and Zod.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://chromewebstore.google.com/detail/jjoegflcmcjndalnihcnhngkdpoaifdd"
+        }
+      }
+    </script>
     <style>
       :root {
         --bg: #f8fafc;
@@ -204,16 +241,12 @@
       }
       .footer-links { display: flex; gap: 18px; }
     </style>
-    <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://amiyaaa.com/cellloom/" />
-  <meta property="og:site_name" content="Nana Studio" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CellLoom","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Web","url":"https://amiyaaa.com/cellloom/","description":"Extract HTML tables, ARIA grids & repeating cards locally to CSV, Excel (.xlsx), Markdown & JSON.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
-</head>
+  </head>
   <body>
 <div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
   <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
   <span style="opacity:0.4;">|</span>
-  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">12 Free Online Tools</a>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
   <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/html-table-to-csv-markdown.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Table Converter &rarr;</a>
 </div>
     <header>
@@ -233,12 +266,13 @@
 
     <main>
       <section class="hero container">
-        <div class="pill">Chrome Side Panel Extension · 100% Local Processing</div>
-        <h1>Turn any web table or card grid into a clean spreadsheet in seconds.</h1>
+        <div class="pill">v1.1.0 · Chrome &amp; Edge Side Panel Extension · 100% Local Processing</div>
+        <h1>Turn any web table or card grid into a clean spreadsheet or SQL schema in seconds.</h1>
         <p>
-          CellLoom extracts semantic HTML tables (with merged cells), ARIA data grids, and repeating
-          card lists right inside Chrome's Side Panel. Clean columns locally and export to CSV,
-          Excel (.xlsx), Markdown, or JSON — with zero subscriptions.
+          CellLoom extracts semantic HTML tables (with simultaneous <code>rowspan</code> +
+          <code>colspan</code>), ARIA data grids, and repeating card lists right inside the Side
+          Panel. Profile column stats locally and export to CSV, Excel (.xlsx), Markdown, JSON,
+          auto-typed SQL (PostgreSQL / SQLite / MySQL), or TypeScript + Zod — with zero subscriptions.
         </p>
         <div class="hero-cta">
           <a
@@ -276,10 +310,35 @@
         </p>
         <div class="grid-3">
           <div class="card">
-            <h3>HTML Tables + Merged Cells</h3>
+            <h3>HTML Tables + 2D Span Matrix</h3>
             <p>
-              Properly expands complex <code>colspan</code> and <code>rowspan</code> structures and
-              multi-row grouped headers without shifting your columns.
+              Upgraded 2D cell-occupancy matrix accurately resolves simultaneous
+              <code>rowspan</code> + <code>colspan</code> blocks, <code>rowspan="0"</code>, and
+              multi-row grouped headers without column shifting.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Auto-Typed SQL Exporter (New in v1.1)</h3>
+            <p>
+              Infers <code>INTEGER</code>, <code>REAL</code>/<code>DOUBLE</code>,
+              <code>BOOLEAN</code>, <code>TIMESTAMPTZ</code>, and <code>TEXT</code> columns, quotes
+              identifiers safely, and emits <code>CREATE TABLE</code> + batched
+              <code>INSERT INTO</code> for PostgreSQL, SQLite, and MySQL.
+            </p>
+          </div>
+          <div class="card">
+            <h3>TypeScript + Zod Schemas (New in v1.1)</h3>
+            <p>
+              Generate ready-to-paste TypeScript <code>interface</code> definitions and matching
+              <code>zod</code> validation schemas directly from extracted web table headers and
+              inferred column types.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Built-In Data Profiler (New in v1.1)</h3>
+            <p>
+              Inspect every column locally inside the Side Panel: row count, non-empty %, distinct
+              count, numeric min/max/mean/median/sum, and top-3 most frequent values.
             </p>
           </div>
           <div class="card">
@@ -332,11 +391,12 @@
             <div class="price-tag">$0</div>
             <div class="price-note">Free forever · No account required</div>
             <ul class="checklist">
-              <li>Unlimited rows on HTML tables, ARIA grids &amp; repeating lists</li>
+              <li>Unlimited rows on HTML tables (2D span matrix), ARIA grids &amp; repeating lists</li>
               <li>Visual Element Picker &amp; live hover highlight</li>
+              <li>Built-in Data Profiler (completeness, distinct count, numeric stats &amp; top values)</li>
               <li>1-click Copy for Google Sheets / Excel (TSV)</li>
-              <li>UTF-8 BOM CSV export (CJK-safe, formula guard)</li>
-              <li>Clean Markdown table export for Notion &amp; Obsidian</li>
+              <li>UTF-8 BOM CSV export (CJK-safe, formula guard) &amp; clean Markdown tables</li>
+              <li>Auto-typed SQL (PostgreSQL / SQLite / MySQL) &amp; TypeScript + Zod schema export</li>
             </ul>
             <a
               class="btn btn-outline"

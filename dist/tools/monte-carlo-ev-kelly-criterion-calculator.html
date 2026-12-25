@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monte Carlo EV & Kelly Criterion Calc | Nana Studio</title>
+  <meta name="description" content="Run deterministic Mulberry32 Monte Carlo simulations for EV, P25/P50/P75 quantiles, and CVaR 5%, plus 0.25x/0.5x/1x Kelly bankroll sizing offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/monte-carlo-ev-kelly-criterion-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Monte Carlo EV & Kelly Criterion Calc | Nana Studio" />
+  <meta property="og:description" content="Run deterministic Mulberry32 Monte Carlo simulations for EV, P25/P50/P75 quantiles, and CVaR 5%, plus 0.25x/0.5x/1x Kelly bankroll sizing offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/monte-carlo-ev-kelly-criterion-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Monte Carlo EV & Kelly Criterion Calc","url":"https://amiyaaa.com/tools/monte-carlo-ev-kelly-criterion-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does this Monte Carlo simulator use a seeded Mulberry32 PRNG?","acceptedAnswer":{"@type":"Answer","text":"A seeded Mulberry32 PRNG guarantees 100% reproducible EV, P25/P50/P75 quantiles, and CVaR 5% tail risk across browsers and teammates using the same seed — completely offline with zero backend calls."}},{"@type":"Question","name":"What is the difference between Full Kelly (1.0x), Half Kelly (0.5x), and Quarter Kelly (0.25x)?","acceptedAnswer":{"@type":"Answer","text":"Full Kelly maximizes long-run geometric bankroll growth but carries high short-term drawdown volatility. Half Kelly captures 75% of the optimal growth rate while cutting variance by 75%, and Quarter Kelly reduces >=30% drawdown risk dramatically."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Quantitative Decision Tool &middot; Seeded Mulberry32 Monte Carlo + 0.25x/0.5x/1x Kelly</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Monte Carlo EV & Kelly Criterion Calc</h1>
+        <p class="lead" style="margin-left:0;">Run deterministic Mulberry32 Monte Carlo simulations for EV, P25/P50/P75 quantiles, and CVaR 5%, plus 0.25x/0.5x/1x Kelly bankroll sizing offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="both">Monte Carlo + Fractional Kelly</option>
+              <option value="montecarlo">Monte Carlo EV &amp; Quantiles</option>
+              <option value="kelly">Fractional Kelly Bankroll Sizing</option>
+            </select>
+          </label>
+          <button id="btnSampleMystery" class="btn btn-secondary" type="button">Sample Mystery-Box EV</button>
+          <button id="btnSampleKelly" class="btn btn-secondary" type="button">Sample Binary Kelly Edge</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Quant Report</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Quantile Chart .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="mcStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter Simulation Spec (Seed, Trials, Bankroll, Outcomes or WinProb/Odds)</span></div>
+            <textarea id="inputBox" placeholder="seed: 42&#10;trials: 5000&#10;bankroll: 10000&#10;cost: 100&#10;outcome: Mythic, 0.05, 800&#10;outcome: Rare, 0.25, 220&#10;outcome: Common, 0.70, 45"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>EV, Quantiles (P25/P50/P75/CVaR) &amp; Fractional Kelly Sizing</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Live Quantile &amp; CVaR 5% Distribution Chart SVG</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Why does this Monte Carlo simulator use a seeded Mulberry32 PRNG?</h4>
+        <p>A seeded Mulberry32 PRNG guarantees 100% reproducible EV, P25/P50/P75 quantiles, and CVaR 5% tail risk across browsers and teammates using the same seed — completely offline with zero backend calls.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What is the difference between Full Kelly (1.0x), Half Kelly (0.5x), and Quarter Kelly (0.25x)?</h4>
+        <p>Full Kelly maximizes long-run geometric bankroll growth but carries high short-term drawdown volatility. Half Kelly captures 75% of the optimal growth rate while cutting variance by 75%, and Quarter Kelly reduces &gt;=30% drawdown risk dramatically.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with EvLoom Studio</h3>
+        <p>Run constrained 2D grid mystery-box EV solvers, rebate-auction Nash stopping lines, and multi-round Fractional Kelly risk-of-ruin labs in EvLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../evloom/">Get EvLoom Studio</a>
+        <a class="btn btn-secondary" href="../evloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./log-parser-template-cluster-pii-redactor.html">Log Template Cluster & PII Scrubber</a>
+<a href="./git-merge-conflict-resolver-unified-diff.html">Git Conflict Resolver & Unified Diff</a>
+<a href="./url-tracking-stripper-bibtex-apa-citations.html">URL Cleaner → Obsidian, BibTeX & APA</a>
+<a href="./har-waterfall-core-web-vitals-analyzer.html">HAR 1.2 & Core Web Vitals Grader</a>
+<a href="./typescript-zod-json-schema-graphql-converter.html">TypeScript → Zod, GraphQL & Proto</a>
+<a href="./fluid-clamp-typography-font-cls-calculator.html">Fluid clamp() & Zero-CLS Font CSS</a></div>
+    </section>
+  
+      <script type="module">
+        import { runMonteCarloEvAndKelly } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const mcStats = document.getElementById('mcStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { mcStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = runMonteCarloEvAndKelly(inputBox.value, modeSel.value);
+          if (!last.ok) { mcStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          const mc = last.monteCarlo;
+          const k = last.kelly;
+          mcStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Simulated EV</div><div class="stat-val">' + (mc.ev >= 0 ? '+' : '') + mc.ev.toFixed(2) + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">P25 / P50 / P75</div><div class="stat-val" style="font-size:14px;">' + mc.p25.toFixed(1) + ' / ' + mc.p50.toFixed(1) + ' / ' + mc.p75.toFixed(1) + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">CVaR 5% Tail</div><div class="stat-val">' + mc.cvar5.toFixed(2) + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Half / Full Kelly</div><div class="stat-val">' + (k.fullPct / 2).toFixed(1) + '% / ' + k.fullPct.toFixed(1) + '%</div></div>';
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+          status.textContent = 'Simulated ' + last.trials + ' deterministic Mulberry32 trials (seed ' + last.seed + ') locally.';
+        }
+        document.getElementById('btnSampleMystery').addEventListener('click', () => {
+          modeSel.value = 'both';
+          inputBox.value = 'seed: 42\ntrials: 5000\nrounds: 20\nbankroll: 10000\ncost: 100\noutcome: Mythic Jackpot, 0.05, 800\noutcome: Rare Tier, 0.25, 220\noutcome: Common Floor, 0.70, 45';
+          run();
+        });
+        document.getElementById('btnSampleKelly').addEventListener('click', () => {
+          modeSel.value = 'kelly';
+          inputBox.value = 'seed: 2026\ntrials: 5000\nrounds: 40\nbankroll: 10000\ncost: 100\nwinProb: 0.56\nodds: 1.0';
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied Monte Carlo & Kelly Markdown report.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'monte-carlo-quantiles.svg';
+          a.click();
+          status.textContent = 'Downloaded monte-carlo-quantiles.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

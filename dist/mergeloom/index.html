@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MergeLoom Studio - Offline Git Merge, Diff Suite</title>
+    <meta
+      name="description"
+      content="Resolve 2-way and diff3 3-way Git conflicts, inspect Myers word diffs, split unified patches, and compare config drift 100% offline in your browser."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d1117" />
+    <link rel="canonical" href="https://amiyaaa.com/mergeloom/" />
+    <meta property="og:title" content="MergeLoom Studio - Offline Git Merge, Diff Suite" />
+    <meta
+      property="og:description"
+      content="Resolve 2-way and diff3 3-way Git conflicts, inspect Myers word diffs, split unified patches, and compare config drift 100% offline in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/mergeloom/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MergeLoom Studio - Offline Git Merge, Diff Suite" />
+    <meta
+      name="twitter:description"
+      content="Resolve 2-way and diff3 3-way Git conflicts, inspect Myers word diffs, split unified patches, and compare config drift 100% offline in your browser."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MergeLoom Studio",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://amiyaaa.com/mergeloom/",
+        "description": "Resolve 2-way and diff3 3-way Git conflicts, inspect Myers word diffs, split unified patches, and compare config drift 100% offline in your browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "2-Way and diff3 3-Way Git Merge Conflict Resolver",
+          "Myers Line, Word, and Character Diff with GNU Unified Patch Export",
+          "Multi-File Unified Patch Inspector and Hunk Cherry-Picking",
+          "Structural JSON and Key-Value Config Drift Analyzer"
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-C7eg14Cq.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/main-NMzzeZvH.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-VU9rwJW5.css">
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/git-merge-conflict-resolver-unified-diff.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Git Conflict & Diff Tool &rarr;</a>
+</div>
+    <div id="app" class="app-shell">
+      <header class="top-bar">
+        <div class="brand-group">
+          <img src="./favicon.svg" alt="MergeLoom Studio logo" class="brand-logo" width="32" height="32" />
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">MergeLoom Studio</h1>
+              <span class="version-pill">v1.0.0</span>
+            </div>
+            <p class="brand-subtitle">
+              100% Offline 3-Way Git Merge Conflict Resolver, Myers Diff, Patch Inspector &amp; Config Drift Studio
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="offline-badge" title="All parsing and diffing run strictly locally in your browser">
+            Offline Local Engine
+          </span>
+          <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Toggle color theme">
+            Light Mode
+          </button>
+          <a href="./privacy.html" class="btn btn-ghost">Privacy</a>
+        </div>
+      </header>
+
+      <nav class="tab-nav" role="tablist" aria-label="MergeLoom Studio tools">
+        <button
+          type="button"
+          class="tab-btn is-active"
+          role="tab"
+          id="tab-conflict"
+          aria-selected="true"
+          aria-controls="panel-conflict"
+          data-tab="conflict"
+        >
+          3-Way Conflict Resolver
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-diff"
+          aria-selected="false"
+          aria-controls="panel-diff"
+          data-tab="diff"
+        >
+          Side-by-Side Diff
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-patch"
+          aria-selected="false"
+          aria-controls="panel-patch"
+          data-tab="patch"
+        >
+          Unified Patch Inspector
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-config"
+          aria-selected="false"
+          aria-controls="panel-config"
+          data-tab="config"
+        >
+          Structural Config Drift
+        </button>
+      </nav>
+
+      <main class="workspace">
+        <section id="panel-conflict" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-conflict"></section>
+        <section id="panel-diff" class="tab-panel" role="tabpanel" aria-labelledby="tab-diff" hidden></section>
+        <section id="panel-patch" class="tab-panel" role="tabpanel" aria-labelledby="tab-patch" hidden></section>
+        <section id="panel-config" class="tab-panel" role="tabpanel" aria-labelledby="tab-config" hidden></section>
+      </main>
+
+      <footer class="site-footer">
+        <span>MergeLoom Studio v1.0.0 — Pure TypeScript offline developer toolkit.</span>
+        <div class="footer-links">
+          <a href="./privacy.html">Privacy Policy</a>
+        </div>
+      </footer>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

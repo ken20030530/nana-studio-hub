@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ApiLoom Studio">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d172a" />
+      <stop offset="100%" stop-color="#070b14" />
+    </linearGradient>
+    <linearGradient id="loom-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#60a5fa" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="shield-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg-grad)" />
+  <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="#1e2f52" stroke-width="8" />
+
+  <!-- Subtle woven grid motif -->
+  <g stroke="#1a2947" stroke-width="6" stroke-linecap="round">
+    <line x1="96" y1="164" x2="416" y2="164" />
+    <line x1="96" y1="256" x2="416" y2="256" />
+    <line x1="96" y1="348" x2="416" y2="348" />
+  </g>
+
+  <!-- Stylized A + L loom monogram -->
+  <path
+    d="M112 364L194 148h44l82 216h-48l-16-46h-80l-16 46h-48zm78-84h52l-26-76-26 76z"
+    fill="url(#loom-grad)"
+  />
+  <path
+    d="M326 148h44v174h62v42H326V148z"
+    fill="url(#loom-grad)"
+  />
+
+  <!-- Offline redaction shield accent dot -->
+  <circle cx="386" cy="148" r="24" fill="#070b14" />
+  <circle cx="386" cy="148" r="16" fill="url(#shield-grad)" />
+</svg>

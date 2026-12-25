@@ -1,0 +1,18 @@
+{
+  "name": "MergeLoom Studio",
+  "short_name": "MergeLoom",
+  "version": "1.0.0",
+  "description": "100% Offline 3-Way Git Merge Conflict Resolver, Myers Word/Char Diff, Unified Patch Inspector, and Structural Config Drift Studio.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

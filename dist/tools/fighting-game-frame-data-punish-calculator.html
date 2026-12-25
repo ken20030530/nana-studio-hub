@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fighting Game Frame Data & Punish Calc | Nana Studio</title>
+  <meta name="description" content="Calculate 60fps fighting-game frame totals, Drive Rush (+4f), Burnout (+4f), Counter/Punish hit advantage, meaty oki, and frame-trap gaps offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/fighting-game-frame-data-punish-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fighting Game Frame Data & Punish Calc | Nana Studio" />
+  <meta property="og:description" content="Calculate 60fps fighting-game frame totals, Drive Rush (+4f), Burnout (+4f), Counter/Punish hit advantage, meaty oki, and frame-trap gaps offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/fighting-game-frame-data-punish-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fighting Game Frame Data & Punish Calc","url":"https://amiyaaa.com/tools/fighting-game-frame-data-punish-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are 60fps total frames and Drive Rush / Burnout modifiers calculated?","acceptedAnswer":{"@type":"Answer","text":"Total frames equal Startup + Active + Recovery - 1 (since the final startup frame is the first active frame). Drive Rush adds +4f on hit and block, Burnout adds +4f on block (+8f combined), Counter Hit adds +2f, and Punish Counter adds +4f."}},{"@type":"Question","name":"How do meaty active frames and frame-trap gaps work against a 4f jab?","acceptedAnswer":{"@type":"Answer","text":"If a move connects on active frame k (1-indexed), you gain +(k - 1) extra advantage on both hit and block. A follow-up with gap = nextStartup - effectiveOnBlock of 1f–3f beats a 4f jab for a Counter Hit, 4f trades, and 0f is a true blockstring."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free 60fps FGC Utility &middot; Drive Rush (+4f) + Burnout (+4f) + Meaty Oki &amp; Frame Traps</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Fighting Game Frame Data & Punish Calc</h1>
+        <p class="lead" style="margin-left:0;">Calculate 60fps fighting-game frame totals, Drive Rush (+4f), Burnout (+4f), Counter/Punish hit advantage, meaty oki, and frame-trap gaps offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect</option>
+              <option value="frame">Frame Data &amp; Punish</option>
+              <option value="meaty">Meaty Oki Lab</option>
+              <option value="trap">Frame-Trap Gap Check</option>
+            </select>
+          </label>
+          <button id="btnSampleFrame" class="btn btn-secondary" type="button">Sample cr.MP + Frame Trap</button>
+          <button id="btnSampleMeaty" class="btn btn-secondary" type="button">Sample Meaty Oki Setup</button>
+          <button id="btnSampleSheet" class="btn btn-secondary" type="button">Sample Move Table</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Frame Report</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Frame Meter .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="fgcStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter Move Spec or Move Table (Move | S | A | R | oB | oH)</span></div>
+            <textarea id="inputBox" placeholder="move: cr.MP&#10;startup: 6&#10;active: 4&#10;recovery: 14&#10;onBlock: -1&#10;onHit: +5&#10;driveRush: true&#10;followup: 6"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>60fps Frame Data, Modifiers &amp; Punish Analysis</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Live 60fps Frame-Meter Timeline SVG</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How are 60fps total frames and Drive Rush / Burnout modifiers calculated?</h4>
+        <p>Total frames equal Startup + Active + Recovery - 1 (since the final startup frame is the first active frame). Drive Rush adds +4f on hit and block, Burnout adds +4f on block (+8f combined), Counter Hit adds +2f, and Punish Counter adds +4f.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How do meaty active frames and frame-trap gaps work against a 4f jab?</h4>
+        <p>If a move connects on active frame k (1-indexed), you gain +(k - 1) extra advantage on both hit and block. A follow-up with gap = nextStartup - effectiveOnBlock of 1f–3f beats a 4f jab for a Counter Hit, 4f trades, and 0f is a true blockstring.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with FrameLoom Studio</h3>
+        <p>Analyze 60fps fighting-game frame meters, Drive Rush & Burnout modifiers, meaty oki setups, punish tables, and combo scaling offline in FrameLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../sf6loom/">Get FrameLoom Studio</a>
+        <a class="btn btn-secondary" href="../sf6loom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./monte-carlo-ev-kelly-criterion-calculator.html">Monte Carlo EV & Fractional Kelly</a>
+<a href="./log-parser-template-cluster-pii-redactor.html">Log Template Cluster & PII Scrubber</a>
+<a href="./git-merge-conflict-resolver-unified-diff.html">Git Conflict Resolver & Unified Diff</a>
+<a href="./url-tracking-stripper-bibtex-apa-citations.html">URL Cleaner → Obsidian, BibTeX & APA</a>
+<a href="./har-waterfall-core-web-vitals-analyzer.html">HAR 1.2 & Core Web Vitals Grader</a>
+<a href="./typescript-zod-json-schema-graphql-converter.html">TypeScript → Zod, GraphQL & Proto</a></div>
+    </section>
+  
+      <script type="module">
+        import { calculateFightingFrameDataAndPunish } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const fgcStats = document.getElementById('fgcStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function fmtS(n) { return n > 0 ? '+' + n + 'f' : n + 'f'; }
+        function run() {
+          if (!inputBox.value.trim()) { fgcStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = calculateFightingFrameDataAndPunish(inputBox.value, modeSel.value);
+          if (!last.ok) { fgcStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          const p = last.primary;
+          const m = last.modifiers;
+          fgcStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Total Frames</div><div class="stat-val">' + p.totalFrames + 'f (' + p.durationMs + 'ms)</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Base / DR oB</div><div class="stat-val">' + fmtS(p.onBlock) + ' / ' + fmtS(m.driveRushOnBlock) + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">CH / PC oH</div><div class="stat-val">' + fmtS(m.counterOnHit) + ' / ' + fmtS(m.punishCounterOnHit) + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">' + (last.frameTrap ? 'Trap Gap' : last.meaty ? 'Meaty Bonus' : 'Punish') + '</div><div class="stat-val">' + (last.frameTrap ? last.frameTrap.gap + 'f (' + last.frameTrap.classification + ')' : last.meaty ? fmtS(last.meaty.bonus) : last.punish.status) + '</div></div>';
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+          status.textContent = 'Computed 60fps frame data for ' + last.moves.length + ' move(s) locally.';
+        }
+        document.getElementById('btnSampleFrame').addEventListener('click', () => {
+          modeSel.value = 'trap';
+          inputBox.value = 'move: cr.MP\nstartup: 6\nactive: 4\nrecovery: 14\nonBlock: -1\nonHit: +5\ndriveRush: true\nfollowup: 6\ndefenderJab: 4';
+          run();
+        });
+        document.getElementById('btnSampleMeaty').addEventListener('click', () => {
+          modeSel.value = 'meaty';
+          inputBox.value = 'move: st.MP\nstartup: 5\nactive: 4\nrecovery: 11\nonBlock: +1\nonHit: +5\nknockdown: 26\nframeKill: 19';
+          run();
+        });
+        document.getElementById('btnSampleSheet').addEventListener('click', () => {
+          modeSel.value = 'frame';
+          inputBox.value = 'Move | Startup | Active | Recovery | OnBlock | OnHit\nst.LP | 4 | 3 | 7 | -1 | +4\ncr.MK | 7 | 3 | 18 | -6 | -2\nHeavy DP | 6 | 10 | 34 | -30 | 0';
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied frame data Markdown report.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'frame-meter.svg';
+          a.click();
+          status.textContent = 'Downloaded frame-meter.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

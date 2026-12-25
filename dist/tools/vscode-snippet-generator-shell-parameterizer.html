@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VS Code Snippet & Shell Param Expander | Nana Studio</title>
+  <meta name="description" content="Convert code blocks into VS Code .code-snippets JSON with prompt cleanup, or expand ${1:param:default} and choice tabstops 100% locally offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/vscode-snippet-generator-shell-parameterizer.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VS Code Snippet & Shell Param Expander | Nana Studio" />
+  <meta property="og:description" content="Convert code blocks into VS Code .code-snippets JSON with prompt cleanup, or expand ${1:param:default} and choice tabstops 100% locally offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/vscode-snippet-generator-shell-parameterizer.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VS Code Snippet & Shell Param Expander","url":"https://amiyaaa.com/tools/vscode-snippet-generator-shell-parameterizer.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which placeholder syntaxes does the snippet parameter expander support?","acceptedAnswer":{"@type":"Answer","text":"It supports SnipLoom named-default placeholders (${1:port:5432}), standard VS Code tabstops (${1:host}), choice tabstops (${3|dev,staging,prod|}), bare tabstops ($1), shell ${VAR:-default} defaults, and strips final cursor markers ($0) cleanly."}},{"@type":"Question","name":"Does the VS Code .code-snippets converter clean copied terminal prompts and escape shell variables?","acceptedAnswer":{"@type":"Answer","text":"Yes. Leading shell prompts ($ , PS> , >>> ) and line-number gutters (1 | ) are stripped automatically, and non-tabstop shell $VARIABLES are escaped as \\\\$ so VS Code inserts them verbatim."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Code Snippet Utility &middot; VS Code .code-snippets JSON + Tabstop Parameter Expander</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">VS Code Snippet & Shell Param Expander</h1>
+        <p class="lead" style="margin-left:0;">Convert code blocks into VS Code .code-snippets JSON with prompt cleanup, or expand ${1:param:default} and choice tabstops 100% locally offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect</option>
+              <option value="vscode">Generate VS Code .code-snippets JSON</option>
+              <option value="expand">Expand ${1:param:default} Placeholders</option>
+            </select>
+          </label>
+          <button id="btnSampleExpand" class="btn btn-secondary" type="button">Load Parameterized SQL/CLI</button>
+          <button id="btnSampleVscode" class="btn btn-secondary" type="button">Load Code → .code-snippets</button>
+          <button id="btnCopyPrimary" class="btn btn-primary" type="button">Copy Selected Output</button>
+          <button id="btnCopyJson" class="btn btn-secondary" type="button">Copy .code-snippets JSON</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="snipStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste Code or Snippet (Optional --- PARAMS --- overrides below)</span></div>
+            <textarea id="inputBox" placeholder="// name: Postgres Active Queries&#10;// prefix: pgact&#10;// scope: shellscript&#10;psql -h &quot;${1:host:localhost}&quot; -p &quot;${2:port:5432}&quot; -d &quot;${3|dev,staging,prod|}&quot;&#10;--- PARAMS ---&#10;host=db.internal&#10;3=prod"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Primary Output (Expanded Snippet / .code-snippets JSON)</span></div>
+            <textarea id="primaryOut" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>VS Code .code-snippets JSON</span></div>
+          <textarea id="jsonOut" readonly style="min-height:150px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which placeholder syntaxes does the snippet parameter expander support?</h4>
+        <p>It supports SnipLoom named-default placeholders (${1:port:5432}), standard VS Code tabstops (${1:host}), choice tabstops (${3|dev,staging,prod|}), bare tabstops ($1), shell ${VAR:-default} defaults, and strips final cursor markers ($0) cleanly.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does the VS Code .code-snippets converter clean copied terminal prompts and escape shell variables?</h4>
+        <p>Yes. Leading shell prompts ($ , PS&gt; , &gt;&gt;&gt; ) and line-number gutters (1 | ) are stripped automatically, and non-tabstop shell $VARIABLES are escaped as \\$ so VS Code inserts them verbatim.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with SnipLoom Extension</h3>
+        <p>Capture doc code blocks locally in Chrome & Edge Side Panel, strip shell prompts, fill VS Code tabstops & sync Obsidian/Bash cookbooks in SnipLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../sniploom/">Get SnipLoom Extension</a>
+        <a class="btn btn-secondary" href="../sniploom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./laser-grid-logic-puzzle-level-validator.html">Laser Puzzle Validator & Orbit Calc</a>
+<a href="./box-plot-sankey-radar-svg-chart-generator.html">Box Plot & Radar SVG Generator</a>
+<a href="./mock-sql-insert-csv-json-data-generator.html">Mock SQL INSERT & CSV Generator</a>
+<a href="./git-rebase-dag-conventional-changelog-builder.html">Conventional Changelog & SemVer</a>
+<a href="./wcag-22-html-aria-accessibility-auditor.html">WCAG 2.2 HTML & ARIA Auditor</a>
+<a href="./bionic-speed-reader-flesch-readability-score.html">Bionic Reader & Flesch Readability</a></div>
+    </section>
+  
+      <script type="module">
+        import { expandVsCodeSnippetAndShellParams } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const snipStats = document.getElementById('snipStats');
+        const primaryOut = document.getElementById('primaryOut');
+        const jsonOut = document.getElementById('jsonOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { snipStats.innerHTML = ''; primaryOut.value = ''; jsonOut.value = ''; status.textContent = ''; return; }
+          last = expandVsCodeSnippetAndShellParams(inputBox.value, modeSel.value);
+          if (!last.ok) { snipStats.innerHTML = ''; primaryOut.value = last.error; jsonOut.value = ''; status.textContent = last.error; return; }
+          snipStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Mode</div><div class="stat-val">' + (last.mode === 'expand' ? 'Expand Params' : 'VS Code JSON') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Tabstops</div><div class="stat-val">' + last.placeholders.length + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Prompts Cleaned</div><div class="stat-val">' + last.meta.cleanedPromptLines + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Prefix</div><div class="stat-val">' + last.meta.prefix + '</div></div>';
+          primaryOut.value = last.primaryOutput;
+          jsonOut.value = last.vscodeJson;
+          status.textContent = 'Processed snippet with ' + last.placeholders.length + ' tabstop(s) and cleaned ' + last.meta.cleanedPromptLines + ' prompt line(s).';
+        }
+        document.getElementById('btnSampleExpand').addEventListener('click', () => {
+          modeSel.value = 'expand';
+          inputBox.value = [
+            '// name: Postgres Activity Query',
+            '// prefix: pgact',
+            '// scope: shellscript',
+            '$ psql -h "${1:host:localhost}" -p "${2:port:5432}" -d "${3|dev,staging,prod|}" -c "SELECT now();"',
+            '--- PARAMS ---',
+            'host=db.prod.internal',
+            '3=prod',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleVscode').addEventListener('click', () => {
+          modeSel.value = 'vscode';
+          inputBox.value = [
+            '// name: React Functional Component',
+            '// prefix: rfc',
+            '// scope: typescriptreact',
+            'export function ${1:ComponentName}() {',
+            '  const tag = "$ENV_TAG";',
+            '  return <div>${2:Hello}</div>;$0',
+            '}',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyPrimary').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.primaryOutput); status.textContent = 'Copied primary output.'; });
+        document.getElementById('btnCopyJson').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.vscodeJson); status.textContent = 'Copied VS Code .code-snippets JSON.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

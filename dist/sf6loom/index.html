@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FrameLoom Studio — 60fps Frame Data, Drive Rush Lab</title>
+    <meta
+      name="description"
+      content="Offline 60fps fighting-game frame data studio for Drive Rush, Burnout, meaty oki, frame traps, punish windows, and combo scaling calculations."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0b0f17" />
+    <link rel="canonical" href="https://amiyaaa.com/sf6loom/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+
+    <meta property="og:title" content="FrameLoom Studio — 60fps Frame Data, Drive Rush Lab" />
+    <meta
+      property="og:description"
+      content="Offline 60fps fighting-game frame data studio for Drive Rush, Burnout, meaty oki, frame traps, punish windows, and combo scaling calculations."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/sf6loom/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="FrameLoom Studio — 60fps Frame Data, Drive Rush Lab" />
+    <meta
+      name="twitter:description"
+      content="Offline 60fps fighting-game frame data studio for Drive Rush, Burnout, meaty oki, frame traps, punish windows, and combo scaling calculations."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "FrameLoom Studio",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "url": "https://amiyaaa.com/sf6loom/",
+        "description": "Offline 60fps fighting-game frame data studio for Drive Rush, Burnout, meaty oki, frame traps, punish windows, and combo scaling calculations.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-DjrCR9pt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/styles-BqF9pm-n.css">
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/fighting-game-frame-data-punish-calculator.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Frame Data & Punish Calc &rarr;</a>
+</div>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">
+            <span class="bar-startup"></span>
+            <span class="bar-active"></span>
+            <span class="bar-recovery"></span>
+          </div>
+          <div>
+            <h1>FrameLoom Studio</h1>
+            <p class="subtitle">
+              100% Offline 60fps Fighting-Game Frame-Data, Drive-Rush, Burnout &amp; Punish Calculator Studio
+              <span class="version-pill">v1.0.0</span>
+            </p>
+          </div>
+        </div>
+        <nav class="tab-nav" aria-label="Studio workspace tabs" role="tablist">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-tab="frame-meter"
+          >
+            Frame-Meter &amp; Punish
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-tab="meaty-trap"
+          >
+            Meaty &amp; Frame-Trap Lab
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-tab="combo-drive"
+          >
+            Combo Scaling &amp; Drive Economy
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-tab="move-table"
+          >
+            Archetype Move Table
+          </button>
+        </nav>
+      </header>
+
+      <main id="app-main" class="main-workspace">
+        <!-- TAB 1: Frame-Meter & Punish -->
+        <section id="panel-frame-meter" class="tab-panel is-active" role="tabpanel">
+          <div class="panel-grid">
+            <article class="card controls-card">
+              <h2>Move &amp; 60fps Modifiers</h2>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Attacker Archetype</span>
+                  <select id="fm-archetype"></select>
+                </label>
+                <label class="field">
+                  <span>Attack Move</span>
+                  <select id="fm-move"></select>
+                </label>
+                <label class="field">
+                  <span>Drive Rush Modifier</span>
+                  <select id="fm-drive-rush">
+                    <option value="none">None (+0f)</option>
+                    <option value="raw">Raw Drive Rush (+4f oH/oB, -1.0 bar)</option>
+                    <option value="cancel">Drive Rush Cancel (+4f oH/oB, -3.0 bars)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Hit State</span>
+                  <select id="fm-hit-state">
+                    <option value="normal">Normal Hit (+0f)</option>
+                    <option value="counter">Counter-Hit (+2f oH)</option>
+                    <option value="punish-counter">Punish Counter (+4f oH)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Timeline View</span>
+                  <select id="fm-mode">
+                    <option value="block">On Block (Blockstun)</option>
+                    <option value="hit">On Hit (Hitstun)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Defender Archetype (Punish Check)</span>
+                  <select id="fm-defender"></select>
+                </label>
+              </div>
+
+              <div class="toggle-row">
+                <label class="checkbox-pill">
+                  <input type="checkbox" id="fm-burnout" />
+                  <span>Defender Burnout (+4f Blockstun)</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" id="fm-corner" />
+                  <span>Corner Wall-Splat Zone (DI Stun Check)</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" id="fm-use-di" />
+                  <span>Test Universal Drive Impact (26f)</span>
+                </label>
+              </div>
+
+              <div class="slider-row">
+                <label for="fm-meaty-frame">
+                  Meaty Contact Active Frame:
+                  <strong id="fm-meaty-label">Active #1 (+0f)</strong>
+                </label>
+                <input type="range" id="fm-meaty-frame" min="1" max="5" value="1" />
+              </div>
+
+              <div class="kpi-grid" id="fm-kpis"></div>
+              <div id="fm-burnout-banner" class="alert-banner" hidden></div>
+            </article>
+
+            <article class="card timeline-card">
+              <div class="card-head-row">
+                <h2>60fps Frame-Meter Timeline &amp; Visual Step Scrubber</h2>
+                <div class="btn-group">
+                  <button type="button" id="btn-export-svg" class="btn btn-secondary">
+                    Download SVG
+                  </button>
+                  <button type="button" id="btn-copy-svg" class="btn btn-ghost">
+                    Copy SVG XML
+                  </button>
+                </div>
+              </div>
+
+              <div id="fm-svg-host" class="svg-host"></div>
+
+              <div class="scrubber-bar">
+                <div class="scrubber-controls">
+                  <button type="button" id="scrub-prev" class="btn btn-ghost">-1f</button>
+                  <button type="button" id="scrub-play" class="btn btn-primary">Play 60fps</button>
+                  <button type="button" id="scrub-next" class="btn btn-ghost">+1f</button>
+                  <select id="scrub-speed" aria-label="Playback speed">
+                    <option value="60">60 fps (1x)</option>
+                    <option value="15" selected>15 fps (0.25x)</option>
+                    <option value="6">6 fps (0.1x)</option>
+                  </select>
+                </div>
+                <input
+                  type="range"
+                  id="scrub-slider"
+                  min="1"
+                  max="30"
+                  value="1"
+                  aria-label="Timeline frame scrubber"
+                />
+                <div id="scrub-readout" class="scrub-readout"></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="card punish-card">
+            <div class="card-head-row">
+              <h2>Punish Window Solver (Startup &le; -OnBlock)</h2>
+              <span id="punish-summary-badge" class="status-badge"></span>
+            </div>
+            <div id="punish-results" class="table-wrap"></div>
+          </article>
+        </section>
+
+        <!-- TAB 2: Meaty & Frame-Trap Lab -->
+        <section id="panel-meaty-trap" class="tab-panel" role="tabpanel" hidden>
+          <div class="panel-grid">
+            <article class="card">
+              <h2>Meaty Oki Setup Calculator</h2>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Archetype</span>
+                  <select id="meaty-archetype"></select>
+                </label>
+                <label class="field">
+                  <span>Knockdown Starter Preset</span>
+                  <select id="meaty-kd-preset"></select>
+                </label>
+                <label class="field">
+                  <span>Knockdown Advantage (KD frames)</span>
+                  <input type="number" id="meaty-kd" min="5" max="90" value="42" />
+                </label>
+                <label class="field">
+                  <span>Meaty Attack Move</span>
+                  <select id="meaty-move"></select>
+                </label>
+                <label class="field">
+                  <span>Manual Frame-Kill Whiff Total (f)</span>
+                  <input type="number" id="meaty-kill" min="0" max="80" value="32" />
+                </label>
+                <label class="field">
+                  <span>Oki Burnout / Drive Rush</span>
+                  <select id="meaty-mod">
+                    <option value="none">Base Oki</option>
+                    <option value="burnout">Defender Burnout (+4f oB)</option>
+                    <option value="raw-dr">Raw Drive Rush (+4f oH/oB)</option>
+                  </select>
+                </label>
+              </div>
+              <div id="meaty-summary" class="kpi-grid"></div>
+              <h3>Exact Active-Frame Recipes (Click to Apply)</h3>
+              <div id="meaty-recipes" class="table-wrap"></div>
+            </article>
+
+            <article class="card">
+              <h2>Frame-Trap Gap &amp; Burnout DI Solver</h2>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Archetype</span>
+                  <select id="trap-archetype"></select>
+                </label>
+                <label class="field">
+                  <span>Move A (Blocked)</span>
+                  <select id="trap-move-a"></select>
+                </label>
+                <label class="field">
+                  <span>Move B (Follow-up)</span>
+                  <select id="trap-move-b"></select>
+                </label>
+                <label class="field">
+                  <span>Manual Delay Before Move B (f)</span>
+                  <input type="number" id="trap-delay" min="0" max="20" value="0" />
+                </label>
+                <label class="field">
+                  <span>Defender Fastest Mash Startup (f)</span>
+                  <input type="number" id="trap-defender-fast" min="3" max="10" value="4" />
+                </label>
+                <label class="field">
+                  <span>Move A Modifier</span>
+                  <select id="trap-mod">
+                    <option value="none">Base</option>
+                    <option value="raw">Raw DR (+4f)</option>
+                    <option value="cancel">DRC (+4f)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="toggle-row">
+                <label class="checkbox-pill">
+                  <input type="checkbox" id="trap-burnout" />
+                  <span>Defender Burnout (+4f oB)</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input type="checkbox" id="trap-corner" />
+                  <span>Corner (Wall-Splat DI Stun)</span>
+                </label>
+              </div>
+              <div id="trap-summary" class="kpi-grid"></div>
+              <div id="trap-verdict-banner" class="alert-banner"></div>
+              <div id="trap-svg-host" class="svg-host"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 3: Combo Scaling & Drive Economy -->
+        <section id="panel-combo-drive" class="tab-panel" role="tabpanel" hidden>
+          <div class="panel-grid">
+            <article class="card">
+              <h2>Multi-Hit Combo &amp; Drive-Gauge Builder</h2>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Archetype</span>
+                  <select id="combo-archetype"></select>
+                </label>
+                <label class="field">
+                  <span>Starter Scaling</span>
+                  <select id="combo-starter">
+                    <option value="standard">Standard (Medium/Heavy 100%)</option>
+                    <option value="light">Light Starter (90% + Extra Step)</option>
+                    <option value="counter-hit">Counter-Hit (1.2x First Hit)</option>
+                    <option value="punish-counter">Punish Counter (1.2x First Hit)</option>
+                    <option value="perfect-parry">Perfect Parry (50% Proration)</option>
+                    <option value="drive-impact">Drive Impact Crumple (80%)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Starting Drive Gauge (0.0 – 6.0)</span>
+                  <input type="number" id="combo-start-drive" min="0" max="6" step="0.5" value="6" />
+                </label>
+                <label class="field">
+                  <span>Starting Super Bars (0 – 3)</span>
+                  <input type="number" id="combo-start-super" min="0" max="3" step="1" value="3" />
+                </label>
+              </div>
+
+              <div class="combo-adder-row">
+                <select id="combo-add-move" aria-label="Select move to append"></select>
+                <button type="button" id="btn-combo-add-hit" class="btn btn-primary">+ Add Hit</button>
+                <button type="button" id="btn-combo-add-drc" class="btn btn-secondary">
+                  + DRC (-3.0)
+                </button>
+                <button type="button" id="btn-combo-add-rawdr" class="btn btn-ghost">
+                  + Raw DR (-1.0)
+                </button>
+                <button type="button" id="btn-combo-clear" class="btn btn-danger">Clear</button>
+              </div>
+
+              <div id="combo-kpis" class="kpi-grid"></div>
+              <div id="combo-steps-table" class="table-wrap"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head-row">
+                <h2>Damage vs. Meter Efficiency Comparator</h2>
+                <div class="btn-group">
+                  <button type="button" id="btn-save-route" class="btn btn-primary">
+                    Save Current Route
+                  </button>
+                  <button type="button" id="btn-load-preset-routes" class="btn btn-secondary">
+                    Load Archetype Benchmarks
+                  </button>
+                </div>
+              </div>
+              <p class="helper-copy">
+                Compare Meterless BnB, OD/DRC extensions, and Level 1/2/3 Super Art cash-out routes
+                with exact 10% / 30% / 40% / 50% minimum scaling floors and Burnout threshold safety.
+              </p>
+              <div id="combo-comparator" class="table-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 4: Archetype Move Table -->
+        <section id="panel-move-table" class="tab-panel" role="tabpanel" hidden>
+          <article class="card">
+            <div class="card-head-row">
+              <h2>Original 48-Move Archetype Dataset &amp; Exporters</h2>
+              <div class="btn-group">
+                <button type="button" id="btn-export-md" class="btn btn-primary">
+                  Download Markdown Table
+                </button>
+                <button type="button" id="btn-export-json" class="btn btn-secondary">
+                  Export Roster JSON
+                </button>
+                <button type="button" id="btn-reset-roster" class="btn btn-ghost">
+                  Reset 48 Presets
+                </button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>Filter Archetype</span>
+                <select id="tbl-archetype">
+                  <option value="all">All Archetypes (48 moves)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Filter Category</span>
+                <select id="tbl-category">
+                  <option value="all">All Categories</option>
+                  <option value="normal">Normals</option>
+                  <option value="command">Command Normals</option>
+                  <option value="special">Specials</option>
+                  <option value="od-special">OD Specials</option>
+                  <option value="super-l1">Super Art L1</option>
+                  <option value="super-l2">Super Art L2</option>
+                  <option value="super-l3">Super Art L3</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Live Modifier Preview</span>
+                <select id="tbl-modifier">
+                  <option value="base">Base Frame Data</option>
+                  <option value="dr">Drive Rush (+4f oH/oB)</option>
+                  <option value="burnout">Burnout (+4f oB)</option>
+                  <option value="dr-burnout">Drive Rush + Burnout (+8f oB)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Search Move / Notation</span>
+                <input type="search" id="tbl-search" placeholder="e.g. 2MK, Sweep, Super..." />
+              </label>
+            </div>
+
+            <div id="move-table-wrap" class="table-wrap"></div>
+          </article>
+
+          <div class="panel-grid">
+            <article class="card">
+              <h3>JSON Roster Import</h3>
+              <p class="helper-copy">
+                Paste a <code>frameloom-roster-v1</code> JSON bundle or custom move array to validate
+                and load locally in-browser.
+              </p>
+              <textarea
+                id="json-import-input"
+                rows="6"
+                placeholder='{"schema":"frameloom-roster-v1","moves":[...]}'
+              ></textarea>
+              <div class="btn-group top-gap">
+                <button type="button" id="btn-import-json" class="btn btn-primary">
+                  Validate &amp; Import JSON
+                </button>
+              </div>
+              <div id="json-import-status" class="helper-copy top-gap"></div>
+            </article>
+
+            <article class="card">
+              <h3>Markdown Frame-Table Preview</h3>
+              <textarea id="md-preview" rows="8" readonly></textarea>
+              <div class="btn-group top-gap">
+                <button type="button" id="btn-copy-md" class="btn btn-secondary">
+                  Copy Markdown
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          <strong>FrameLoom Studio v1.0.0</strong> — 100% Offline 60fps Fighting-Game Frame Math.
+          Zero telemetry, zero external requests.
+        </p>
+        <p>
+          <a href="./privacy.html">Privacy Policy</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

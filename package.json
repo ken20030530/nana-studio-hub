@@ -1,9 +1,9 @@
 {
   "name": "nana-studio-hub",
-  "version": "1.0.0",
+  "version": "3.7.0",
   "private": true,
   "type": "module",
-  "description": "Nana Studio (amiyaaa.com) official brand hub, 5 free client-side SEO micro-tools, and unified product distribution portal.",
+  "description": "Nana Studio (amiyaaa.com) v3.7 official brand mega-hub, 65 free client-side SEO micro-tools, and 60 integrated privacy-first product sub-sites.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "verify": "node scripts/verify.mjs",

@@ -1,0 +1,17 @@
+{
+  "name": "I18nLoom — Offline Localization & ICU Studio",
+  "short_name": "I18nLoom",
+  "description": "100% offline localization diff auditor, ICU MessageFormat validator, 5-format converter, pseudo-locale generator, and TypeScript i18n key codegen.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b101b",
+  "theme_color": "#121a2b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

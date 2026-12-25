@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free CSS px to rem & Tailwind Spacing / Typography Scale Converter | Nana Studio</title>
-  <meta name="description" content="Batch-convert pixel lists or full CSS stylesheets into scalable rem units and exact Tailwind CSS spacing and typography classes in your browser." />
+  <title>CSS px to rem & Tailwind Scale Tool | Nana Studio</title>
+  <meta name="description" content="Batch-convert pixel lists or CSS stylesheets into scalable rem units and matching Tailwind CSS spacing and typography classes 100% offline in browser." />
   <link rel="canonical" href="https://amiyaaa.com/tools/px-to-rem-tailwind-scale.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Free CSS px to rem & Tailwind Spacing / Typography Scale Converter | Nana Studio" />
-  <meta property="og:description" content="Batch-convert pixel lists or full CSS stylesheets into scalable rem units and exact Tailwind CSS spacing and typography classes in your browser." />
+  <meta property="og:title" content="CSS px to rem & Tailwind Scale Tool | Nana Studio" />
+  <meta property="og:description" content="Batch-convert pixel lists or CSS stylesheets into scalable rem units and matching Tailwind CSS spacing and typography classes 100% offline in browser." />
   <meta property="og:url" content="https://amiyaaa.com/tools/px-to-rem-tailwind-scale.html" />
   <meta property="og:site_name" content="Nana Studio" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free CSS px to rem & Tailwind Spacing / Typography Scale Converter","url":"https://amiyaaa.com/tools/px-to-rem-tailwind-scale.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSS px to rem & Tailwind Scale Tool","url":"https://amiyaaa.com/tools/px-to-rem-tailwind-scale.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I change the root font size from 16px to 10px or 14px?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adjust the Root Base Font Size input and all CSS declarations and Markdown Tailwind mapping tables recalculate instantly in your browser."}},{"@type":"Question","name":"Does it accept both full CSS blocks and comma-separated pixel lists?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste either complete CSS rules (e.g. padding: 16px 24px;) or bare number lists (e.g. 12, 16, 24, 32) to generate exact rem and Tailwind mappings."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -22,10 +23,13 @@
         <span>Nana Studio</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="../#tools">12 Free Tools</a>
-        <a href="../#products">Extensions &amp; Apps</a>
-        <a href="../vaultloom/">VaultLoom</a>
-        <a href="../microloom/">MicroLoom</a>
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
       </nav>
     </div>
   </header>
@@ -33,8 +37,8 @@
     
       <section class="hero" style="padding: 36px 0 12px; text-align: left;">
         <span class="pill">Free CSS &amp; Tailwind Calculator</span>
-        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free CSS px to rem & Tailwind Spacing / Typography Scale Converter</h1>
-        <p class="lead" style="margin-left:0;">Batch-convert pixel lists or full CSS stylesheets into scalable rem units and exact Tailwind CSS spacing and typography classes in your browser.</p>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">CSS px to rem & Tailwind Scale Tool</h1>
+        <p class="lead" style="margin-left:0;">Batch-convert pixel lists or CSS stylesheets into scalable rem units and matching Tailwind CSS spacing and typography classes 100% offline in browser.</p>
       </section>
       <section class="tool-workspace">
         <div class="controls">
@@ -68,12 +72,12 @@
     </section>
     <section class="seo-copy" style="margin-top:0;">
       <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
-      <div class="related-tools"><a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
-<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
-<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
-<a href="./ai-chat-markdown-cleaner.html">AI Chat & LaTeX Cleaner</a>
-<a href="./svg-to-png-webp-square-pad.html">SVG/Image → PNG/WebP & Square Pad</a>
-<a href="./json-to-csv-excel-markdown.html">JSON → CSV, Excel & Markdown</a></div>
+      <div class="related-tools"><a href="./svg-to-react-jsx-data-uri.html">SVG → React JSX & CSS Data URI</a>
+<a href="./markdown-to-html-print-pdf.html">Markdown → Print-Clean PDF / HTML</a>
+<a href="./image-compressor-resizer-offline.html">Offline Image Compressor & Resizer</a>
+<a href="./chatgpt-json-to-markdown.html">ChatGPT / Claude JSON → Obsidian</a>
+<a href="./youtube-transcript-to-obsidian-markdown.html">YouTube Transcript → Obsidian Reflow</a>
+<a href="./json-csv-to-typescript-sql-schema.html">JSON / CSV → TS, Zod & SQL</a></div>
     </section>
   
       <script type="module">
@@ -96,6 +100,21 @@
         document.getElementById('btnCopyCss').addEventListener('click', async () => { await navigator.clipboard.writeText(last.convertedCss); status.textContent = 'Copied rem CSS.'; });
         document.getElementById('btnCopyTable').addEventListener('click', async () => { await navigator.clipboard.writeText(last.tableMarkdown); status.textContent = 'Copied Tailwind mapping table.'; });
       </script>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Can I change the root font size from 16px to 10px or 14px?</h4>
+        <p>Yes. Adjust the Root Base Font Size input and all CSS declarations and Markdown Tailwind mapping tables recalculate instantly in your browser.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does it accept both full CSS blocks and comma-separated pixel lists?</h4>
+        <p>Yes. Paste either complete CSS rules (e.g. padding: 16px 24px;) or bare number lists (e.g. 12, 16, 24, 32) to generate exact rem and Tailwind mappings.</p>
+      </div></div>
+    </section>
+  
     
   </main>
   <footer class="site-footer">

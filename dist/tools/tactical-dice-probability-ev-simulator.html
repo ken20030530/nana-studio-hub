@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tactical Dice Probability & EV Simulator | Nana Studio</title>
+  <meta name="description" content="Run deterministic Mulberry32 Monte Carlo simulations for forged 6-sided dice pools to compute EV, P25/P50/P75 quantiles, and slot odds offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/tactical-dice-probability-ev-simulator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tactical Dice Probability & EV Simulator | Nana Studio" />
+  <meta property="og:description" content="Run deterministic Mulberry32 Monte Carlo simulations for forged 6-sided dice pools to compute EV, P25/P50/P75 quantiles, and slot odds offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/tactical-dice-probability-ev-simulator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tactical Dice Probability & EV Simulator","url":"https://amiyaaa.com/tools/tactical-dice-probability-ev-simulator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the deterministic Mulberry32 forged-dice Monte Carlo simulator work?","acceptedAnswer":{"@type":"Answer","text":"Every simulation uses the seeded 32-bit Mulberry32 PRNG over up to 50,000 trials in your browser, so identical dice pools and seeds always reproduce the exact same EV, P25/P50/P75 quantiles, and tactical slot hit percentages."}},{"@type":"Question","name":"Can I define custom forged 6-sided faces with crit triggers and tactical slot thresholds?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use concise shorthand like \"2d6+crit\" or define custom forged faces per die (e.g. \"die1: 2, 3, 4, 5, 6!, 6!\") where \"!\" marks critical faces, plus minSlot, maxSlot, critBonus, and target sum constraints."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Tactical Dice Lab &middot; Deterministic Mulberry32 Forged Dice EV, Quantiles &amp; Slot Odds</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Tactical Dice Probability & EV Simulator</h1>
+        <p class="lead" style="margin-left:0;">Run deterministic Mulberry32 Monte Carlo simulations for forged 6-sided dice pools to compute EV, P25/P50/P75 quantiles, and slot odds offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSampleStandard" class="btn btn-secondary" type="button">Load 2d6+crit Pool</button>
+          <button id="btnSampleForged" class="btn btn-secondary" type="button">Load Forged Relic Pool</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Odds Table (MD)</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Histogram .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="diceStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter Dice Pool Expression or Forged Faces Spec</span></div>
+            <textarea id="inputBox" placeholder="2d6+crit&#10;critBonus: 3&#10;minSlot: 4&#10;maxSlot: 3&#10;target: 9&#10;seed: 2026&#10;trials: 10000"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Expected Value, Quantiles &amp; Tactical Slot Probabilities</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Roll Total Probability Distribution SVG</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How does the deterministic Mulberry32 forged-dice Monte Carlo simulator work?</h4>
+        <p>Every simulation uses the seeded 32-bit Mulberry32 PRNG over up to 50,000 trials in your browser, so identical dice pools and seeds always reproduce the exact same EV, P25/P50/P75 quantiles, and tactical slot hit percentages.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Can I define custom forged 6-sided faces with crit triggers and tactical slot thresholds?</h4>
+        <p>Yes. Use concise shorthand like "2d6+crit" or define custom forged faces per die (e.g. "die1: 2, 3, 4, 5, 6!, 6!") where "!" marks critical faces, plus minSlot, maxSlot, critBonus, and target sum constraints.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with DungeonLoom & EvLoom</h3>
+        <p>Forge custom 6-sided dice & conquer 3 Act Bosses in DungeonLoom: Dice & Relics, or run full CVaR & Kelly decision labs offline in EvLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../dungeonloom/">Get DungeonLoom & EvLoom</a>
+        <a class="btn btn-secondary" href="../evloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./spreadsheet-formula-npv-irr-sensitivity-calculator.html">Spreadsheet DAG, NPV & IRR Calc</a>
+<a href="./llm-arena-bradley-terry-elo-rouge-kappa-calculator.html">Bradley-Terry Elo, ROUGE & Kappa</a>
+<a href="./erlang-c-queueing-latency-slo-burn-rate-calculator.html">Erlang-C M/M/c & SLO Burn-Rate</a>
+<a href="./synthetic-qa-form-test-data-playwright-locator.html">QA Form Fixtures & Playwright</a>
+<a href="./metro-transit-line-transfer-dijkstra-capacity-calculator.html">Metro Dijkstra & Capacity Map</a>
+<a href="./matrix-qr-svd-simplex-linear-programming-solver.html">Matrix LU/QR/SVD & Simplex LP</a></div>
+    </section>
+  
+      <script type="module">
+        import { simulateTacticalDiceEv } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const diceStats = document.getElementById('diceStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { diceStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = simulateTacticalDiceEv(inputBox.value);
+          if (!last.ok) { diceStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          const st = last.stats;
+          const sp = last.slotProbabilities;
+          diceStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Simulated EV</div><div class="stat-val">' + st.ev + ' (Exact ' + st.analyticalEv + ')</div></div>' +
+            '<div class="stat-card"><div class="stat-label">P25 / P50 / P75</div><div class="stat-val">' + st.p25 + ' / ' + st.p50 + ' / ' + st.p75 + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Odd / Even Slot</div><div class="stat-val">' + sp.oddAnyPct + '% / ' + sp.evenAnyPct + '%</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Min &ge;' + sp.minSlotThreshold + ' / Crit</div><div class="stat-val">' + sp.minSlotAnyPct + '% / ' + sp.critAnyPct + '%</div></div>';
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+          status.textContent = 'Simulated ' + last.trials.toLocaleString('en-US') + ' seeded rolls (seed=' + last.seed + ', EV=' + st.ev + ') locally.';
+        }
+        document.getElementById('btnSampleStandard').addEventListener('click', () => {
+          inputBox.value = [
+            'pool: 2d6+crit',
+            'critBonus: 3',
+            'minSlot: 4',
+            'maxSlot: 3',
+            'target: 9',
+            'seed: 2026',
+            'trials: 10000',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleForged').addEventListener('click', () => {
+          inputBox.value = [
+            'die1: 2, 3, 4, 5, 6!, 6!',
+            'die2: 1, 3, 3, 5, 5, 6!',
+            'die3: 2, 2, 4, 4, 6, 6!',
+            'critBonus: 4',
+            'minSlot: 5',
+            'maxSlot: 2',
+            'target: 14',
+            'seed: 777',
+            'trials: 15000',
+          ].join('\n');
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied tactical dice odds Markdown table.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok || !last.svg) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'dungeonloom-dice-ev.svg';
+          a.click();
+          status.textContent = 'Downloaded dungeonloom-dice-ev.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

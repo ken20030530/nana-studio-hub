@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KanbanLoom Studio — Offline Markdown Kanban &amp; Gantt</title>
+    <meta
+      name="description"
+      content="100% offline plain-text Markdown Kanban board with critical-path DAG Gantt charts, WIP limits, Pomodoro focus timer, and Obsidian standup export."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://amiyaaa.com/kanbanloom/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="KanbanLoom Studio — Offline Markdown Kanban &amp; Gantt"
+    />
+    <meta
+      property="og:description"
+      content="100% offline plain-text Markdown Kanban board with critical-path DAG Gantt charts, WIP limits, Pomodoro focus timer, and Obsidian standup export."
+    />
+    <meta property="og:url" content="https://amiyaaa.com/kanbanloom/" />
+    <meta property="og:site_name" content="Nana Studio" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="KanbanLoom Studio — Offline Markdown Kanban &amp; Gantt"
+    />
+    <meta
+      name="twitter:description"
+      content="100% offline plain-text Markdown Kanban board with critical-path DAG Gantt charts, WIP limits, Pomodoro focus timer, and Obsidian standup export."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "KanbanLoom Studio",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web Browser (100% Offline)",
+        "softwareVersion": "1.0.0",
+        "url": "https://amiyaaa.com/kanbanloom/",
+        "description": "100% offline plain-text Markdown Kanban board with critical-path DAG Gantt charts, WIP limits, Pomodoro focus timer, and Obsidian standup export.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Nana Studio",
+          "url": "https://amiyaaa.com/"
+        },
+        "featureList": [
+          "Lossless Obsidian-compatible Markdown Kanban parser and serializer",
+          "Task dependency DAG with cycle-path witness detection and Critical Path Method",
+          "Standalone XML-escaped SVG Gantt timeline renderer",
+          "WIP-limit violation detector and column workload hours rollup",
+          "Local-only Pomodoro focus timer ledger and Obsidian daily standup exporter"
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-DVfa4aH6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-CmNvzBFg.css">
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/markdown-kanban-gantt-critical-path.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Kanban & CPM Gantt Tool &rarr;</a>
+</div>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="brand-group">
+          <img
+            src="./favicon.svg"
+            alt="KanbanLoom Studio logo"
+            class="brand-icon"
+            width="34"
+            height="34"
+          />
+          <div>
+            <h1 class="brand-title">KanbanLoom Studio</h1>
+            <p class="brand-subtitle">
+              v1.0.0 · 100% Offline Plain-Text Markdown Kanban, CPM Gantt &amp; Focus Workbench
+            </p>
+          </div>
+        </div>
+
+        <nav class="topbar-actions" aria-label="Workspace actions">
+          <label class="sr-only" for="preset-select">Load sample project preset</label>
+          <select id="preset-select" class="control-select" title="Load sample board preset"></select>
+
+          <label class="btn btn-secondary file-btn" for="import-md-input">
+            Import .md
+            <input id="import-md-input" type="file" accept=".md,.markdown,.txt" hidden />
+          </label>
+          <button id="export-md-btn" type="button" class="btn btn-secondary">Export .md</button>
+          <button id="export-svg-btn" type="button" class="btn btn-primary">Export Gantt SVG</button>
+          <a href="./privacy.html" class="nav-link">Privacy Policy</a>
+        </nav>
+      </header>
+
+      <main class="workspace-main">
+        <section id="kpi-strip" class="kpi-strip" aria-label="Sprint key metrics"></section>
+
+        <div class="toolbar-row">
+          <div class="view-tabs" role="tablist" aria-label="Workbench views">
+            <button
+              type="button"
+              role="tab"
+              id="tab-split"
+              class="tab-btn active"
+              data-view="split"
+              aria-selected="true"
+            >
+              Split (Board + Markdown)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-board"
+              class="tab-btn"
+              data-view="board"
+              aria-selected="false"
+            >
+              Kanban Board
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-gantt"
+              class="tab-btn"
+              data-view="gantt"
+              aria-selected="false"
+            >
+              Gantt &amp; Critical Path
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-focus"
+              class="tab-btn"
+              data-view="focus"
+              aria-selected="false"
+            >
+              Focus &amp; Standup
+            </button>
+          </div>
+
+          <div class="filter-controls" aria-label="Card filters">
+            <label class="sr-only" for="search-input">Search tasks</label>
+            <input
+              id="search-input"
+              type="search"
+              class="control-input"
+              placeholder="Filter by title, #tag, @owner, or ID..."
+            />
+            <label class="sr-only" for="priority-filter">Filter by priority</label>
+            <select id="priority-filter" class="control-select">
+              <option value="all">All Priorities</option>
+              <option value="P0">P0 Critical</option>
+              <option value="P1">P1 High</option>
+              <option value="P2">P2 Medium</option>
+              <option value="P3">P3 Low</option>
+            </select>
+            <label class="checkbox-pill">
+              <input id="critical-only-toggle" type="checkbox" />
+              <span>Critical Path Only</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="alert-banner" class="alert-banner" role="status" aria-live="polite" hidden></div>
+
+        <section id="workbench-stage" class="workbench-stage view-split" aria-label="Active workspace">
+          <section id="board-pane" class="pane board-pane" aria-label="Visual Kanban board">
+            <div class="pane-header">
+              <h2 class="pane-title">Visual Kanban Board</h2>
+              <div class="pane-header-actions">
+                <button id="add-column-btn" type="button" class="btn btn-sm btn-secondary">
+                  + Add Column
+                </button>
+              </div>
+            </div>
+            <div id="board-columns" class="board-columns"></div>
+          </section>
+
+          <section id="markdown-pane" class="pane markdown-pane" aria-label="Live Markdown source editor">
+            <div class="pane-header">
+              <h2 class="pane-title">Live Obsidian Markdown Source</h2>
+              <div class="pane-header-actions">
+                <span id="md-sync-badge" class="sync-badge">Two-Way Synced</span>
+                <button id="insert-task-snippet-btn" type="button" class="btn btn-sm btn-secondary">
+                  + Task Snippet
+                </button>
+              </div>
+            </div>
+            <label class="sr-only" for="markdown-editor">Kanban Markdown document</label>
+            <textarea
+              id="markdown-editor"
+              class="markdown-editor"
+              spellcheck="false"
+              aria-label="Obsidian-compatible Markdown Kanban source"
+            ></textarea>
+            <div class="editor-hint">
+              Syntax: <code>## Column [wip:3]</code> ·
+              <code>- [ ] [T1] Title P1 #tag @owner due:2026-12-31 est:4h dep:T0</code> ·
+              <code>  - Sub-bullet note</code>
+            </div>
+          </section>
+
+          <section id="gantt-pane" class="pane gantt-pane" aria-label="Critical-Path DAG Gantt view" hidden>
+            <div class="pane-header">
+              <h2 class="pane-title">Critical-Path DAG Gantt &amp; Bottleneck Analysis</h2>
+              <div class="pane-header-actions">
+                <label class="checkbox-pill">
+                  <input id="gantt-float-toggle" type="checkbox" checked />
+                  <span>Float Bars</span>
+                </label>
+                <label class="checkbox-pill">
+                  <input id="gantt-arrows-toggle" type="checkbox" checked />
+                  <span>Dep Arrows</span>
+                </label>
+                <button id="gantt-theme-btn" type="button" class="btn btn-sm btn-secondary">
+                  SVG Theme: Dark
+                </button>
+                <button id="gantt-download-btn" type="button" class="btn btn-sm btn-primary">
+                  Download .svg
+                </button>
+              </div>
+            </div>
+            <div id="gantt-summary" class="gantt-summary"></div>
+            <div id="gantt-canvas" class="gantt-canvas"></div>
+            <div id="bottleneck-panel" class="bottleneck-panel"></div>
+          </section>
+
+          <section id="focus-pane" class="pane focus-pane" aria-label="Pomodoro focus timer and standup analytics" hidden>
+            <div class="focus-grid">
+              <article class="subcard pomodoro-card">
+                <div class="pane-header">
+                  <h2 class="pane-title">Pomodoro Focus Timer &amp; Ledger</h2>
+                  <span id="pomodoro-streak-badge" class="sync-badge">0-day streak</span>
+                </div>
+                <div class="preset-pills" role="group" aria-label="Pomodoro timer presets">
+                  <button type="button" class="pill-btn active" data-preset="focus">Focus 25m</button>
+                  <button type="button" class="pill-btn" data-preset="short-break">Short Break 5m</button>
+                  <button type="button" class="pill-btn" data-preset="long-break">Long Break 15m</button>
+                </div>
+                <div class="timer-readout" id="pomodoro-display" aria-live="off">25:00</div>
+                <div class="timer-task-row">
+                  <label for="pomodoro-task-select" class="field-label">Active Task</label>
+                  <select id="pomodoro-task-select" class="control-select"></select>
+                </div>
+                <div class="timer-actions">
+                  <button id="pomodoro-start-btn" type="button" class="btn btn-primary">Start</button>
+                  <button id="pomodoro-reset-btn" type="button" class="btn btn-secondary">Reset</button>
+                  <button id="pomodoro-log-btn" type="button" class="btn btn-accent">Complete &amp; Log</button>
+                </div>
+                <div id="pomodoro-stats-row" class="mini-stats-grid"></div>
+                <div class="ledger-header">
+                  <h3 class="subcard-title">Local Session Ledger</h3>
+                  <button id="pomodoro-clear-btn" type="button" class="btn-link">Clear Ledger</button>
+                </div>
+                <ul id="pomodoro-ledger-list" class="ledger-list"></ul>
+              </article>
+
+              <article class="subcard analytics-card">
+                <div class="pane-header">
+                  <h2 class="pane-title">WIP &amp; Workload Rollup</h2>
+                </div>
+                <div id="workload-table-wrap"></div>
+                <div id="owner-workload-wrap" class="owner-workload-wrap"></div>
+              </article>
+
+              <article class="subcard standup-card">
+                <div class="pane-header">
+                  <h2 class="pane-title">Daily Standup &amp; Obsidian Daily-Note Exporter</h2>
+                  <div class="pane-header-actions">
+                    <label class="sr-only" for="standup-format-select">Standup export format</label>
+                    <select id="standup-format-select" class="control-select">
+                      <option value="obsidian-daily">Obsidian Daily Note</option>
+                      <option value="standup">Compact Standup</option>
+                    </select>
+                    <button id="copy-standup-btn" type="button" class="btn btn-sm btn-secondary">
+                      Copy Markdown
+                    </button>
+                    <button id="download-standup-btn" type="button" class="btn btn-sm btn-primary">
+                      Download .md
+                    </button>
+                  </div>
+                </div>
+                <label class="sr-only" for="standup-preview">Generated standup Markdown preview</label>
+                <textarea id="standup-preview" class="standup-preview" readonly></textarea>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="footer-left">
+          <span><strong>KanbanLoom Studio v1.0.0</strong> by Nana Studio</span>
+          <span aria-hidden="true">·</span>
+          <span>100% Local-First · Zero Telemetry · Zero External Requests</span>
+        </div>
+        <div class="footer-right">
+          <a href="./privacy.html">Privacy Policy</a>
+          <span aria-hidden="true">·</span>
+          <button id="reset-board-btn" type="button" class="btn-link">Reset to Default Board</button>
+        </div>
+      </footer>
+    </div>
+
+    <noscript>
+      <div class="noscript-banner">
+        KanbanLoom Studio requires JavaScript to run the offline Markdown Kanban parser, CPM Gantt engine, and Pomodoro timer locally in your browser.
+      </div>
+    </noscript>
+
+  </body>
+</html>

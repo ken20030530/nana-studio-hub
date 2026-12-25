@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "DataLoom Studio — Offline Data Workbench",
+  "short_name": "DataLoom",
+  "description": "100% offline data workbench for CSV, TSV, JSON, and NDJSON. Run SQL JOINs, 2D pivots, primary-key diffs, and SVG charts with zero uploads.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080c14",
+  "theme_color": "#080c14",
+  "categories": ["developer", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

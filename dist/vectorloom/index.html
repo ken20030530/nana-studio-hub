@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>VectorLoom: Drift Survivors — Physics Space Roguelike</title>
+    <meta
+      name="description"
+      content="Pilot a drift-boost mecha in VectorLoom: Drift Survivors. Whip asteroids with orbital grapple physics, evolve 6 synergies, and topple 4 Leviathans."
+    />
+    <meta name="theme-color" content="#060914" />
+    <link rel="canonical" href="https://amiyaaa.com/vectorloom/" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060914'/%3E%3Cpolygon points='32,8 52,52 32,42 12,52' fill='none' stroke='%2300f5ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff2e93'/%3E%3C/svg%3E"
+    />
+    <meta property="og:title" content="VectorLoom: Drift Survivors — Physics Space Roguelike" />
+    <meta
+      property="og:description"
+      content="Pilot a drift-boost mecha in VectorLoom: Drift Survivors. Whip asteroids with orbital grapple physics, evolve 6 synergies, and topple 4 Leviathans."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/vectorloom/" />
+    <meta property="og:site_name" content="Nana Studio" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "VectorLoom: Drift Survivors",
+        "softwareVersion": "1.0.0",
+        "version": "1.0.0",
+        "url": "https://amiyaaa.com/vectorloom/",
+        "description": "Pilot a drift-boost mecha in VectorLoom: Drift Survivors. Whip asteroids with orbital grapple physics, evolve 6 synergies, and topple 4 Leviathans.",
+        "genre": ["Action", "Roguelike", "Arcade", "Physics"],
+        "gamePlatform": ["Web Browser", "HTML5"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Any (HTML5 Browser)",
+        "playMode": "SinglePlayer",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Organization",
+          "name": "Nana Studio"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Nana Studio"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-DmkmKNOR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BQBqZtYh.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="VectorLoom: Drift Survivors Arena"></canvas>
+
+      <header id="hud" class="hud hidden" aria-live="polite">
+        <div class="hud-left">
+          <div class="hud-bar-group">
+            <span class="hud-label">HULL</span>
+            <div class="bar-track"><div id="hull-fill" class="bar-fill hull"></div></div>
+            <span id="hull-text" class="hud-val">100/100</span>
+          </div>
+          <div class="hud-bar-group">
+            <span class="hud-label">SHIELD</span>
+            <div class="bar-track"><div id="shield-fill" class="bar-fill shield"></div></div>
+            <span id="shield-text" class="hud-val">40/40</span>
+          </div>
+          <div class="hud-bar-group">
+            <span class="hud-label">XP LV.<span id="level-num">1</span></span>
+            <div class="bar-track"><div id="xp-fill" class="bar-fill xp"></div></div>
+            <span id="xp-text" class="hud-val">0%</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="wave-badge" class="wave-badge">WAVE 1</div>
+          <div id="timer-display" class="timer-display">00:00</div>
+          <div id="mode-pill" class="mode-pill">NEBULA RUN</div>
+          <div id="boss-banner" class="boss-banner hidden">
+            <div id="boss-name" class="boss-name">LEVIATHAN</div>
+            <div class="bar-track boss-track"><div id="boss-fill" class="bar-fill boss"></div></div>
+            <div id="boss-parts-text" class="boss-parts-text">PARTS REMAINING: 4</div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="stat-row"><span>SCORE</span><strong id="score-val">0</strong></div>
+          <div class="stat-row"><span>KILLS</span><strong id="kills-val">0</strong></div>
+          <div class="stat-row"><span>DRIFT</span><strong id="drift-val">READY</strong></div>
+          <div class="stat-row"><span>TETHER</span><strong id="tether-val">OPEN</strong></div>
+          <div class="hud-actions">
+            <button id="btn-mute" class="mini-btn" type="button" title="Toggle Audio (M)">SFX ON</button>
+            <button id="btn-pause" class="mini-btn" type="button" title="Pause (P/Esc)">PAUSE</button>
+          </div>
+        </div>
+      </header>
+
+      <div id="synergy-strip" class="synergy-strip hidden"></div>
+
+      <!-- Title Overlay -->
+      <section id="title-overlay" class="overlay">
+        <div class="panel hero-panel">
+          <p class="eyebrow">NANA STUDIO // HTML5 VECTOR ENGINE v1.0.0</p>
+          <h1 class="game-title">VECTORLOOM</h1>
+          <p class="game-subtitle">DRIFT SURVIVORS</p>
+          <p class="hero-copy">
+            Newtonian inertia combat. Sling asteroids with your Orbital Grapple-Tether, ignite Drift-Boost
+            Slingshots, evolve 6 weapon synergies, and dismantle 4 multi-part Leviathan bosses.
+          </p>
+
+          <div class="daily-meta" id="daily-meta">
+            <span>DAILY NEBULA: <strong id="daily-date-label">----</strong></span>
+            <span>STREAK: <strong id="streak-label">0</strong></span>
+            <span>HIGH SCORE: <strong id="highscore-label">0</strong></span>
+          </div>
+
+          <div class="button-row">
+            <button id="btn-start-standard" class="btn primary" type="button">LAUNCH DRIFT RUN</button>
+            <button id="btn-start-daily" class="btn accent" type="button">DAILY NEBULA SEED</button>
+            <button id="btn-open-codex" class="btn secondary" type="button">CODEX &amp; SAVE</button>
+          </div>
+
+          <div class="controls-grid">
+            <div><kbd>W A S D</kbd> / <kbd>Arrows</kbd> Thrusters &amp; Rotation</div>
+            <div><kbd>Space</kbd> Drift-Boost Slingshot</div>
+            <div><kbd>E</kbd> / <kbd>Shift</kbd> / <kbd>Right-Click</kbd> Orbital Grapple-Tether</div>
+            <div><kbd>P</kbd> / <kbd>Esc</kbd> Pause &nbsp;&bull;&nbsp; <kbd>M</kbd> Mute Audio</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upgrade Draft Overlay -->
+      <section id="upgrade-overlay" class="overlay hidden">
+        <div class="panel draft-panel">
+          <p class="eyebrow">LEVEL UP // MODULAR FABRICATION</p>
+          <h2>SELECT AN UPGRADE MODULE</h2>
+          <p id="synergy-hint" class="synergy-hint"></p>
+          <div id="upgrade-cards" class="upgrade-cards"></div>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="pause-overlay" class="overlay hidden">
+        <div class="panel compact-panel">
+          <p class="eyebrow">SIMULATION SUSPENDED</p>
+          <h2>PAUSED</h2>
+          <div id="pause-build-list" class="build-list"></div>
+          <div class="button-row">
+            <button id="btn-resume" class="btn primary" type="button">RESUME</button>
+            <button id="btn-restart" class="btn secondary" type="button">RESTART</button>
+            <button id="btn-quit-title" class="btn danger" type="button">TITLE SCREEN</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over / Victory Overlay -->
+      <section id="gameover-overlay" class="overlay hidden">
+        <div class="panel gameover-panel">
+          <p id="gameover-eyebrow" class="eyebrow">HULL BREACH DETECTED</p>
+          <h2 id="gameover-title">RUN TERMINATED</h2>
+          <div id="gameover-stats" class="summary-stats"></div>
+          <pre id="share-card-preview" class="share-card"></pre>
+          <div class="button-row">
+            <button id="btn-copy-card" class="btn accent" type="button">COPY RUN CARD</button>
+            <button id="btn-play-again" class="btn primary" type="button">LAUNCH AGAIN</button>
+            <button id="btn-over-title" class="btn secondary" type="button">TITLE SCREEN</button>
+          </div>
+          <p id="copy-feedback" class="feedback-line"></p>
+        </div>
+      </section>
+
+      <!-- Codex & Save Overlay -->
+      <section id="codex-overlay" class="overlay hidden">
+        <div class="panel codex-panel">
+          <div class="codex-header">
+            <div>
+              <p class="eyebrow">ARCHIVES &amp; CHECKSUM PERSISTENCE</p>
+              <h2>VECTORLOOM CODEX</h2>
+            </div>
+            <button id="btn-close-codex" class="mini-btn" type="button">CLOSE</button>
+          </div>
+          <div id="codex-summary" class="codex-summary"></div>
+          <div class="save-io">
+            <label for="save-code-box">BASE64 + FNV-1A SAVE STRING</label>
+            <textarea id="save-code-box" rows="3" placeholder="Export save string or paste one to import..."></textarea>
+            <div class="button-row">
+              <button id="btn-export-save" class="btn accent" type="button">EXPORT SAVE</button>
+              <button id="btn-import-save" class="btn primary" type="button">IMPORT SAVE</button>
+            </div>
+            <p id="save-feedback" class="feedback-line"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Touch Controls -->
+      <div id="touch-controls" class="touch-controls hidden">
+        <div id="touch-stick-zone" class="touch-stick-zone">
+          <div id="touch-stick-knob" class="touch-stick-knob"></div>
+        </div>
+        <div class="touch-buttons">
+          <button id="btn-touch-boost" class="touch-btn boost" type="button">BOOST</button>
+          <button id="btn-touch-tether" class="touch-btn tether" type="button">TETHER</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "ColorLoom — OKLCH Palette & Design System Studio",
+  "short_name": "ColorLoom",
+  "description": "100% client-side offline OKLCH 50-950 scale generator, color-blindness simulator, WCAG/APCA contrast matrix, and design token exporter.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#4f6ef7",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

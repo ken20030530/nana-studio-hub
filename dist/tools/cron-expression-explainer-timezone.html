@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cron Explainer & Next UTC Runs Tool | Nana Studio</title>
+  <meta name="description" content="Parse 5-field cron expressions and @aliases into plain English and Traditional Chinese explanations and compute upcoming UTC execution times offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/cron-expression-explainer-timezone.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cron Explainer & Next UTC Runs Tool | Nana Studio" />
+  <meta property="og:description" content="Parse 5-field cron expressions and @aliases into plain English and Traditional Chinese explanations and compute upcoming UTC execution times offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/cron-expression-explainer-timezone.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cron Explainer & Next UTC Runs Tool","url":"https://amiyaaa.com/tools/cron-expression-explainer-timezone.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which 5-field cron syntax features and shorthand aliases are supported?","acceptedAnswer":{"@type":"Answer","text":"It supports wildcards (*), step intervals (*/15), ranges (1-5), lists (1,15), month names (JAN–DEC), weekday names (SUN–SAT, with 0 or 7 for Sunday), and aliases (@hourly, @daily, @weekly, @monthly, @yearly)."}},{"@type":"Question","name":"How are upcoming execution timestamps calculated?","acceptedAnswer":{"@type":"Answer","text":"Schedules are evaluated strictly in UTC following standard Vixie cron rules using fast calendar-jumping steps locally in your browser. Need multi-timezone collision checks and Kubernetes/GitHub Actions exports? Open CronLoom at /cronloom/."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Cron Utility &middot; English + 繁體中文 Explainer + Next-N UTC Runs</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Cron Explainer & Next UTC Runs Tool</h1>
+        <p class="lead" style="margin-left:0;">Parse 5-field cron expressions and @aliases into plain English and Traditional Chinese explanations and compute upcoming UTC execution times offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label style="flex:1; min-width:220px;">Cron Expression:
+            <input id="cronBox" type="text" value="30 9 * * 1-5" placeholder="e.g. 30 9 * * 1-5 or */15 * * * *" />
+          </label>
+          <label>Next Runs: <input id="cntBox" type="number" min="1" max="50" value="10" style="width:76px;" /></label>
+          <button id="btnP1" class="btn btn-secondary" type="button">Every 15m</button>
+          <button id="btnP2" class="btn btn-secondary" type="button">Weekdays 09:30</button>
+          <button id="btnP3" class="btn btn-secondary" type="button">1st of Month</button>
+          <button id="btnCopy" class="btn btn-primary" type="button">Copy Schedule</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="cronStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Field-by-Field Breakdown</span></div>
+            <textarea id="fieldOut" readonly style="min-height:200px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Next UTC Execution Timestamps (ISO 8601)</span></div>
+            <textarea id="runsOut" readonly style="min-height:200px;"></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which 5-field cron syntax features and shorthand aliases are supported?</h4>
+        <p>It supports wildcards (*), step intervals (*/15), ranges (1-5), lists (1,15), month names (JAN–DEC), weekday names (SUN–SAT, with 0 or 7 for Sunday), and aliases (@hourly, @daily, @weekly, @monthly, @yearly).</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How are upcoming execution timestamps calculated?</h4>
+        <p>Schedules are evaluated strictly in UTC following standard Vixie cron rules using fast calendar-jumping steps locally in your browser. Need multi-timezone collision checks and Kubernetes/GitHub Actions exports? Open CronLoom at /cronloom/.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with CronLoom Workbench</h3>
+        <p>Need 5/6-field cron parsing, multi-timezone schedule simulation, job collision detection, Kubernetes/GitHub Actions configs & .ics export? Launch CronLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../cronloom/">Get CronLoom Workbench</a>
+        <a class="btn btn-secondary" href="../cronloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./oklch-tailwind-palette-generator.html">OKLCH 50-950 Tailwind Palette</a>
+<a href="./json-yaml-toml-schema-converter.html">JSON / YAML / TOML & Schema</a>
+<a href="./markdown-to-html-slides-deck.html">Markdown → HTML5 Slide Deck</a>
+<a href="./sql-formatter-dialect-index-advisor.html">SQL Formatter & Index Advisor</a>
+<a href="./svg-path-optimizer-sprite-animator.html">SVG Optimizer & CSS Animator</a>
+<a href="./ipv4-ipv6-cidr-vlsm-subnet-calculator.html">IPv4/IPv6 CIDR & VLSM Calculator</a></div>
+    </section>
+  
+      <script type="module">
+        import { explainCronAndNextRuns } from './converters.js';
+        const cronBox = document.getElementById('cronBox');
+        const cntBox = document.getElementById('cntBox');
+        const cronStats = document.getElementById('cronStats');
+        const fieldOut = document.getElementById('fieldOut');
+        const runsOut = document.getElementById('runsOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          last = explainCronAndNextRuns(cronBox.value, Number(cntBox.value || 10));
+          if (!last.ok) {
+            cronStats.innerHTML = '';
+            fieldOut.value = last.error;
+            runsOut.value = '';
+            status.textContent = last.error;
+            return;
+          }
+          cronStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">English Explanation</div><div class="stat-val" style="font-size:15px;">' + last.english.replace(/</g, '&lt;') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">繁體中文說明</div><div class="stat-val" style="font-size:15px;">' + last.zhTW.replace(/</g, '&lt;') + '</div></div>';
+          fieldOut.value = last.fieldBreakdown.map((f) => f.field + ' (' + f.raw + '): ' + f.english + ' | ' + f.zhTW).join('\n');
+          runsOut.value = last.nextRunsDetailed.map((r, i) => String(i + 1).padStart(2, ' ') + '. ' + r.isoUtc + '  (' + r.weekday + ')').join('\n');
+          status.textContent = 'Parsed "' + last.normalizedExpression + '" & computed next ' + last.nextRuns.length + ' UTC runs locally.';
+        }
+        document.getElementById('btnP1').addEventListener('click', () => { cronBox.value = '*/15 * * * *'; run(); });
+        document.getElementById('btnP2').addEventListener('click', () => { cronBox.value = '30 9 * * 1-5'; run(); });
+        document.getElementById('btnP3').addEventListener('click', () => { cronBox.value = '0 0 1 * *'; run(); });
+        [cronBox, cntBox].forEach((el) => el.addEventListener('input', run));
+        document.getElementById('btnCopy').addEventListener('click', async () => {
+          if (!last || !last.ok) return;
+          await navigator.clipboard.writeText(last.normalizedExpression + ' — ' + last.english + '\n' + last.zhTW + '\n\n' + last.nextRuns.join('\n'));
+          status.textContent = 'Copied cron explanation & UTC schedule.';
+        });
+        run();
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

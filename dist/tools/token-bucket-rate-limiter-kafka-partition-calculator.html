@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Token Bucket & Kafka Partition Calc | Nana Studio</title>
+  <meta name="description" content="Simulate Token Bucket and GCRA burst 429 trajectories, size Kafka partitions, RF disk capacity, and lag ETA, and export Envoy, Redis, and SVG charts." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/token-bucket-rate-limiter-kafka-partition-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Token Bucket & Kafka Partition Calc | Nana Studio" />
+  <meta property="og:description" content="Simulate Token Bucket and GCRA burst 429 trajectories, size Kafka partitions, RF disk capacity, and lag ETA, and export Envoy, Redis, and SVG charts." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/token-bucket-rate-limiter-kafka-partition-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Token Bucket & Kafka Partition Calc","url":"https://amiyaaa.com/tools/token-bucket-rate-limiter-kafka-partition-calculator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do Token Bucket and GCRA (Generic Cell Rate Algorithm) compare on burst traffic?","acceptedAnswer":{"@type":"Answer","text":"Token Bucket refills tokens continuously up to burst capacity, whereas GCRA tracks a single Theoretical Arrival Time (TAT) with emission interval T = 1/rate and burst tolerance tau = (burst - 1)*T, delivering identical allow/429 decisions with O(1) state."}},{"@type":"Question","name":"How are Kafka partition counts, replicated disk capacity, and consumer lag catch-up ETA computed?","acceptedAnswer":{"@type":"Answer","text":"Partitions equal max(ceil(ingress/producerCap), ceil(ingress/consumerCap)), disk multiplies daily ingress by retention days and replication factor (plus 25% headroom), and catch-up ETA divides current lag by net drain (consumeRate - produceRate)."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Distributed Systems Tool &middot; Token-Bucket / GCRA + Kafka Partitions + Envoy / Redis + SVG</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Token Bucket & Kafka Partition Calc</h1>
+        <p class="lead" style="margin-left:0;">Simulate Token Bucket and GCRA burst 429 trajectories, size Kafka partitions, RF disk capacity, and lag ETA, and export Envoy, Redis, and SVG charts.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSampleTb" class="btn btn-secondary" type="button">Load Token-Bucket + Kafka</button>
+          <button id="btnSampleGcra" class="btn btn-secondary" type="button">Load GCRA Burst Spike</button>
+          <button id="btnCopyEnvoy" class="btn btn-primary" type="button">Copy Envoy YAML</button>
+          <button id="btnCopyRedis" class="btn btn-secondary" type="button">Copy Redis Lua</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Timeline .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="streamStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter Rate-Limiter &amp; Kafka Parameters</span></div>
+            <textarea id="inputBox" placeholder="algorithm: token-bucket&#10;ratePerSec: 10&#10;burst: 5&#10;requests: 0, 15, 30, 45, 60, 75, 90, 150, 220&#10;topic: orders.events&#10;throughputMBs: 65&#10;replicationFactor: 3&#10;retentionDays: 7&#10;currentLag: 300000"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Rate-Limiter Trajectory &amp; Kafka Capacity Report</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>XML-Safe Inline SVG Allow (200) vs Reject (429) Timeline</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+        <div class="tool-grid" style="margin-top:16px;">
+          <div>
+            <div class="field-label"><span>Envoy LocalRateLimit YAML</span></div>
+            <textarea id="envoyOut" readonly style="min-height:160px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Atomic Redis Token-Bucket Lua</span></div>
+            <textarea id="redisOut" readonly style="min-height:160px;"></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How do Token Bucket and GCRA (Generic Cell Rate Algorithm) compare on burst traffic?</h4>
+        <p>Token Bucket refills tokens continuously up to burst capacity, whereas GCRA tracks a single Theoretical Arrival Time (TAT) with emission interval T = 1/rate and burst tolerance tau = (burst - 1)*T, delivering identical allow/429 decisions with O(1) state.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How are Kafka partition counts, replicated disk capacity, and consumer lag catch-up ETA computed?</h4>
+        <p>Partitions equal max(ceil(ingress/producerCap), ceil(ingress/consumerCap)), disk multiplies daily ingress by retention days and replication factor (plus 25% headroom), and catch-up ETA divides current lag by net drain (consumeRate - produceRate).</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with StreamLoom Studio</h3>
+        <p>Simulate Token Bucket, Leaky Bucket, Sliding Window, GCRA rate limiters, Kafka partition lag, and webhook retry jitter storms offline in StreamLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../streamloom/">Get StreamLoom Studio</a>
+        <a class="btn btn-secondary" href="../streamloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./i18n-json-missing-key-icu-plural-auditor.html">i18n JSON Diff & ICU Plural Auditor</a>
+<a href="./html-broken-link-noopener-seo-meta-auditor.html">HTML Link, noopener & SEO Auditor</a>
+<a href="./factory-conveyor-belt-splitter-throughput-calculator.html">Conveyor Belt & Factory Throughput</a>
+<a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a></div>
+    </section>
+  
+      <script type="module">
+        import { simulateTokenBucketAndKafkaPartitions } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const streamStats = document.getElementById('streamStats');
+        const outBox = document.getElementById('outBox');
+        const envoyOut = document.getElementById('envoyOut');
+        const redisOut = document.getElementById('redisOut');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { streamStats.innerHTML = ''; outBox.value = ''; envoyOut.value = ''; redisOut.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = simulateTokenBucketAndKafkaPartitions(inputBox.value);
+          if (!last.ok) { streamStats.innerHTML = ''; outBox.value = last.error; envoyOut.value = ''; redisOut.value = ''; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          const rl = last.rateLimiter;
+          const kf = last.kafka;
+          streamStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">200 OK / 429 Reject</div><div class="stat-val">' + rl.allowedCount + ' / ' + rl.rejectedCount + ' (' + rl.allowPct + '%)</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Kafka Partitions</div><div class="stat-val">' + kf.recommendedPartitions + ' (' + kf.ingressMBs + ' MB/s)</div></div>' +
+            '<div class="stat-card"><div class="stat-label">RF Disk Storage</div><div class="stat-val">' + kf.totalStorageGB + ' GB (RF' + kf.replicationFactor + ')</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Lag Catch-Up ETA</div><div class="stat-val">' + kf.etaHuman + '</div></div>';
+          outBox.value = last.markdownReport;
+          envoyOut.value = last.envoyYaml;
+          redisOut.value = last.redisLua;
+          svgPreview.innerHTML = last.svg;
+          status.textContent = 'Simulated ' + rl.totalRequests + ' requests (' + rl.algorithm + ') and sized Kafka topic ' + kf.topic + ' locally.';
+        }
+        document.getElementById('btnSampleTb').addEventListener('click', () => {
+          inputBox.value = [
+            'algorithm: token-bucket',
+            'ratePerSec: 10',
+            'burst: 5',
+            'requests: 0, 15, 30, 45, 60, 75, 90, 120, 180, 250, 320, 400',
+            'topic: orders.events',
+            'throughputMBs: 65',
+            'producerPerPartitionMBs: 10',
+            'consumerPerPartitionMBs: 5',
+            'replicationFactor: 3',
+            'retentionDays: 7',
+            'msgPerSec: 5000',
+            'consumeRatePerPartition: 1000',
+            'currentLag: 360000',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleGcra').addEventListener('click', () => {
+          inputBox.value = [
+            'algorithm: gcra',
+            'ratePerSec: 8',
+            'burst: 4',
+            'burstCount: 14',
+            'intervalMs: 30',
+            'topic: payments.webhooks',
+            'msgPerSec: 8000',
+            'msgSizeBytes: 4096',
+            'replicationFactor: 3',
+            'retentionDays: 14',
+            'currentLag: 600000',
+            'consumeRatePerPartition: 1500',
+          ].join('\n');
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        document.getElementById('btnCopyEnvoy').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.envoyYaml); status.textContent = 'Copied Envoy LocalRateLimit YAML.'; });
+        document.getElementById('btnCopyRedis').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.redisLua); status.textContent = 'Copied atomic Redis Lua script.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok || !last.svg) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'streamloom-rate-timeline.svg';
+          a.click();
+          status.textContent = 'Downloaded streamloom-rate-timeline.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

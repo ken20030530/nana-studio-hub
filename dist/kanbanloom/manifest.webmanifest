@@ -1,0 +1,19 @@
+{
+  "name": "KanbanLoom Studio",
+  "short_name": "KanbanLoom",
+  "description": "100% offline plain-text Markdown Kanban board, critical-path DAG Gantt engine, and Pomodoro sprint workbench.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "categories": ["productivity", "utilities", "developer tools"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="hexBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="100%" stop-color="#07111f"/>
+    </linearGradient>
+    <linearGradient id="hexRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2ee6a6"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="url(#hexBg)" stroke="url(#hexRim)" stroke-width="3.5"/>
+  <polygon points="32,16 45,24 45,40 32,48 19,40 19,24" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.75"/>
+  <circle cx="32" cy="32" r="6.5" fill="#fbbf24"/>
+  <line x1="32" y1="16" x2="32" y2="25.5" stroke="#2ee6a6" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="45" y1="40" x2="37.5" y2="35.5" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="19" y1="40" x2="26.5" y2="35.5" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

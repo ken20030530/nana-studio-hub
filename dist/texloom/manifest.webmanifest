@@ -1,0 +1,17 @@
+{
+  "name": "TexLoom Studio",
+  "short_name": "TexLoom",
+  "description": "100% offline academic LaTeX booktabs table compiler, BibTeX cleaner and deduplicator, Unicode-LaTeX converter, and zero-CDN SVG math previewer.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DocLoom — Local Technical Docs to LLM Context Markdown</title>
+    <meta
+      name="description"
+      content="Extract clean, token-trimmed LLM Markdown, condensed API refs, Claude XML, and ZIP bundles from technical docs locally in Chrome and Edge."
+    />
+    <link rel="canonical" href="https://amiyaaa.com/docloom/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DocLoom — Local Technical Docs to LLM Context Markdown" />
+    <meta
+      property="og:description"
+      content="Extract clean, token-trimmed LLM Markdown, condensed API refs, Claude XML, and ZIP bundles from technical docs locally in Chrome and Edge."
+    />
+    <meta property="og:url" content="https://amiyaaa.com/docloom/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DocLoom — Local Technical Docs to LLM Context Markdown" />
+    <meta
+      name="twitter:description"
+      content="Extract clean, token-trimmed LLM Markdown, condensed API refs, Claude XML, and ZIP bundles from technical docs locally in Chrome and Edge."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DocLoom",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Chrome, Microsoft Edge",
+        "softwareVersion": "1.1.0",
+        "url": "https://amiyaaa.com/docloom/",
+        "description": "100% local Chrome and Edge Side Panel extension that extracts technical documentation into clean, token-trimmed LLM Context Markdown, condensed API signatures, Claude XML, and multi-page ZIP bundles.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Nana Studio",
+          "url": "https://amiyaaa.com/"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #080e1d;
+        --panel: #101a31;
+        --border: #223254;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --cyan: #38bdf8;
+        --emerald: #34d399;
+        --indigo: #818cf8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at top, #13213f 0%, var(--bg) 55%);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 36px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 48px;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .logo span { color: var(--cyan); }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+        margin-left: 20px;
+        font-size: 14px;
+      }
+      nav a:hover { color: var(--text); }
+      .hero {
+        text-align: center;
+        padding: 12px 0 42px;
+      }
+      .pill {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--emerald);
+        background: rgba(52, 211, 153, 0.12);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 48px);
+        line-height: 1.15;
+        margin: 0 0 16px;
+        letter-spacing: -0.03em;
+      }
+      .subtitle {
+        max-width: 680px;
+        margin: 0 auto 28px;
+        color: var(--muted);
+        font-size: 17px;
+      }
+      .cta-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--cyan);
+        color: #071324;
+      }
+      .btn-secondary {
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        margin-top: 32px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px;
+      }
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        color: var(--cyan);
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+      .frameworks {
+        margin-top: 40px;
+        padding: 24px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        text-align: center;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .chip {
+        padding: 5px 12px;
+        border-radius: 8px;
+        background: rgba(129, 140, 248, 0.14);
+        border: 1px solid rgba(129, 140, 248, 0.3);
+        color: #e0e7ff;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      footer {
+        margin-top: 56px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      footer a { color: var(--cyan); text-decoration: none; }
+    </style>
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/prompt-template-token-counter.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Prompt & Token Counter &rarr;</a>
+</div>
+    <div class="wrap">
+      <header>
+        <a class="logo" href="https://amiyaaa.com/docloom/">Doc<span>Loom</span></a>
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#frameworks">Supported Docs</a>
+          <a href="https://amiyaaa.com/docloom/privacy.html">Privacy Policy</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <span class="pill">Nana Studio · MV3 Chrome &amp; Edge Side Panel · 100% Local</span>
+          <h1>Clean Technical Docs for Every LLM Context Window</h1>
+          <p class="subtitle">
+            Strip sidebars, copy buttons, cookie banners, and nav clutter from technical docs.
+            Export token-trimmed Markdown, Claude <code>&lt;documents&gt;</code> XML, or a
+            multi-page <code>.zip</code> bundle in one click — entirely inside your browser.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#features">Explore DocLoom v1.1.0</a>
+            <a class="btn btn-secondary" href="../tools/prompt-template-token-counter.html"
+              >Interactive Demo</a
+            >
+            <a class="btn btn-secondary" href="https://amiyaaa.com/docloom/privacy.html"
+              >Zero-Upload Privacy</a
+            >
+          </div>
+        </section>
+
+        <section id="features" class="grid">
+          <article class="card">
+            <h2>Framework-Aware DOM Cleaner</h2>
+            <p>
+              Automatically targets main content across MDN, Docusaurus, VitePress, Sphinx, MkDocs,
+              Mintlify, Rustdoc, and Stripe docs while stripping navbars, TOCs, copy buttons,
+              breadcrumbs, and &ldquo;Edit this page&rdquo; footers.
+            </p>
+          </article>
+          <article class="card">
+            <h2>4-Tier Token Trimmer &amp; API Condenser</h2>
+            <p>
+              Switch instantly between <strong>Full</strong>, <strong>Compact</strong>,
+              <strong>Signatures &amp; Code</strong>, and <strong>API Condenser</strong> mode —
+              automatically compacting verbose REST, OpenAPI, and TypeScript parameter tables into
+              typed <code>method(param: type)</code> signature blocks with exact token savings %.
+            </p>
+          </article>
+          <article class="card">
+            <h2>Multi-Page Docs Stash &amp; ZIP</h2>
+            <p>
+              Capture multiple pages across tabs with canonical URL deduplication. Track your total
+              token budget and export unified <code>llms-context.md</code>, Claude XML, or a
+              CRC-verified <code>.zip</code> with <code>_llms_index.md</code>.
+            </p>
+          </article>
+          <article class="card">
+            <h2>Minimal Permissions, Zero Servers</h2>
+            <p>
+              Uses only <code>sidePanel</code>, <code>storage</code>, <code>activeTab</code>, and
+              on-demand <code>scripting</code> — zero <code>&lt;all_urls&gt;</code> host access,
+              zero cloud uploads, and zero telemetry.
+            </p>
+          </article>
+        </section>
+
+        <section id="frameworks" class="frameworks">
+          <h2>Built for Modern Technical Documentation</h2>
+          <div class="chips">
+            <span class="chip">MDN Web Docs</span>
+            <span class="chip">React &amp; Next.js</span>
+            <span class="chip">Vite / VitePress</span>
+            <span class="chip">Docusaurus</span>
+            <span class="chip">Python / Sphinx</span>
+            <span class="chip">Rust / rustdoc</span>
+            <span class="chip">Stripe Docs</span>
+            <span class="chip">MkDocs Material</span>
+            <span class="chip">Mintlify</span>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>© 2026 Nana Studio · DocLoom v1.1.0</span>
+        <span>
+          <a href="https://amiyaaa.com/docloom/">Home</a> ·
+          <a href="../tools/prompt-template-token-counter.html">Interactive Demo</a> ·
+          <a href="https://amiyaaa.com/docloom/privacy.html">Privacy Policy</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

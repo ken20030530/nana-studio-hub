@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080c14" />
+    <title>Privacy Policy — DataLoom Studio Offline Workbench</title>
+    <meta
+      name="description"
+      content="DataLoom Studio privacy policy: 100% client-side offline processing in your browser with zero file uploads, zero telemetry, and zero tracking."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:site_name" content="DataLoom Studio" />
+    <meta property="og:title" content="Privacy Policy — DataLoom Studio Offline Workbench" />
+    <meta
+      property="og:description"
+      content="DataLoom Studio privacy policy: 100% client-side offline processing in your browser with zero file uploads, zero telemetry, and zero tracking."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/dataloom/privacy.html" />
+    <meta property="og:image" content="https://amiyaaa.com/dataloom/icon.svg" />
+    <link rel="canonical" href="https://amiyaaa.com/dataloom/privacy.html" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0f17;
+        --panel: #121826;
+        --border: #253047;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        padding: 2rem 1rem;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 2rem 2.25rem;
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 1.75rem;
+        color: #f8fafc;
+      }
+      h2 {
+        margin-top: 1.75rem;
+        font-size: 1.15rem;
+        color: var(--accent);
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      strong {
+        color: var(--text);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 1.25rem;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="./index.html">&larr; Back to DataLoom Studio</a>
+      <h1>DataLoom Studio Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> December 2026 &middot; <strong>Product:</strong> DataLoom Studio v1.2.0 (Nana Studio)</p>
+
+      <h2>1. 100% Client-Side Offline Processing</h2>
+      <p>
+        DataLoom Studio runs exclusively in your local web browser. Every CSV, TSV, JSON, or NDJSON file you open,
+        every SQL query and window function, 2D pivot table, primary-key dataset diff, correlation/outlier profile,
+        and SVG chart is computed strictly in local browser memory. Your datasets are <strong>never uploaded</strong>
+        to any remote server.
+      </p>
+
+      <h2>2. Zero Telemetry, Tracking, or Cookies</h2>
+      <ul>
+        <li>No analytics scripts, advertising SDKs, or behavioral tracking pixels.</li>
+        <li>No external API calls, font CDNs, or background network requests.</li>
+        <li>No account registration, sign-in, or personal data collection.</li>
+      </ul>
+
+      <h2>3. Local Storage &amp; Exports</h2>
+      <p>
+        DataLoom Studio may store your UI language preference (English or Traditional Chinese) in browser
+        <code>localStorage</code>. Exported files (CSV, Markdown, JSON, HTML, SVG) are generated client-side using
+        in-memory Blobs and downloaded directly to your device. CSV exports automatically neutralize spreadsheet
+        formula-injection prefixes (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>).
+      </p>
+
+      <h2>4. Data Retention</h2>
+      <p>
+        Loaded tables exist only for your active tab session and are cleared immediately when you refresh or close the
+        browser tab.
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarkLoom — Local QA Bug Report &amp; Ticket Builder</title>
+  <meta name="description" content="Record structured QA repro steps, sanitize sensitive URLs and console logs locally, and export GitHub, Linear, and Jira bug tickets with zero telemetry." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://amiyaaa.com/markloom/" />
+  <meta property="og:title" content="MarkLoom — Local QA Bug Report &amp; Ticket Builder" />
+  <meta property="og:description" content="Record structured QA repro steps, sanitize sensitive URLs and console logs locally, and export GitHub, Linear, and Jira bug tickets with zero telemetry." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://amiyaaa.com/markloom/" />
+  <meta property="og:site_name" content="MarkLoom by Nana Studio" />
+  <meta property="og:image" content="https://amiyaaa.com/markloom/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MarkLoom — Local QA Bug Report &amp; Ticket Builder" />
+  <meta name="twitter:description" content="Record structured QA repro steps, sanitize sensitive URLs and console logs locally, and export GitHub, Linear, and Jira bug tickets with zero telemetry." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MarkLoom",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Chrome, Microsoft Edge",
+    "softwareVersion": "1.0.0",
+    "url": "https://amiyaaa.com/markloom/",
+    "description": "Record structured QA repro steps, sanitize sensitive URLs and console logs locally, and export GitHub, Linear, and Jira bug tickets with zero telemetry.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Nana Studio",
+      "url": "https://amiyaaa.com/"
+    },
+    "featureList": [
+      "Structured QA Repro Step Recorder (Navigate, Click, Input, Assert, Expected vs Actual)",
+      "100% Local URL Query, Email & API Token Sanitizer",
+      "GitHub Issue Markdown, Jira Wiki Markup, Linear Markdown & Portable JSON Exporter",
+      "Chrome and Edge MV3 Side Panel with zero host_permissions and zero telemetry"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #131c31;
+      --card: #1c2740;
+      --border: #2c3b59;
+      --indigo: #6366f1;
+      --indigo-soft: #818cf8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.92);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--indigo-soft); }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; font-weight: 600; }
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 780px;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      margin: 0 auto 30px;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #4f46e5; text-decoration: none; }
+    .section { padding: 48px 0; }
+    .section h2 {
+      font-size: 28px;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .section-sub { color: var(--muted); margin: 0 0 28px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; color: var(--text); }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .code-sample {
+      background: #0e1525;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      overflow-x: auto;
+      font-family: Consolas, "SFMono-Regular", monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+    .perm-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    .perm-table th, .perm-table td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .perm-table th { color: var(--indigo-soft); background: var(--card); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/qa-bug-report-github-jira-ticket-generator.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free QA Bug Ticket Builder &rarr;</a>
+</div>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="index.html">Mark<span>Loom</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#permissions">Permissions</a>
+        <a href="../tools/qa-bug-report-github-jira-ticket-generator.html">Interactive Demo</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <span class="eyebrow">CHROME &amp; EDGE MV3 SIDE PANEL • v1.0.0 • 100% LOCAL</span>
+      <h1>Turn Repro Steps into Clean, Sanitized QA Tickets in Seconds</h1>
+      <p class="lead">
+        MarkLoom sits in your Chrome or Edge Side Panel to record structured reproduction steps,
+        automatically strip sensitive URL params, emails, and tokens, and compile GitHub Issue,
+        Jira Wiki, Linear, and JSON bug reports completely offline.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../tools/qa-bug-report-github-jira-ticket-generator.html">Try Interactive Offline Demo</a>
+        <a class="btn" href="privacy.html">Read Privacy Guarantee</a>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <h2>Engineered for Fast, Leak-Free QA Reporting</h2>
+      <p class="section-sub">Three pure-local engines running inside your browser with zero external backend dependencies.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>1. Repro Step Recorder</h3>
+          <p>
+            Organize <strong>Navigate</strong>, <strong>Click</strong>, <strong>Input</strong>,
+            <strong>Assert</strong>, and <strong>Expected vs Actual</strong> steps with reorderable
+            groups, stable CSS selector hints, and viewport/UA snapshots.
+          </p>
+        </article>
+        <article class="card">
+          <h3>2. Local DOM &amp; Console Sanitizer</h3>
+          <p>
+            Automatically scrubs email addresses, query-string auth parameters
+            (<code>token</code>, <code>code</code>, <code>session</code>, <code>key</code>),
+            authorization headers, and API token patterns before any ticket leaves your machine.
+          </p>
+        </article>
+        <article class="card">
+          <h3>3. Multi-Tracker Ticket Compiler</h3>
+          <p>
+            Switch between <strong>GitHub Issue Markdown</strong> (collapsible
+            <code>&lt;details&gt;</code> &amp; checkboxes), <strong>Jira Wiki Markup</strong>
+            (<code>h2.</code>, <code>{code}</code>), <strong>Linear Markdown</strong>, and
+            lossless <strong>Portable JSON Archives</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2>Ready-to-Paste GitHub Issue Output</h2>
+      <p class="section-sub">Every exported ticket is sanitized automatically and formatted for immediate triage.</p>
+      <pre class="code-sample"># [CRITICAL] Checkout promo discount does not recalculate order total
+
+## Reproduction Steps
+- [ ] **1. [Navigate]** Open staging checkout page — `https://staging.example.test/checkout?cart=42&amp;code=[REDACTED_PARAM]`
+- [ ] **2. [Input]** Enter 50% promo code SPRING-50 (`[data-testid="promo-code-input"]`)
+- [ ] **3. [Click]** Click Apply Discount button (`[data-testid="checkout-submit"]`)
+- [ ] **4. [Expected vs Actual]** Expected: `$49.50` / Actual: `$99.00`
+
+&lt;details&gt;
+&lt;summary&gt;Environment &amp; Console Snapshot (1 console entry)&lt;/summary&gt;
+[ERROR] POST https://api.example.test/v1/discounts?key=[REDACTED_PARAM] failed (422) for [REDACTED_EMAIL]
+&lt;/details&gt;</pre>
+    </section>
+
+    <section id="permissions" class="section container">
+      <h2>Minimal Strict-Allowlist MV3 Permissions</h2>
+      <p class="section-sub">Zero broad host permissions, zero background tracking, and strict self-only CSP.</p>
+      <table class="perm-table">
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Why MarkLoom Uses It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>sidePanel</code></td>
+            <td>Renders the MarkLoom QA ticket workspace inside the Chrome and Microsoft Edge Side Panel.</td>
+          </tr>
+          <tr>
+            <td><code>storage</code></td>
+            <td>Saves your in-progress bug sessions and sanitizer preferences locally via <code>chrome.storage.local</code>.</td>
+          </tr>
+          <tr>
+            <td><code>activeTab</code></td>
+            <td>Reads the active tab URL, viewport, and focused element only when you click <strong>Capture Tab</strong>.</td>
+          </tr>
+          <tr>
+            <td><code>scripting</code></td>
+            <td>Runs a one-shot local metadata &amp; CSS selector collector on the active tab on explicit user click.</td>
+          </tr>
+          <tr>
+            <td><code>host_permissions</code></td>
+            <td><strong>None (0).</strong> MarkLoom never requests blanket access to your browsing history or websites.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <span>MarkLoom v1.0.0 by Nana Studio — 100% Local Chrome &amp; Edge Extension.</span>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="../tools/qa-bug-report-github-jira-ticket-generator.html">Demo</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

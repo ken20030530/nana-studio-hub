@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SnipLoom — Local Code Snippet and VS Code Vault</title>
+    <meta
+      name="description"
+      content="Capture clean code snippets, strip terminal prompts, expand VS Code tabstops, and export .code-snippets or Markdown cookbooks 100% locally."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://amiyaaa.com/sniploom/" />
+    <meta property="og:title" content="SnipLoom — Local Code Snippet and VS Code Vault" />
+    <meta
+      property="og:description"
+      content="Capture clean code snippets, strip terminal prompts, expand VS Code tabstops, and export .code-snippets or Markdown cookbooks 100% locally."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/sniploom/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1526'/%3E%3Cpath d='M24 20L12 32l12 12M40 20l12 12-12 12' stroke='%2310b981' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M36 16L28 48' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SnipLoom",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Chrome, Microsoft Edge",
+        "softwareVersion": "1.0.0",
+        "url": "https://amiyaaa.com/sniploom/",
+        "description": "100% local Chrome & Edge Side Panel polyglot code snippet vault, Shell/SQL cookbook, tabstop expander, and VS Code .code-snippets exporter.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Nana Studio"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #0b1020;
+        --surface: #121a2e;
+        --surface-hi: #18233d;
+        --border: #253456;
+        --text: #e6edf7;
+        --muted: #93a4c3;
+        --emerald: #10b981;
+        --cyan: #38bdf8;
+        --amber: #f59e0b;
+        --mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+        --sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        line-height: 1.6;
+      }
+      a { color: var(--cyan); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: rgba(11, 16, 32, 0.92);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; color: var(--text); }
+      .nav-links { display: flex; gap: 20px; align-items: center; font-size: 14px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: 700;
+        border: 1px solid var(--border);
+        background: var(--surface-hi);
+        color: var(--text);
+      }
+      .btn-primary { background: var(--emerald); color: #041b13; border-color: var(--emerald); }
+      .btn-primary:hover { background: #14cf91; text-decoration: none; }
+      .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
+      .pill {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--emerald);
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+      }
+      h1 { font-size: clamp(32px, 4.4vw, 46px); line-height: 1.15; margin: 16px 0; }
+      .lead { color: var(--muted); font-size: 17px; margin: 0 0 24px; }
+      .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+      .preview {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .preview pre {
+        margin: 12px 0 0;
+        padding: 14px;
+        border-radius: 8px;
+        background: #080d1a;
+        border: 1px solid var(--border);
+        font-family: var(--mono);
+        font-size: 12.5px;
+        overflow-x: auto;
+        color: #dbeafe;
+      }
+      section { padding: 48px 0; border-top: 1px solid var(--border); }
+      h2 { font-size: 28px; margin: 0 0 20px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--emerald); }
+      .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+      .perm-table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+      .perm-table th, .perm-table td {
+        text-align: left;
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+      .perm-table code { font-family: var(--mono); color: var(--cyan); }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+      @media (max-width: 820px) {
+        .hero { grid-template-columns: 1fr; padding-top: 44px; }
+      }
+    </style>
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/vscode-snippet-generator-shell-parameterizer.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free VS Code Snippet Tool &rarr;</a>
+</div>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="./index.html">
+          <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#121a2e" stroke="#10b981" stroke-width="3" />
+            <path d="M24 20L12 32l12 12M40 20l12 12-12 12" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path d="M36 16L28 48" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" />
+          </svg>
+          <span>SnipLoom</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#codecs">Codecs</a>
+          <a href="./privacy.html">Privacy</a>
+          <a class="btn btn-primary" href="../tools/vscode-snippet-generator-shell-parameterizer.html">Try Offline Demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap hero" style="border-top: none;">
+        <div>
+          <span class="pill">Chrome &amp; Edge MV3 · v1.0.0 · 100% Local</span>
+          <h1>Polyglot Code Snippet Vault &amp; VS Code Cookbook in Your Side Panel</h1>
+          <p class="lead">
+            Capture documentation code blocks without line numbers or shell prompts, fill VS Code
+            tabstop parameters interactively, and round-trip <code>.code-snippets</code>, Obsidian
+            Markdown, Bash, and PowerShell bundles — with zero cloud sync.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="../tools/vscode-snippet-generator-shell-parameterizer.html">Launch Interactive Demo</a>
+            <a class="btn" href="./privacy.html">Read Zero-Cloud Privacy Policy</a>
+          </div>
+        </div>
+        <div class="preview" aria-label="SnipLoom tabstop preview">
+          <strong style="color: var(--cyan);">Tabstop Template -&gt; Expanded Command</strong>
+          <pre>psql -h "${1:host}" -p "${2:port:5432}" \
+  -d "${3|dev,staging,prod|}" \
+  -c "SELECT pid, state FROM pg_stat_activity;"</pre>
+          <pre style="border-color: var(--emerald);">psql -h "db.internal" -p "5432" \
+  -d "prod" \
+  -c "SELECT pid, state FROM pg_stat_activity;"</pre>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="wrap">
+          <h2>Built for Daily Engineering Workflows</h2>
+          <div class="grid-3">
+            <article class="card">
+              <h3>Gutter &amp; Prompt Cleaner</h3>
+              <p>
+                Extracts HTML <code>&lt;pre&gt;&lt;code&gt;</code> and fenced Markdown blocks,
+                strips <code>1 |</code> / <code>12:</code> gutters and <code>$ </code>,
+                <code>PS&gt; </code>, and <code>&gt;&gt;&gt; </code> prompts, and auto-detects 10
+                languages plus top-level imports.
+              </p>
+            </article>
+            <article class="card">
+              <h3>VS Code Tabstop Expander</h3>
+              <p>
+                Parses <code>${1:host}</code>, <code>${2:port:5432}</code>, bare <code>$1</code>,
+                and choice <code>${3|dev,staging,prod|}</code> placeholders into a validated live
+                form with missing-parameter guards.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Instant Fuzzy Cookbook Search</h3>
+              <p>
+                Filter hundreds of local snippets in milliseconds with inline operators such as
+                <code>lang:sql</code>, <code>#postgres</code>, and <code>dep:psql</code> alongside
+                fuzzy subsequence ranking.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="codecs">
+        <div class="wrap">
+          <h2>Four Lossless Bidirectional Codecs</h2>
+          <div class="grid-3">
+            <article class="card">
+              <h3>VS Code .code-snippets</h3>
+              <p>
+                Export strict schema-compliant <code>.code-snippets</code> JSON with language
+                scopes, prefixes, body arrays, and tags. JSONC comments are supported on import.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Obsidian Markdown Cookbook</h3>
+              <p>
+                Round-trip fenced Markdown cookbooks with YAML frontmatter so your team wiki and
+                browser Side Panel stay perfectly synchronized.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Shell, PowerShell &amp; JSON Vault</h3>
+              <p>
+                Bundle snippets into callable Bash <code>.sh</code> or PowerShell <code>.ps1</code>
+                functions, or back up your full vault in portable <code>sniploom.vault.v1</code>
+                JSON.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="permissions">
+        <div class="wrap">
+          <h2>Strict Minimal MV3 Permissions (Zero Host Permissions)</h2>
+          <table class="perm-table">
+            <thead>
+              <tr>
+                <th>Permission</th>
+                <th>Exact Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>sidePanel</code></td>
+                <td>Displays SnipLoom natively inside the browser Side Panel.</td>
+              </tr>
+              <tr>
+                <td><code>storage</code></td>
+                <td>Saves your snippet vault locally in <code>chrome.storage.local</code>.</td>
+              </tr>
+              <tr>
+                <td><code>activeTab</code></td>
+                <td>Grants temporary read access only when you click Capture Active Tab.</td>
+              </tr>
+              <tr>
+                <td><code>scripting</code></td>
+                <td>Reads page <code>&lt;pre&gt;&lt;code&gt;</code> blocks on explicit user click.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-row">
+        <span>SnipLoom v1.0.0 · Nana Studio · 100% Local Chrome &amp; Edge Extension</span>
+        <div class="nav-links">
+          <a href="./index.html">Home</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="../tools/vscode-snippet-generator-shell-parameterizer.html">Offline Demo</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

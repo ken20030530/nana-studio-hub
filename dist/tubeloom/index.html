@@ -3,13 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TubeLoom — Local YouTube Transcript, Chapters &amp; Notes Studio</title>
+    <title>TubeLoom — Local YouTube Transcript, Chapters &amp; Notes</title>
     <meta
       name="description"
-      content="Extract YouTube transcripts, video chapters, bilingual subtitles, SRT, and Obsidian/Notion timestamped Markdown notes 100% locally in Chrome's Side Panel — zero AI API servers, zero subscriptions."
+      content="Extract YouTube transcripts, chapters, bilingual SRT/VTT subtitles, Anki TSV decks, and Obsidian or Notion Markdown notes 100% locally in Chrome."
     />
     <link rel="icon" type="image/png" href="./icon.png" />
     <link rel="canonical" href="https://amiyaaa.com/tubeloom/" />
+    <meta property="og:title" content="TubeLoom — Local YouTube Transcript, Chapters &amp; Notes" />
+    <meta
+      property="og:description"
+      content="Extract YouTube transcripts, chapters, bilingual SRT/VTT subtitles, Anki TSV decks, and Obsidian or Notion Markdown notes 100% locally in Chrome."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/tubeloom/" />
+    <meta property="og:image" content="https://amiyaaa.com/tubeloom/icon.png" />
+    <meta property="og:site_name" content="TubeLoom" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TubeLoom",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Edge",
+        "softwareVersion": "1.1.0",
+        "url": "https://amiyaaa.com/tubeloom/",
+        "downloadUrl": "https://chromewebstore.google.com/detail/ncgebjbnmcfciaipjbalihhoblgjolln",
+        "installUrl": "https://chromewebstore.google.com/detail/ncgebjbnmcfciaipjbalihhoblgjolln",
+        "image": "https://amiyaaa.com/tubeloom/icon.png",
+        "description": "Extract YouTube transcripts, chapters, bilingual SRT/VTT subtitles, Anki TSV decks, and Obsidian or Notion Markdown notes 100% locally in Chrome.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "TubeLoom Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://chromewebstore.google.com/detail/ncgebjbnmcfciaipjbalihhoblgjolln"
+          },
+          {
+            "@type": "Offer",
+            "name": "TubeLoom Pro",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "url": "https://amiyaaa.com/tubeloom/#pricing"
+          }
+        ],
+        "featureList": [
+          "Local YouTube transcript and video chapter extraction",
+          "Smart Paragraph Reflow with clickable timestamps",
+          "Key-Term Frequency and First-Mention Timestamp Index",
+          "Free plain text, SRT, and WebVTT (.vtt) subtitle export",
+          "Bilingual subtitle overlay and dual-track SRT/VTT export",
+          "Obsidian YAML, Notion, and Standard Markdown export",
+          "Anki flashcard TSV deck export",
+          "1-Click LLM summary prompt packager and Cross-Video Research Stash"
+        ]
+      }
+    </script>
     <style>
       :root {
         --bg: #f8fafc;
@@ -207,16 +257,12 @@
       }
       .footer-links { display: flex; gap: 18px; }
     </style>
-    <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://amiyaaa.com/tubeloom/" />
-  <meta property="og:site_name" content="Nana Studio" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TubeLoom","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Web","url":"https://amiyaaa.com/tubeloom/","description":"Extract YouTube transcripts, chapters & bilingual SRT locally into Obsidian, Notion & AI prompts.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
-</head>
+  </head>
   <body>
 <div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
   <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
   <span style="opacity:0.4;">|</span>
-  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">12 Free Online Tools</a>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
   <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/srt-vtt-to-markdown.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free SRT → Markdown Tool &rarr;</a>
 </div>
     <header>
@@ -236,12 +282,13 @@
 
     <main>
       <section class="hero container">
-        <div class="pill">Chrome Side Panel Extension · 100% Local · Zero AI API Servers</div>
+        <div class="pill">New in v1.1.0 · Smart Reflow, WebVTT, Anki .TSV &amp; Key-Term Index · 100% Local</div>
         <h1>Turn any YouTube video into <span>clean transcripts, chapters &amp; notes</span>.</h1>
         <p>
           TubeLoom extracts YouTube captions, video chapters, and click-to-seek timelines right
-          inside Chrome's Side Panel. Build bilingual subtitles, Obsidian YAML notes, Notion templates,
-          and LLM summary prompts 100% locally — with zero subscriptions.
+          inside Chrome &amp; Edge's Side Panel. Stitch fragmented auto-captions with Smart Paragraph
+          Reflow, build bilingual <code>.srt</code>/<code>.vtt</code> subtitles, Anki flashcard decks,
+          Obsidian/Notion notes, and LLM summary prompts 100% locally — with zero subscriptions.
         </p>
         <div class="hero-cta">
           <a
@@ -280,45 +327,50 @@
         </p>
         <div class="grid-3">
           <div class="card">
-            <h3>Instant Transcript &amp; Click-to-Seek</h3>
+            <h3>Smart Paragraph Reflow (New in v1.1.0)</h3>
             <p>
-              Search keywords in real time, toggle timestamps, jump straight to any chapter pill, or
-              click any cue to jump the YouTube player immediately.
+              Automatically stitches choppy 2–4s YouTube auto-captions into natural paragraphs using
+              sentence punctuation (<code>.?!。？！</code>), configurable pause gaps, max duration,
+              and chapter boundaries while keeping clickable <code>[MM:SS]</code> lead timestamps.
             </p>
           </div>
           <div class="card">
-            <h3>Free Clean Text &amp; .SRT Subtitles</h3>
+            <h3>Free Clean Text, .SRT &amp; WebVTT (.VTT)</h3>
             <p>
-              Copy clean plain text or download standard <code>.srt</code> subtitle files with full
-              cue timing — completely free with no video length limits.
+              Copy clean or reflowed text, or download standard <code>.srt</code> and
+              <code>.vtt</code> subtitle files with full cue timing — completely free with no video
+              length limits.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Key-Term Frequency &amp; First-Mention Index (v1.1.0)</h3>
+            <p>
+              Filters common stop words to surface top recurring domain terms with mention counts
+              and clickable first-mention timestamps to jump straight to where concepts are introduced.
             </p>
           </div>
           <div class="card">
             <h3>Bilingual Subtitle Overlay (Pro)</h3>
             <p>
               Align a second language track (such as English + 繁體中文) chronologically alongside
-              your primary track for side-by-side study and bilingual <code>.srt</code> export.
+              your primary track for side-by-side study and bilingual <code>.srt</code> /
+              <code>.vtt</code> export.
             </p>
           </div>
           <div class="card">
-            <h3>Obsidian &amp; Notion Chapter Notes (Pro)</h3>
+            <h3>Obsidian, Notion &amp; Anki .TSV Decks (Pro · v1.1.0)</h3>
             <p>
-              Segment transcripts automatically by video chapters with full Obsidian YAML
-              frontmatter, Notion callouts, and clickable <code>[MM:SS]</code> YouTube jump links.
+              Export chapter-segmented Obsidian YAML or Notion notes, plus ready-to-import Anki
+              flashcard decks (<code>Front\tBack\tTags</code>) grouped by chapter or reflowed
+              segment with clickable YouTube timestamp URLs.
             </p>
           </div>
           <div class="card">
-            <h3>1-Click LLM Prompt Packager (Pro)</h3>
+            <h3>1-Click LLM Prompts &amp; Research Stash (Pro)</h3>
             <p>
-              Package structured metadata, chapters, and transcript into customizable local prompt
-              templates ready to paste into ChatGPT, Claude, or Gemini — zero extra API cost.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Cross-Video Research Stash (Pro)</h3>
-            <p>
-              Stash multiple YouTube videos locally across your study session and export one combined
-              <code>.md</code> file or multi-video synthesis prompt.
+              Package metadata, chapters, and transcripts into customizable local prompt templates,
+              or stash multiple videos into one combined <code>.md</code> file or multi-video
+              synthesis prompt — zero extra API cost.
             </p>
           </div>
         </div>
@@ -337,10 +389,10 @@
             <div class="price-note">Free forever · No account required</div>
             <ul class="checklist">
               <li>Full YouTube transcript &amp; chapter extraction</li>
-              <li>Keyword search, chapter pills &amp; click-to-seek</li>
-              <li>Switch between available caption tracks</li>
-              <li>1-click Copy Plain Text (with/without timestamps)</li>
-              <li>Unlimited .SRT subtitle file downloads</li>
+              <li>Smart Paragraph Reflow with clickable <code>[MM:SS]</code> timestamps</li>
+              <li>Key-Term Frequency &amp; First-Mention Timestamp Index</li>
+              <li>Keyword search, chapter pills, click-to-seek &amp; track switching</li>
+              <li>1-click Copy Plain Text plus unlimited <code>.SRT</code> &amp; <code>.VTT</code> downloads</li>
             </ul>
             <a
               class="btn btn-outline"
@@ -358,9 +410,9 @@
             <div class="price-note">One-time lifetime unlock · Up to 3 devices</div>
             <ul class="checklist">
               <li>Everything in TubeLoom Free</li>
-              <li>Bilingual Subtitle Overlay (dual-track alignment + bilingual .SRT)</li>
+              <li>Bilingual Subtitle Overlay (dual-track alignment + bilingual <code>.SRT</code> &amp; <code>.VTT</code>)</li>
               <li>Obsidian YAML, Notion &amp; Standard chapter-segmented Markdown</li>
-              <li>Clickable <code>[MM:SS]</code> YouTube links inside exported notes</li>
+              <li>Anki Flashcard <code>.TSV</code> Deck exporter with clickable YouTube timestamp links</li>
               <li>1-Click LLM Summary Prompt Packager with saved custom prompts</li>
               <li>Cross-Video Research Stash (combined .md &amp; synthesis prompt)</li>
             </ul>

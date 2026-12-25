@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Box Plot & Radar SVG Chart Generator | Nana Studio</title>
+  <meta name="description" content="Compute quartiles, median, IQR, Tukey whiskers, and radar scores from CSV locally and export colorblind-safe Okabe-Ito SVG charts with zero uploads." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/box-plot-sankey-radar-svg-chart-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Box Plot & Radar SVG Chart Generator | Nana Studio" />
+  <meta property="og:description" content="Compute quartiles, median, IQR, Tukey whiskers, and radar scores from CSV locally and export colorblind-safe Okabe-Ito SVG charts with zero uploads." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/box-plot-sankey-radar-svg-chart-generator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Box Plot & Radar SVG Chart Generator","url":"https://amiyaaa.com/tools/box-plot-sankey-radar-svg-chart-generator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are quartiles, IQR, and Tukey whiskers computed in this offline Box Plot tool?","acceptedAnswer":{"@type":"Answer","text":"Quartiles use R-type-7 linear interpolation (Q1, Median, Q3), IQR equals Q3 minus Q1, and Tukey fences span Q1 - 1.5*IQR to Q3 + 1.5*IQR. Values outside the fences render as hollow outlier circles."}},{"@type":"Question","name":"Are exported Box Plot and Radar SVG charts colorblind-safe and script-free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every chart uses the Okabe-Ito colorblind-safe palette, XML-escapes all labels, embeds zero JavaScript, and runs 100% offline inside your browser."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Data Visualization Tool &middot; Okabe-Ito Box Plot (IQR/Tukey) + Radar SVG</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Box Plot & Radar SVG Chart Generator</h1>
+        <p class="lead" style="margin-left:0;">Compute quartiles, median, IQR, Tukey whiskers, and radar scores from CSV locally and export colorblind-safe Okabe-Ito SVG charts with zero uploads.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Chart Type:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect (Box or Radar)</option>
+              <option value="box">Tukey Box Plot (Quartiles &amp; IQR)</option>
+              <option value="radar">Multi-Axis Radar / Spider Chart</option>
+            </select>
+          </label>
+          <button id="btnSampleBox" class="btn btn-secondary" type="button">Load Box Plot CSV</button>
+          <button id="btnSampleRadar" class="btn btn-secondary" type="button">Load Radar Scores CSV</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Stats Table (MD)</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="chartStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste CSV/TSV Groups or Series (e.g. Control: 12, 14, 15, 22)</span></div>
+            <textarea id="inputBox" placeholder="Control: 12, 14, 15, 16, 18, 19, 21, 31&#10;Treatment: 18, 20, 22, 24, 25, 27, 28, 30"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Computed Statistics Summary (Markdown)</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Standalone Okabe-Ito SVG Preview</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How are quartiles, IQR, and Tukey whiskers computed in this offline Box Plot tool?</h4>
+        <p>Quartiles use R-type-7 linear interpolation (Q1, Median, Q3), IQR equals Q3 minus Q1, and Tukey fences span Q1 - 1.5*IQR to Q3 + 1.5*IQR. Values outside the fences render as hollow outlier circles.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Are exported Box Plot and Radar SVG charts colorblind-safe and script-free?</h4>
+        <p>Yes. Every chart uses the Okabe-Ito colorblind-safe palette, XML-escapes all labels, embeds zero JavaScript, and runs 100% offline inside your browser.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with ChartLoom Studio</h3>
+        <p>Build publication-grade Box & Violin, Sankey flow, Radar, Error-Bar + R², and annotated Heatmap SVG charts with LaTeX/Typst export offline in ChartLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../chartloom/">Get ChartLoom Studio</a>
+        <a class="btn btn-secondary" href="../chartloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./mock-sql-insert-csv-json-data-generator.html">Mock SQL INSERT & CSV Generator</a>
+<a href="./git-rebase-dag-conventional-changelog-builder.html">Conventional Changelog & SemVer</a>
+<a href="./wcag-22-html-aria-accessibility-auditor.html">WCAG 2.2 HTML & ARIA Auditor</a>
+<a href="./bionic-speed-reader-flesch-readability-score.html">Bionic Reader & Flesch Readability</a>
+<a href="./dockerfile-docker-compose-security-linter.html">Dockerfile & Compose Linter</a>
+<a href="./ab-test-sample-size-welch-t-bayesian-calculator.html">A/B Power, Welch t & Bayesian Calc</a></div>
+    </section>
+  
+      <script type="module">
+        import { generateQuickBoxOrRadarSvg } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const chartStats = document.getElementById('chartStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { chartStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = generateQuickBoxOrRadarSvg(inputBox.value, modeSel.value);
+          if (!last.ok) { chartStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          if (last.mode === 'box') {
+            const totalN = last.series.reduce((a, s) => a + s.n, 0);
+            const outliers = last.series.reduce((a, s) => a + s.outliers.length, 0);
+            chartStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Chart Mode</div><div class="stat-val">Tukey Box Plot</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Series</div><div class="stat-val">' + last.series.length + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Data Points</div><div class="stat-val">' + totalN + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Outliers</div><div class="stat-val">' + outliers + '</div></div>';
+            status.textContent = 'Computed quartiles/IQR for ' + last.series.length + ' series locally.';
+          } else {
+            chartStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Chart Mode</div><div class="stat-val">Radar Chart</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Axes</div><div class="stat-val">' + last.axes.length + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Series</div><div class="stat-val">' + last.series.length + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Scale Max</div><div class="stat-val">' + last.maxScale + '</div></div>';
+            status.textContent = 'Rendered ' + last.axes.length + '-axis Okabe-Ito Radar SVG locally.';
+          }
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+        }
+        document.getElementById('btnSampleBox').addEventListener('click', () => {
+          modeSel.value = 'box';
+          inputBox.value = [
+            'Baseline: 42, 45, 47, 48, 50, 52, 54, 55, 74',
+            'Optimized: 28, 30, 31, 33, 34, 36, 38, 39, 41',
+            'CacheHit: 14, 16, 17, 18, 19, 20, 22, 23, 25',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleRadar').addEventListener('click', () => {
+          modeSel.value = 'radar';
+          inputBox.value = [
+            'Metric,Local Studio,Cloud SaaS',
+            'Privacy,98,42',
+            'Latency,95,68',
+            'Offline Use,100,15',
+            'Zero Cost,96,30',
+            'Export Fidelity,92,84',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied Markdown summary table.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok || !last.svg) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'chartloom-' + last.mode + '.svg';
+          a.click();
+          status.textContent = 'Downloaded chartloom-' + last.mode + '.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

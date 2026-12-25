@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MockLoom Studio Icon">
+  <defs>
+    <linearGradient id="ml-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="ml-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#ml-bg)"/>
+  <path d="M14 20h14v10H14zM36 14h14v10H36zM36 40h14v10H36z" fill="none" stroke="url(#ml-accent)" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M28 25h4c2 0 4-6 4-6M28 25h4c2 0 4 20 4 20" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="21" cy="25" r="2.2" fill="#2dd4bf"/>
+  <circle cx="43" cy="19" r="2.2" fill="#818cf8"/>
+  <circle cx="43" cy="45" r="2.2" fill="#818cf8"/>
+</svg>

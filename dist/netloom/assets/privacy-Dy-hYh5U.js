@@ -1,0 +1,1 @@
+import"./styles-Bc7XzCua.js";const t=document.getElementById("privacy-theme-toggle");t&&t.addEventListener("click",()=>{const e=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=e});

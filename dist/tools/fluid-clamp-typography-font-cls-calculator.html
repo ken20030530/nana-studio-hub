@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluid clamp() Type & Font CLS Calculator | Nana Studio</title>
+  <meta name="description" content="Compute WCAG-safe rem CSS clamp() fluid typography scales and zero-CLS @font-face size-adjust, ascent-override, and descent-override CSS offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/fluid-clamp-typography-font-cls-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fluid clamp() Type & Font CLS Calculator | Nana Studio" />
+  <meta property="og:description" content="Compute WCAG-safe rem CSS clamp() fluid typography scales and zero-CLS @font-face size-adjust, ascent-override, and descent-override CSS offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/fluid-clamp-typography-font-cls-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fluid clamp() Type & Font CLS Calculator","url":"https://amiyaaa.com/tools/fluid-clamp-typography-font-cls-calculator.html","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does WCAG 1.4.4 audit rem-based CSS clamp() typography scales?","acceptedAnswer":{"@type":"Answer","text":"If a clamp() scale jumps more than 2.5x from min to max or has a negative rem intercept, zooming up to 500% in the browser cannot reach 200% of the wide-viewport font size. This tool checks both max \u003c= 2.5 * min and non-negative rem intercepts for every token."}},{"@type":"Question","name":"How do size-adjust, ascent-override, and descent-override eliminate font CLS?","acceptedAnswer":{"@type":"Answer","text":"By matching the local system fallback font metrics (such as Arial or Georgia) to your web font average glyph width, ascent, and descent, the browser renders near-identical line wraps before the web font finishes downloading — preventing Cumulative Layout Shift."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Typography Utility &middot; WCAG 1.4.4 Fluid rem clamp() + Zero-CLS @font-face Overrides</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Fluid clamp() Type & Font CLS Calculator</h1>
+        <p class="lead" style="margin-left:0;">Compute WCAG-safe rem CSS clamp() fluid typography scales and zero-CLS @font-face size-adjust, ascent-override, and descent-override CSS offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect</option>
+              <option value="clamp">Fluid rem clamp() Scale</option>
+              <option value="fallback">Zero-CLS @font-face Fallback</option>
+            </select>
+          </label>
+          <button id="btnSampleClamp" class="btn btn-secondary" type="button">Load Fluid Scale Spec</button>
+          <button id="btnSampleFallback" class="btn btn-secondary" type="button">Load Inter → Arial CLS</button>
+          <button id="btnCopyCss" class="btn btn-primary" type="button">Copy Generated CSS</button>
+          <button id="btnCopyTw" class="btn btn-secondary" type="button">Copy Tailwind v4 @theme</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="typeStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter Viewport Scale Spec OR WebFont / Fallback Font Spec</span></div>
+            <textarea id="inputBox" placeholder="minViewport: 375&#10;maxViewport: 1440&#10;minBase: 16&#10;maxBase: 18&#10;minRatio: 1.2&#10;maxRatio: 1.25"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Generated CSS (:root clamp() / @font-face)</span></div>
+            <textarea id="cssOut" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Audit Table &amp; Scale Preview</span></div>
+          <textarea id="mdOut" readonly style="min-height:140px;"></textarea>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto; margin-top:12px;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Why does WCAG 1.4.4 audit rem-based CSS clamp() typography scales?</h4>
+        <p>If a clamp() scale jumps more than 2.5x from min to max or has a negative rem intercept, zooming up to 500% in the browser cannot reach 200% of the wide-viewport font size. This tool checks both max &lt;= 2.5 * min and non-negative rem intercepts for every token.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How do size-adjust, ascent-override, and descent-override eliminate font CLS?</h4>
+        <p>By matching the local system fallback font metrics (such as Arial or Georgia) to your web font average glyph width, ascent, and descent, the browser renders near-identical line wraps before the web font finishes downloading — preventing Cumulative Layout Shift.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with TypeLoom Studio</h3>
+        <p>Design WCAG-safe fluid CSS clamp() modular scales, vertical rhythm baselines, zero-CLS @font-face overrides & Tailwind v4 themes offline in TypeLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../typeloom/">Get TypeLoom Studio</a>
+        <a class="btn btn-secondary" href="../typeloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./vscode-snippet-generator-shell-parameterizer.html">VS Code Snippets & Tabstop Expander</a>
+<a href="./laser-grid-logic-puzzle-level-validator.html">Laser Puzzle Validator & Orbit Calc</a>
+<a href="./box-plot-sankey-radar-svg-chart-generator.html">Box Plot & Radar SVG Generator</a>
+<a href="./mock-sql-insert-csv-json-data-generator.html">Mock SQL INSERT & CSV Generator</a>
+<a href="./git-rebase-dag-conventional-changelog-builder.html">Conventional Changelog & SemVer</a>
+<a href="./wcag-22-html-aria-accessibility-auditor.html">WCAG 2.2 HTML & ARIA Auditor</a></div>
+    </section>
+  
+      <script type="module">
+        import { generateFluidClampAndFontFallback } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const typeStats = document.getElementById('typeStats');
+        const cssOut = document.getElementById('cssOut');
+        const mdOut = document.getElementById('mdOut');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { typeStats.innerHTML = ''; cssOut.value = ''; mdOut.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = generateFluidClampAndFontFallback(inputBox.value, modeSel.value);
+          if (!last.ok) { typeStats.innerHTML = ''; cssOut.value = last.error; mdOut.value = ''; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          if (last.mode === 'clamp') {
+            const c = last.clamp;
+            typeStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Viewport Span</div><div class="stat-val">' + c.minVw + '–' + c.maxVw + 'px</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Scale Steps</div><div class="stat-val">' + c.steps.length + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">WCAG 1.4.4 Zoom</div><div class="stat-val">' + c.wcagPassCount + '/' + c.steps.length + ' PASS</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Root Font Size</div><div class="stat-val">' + c.rootPx + 'px</div></div>';
+            svgPreview.innerHTML = last.svg;
+            status.textContent = 'Computed ' + c.steps.length + ' fluid rem clamp() tokens locally.';
+          } else {
+            const f = last.fallback;
+            typeStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">size-adjust</div><div class="stat-val">' + f.sizeAdjustPct + '%</div></div>' +
+              '<div class="stat-card"><div class="stat-label">ascent-override</div><div class="stat-val">' + f.ascentOverridePct + '%</div></div>' +
+              '<div class="stat-card"><div class="stat-label">descent-override</div><div class="stat-val">' + f.descentOverridePct + '%</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Fallback Source</div><div class="stat-val">' + f.fallbackFont + '</div></div>';
+            svgPreview.innerHTML = '<div style="padding:12px;color:#334155;font-size:13px;">Metric-matched <code>@font-face</code> fallback ready for <strong>' + f.webFont + '</strong> → <code>local("' + f.fallbackFont + '")</code>.</div>';
+            status.textContent = 'Computed zero-CLS @font-face override CSS for ' + f.webFont + '.';
+          }
+          cssOut.value = last.css;
+          mdOut.value = last.markdownReport;
+        }
+        document.getElementById('btnSampleClamp').addEventListener('click', () => {
+          modeSel.value = 'clamp';
+          inputBox.value = 'minViewport: 375\nmaxViewport: 1440\nminBase: 16\nmaxBase: 18\nminRatio: 1.2\nmaxRatio: 1.25';
+          run();
+        });
+        document.getElementById('btnSampleFallback').addEventListener('click', () => {
+          modeSel.value = 'fallback';
+          inputBox.value = 'webFont: Inter\nfallbackFont: Arial';
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyCss').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.css); status.textContent = 'Copied CSS output.'; });
+        document.getElementById('btnCopyTw').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.tailwindV4Theme); status.textContent = 'Copied Tailwind v4 @theme snippet.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

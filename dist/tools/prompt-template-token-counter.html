@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Template & CJK Token Counter | Nana Studio</title>
+  <meta name="description" content="Extract {{var=default|opt1|opt2}} variables, render filled prompts with JSON overrides, and estimate CJK-aware GPT, Claude, and Gemini tokens offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/prompt-template-token-counter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Prompt Template & CJK Token Counter | Nana Studio" />
+  <meta property="og:description" content="Extract {{var=default|opt1|opt2}} variables, render filled prompts with JSON overrides, and estimate CJK-aware GPT, Claude, and Gemini tokens offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/prompt-template-token-counter.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Prompt Template & CJK Token Counter","url":"https://amiyaaa.com/tools/prompt-template-token-counter.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What variable placeholder syntax does the Prompt Template Renderer support?","acceptedAnswer":{"@type":"Answer","text":"It supports plain {{var}}, defaults like {{role=Staff Engineer}}, default-plus-dropdown options like {{tone=Concise|Detailed|Socratic}}, option lists like {{lang|TypeScript|Python|Go}}, and {{code:multiline}} fields — matching PromptLoom Studio syntax."}},{"@type":"Question","name":"Why is CJK-aware token estimation important for GPT, Claude, and Gemini prompts?","acceptedAnswer":{"@type":"Answer","text":"Naive chars/4 counters severely underestimate Chinese, Japanese, and Korean prompts because CJK ideographs typically consume 1.15 to 1.5 tokens per character across modern tokenizers. This tool weights ASCII prose, CJK characters, and code punctuation separately for realistic context-window planning."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Prompt Engineering Utility &middot; {{var=default|opt1|opt2}} + CJK Token Meter</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Prompt Template & CJK Token Counter</h1>
+        <p class="lead" style="margin-left:0;">Extract {{var=default|opt1|opt2}} variables, render filled prompts with JSON overrides, and estimate CJK-aware GPT, Claude, and Gemini tokens offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Bilingual Sample Template</button>
+          <button id="btnFillDefaults" class="btn btn-secondary" type="button">Populate Default Vars JSON</button>
+          <button id="btnCopyPrompt" class="btn btn-primary" type="button">Copy Rendered Prompt</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="tokStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Prompt Template ({{var=default|opt1|opt2}})</span></div>
+            <textarea id="tplBox" placeholder="You are a {{role=Staff Engineer|Staff Engineer|Security Auditor}} reviewing {{lang=TypeScript|Python|Go}} code."></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Variables Override JSON</span></div>
+            <textarea id="varsBox" placeholder='{"lang": "Rust"}'></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Rendered Prompt Output</span></div>
+          <textarea id="outBox" readonly style="min-height:170px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>What variable placeholder syntax does the Prompt Template Renderer support?</h4>
+        <p>It supports plain {{var}}, defaults like {{role=Staff Engineer}}, default-plus-dropdown options like {{tone=Concise|Detailed|Socratic}}, option lists like {{lang|TypeScript|Python|Go}}, and {{code:multiline}} fields — matching PromptLoom Studio syntax.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Why is CJK-aware token estimation important for GPT, Claude, and Gemini prompts?</h4>
+        <p>Naive chars/4 counters severely underestimate Chinese, Japanese, and Korean prompts because CJK ideographs typically consume 1.15 to 1.5 tokens per character across modern tokenizers. This tool weights ASCII prose, CJK characters, and code punctuation separately for realistic context-window planning.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with PromptLoom & RepoLoom</h3>
+        <p>Manage versioned prompt libraries with nested snippets & 1-click AI inject in PromptLoom, or package entire codebases with Secret Redaction Shield in RepoLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../promptloom/">Get PromptLoom & RepoLoom</a>
+        <a class="btn btn-secondary" href="../repoloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./csv-diff-comparison-offline.html">Offline CSV / TSV Dataset Diff</a>
+<a href="./jwt-decoder-csp-security-auditor.html">JWT Decoder & CSP Auditor</a>
+<a href="./sql-to-erd-mermaid-svg-diagram.html">SQL DDL → ERD Mermaid & SVG</a>
+<a href="./cron-expression-explainer-timezone.html">Cron Explainer & Next UTC Runs</a>
+<a href="./oklch-tailwind-palette-generator.html">OKLCH 50-950 Tailwind Palette</a>
+<a href="./json-yaml-toml-schema-converter.html">JSON / YAML / TOML & Schema</a></div>
+    </section>
+  
+      <script type="module">
+        import { renderPromptTemplateAndCountTokens } from './converters.js';
+        const tplBox = document.getElementById('tplBox');
+        const varsBox = document.getElementById('varsBox');
+        const outBox = document.getElementById('outBox');
+        const tokStats = document.getElementById('tokStats');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          last = renderPromptTemplateAndCountTokens(tplBox.value, varsBox.value);
+          if (!last.ok) {
+            outBox.value = '';
+            tokStats.innerHTML = '';
+            status.textContent = last.error;
+            return;
+          }
+          outBox.value = last.renderedPrompt;
+          const st = last.stats;
+          const tk = last.tokens;
+          tokStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">GPT-4o Est.</div><div class="stat-val">~' + tk.gpt + ' tok</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Claude Est.</div><div class="stat-val">~' + tk.claude + ' tok</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Gemini Est.</div><div class="stat-val">~' + tk.gemini + ' tok</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Prompt Size</div><div class="stat-val">' + st.chars + ' ch (' + st.approxKb + ' KB)</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Variables / CJK</div><div class="stat-val">' + last.variables.length + ' vars &middot; ' + st.cjkChars + ' CJK</div></div>';
+          status.textContent = last.missingVariables.length
+            ? 'Rendered locally — missing overrides for: ' + last.missingVariables.join(', ') + '.'
+            : 'Rendered ' + last.variables.length + ' variable(s) & estimated multi-model tokens locally.';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          tplBox.value = '<role>\nYou are a {{role=Staff Engineer|Staff Engineer|Security Auditor}} specializing in {{lang=TypeScript|Python|Go|Rust}}.\n</role>\n\n<instructions>\nStyle: {{tone=Concise|Concise|Detailed|Socratic}}\n請用繁體中文條列重點，並標出潛在效能與安全風險。\nTask: {{task}}\n</instructions>';
+          varsBox.value = JSON.stringify({ lang: 'Rust', tone: 'Detailed', task: 'Audit zero-copy parser bounds checks.' }, null, 2);
+          run();
+        });
+        document.getElementById('btnFillDefaults').addEventListener('click', () => {
+          const res = renderPromptTemplateAndCountTokens(tplBox.value, '{}');
+          varsBox.value = res.defaultVarsJson;
+          run();
+        });
+        [tplBox, varsBox].forEach((el) => el.addEventListener('input', run));
+        document.getElementById('btnCopyPrompt').addEventListener('click', async () => {
+          if (!outBox.value) return;
+          await navigator.clipboard.writeText(outBox.value);
+          status.textContent = 'Copied rendered prompt.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

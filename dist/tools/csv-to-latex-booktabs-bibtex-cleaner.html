@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV to LaTeX Booktabs & BibTeX Cleaner | Nana Studio</title>
+  <meta name="description" content="Convert CSV or Markdown tables into properly escaped LaTeX booktabs code and clean, deduplicate, and acronym-protect BibTeX entries offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/csv-to-latex-booktabs-bibtex-cleaner.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CSV to LaTeX Booktabs & BibTeX Cleaner | Nana Studio" />
+  <meta property="og:description" content="Convert CSV or Markdown tables into properly escaped LaTeX booktabs code and clean, deduplicate, and acronym-protect BibTeX entries offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/csv-to-latex-booktabs-bibtex-cleaner.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSV to LaTeX Booktabs & BibTeX Cleaner","url":"https://amiyaaa.com/tools/csv-to-latex-booktabs-bibtex-cleaner.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which LaTeX special characters are escaped when compiling CSV or Markdown tables to booktabs?","acceptedAnswer":{"@type":"Answer","text":"It escapes %, _, &, #, $, ~, ^, {, }, and backslashes while preserving valid balanced inline $...$ math expressions and auto-aligning numeric columns right (r) and text columns left (l) inside \\toprule / \\midrule / \\bottomrule."}},{"@type":"Question","name":"How does the BibTeX cleaner protect acronyms and remove duplicates?","acceptedAnswer":{"@type":"Answer","text":"It wraps uppercase acronyms and mixed-case proper names (such as {LLM}, {SQL}, {PyTorch}, {IEEE}) in curly braces so BibTeX styles preserve capitalization, normalizes DOIs, validates required fields, and deduplicates matching DOI or title+year entries locally."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Academic Publishing Tool &middot; CSV/Markdown &rarr; LaTeX booktabs + BibTeX Acronym Cleaner</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">CSV to LaTeX Booktabs & BibTeX Cleaner</h1>
+        <p class="lead" style="margin-left:0;">Convert CSV or Markdown tables into properly escaped LaTeX booktabs code and clean, deduplicate, and acronym-protect BibTeX entries offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect (Table or BibTeX)</option>
+              <option value="latex">CSV / Markdown &rarr; LaTeX booktabs</option>
+              <option value="bibtex">BibTeX Cleaner &amp; Deduplicator</option>
+            </select>
+          </label>
+          <button id="btnSampleCsv" class="btn btn-secondary" type="button">Load Benchmark CSV</button>
+          <button id="btnSampleBib" class="btn btn-secondary" type="button">Load Dirty BibTeX</button>
+          <button id="btnCopyOut" class="btn btn-primary" type="button">Copy Compiled Output</button>
+          <button id="btnDlOut" class="btn btn-secondary" type="button">Download .tex / .bib</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="texStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste CSV / Markdown Table OR BibTeX Entries</span></div>
+            <textarea id="inputBox" placeholder="Model,Accuracy %,F1_Score,Cost $&#10;Baseline_A,88.4%,0.87,$12&#10;Ours &amp; Fusion,94.2%,0.94,$9"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Compiled LaTeX booktabs / Cleaned BibTeX Output</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Compiler &amp; Validation Notes</span></div>
+          <textarea id="notesOut" readonly style="min-height:110px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which LaTeX special characters are escaped when compiling CSV or Markdown tables to booktabs?</h4>
+        <p>It escapes %, _, &amp;, #, $, ~, ^, {, }, and backslashes while preserving valid balanced inline $...$ math expressions and auto-aligning numeric columns right (r) and text columns left (l) inside \toprule / \midrule / \bottomrule.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How does the BibTeX cleaner protect acronyms and remove duplicates?</h4>
+        <p>It wraps uppercase acronyms and mixed-case proper names (such as {LLM}, {SQL}, {PyTorch}, {IEEE}) in curly braces so BibTeX styles preserve capitalization, normalizes DOIs, validates required fields, and deduplicates matching DOI or title+year entries locally.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with TexLoom Studio</h3>
+        <p>Compile longtable, tabularx, siunitx & matrices, clean IEEE/ACM BibTeX libraries, and render zero-CDN SVG mathematical formulas offline in TexLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../texloom/">Get TexLoom Studio</a>
+        <a class="btn btn-secondary" href="../texloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./qa-bug-report-github-jira-ticket-generator.html">QA Bug Report & Ticket Builder</a>
+<a href="./tactical-dice-probability-ev-simulator.html">Tactical Dice EV & Slot Simulator</a>
+<a href="./spreadsheet-formula-npv-irr-sensitivity-calculator.html">Spreadsheet DAG, NPV & IRR Calc</a>
+<a href="./llm-arena-bradley-terry-elo-rouge-kappa-calculator.html">Bradley-Terry Elo, ROUGE & Kappa</a>
+<a href="./erlang-c-queueing-latency-slo-burn-rate-calculator.html">Erlang-C M/M/c & SLO Burn-Rate</a>
+<a href="./synthetic-qa-form-test-data-playwright-locator.html">QA Form Fixtures & Playwright</a></div>
+    </section>
+  
+      <script type="module">
+        import { compileCsvToLatexAndCleanBibtex } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const texStats = document.getElementById('texStats');
+        const outBox = document.getElementById('outBox');
+        const notesOut = document.getElementById('notesOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { texStats.innerHTML = ''; outBox.value = ''; notesOut.value = ''; status.textContent = ''; return; }
+          last = compileCsvToLatexAndCleanBibtex(inputBox.value, modeSel.value);
+          if (!last.ok) { texStats.innerHTML = ''; outBox.value = last.error; notesOut.value = ''; status.textContent = last.error; return; }
+          if (last.mode === 'latex') {
+            texStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Mode</div><div class="stat-val">LaTeX booktabs</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Source</div><div class="stat-val">' + last.stats.sourceFormat.toUpperCase() + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Rows × Cols</div><div class="stat-val">' + last.stats.rows + ' × ' + last.stats.columns + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Alignment</div><div class="stat-val">{' + last.stats.colSpec + '}</div></div>';
+            status.textContent = 'Compiled ' + last.stats.rows + 'x' + last.stats.columns + ' LaTeX booktabs table locally.';
+          } else {
+            texStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Mode</div><div class="stat-val">BibTeX Cleaner</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Unique Entries</div><div class="stat-val">' + last.stats.uniqueEntries + '/' + last.stats.inputEntries + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Dupes Removed</div><div class="stat-val">' + last.stats.duplicatesRemoved + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Acronyms Protected</div><div class="stat-val">' + last.stats.protectedTitleCount + ' title(s)</div></div>';
+            status.textContent = 'Cleaned ' + last.stats.uniqueEntries + ' BibTeX entry(ies) and removed ' + last.stats.duplicatesRemoved + ' duplicate(s).';
+          }
+          outBox.value = last.primaryOutput;
+          notesOut.value = last.markdownReport;
+        }
+        document.getElementById('btnSampleCsv').addEventListener('click', () => {
+          modeSel.value = 'latex';
+          inputBox.value = [
+            'Model,Top-1 Acc %,Loss_Val,Latency (ms)',
+            'ResNet_50,76.2%,0.42,14.5',
+            'ViT & Hybrid,84.9%,0.28,11.2',
+            'TexLoom ($O(n)$),86.4%,0.24,9.8',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleBib').addEventListener('click', () => {
+          modeSel.value = 'bibtex';
+          inputBox.value = [
+            '@article{vaswani2017,',
+            '  author = {Vaswani, Ashish and Shazeer, Noam},',
+            '  title = {Attention Is All You Need for NLP and GPU Scaling},',
+            '  journal = {Advances in NeurIPS},',
+            '  year = {2017},',
+            '  doi = {https://doi.org/10.48550/arXiv.1706.03762}',
+            '}',
+            '@article{vaswani2017_dup,',
+            '  author = {Vaswani, Ashish},',
+            '  title = {Attention Is All You Need for NLP and GPU Scaling},',
+            '  year = {2017},',
+            '  doi = {10.48550/arXiv.1706.03762}',
+            '}',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyOut').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.primaryOutput); status.textContent = 'Copied ' + last.mode + ' output.'; });
+        document.getElementById('btnDlOut').addEventListener('click', () => {
+          if (!last || !last.ok) return;
+          const ext = last.mode === 'bibtex' ? 'bib' : 'tex';
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.primaryOutput], { type: 'text/plain;charset=utf-8' }));
+          a.download = 'texloom-output.' + ext;
+          a.click();
+          status.textContent = 'Downloaded texloom-output.' + ext + '.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

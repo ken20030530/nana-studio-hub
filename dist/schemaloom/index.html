@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SchemaLoom Studio — Offline Polyglot Schema Compiler</title>
+    <meta
+      name="description"
+      content="Compile TypeScript, JSON Schema, GraphQL, Protobuf v3, and Prisma models into Zod or SQL offline, and audit Semver breaking changes."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <link rel="canonical" href="https://amiyaaa.com/schemaloom/" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+
+    <meta property="og:title" content="SchemaLoom Studio — Offline Polyglot Schema Compiler" />
+    <meta
+      property="og:description"
+      content="Compile TypeScript, JSON Schema, GraphQL, Protobuf v3, and Prisma models into Zod or SQL offline, and audit Semver breaking changes."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/schemaloom/" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="SchemaLoom Studio — Offline Polyglot Schema Compiler" />
+    <meta
+      name="twitter:description"
+      content="Compile TypeScript, JSON Schema, GraphQL, Protobuf v3, and Prisma models into Zod or SQL offline, and audit Semver breaking changes."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SchemaLoom Studio",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, Windows, macOS, Linux",
+        "softwareVersion": "1.0.0",
+        "url": "https://amiyaaa.com/schemaloom/",
+        "description": "Compile TypeScript, JSON Schema, GraphQL, Protobuf v3, and Prisma models into Zod or SQL offline, and audit Semver breaking changes.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Nana Studio",
+          "url": "https://amiyaaa.com/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-QUpox8ck.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/styles-Ugoz-SOh.css">
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/typescript-zod-json-schema-graphql-converter.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free TS → Zod & GraphQL Tool &rarr;</a>
+</div>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="brand">
+          <img src="./icon.svg" alt="SchemaLoom Studio Logo" class="brand-logo" width="38" height="38" />
+          <div class="brand-text">
+            <h1>
+              SchemaLoom Studio
+              <span class="pill pill-accent">v1.0.0</span>
+            </h1>
+            <p class="brand-subtitle">
+              100% Offline Polyglot Data-Model Compiler &amp; Semver Breaking-Change Auditor
+            </p>
+          </div>
+        </div>
+
+        <nav class="studio-tabs" role="tablist" aria-label="SchemaLoom Studios">
+          <button
+            id="tab-transpiler"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-transpiler"
+          >
+            Polyglot Transpiler (5 &times; 7)
+          </button>
+          <button
+            id="tab-auditor"
+            class="tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-auditor"
+          >
+            Semver Breaking-Change Diff
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <span class="pill pill-safe">100% Local • Zero Cloud</span>
+          <a href="./privacy.html" class="pill">Privacy Policy</a>
+        </div>
+      </header>
+
+      <main>
+        <!-- Studio 1: Polyglot Transpiler -->
+        <section id="panel-transpiler" class="studio-panel" role="tabpanel" aria-labelledby="tab-transpiler">
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="field-label">
+                Preset
+                <select id="transpiler-preset" aria-label="Transpiler preset"></select>
+              </label>
+              <label class="field-label">
+                Source (5)
+                <select id="source-format" aria-label="Source schema format"></select>
+              </label>
+              <button id="btn-autodetect" type="button" class="btn">Auto-Detect</button>
+            </div>
+
+            <div class="toolbar-group">
+              <label class="field-label">
+                Target (7)
+                <select id="target-format" aria-label="Target output format"></select>
+              </label>
+              <button id="btn-copy-output" type="button" class="btn">Copy Output</button>
+              <button id="btn-download-output" type="button" class="btn btn-primary">Download File</button>
+            </div>
+          </div>
+
+          <div id="transpiler-error" class="error-banner" role="alert" hidden></div>
+
+          <div class="split-grid">
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Source Schema Input</h2>
+                <span class="pill">TS • JSON Schema • GraphQL • Proto3 • Prisma</span>
+              </div>
+              <textarea
+                id="source-editor"
+                class="code-editor"
+                spellcheck="false"
+                aria-label="Source schema editor"
+              ></textarea>
+              <div class="status-bar">
+                <span id="source-stats">Ready</span>
+                <span>Canonical AST Compiler</span>
+              </div>
+            </div>
+
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Compiled Target Output</h2>
+                <span class="pill">TS • Zod • JSON Schema • GraphQL • Proto3 • Prisma • PostgreSQL</span>
+              </div>
+              <pre class="code-output"><code id="output-code"></code></pre>
+              <div class="status-bar">
+                <span id="target-stats">Ready</span>
+                <span>Deterministic Offline Emit</span>
+              </div>
+            </div>
+          </div>
+
+          <details class="ast-drawer">
+            <summary>Inspect Canonical Intermediate Schema AST (JSON)</summary>
+            <pre id="ast-json" class="ast-json"></pre>
+          </details>
+        </section>
+
+        <!-- Studio 2: Semver Breaking-Change Auditor -->
+        <section id="panel-auditor" class="studio-panel" role="tabpanel" aria-labelledby="tab-auditor" hidden>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="field-label">
+                Scenario
+                <select id="diff-preset" aria-label="Diff preset"></select>
+              </label>
+              <label class="field-label">
+                v1 Format
+                <select id="diff-v1-format" aria-label="v1 schema format"></select>
+              </label>
+              <label class="field-label">
+                v2 Format
+                <select id="diff-v2-format" aria-label="v2 schema format"></select>
+              </label>
+              <label class="field-label">
+                Current Semver
+                <input
+                  id="diff-current-version"
+                  type="text"
+                  value="1.0.0"
+                  size="10"
+                  aria-label="Current semantic version"
+                />
+              </label>
+            </div>
+
+            <div class="toolbar-group">
+              <button id="btn-copy-migration" type="button" class="btn">Copy Checklist MD</button>
+              <button id="btn-download-migration" type="button" class="btn btn-primary">Download MIGRATION.md</button>
+            </div>
+          </div>
+
+          <div id="diff-error" class="error-banner" role="alert" hidden></div>
+
+          <div class="audit-summary-bar" aria-label="Semver audit summary">
+            <div class="metric-card">
+              <span class="metric-label">Recommended Bump</span>
+              <span id="audit-bump" class="metric-value bump-NONE">NONE</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Version Transition</span>
+              <span id="audit-next-version" class="metric-value">1.0.0 -&gt; 1.0.0</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Breaking (MAJOR)</span>
+              <span id="count-breaking" class="metric-value bump-MAJOR">0</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Additive (MINOR)</span>
+              <span id="count-additive" class="metric-value bump-MINOR">0</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Patch (Docs/Meta)</span>
+              <span id="count-patch" class="metric-value bump-PATCH">0</span>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Baseline Schema (v1)</h2>
+              </div>
+              <textarea
+                id="diff-v1-editor"
+                class="code-editor"
+                spellcheck="false"
+                aria-label="Baseline schema v1 editor"
+              ></textarea>
+            </div>
+
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Candidate Schema (v2)</h2>
+              </div>
+              <textarea
+                id="diff-v2-editor"
+                class="code-editor"
+                spellcheck="false"
+                aria-label="Candidate schema v2 editor"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Classified AST Diff Findings</h2>
+                <div class="filter-group" role="group" aria-label="Filter findings">
+                  <button type="button" class="filter-btn active" data-filter="ALL">All</button>
+                  <button type="button" class="filter-btn" data-filter="BREAKING">Breaking</button>
+                  <button type="button" class="filter-btn" data-filter="ADDITIVE">Additive</button>
+                  <button type="button" class="filter-btn" data-filter="PATCH">Patch</button>
+                </div>
+              </div>
+              <div id="diff-list" class="diff-list"></div>
+            </div>
+
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Markdown Migration Checklist</h2>
+                <span class="pill">Ready for PR / Release Notes</span>
+              </div>
+              <pre class="code-output"><code id="migration-markdown"></code></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>SchemaLoom Studio v1.0.0 — Nana Studio Offline Developer Suite</span>
+        <span>
+          Zero external network calls •
+          <a href="./privacy.html">Privacy Policy</a>
+        </span>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

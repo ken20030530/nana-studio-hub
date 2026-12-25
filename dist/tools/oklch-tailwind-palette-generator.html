@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OKLCH 50-950 Tailwind Palette Tool | Nana Studio</title>
+  <meta name="description" content="Generate perceptually smooth OKLCH 50-950 11-stop color scales, Tailwind CSS v4 @theme variables, and WCAG white/black contrast ratios 100% locally." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/oklch-tailwind-palette-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OKLCH 50-950 Tailwind Palette Tool | Nana Studio" />
+  <meta property="og:description" content="Generate perceptually smooth OKLCH 50-950 11-stop color scales, Tailwind CSS v4 @theme variables, and WCAG white/black contrast ratios 100% locally." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/oklch-tailwind-palette-generator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OKLCH 50-950 Tailwind Palette Tool","url":"https://amiyaaa.com/tools/oklch-tailwind-palette-generator.html","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why generate Tailwind 50–950 palettes in OKLCH instead of HSL?","acceptedAnswer":{"@type":"Answer","text":"OKLCH provides perceptually uniform lightness and hue stability across blues, greens, and yellows, preventing muddy mid-tones and unpredictable contrast jumps when scaling a brand color from 50 to 950."}},{"@type":"Question","name":"Are all generated OKLCH shades gamut-mapped for standard sRGB screens?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each stop uses binary-search chroma clamping inside the sRGB gamut so the hex fallback and OKLCH value match consistently while displaying real WCAG contrast ratios against white and black."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Perceptual Color Studio &middot; OKLCH 50–950 + Tailwind v4 @theme + WCAG</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">OKLCH 50-950 Tailwind Palette Tool</h1>
+        <p class="lead" style="margin-left:0;">Generate perceptually smooth OKLCH 50-950 11-stop color scales, Tailwind CSS v4 @theme variables, and WCAG white/black contrast ratios 100% locally.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Base Hex: <input id="colPick" type="color" value="#4f46e5" /> <input id="hexBox" type="text" value="#4f46e5" style="width:100px;" /></label>
+          <label>Token Name: <input id="nameBox" type="text" value="brand" style="width:130px;" /></label>
+          <button id="btnCopyTw" class="btn btn-primary" type="button">Copy Tailwind v4 @theme</button>
+          <button id="btnCopyCss" class="btn btn-secondary" type="button">Copy :root CSS</button>
+          <button id="btnCopyMd" class="btn btn-secondary" type="button">Copy WCAG Table</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="swatchGrid" class="swatch-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Tailwind CSS v4 @theme Output (OKLCH)</span></div>
+            <textarea id="twOut" readonly style="min-height:230px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>WCAG Contrast Table &amp; :root Hex Fallback</span></div>
+            <textarea id="cssOut" readonly style="min-height:230px;"></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Why generate Tailwind 50–950 palettes in OKLCH instead of HSL?</h4>
+        <p>OKLCH provides perceptually uniform lightness and hue stability across blues, greens, and yellows, preventing muddy mid-tones and unpredictable contrast jumps when scaling a brand color from 50 to 950.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Are all generated OKLCH shades gamut-mapped for standard sRGB screens?</h4>
+        <p>Yes. Each stop uses binary-search chroma clamping inside the sRGB gamut so the hex fallback and OKLCH value match consistently while displaying real WCAG contrast ratios against white and black.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with ColorLoom & StyleLoom</h3>
+        <p>Simulate color blindness, audit WCAG/APCA contrast & export multi-brand OKLCH design systems in ColorLoom, or extract live page tokens with StyleLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../colorloom/">Get ColorLoom & StyleLoom</a>
+        <a class="btn btn-secondary" href="../styleloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./json-yaml-toml-schema-converter.html">JSON / YAML / TOML & Schema</a>
+<a href="./markdown-to-html-slides-deck.html">Markdown → HTML5 Slide Deck</a>
+<a href="./sql-formatter-dialect-index-advisor.html">SQL Formatter & Index Advisor</a>
+<a href="./svg-path-optimizer-sprite-animator.html">SVG Optimizer & CSS Animator</a>
+<a href="./ipv4-ipv6-cidr-vlsm-subnet-calculator.html">IPv4/IPv6 CIDR & VLSM Calculator</a>
+<a href="./dijkstra-shortest-path-dp-table-visualizer.html">Dijkstra & 0/1 Knapsack DP Trace</a></div>
+    </section>
+  
+      <script type="module">
+        import { generateOklchTailwindPalette } from './converters.js';
+        const colPick = document.getElementById('colPick');
+        const hexBox = document.getElementById('hexBox');
+        const nameBox = document.getElementById('nameBox');
+        const swatchGrid = document.getElementById('swatchGrid');
+        const twOut = document.getElementById('twOut');
+        const cssOut = document.getElementById('cssOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          last = generateOklchTailwindPalette(hexBox.value, nameBox.value);
+          if (!last.ok) { swatchGrid.innerHTML = ''; twOut.value = ''; cssOut.value = ''; status.textContent = last.error; return; }
+          swatchGrid.innerHTML = last.shades.map((s) =>
+            '<div class="swatch-card" style="background:' + s.hex + ';color:' + s.bestTextColor + ';">' +
+            '<strong>' + s.stop + '</strong><span>' + s.hex + '</span><span>W ' + s.contrastWhite + ':1 (' + s.wcagWhite + ')</span><span>B ' + s.contrastBlack + ':1 (' + s.wcagBlack + ')</span></div>'
+          ).join('');
+          twOut.value = last.tailwindV4Theme;
+          cssOut.value = last.cssVariables + '\n\n' + last.markdownTable;
+          status.textContent = 'Generated 11 perceptual OKLCH stops for "' + last.name + '" (' + last.baseOklch + ').';
+        }
+        colPick.addEventListener('input', () => { hexBox.value = colPick.value; run(); });
+        hexBox.addEventListener('input', () => { if (/^#[0-9a-f]{6}$/i.test(hexBox.value)) colPick.value = hexBox.value; run(); });
+        nameBox.addEventListener('input', run);
+        document.getElementById('btnCopyTw').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.tailwindV4Theme); status.textContent = 'Copied Tailwind v4 @theme block.'; });
+        document.getElementById('btnCopyCss').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.cssVariables); status.textContent = 'Copied :root CSS variables.'; });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownTable); status.textContent = 'Copied WCAG contrast table.'; });
+        run();
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

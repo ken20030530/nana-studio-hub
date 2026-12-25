@@ -1,0 +1,17 @@
+{
+  "name": "LogLoom Studio",
+  "short_name": "LogLoom",
+  "description": "100% Offline Multi-Format Log Forensics, Template Clustering, PII/Secret Scrubber, and Incident Postmortem Studio",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

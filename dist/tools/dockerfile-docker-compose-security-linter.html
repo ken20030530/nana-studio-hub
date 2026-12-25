@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dockerfile & Compose Security Linter | Nana Studio</title>
+  <meta name="description" content="Audit Dockerfiles and Docker Compose YAML offline for :latest tags, root users, broken layer cache, and privileged flags with hardened templates." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/dockerfile-docker-compose-security-linter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dockerfile & Compose Security Linter | Nana Studio" />
+  <meta property="og:description" content="Audit Dockerfiles and Docker Compose YAML offline for :latest tags, root users, broken layer cache, and privileged flags with hardened templates." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/dockerfile-docker-compose-security-linter.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dockerfile & Compose Security Linter","url":"https://amiyaaa.com/tools/dockerfile-docker-compose-security-linter.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Dockerfile and Docker Compose security pitfalls are flagged offline?","acceptedAnswer":{"@type":"Answer","text":"It statically catches :latest or unpinned base images, missing non-root USER directives, broken layer cache ordering (COPY . . before npm/pip install), curl | sh pipes, privileged: true containers, Docker socket mounts, missing HEALTHCHECK, and missing CPU/memory resource limits."}},{"@type":"Question","name":"Does the generated hardened multi-stage template pass every security rule?","acceptedAnswer":{"@type":"Answer","text":"Yes. The generated Node/Python/Go multi-stage Dockerfile and hardened Compose YAML include pinned tags, UID 10001 non-root execution, read-only rootfs, cap_drop ALL, HEALTHCHECK, and resource limits scoring 100/100 on re-audit."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Container Security Linter &middot; Dockerfile + Docker Compose 0–100 Audit &amp; Hardened Template</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Dockerfile & Compose Security Linter</h1>
+        <p class="lead" style="margin-left:0;">Audit Dockerfiles and Docker Compose YAML offline for :latest tags, root users, broken layer cache, and privileged flags with hardened templates.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Audit Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect (Dockerfile or Compose)</option>
+              <option value="dockerfile">Dockerfile Audit</option>
+              <option value="compose">Docker Compose YAML Audit</option>
+            </select>
+          </label>
+          <button id="btnSampleDf" class="btn btn-secondary" type="button">Load Vulnerable Dockerfile</button>
+          <button id="btnSampleCompose" class="btn btn-secondary" type="button">Load Vulnerable Compose</button>
+          <button id="btnCopyReport" class="btn btn-primary" type="button">Copy Audit Report (MD)</button>
+          <button id="btnCopyHardened" class="btn btn-secondary" type="button">Copy Hardened Template</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="dockStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste Dockerfile or docker-compose.yml</span></div>
+            <textarea id="inputBox" placeholder="FROM node:latest&#10;WORKDIR /app&#10;COPY . .&#10;RUN npm install&#10;CMD [&quot;node&quot;, &quot;server.js&quot;]"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Security &amp; Layer Cache Findings (Markdown)</span></div>
+            <textarea id="reportOut" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>1-Click Hardened Multi-Stage / Compose Template (100/100 Baseline)</span></div>
+          <textarea id="hardenedOut" readonly style="min-height:170px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which Dockerfile and Docker Compose security pitfalls are flagged offline?</h4>
+        <p>It statically catches :latest or unpinned base images, missing non-root USER directives, broken layer cache ordering (COPY . . before npm/pip install), curl | sh pipes, privileged: true containers, Docker socket mounts, missing HEALTHCHECK, and missing CPU/memory resource limits.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does the generated hardened multi-stage template pass every security rule?</h4>
+        <p>Yes. The generated Node/Python/Go multi-stage Dockerfile and hardened Compose YAML include pinned tags, UID 10001 non-root execution, read-only rootfs, cap_drop ALL, HEALTHCHECK, and resource limits scoring 100/100 on re-audit.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with DockLoom Studio</h3>
+        <p>Run all 21 Dockerfile, Compose & Kubernetes YAML rules, build multi-stage images, and compile hardened Nginx, Caddy & systemd configs offline in DockLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../dockloom/">Get DockLoom Studio</a>
+        <a class="btn btn-secondary" href="../dockloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./ab-test-sample-size-welch-t-bayesian-calculator.html">A/B Power, Welch t & Bayesian Calc</a>
+<a href="./csv-to-latex-booktabs-bibtex-cleaner.html">CSV → LaTeX Booktabs & BibTeX</a>
+<a href="./qa-bug-report-github-jira-ticket-generator.html">QA Bug Report & Ticket Builder</a>
+<a href="./tactical-dice-probability-ev-simulator.html">Tactical Dice EV & Slot Simulator</a>
+<a href="./spreadsheet-formula-npv-irr-sensitivity-calculator.html">Spreadsheet DAG, NPV & IRR Calc</a>
+<a href="./llm-arena-bradley-terry-elo-rouge-kappa-calculator.html">Bradley-Terry Elo, ROUGE & Kappa</a></div>
+    </section>
+  
+      <script type="module">
+        import { lintDockerfileAndCompose } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const dockStats = document.getElementById('dockStats');
+        const reportOut = document.getElementById('reportOut');
+        const hardenedOut = document.getElementById('hardenedOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { dockStats.innerHTML = ''; reportOut.value = ''; hardenedOut.value = ''; status.textContent = ''; return; }
+          last = lintDockerfileAndCompose(inputBox.value, modeSel.value);
+          if (!last.ok) { dockStats.innerHTML = ''; reportOut.value = last.error; hardenedOut.value = ''; status.textContent = last.error; return; }
+          dockStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Security Score</div><div class="stat-val">' + last.score + '/100 (' + last.grade + ')</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Detected Mode</div><div class="stat-val">' + last.mode.toUpperCase() + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Critical / High</div><div class="stat-val">' + last.summary.criticalCount + ' / ' + last.summary.highCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Total Findings</div><div class="stat-val">' + last.summary.findingCount + '</div></div>';
+          reportOut.value = last.markdownReport;
+          hardenedOut.value = last.hardenedTemplate;
+          status.textContent = 'Audited ' + last.mode + ' locally — Score ' + last.score + '/100 (' + last.findings.length + ' finding(s)).';
+        }
+        document.getElementById('btnSampleDf').addEventListener('click', () => {
+          modeSel.value = 'dockerfile';
+          inputBox.value = [
+            'FROM node:latest',
+            'WORKDIR /app',
+            'COPY . .',
+            'RUN npm install',
+            'EXPOSE 3000',
+            'CMD ["node", "dist/server.js"]',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleCompose').addEventListener('click', () => {
+          modeSel.value = 'compose';
+          inputBox.value = [
+            'services:',
+            '  api:',
+            '    image: nginx:latest',
+            '    privileged: true',
+            '    ports:',
+            '      - "80:80"',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyReport').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied container security audit Markdown.'; });
+        document.getElementById('btnCopyHardened').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.hardenedTemplate); status.textContent = 'Copied hardened multi-stage/Compose template.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

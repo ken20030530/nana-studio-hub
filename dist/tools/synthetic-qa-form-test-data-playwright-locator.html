@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Form Test Data & Playwright Locator | Nana Studio</title>
+  <meta name="description" content="Audit HTML forms for missing labels or autocomplete, generate RFC-safe synthetic QA test data with Mulberry32, and export Playwright locators offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/synthetic-qa-form-test-data-playwright-locator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="QA Form Test Data & Playwright Locator | Nana Studio" />
+  <meta property="og:description" content="Audit HTML forms for missing labels or autocomplete, generate RFC-safe synthetic QA test data with Mulberry32, and export Playwright locators offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/synthetic-qa-form-test-data-playwright-locator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QA Form Test Data & Playwright Locator","url":"https://amiyaaa.com/tools/synthetic-qa-form-test-data-playwright-locator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are @example.com, +1-555-01xx, and ISO-7812 9900 Luhn cards used for QA test data?","acceptedAnswer":{"@type":"Answer","text":"RFC-2606 reserves @example.com, NANP reserves 555-0100 through 555-0199, and ISO-7812 MII-9 (9900 prefix) is strictly non-routable for payment networks while still passing Luhn checksum validation in checkout forms."}},{"@type":"Question","name":"How are Playwright locators ranked for stability?","acceptedAnswer":{"@type":"Answer","text":"Locators follow Playwright best practices in strict priority order: Tier 1 getByTestId, Tier 2 getByLabel, Tier 3 getByPlaceholder, Tier 4 #id or [name], and Tier 5 tag fallback — while flagging missing labels and WCAG 2.1 SC 1.3.5 autocomplete gaps."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free QA Automation Tool &middot; Form A11y Audit + Mulberry32 RFC-Safe Data + Playwright .spec.ts</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">QA Form Test Data & Playwright Locator</h1>
+        <p class="lead" style="margin-left:0;">Audit HTML forms for missing labels or autocomplete, generate RFC-safe synthetic QA test data with Mulberry32, and export Playwright locators offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Seed: <input id="seedIn" type="number" value="1001" style="width:96px;" /></label>
+          <label>Persona:
+            <select id="personaSel" style="width:auto;">
+              <option value="standard">Standard RFC-Safe QA</option>
+              <option value="edge">Edge-Case (Quotes &amp; Long Text)</option>
+            </select>
+          </label>
+          <button id="btnSampleForm" class="btn btn-secondary" type="button">Load Checkout HTML Form</button>
+          <button id="btnCopySpec" class="btn btn-primary" type="button">Copy Playwright .spec.ts</button>
+          <button id="btnCopyJson" class="btn btn-secondary" type="button">Copy Fixture JSON</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="formStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste HTML &lt;form&gt; Snippet (or Field Names)</span></div>
+            <textarea id="inputBox" placeholder="<form>&#10;  <label for=&quot;email&quot;>Work Email</label>&#10;  <input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; data-testid=&quot;checkout-email&quot; autocomplete=&quot;email&quot; />&#10;</form>"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Generated Playwright .spec.ts (Priority-Ranked Locators)</span></div>
+            <textarea id="specOut" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Accessibility Audit &amp; RFC-Safe Synthetic Fixture Matrix</span></div>
+          <textarea id="auditOut" readonly style="min-height:170px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Why are @example.com, +1-555-01xx, and ISO-7812 9900 Luhn cards used for QA test data?</h4>
+        <p>RFC-2606 reserves @example.com, NANP reserves 555-0100 through 555-0199, and ISO-7812 MII-9 (9900 prefix) is strictly non-routable for payment networks while still passing Luhn checksum validation in checkout forms.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How are Playwright locators ranked for stability?</h4>
+        <p>Locators follow Playwright best practices in strict priority order: Tier 1 getByTestId, Tier 2 getByLabel, Tier 3 getByPlaceholder, Tier 4 #id or [name], and Tier 5 tag fallback — while flagging missing labels and WCAG 2.1 SC 1.3.5 autocomplete gaps.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with FormLoom</h3>
+        <p>Inspect live forms, inject RFC-safe synthetic QA personas in 1 click, audit WCAG SC 1.3.5 tokens & export Playwright/Cypress specs locally in FormLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../formloom/">Get FormLoom</a>
+        <a class="btn btn-secondary" href="../formloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./metro-transit-line-transfer-dijkstra-capacity-calculator.html">Metro Dijkstra & Capacity Map</a>
+<a href="./matrix-qr-svd-simplex-linear-programming-solver.html">Matrix LU/QR/SVD & Simplex LP</a>
+<a href="./token-bucket-rate-limiter-kafka-partition-calculator.html">Token Bucket & Kafka Partition Calc</a>
+<a href="./i18n-json-missing-key-icu-plural-auditor.html">i18n JSON Diff & ICU Plural Auditor</a>
+<a href="./html-broken-link-noopener-seo-meta-auditor.html">HTML Link, noopener & SEO Auditor</a>
+<a href="./factory-conveyor-belt-splitter-throughput-calculator.html">Conveyor Belt & Factory Throughput</a></div>
+    </section>
+  
+      <script type="module">
+        import { generateRfcSafeQaFormFixturesAndLocators } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const seedIn = document.getElementById('seedIn');
+        const personaSel = document.getElementById('personaSel');
+        const formStats = document.getElementById('formStats');
+        const specOut = document.getElementById('specOut');
+        const auditOut = document.getElementById('auditOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { formStats.innerHTML = ''; specOut.value = ''; auditOut.value = ''; status.textContent = ''; return; }
+          last = generateRfcSafeQaFormFixturesAndLocators(inputBox.value, { seed: Number(seedIn.value) || 1001, persona: personaSel.value });
+          if (!last.ok) { formStats.innerHTML = ''; specOut.value = last.error; auditOut.value = ''; status.textContent = last.error; return; }
+          const a = last.audit;
+          formStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Form Controls</div><div class="stat-val">' + last.controls.length + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">A11y Audit Score</div><div class="stat-val">' + a.score + '/100 (' + a.grade + ')</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Missing Labels</div><div class="stat-val">' + a.missingLabelCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Missing Autocomplete</div><div class="stat-val">' + a.missingAutocompleteCount + '</div></div>';
+          specOut.value = last.playwrightSpec;
+          auditOut.value = last.markdownReport;
+          status.textContent = 'Extracted ' + last.controls.length + ' control(s), audited form (' + a.score + '/100), and generated RFC-safe Playwright spec locally.';
+        }
+        document.getElementById('btnSampleForm').addEventListener('click', () => {
+          inputBox.value = [
+            '<form>',
+            '  <label for="full-name">Full Name</label>',
+            '  <input id="full-name" name="fullName" data-testid="checkout-name" autocomplete="name" required />',
+            '  <label for="email">Work Email</label>',
+            '  <input id="email" name="email" type="email" data-testid="checkout-email" autocomplete="email" required />',
+            '  <input id="phone" name="phone" type="text" placeholder="Contact Phone" />',
+            '  <label for="card">Test Card Number</label>',
+            '  <input id="card" name="test_card" data-testid="checkout-card" autocomplete="cc-number" />',
+            '  <label for="plan">Plan Tier</label>',
+            '  <select id="plan" name="plan"><option value="starter">Starter</option><option value="pro">Pro</option></select>',
+            '  <label for="notes">Delivery Notes</label>',
+            '  <textarea id="notes" name="notes"></textarea>',
+            '</form>',
+          ].join('\n');
+          run();
+        });
+        [inputBox, seedIn, personaSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopySpec').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.playwrightSpec); status.textContent = 'Copied Playwright .spec.ts.'; });
+        document.getElementById('btnCopyJson').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.fixtureJson); status.textContent = 'Copied RFC-safe synthetic fixture JSON.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

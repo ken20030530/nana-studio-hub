@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline PDF Merge, Split & Inspector | Nana Studio</title>
+  <meta name="description" content="Inspect PDF version, page count, dimensions, and Info metadata, merge PDFs, or split page ranges 100% locally in your browser with zero server uploads." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/pdf-merge-split-offline.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Offline PDF Merge, Split & Inspector | Nana Studio" />
+  <meta property="og:description" content="Inspect PDF version, page count, dimensions, and Info metadata, merge PDFs, or split page ranges 100% locally in your browser with zero server uploads." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/pdf-merge-split-offline.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Offline PDF Merge, Split & Inspector","url":"https://amiyaaa.com/tools/pdf-merge-split-offline.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are my PDF documents uploaded to any cloud server when merging, splitting, or inspecting?","acceptedAnswer":{"@type":"Answer","text":"Never. All PDF header parsing, Info dictionary extraction, indirect object renumbering, merging, and page-range splitting run 100% locally in your browser memory via pure JavaScript Uint8Array operations."}},{"@type":"Question","name":"What if I have encrypted PDFs, scanned PDFs, or compressed object streams (/ObjStm)?","acceptedAnswer":{"@type":"Answer","text":"You can inspect metadata locally right here, and for heavy binary operations such as encrypted PDF handling, compression, watermarking, redaction, or batch conversion, open our full offline VaultLoom workbench at /vaultloom/ (also 100% local, zero uploads)."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">100% Offline Pure-JS PDF Engine &middot; Zero Server Uploads &middot; Zero External CDNs</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Offline PDF Merge, Split & Inspector</h1>
+        <p class="lead" style="margin-left:0;">Inspect PDF version, page count, dimensions, and Info metadata, merge PDFs, or split page ranges 100% locally in your browser with zero server uploads.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" accept=".pdf,application/pdf" multiple style="max-width:270px;" />
+          <button id="btnSample" class="btn btn-secondary" type="button">Load 2 Sample PDFs</button>
+          <button id="btnClear" class="btn btn-secondary" type="button">Clear List</button>
+          <button id="btnMerge" class="btn btn-primary" type="button">Merge Loaded PDFs &rarr; Download</button>
+        </div>
+        <div class="controls">
+          <label>Split Source:
+            <select id="splitSelect" style="width:auto; min-width:180px;"></select>
+          </label>
+          <label>Page Range (1-based): <input id="rangeBox" type="text" value="1-2" placeholder="e.g. 1-2, 4" style="width:140px;" /></label>
+          <button id="btnSplit" class="btn btn-secondary" type="button">Extract Range &rarr; Download .pdf</button>
+          <a class="btn btn-secondary" href="../vaultloom/">Open Full VaultLoom PDF Suite &rarr;</a>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="pdfList" class="pdf-file-list"></div>
+        <div style="margin-top:14px;">
+          <div class="field-label"><span>Structured PDF Inspection Report (JSON)</span></div>
+          <textarea id="metaOut" readonly style="min-height:180px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Are my PDF documents uploaded to any cloud server when merging, splitting, or inspecting?</h4>
+        <p>Never. All PDF header parsing, Info dictionary extraction, indirect object renumbering, merging, and page-range splitting run 100% locally in your browser memory via pure JavaScript Uint8Array operations.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What if I have encrypted PDFs, scanned PDFs, or compressed object streams (/ObjStm)?</h4>
+        <p>You can inspect metadata locally right here, and for heavy binary operations such as encrypted PDF handling, compression, watermarking, redaction, or batch conversion, open our full offline VaultLoom workbench at /vaultloom/ (also 100% local, zero uploads).</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with VaultLoom Offline Workbench</h3>
+        <p>Need heavy offline PDF compression, watermarking, redaction, encrypted/ObjStm PDF editing & batch image conversion? Launch VaultLoom free.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../vaultloom/">Get VaultLoom Offline Workbench</a>
+        <a class="btn btn-secondary" href="../vaultloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./svg-to-favicon-pwa-icon-kit.html">SVG → Favicon .ico & PWA Icon Kit</a>
+<a href="./curl-to-fetch-python-typescript.html">cURL → TS, Python, Go & Rust</a>
+<a href="./regex-explainer-redos-checker.html">Regex Explainer & ReDoS Audit</a>
+<a href="./prompt-template-token-counter.html">Prompt Template & Token Counter</a>
+<a href="./csv-diff-comparison-offline.html">Offline CSV / TSV Dataset Diff</a>
+<a href="./jwt-decoder-csp-security-auditor.html">JWT Decoder & CSP Auditor</a></div>
+    </section>
+  
+      <script type="module">
+        import { inspectPdfBytesMetadata, mergePdfBytesList, splitPdfBytesByRanges, createSamplePdfBytes } from './converters.js';
+        const filePick = document.getElementById('filePick');
+        const splitSelect = document.getElementById('splitSelect');
+        const rangeBox = document.getElementById('rangeBox');
+        const pdfList = document.getElementById('pdfList');
+        const metaOut = document.getElementById('metaOut');
+        const status = document.getElementById('status');
+        let loaded = [];
+
+        function renderList() {
+          pdfList.innerHTML = '';
+          splitSelect.innerHTML = '';
+          const reports = [];
+          loaded.forEach((item, idx) => {
+            const m = item.info;
+            reports.push({ file: item.name, ...m });
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = item.name + ' (' + m.pageCount + 'p)';
+            splitSelect.appendChild(opt);
+
+            const div = document.createElement('div');
+            div.className = 'pdf-file-item';
+            const dims = m.pageDimensions ? m.pageDimensions.widthPt + ' x ' + m.pageDimensions.heightPt + ' pt' : 'n/a';
+            div.innerHTML =
+              '<div><strong>' + (idx + 1) + '. ' + item.name.replace(/</g, '&lt;') + '</strong>' +
+              '<div style="font-size:13px;color:var(--muted);margin-top:4px;">PDF v' + (m.version || '?') + ' &middot; ' + m.pageCount + ' page(s) &middot; ' + (m.byteLength / 1024).toFixed(1) + ' KB &middot; MediaBox: ' + dims + (m.isEncrypted ? ' &middot; Encrypted' : '') + '</div>' +
+              '<div style="font-size:12px;color:var(--muted);margin-top:2px;">Title: ' + (m.metadata.title || '—').replace(/</g, '&lt;') + ' | Author: ' + (m.metadata.author || '—').replace(/</g, '&lt;') + ' | Producer: ' + (m.metadata.producer || '—').replace(/</g, '&lt;') + '</div></div>' +
+              '<span class="' + (m.valid ? 'badge-pass' : 'badge-fail') + '">' + (m.valid ? 'Valid PDF' : 'Invalid') + '</span>';
+            pdfList.appendChild(div);
+          });
+          metaOut.value = reports.length ? JSON.stringify(reports, null, 2) : '';
+        }
+
+        function downloadBytes(bytes, filename) {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+          a.download = filename;
+          a.click();
+        }
+
+        filePick.addEventListener('change', async (e) => {
+          const files = [...(e.target.files || [])];
+          for (const f of files) {
+            const bytes = new Uint8Array(await f.arrayBuffer());
+            loaded.push({ name: f.name, bytes, info: inspectPdfBytesMetadata(bytes) });
+          }
+          renderList();
+          status.textContent = 'Loaded & inspected ' + loaded.length + ' PDF file(s) locally.';
+        });
+
+        document.getElementById('btnSample').addEventListener('click', () => {
+          const pdf1 = createSamplePdfBytes(
+            [
+              { title: 'Proposal Part 1 — Cover', body: 'Generated 100% offline in browser memory.' },
+              { title: 'Proposal Part 1 — Scope', body: 'Zero cloud uploads. Pure Uint8Array PDF processing.' },
+            ],
+            { title: 'Q4 Proposal Part 1', author: 'Nana Studio' }
+          );
+          const pdf2 = createSamplePdfBytes(
+            [{ title: 'Appendix A — Pricing', body: 'One-time Pro unlock with no recurring fees.' }],
+            { title: 'Q4 Proposal Appendix', author: 'Nana Studio' }
+          );
+          loaded = [
+            { name: 'sample-part1.pdf', bytes: pdf1, info: inspectPdfBytesMetadata(pdf1) },
+            { name: 'sample-appendix.pdf', bytes: pdf2, info: inspectPdfBytesMetadata(pdf2) },
+          ];
+          renderList();
+          status.textContent = 'Loaded 2 real multi-page sample PDFs (2 pages + 1 page). Try Merge or Split!';
+        });
+
+        document.getElementById('btnClear').addEventListener('click', () => {
+          loaded = [];
+          filePick.value = '';
+          renderList();
+          status.textContent = 'Cleared loaded PDFs.';
+        });
+
+        document.getElementById('btnMerge').addEventListener('click', () => {
+          if (!loaded.length) { status.textContent = 'Select PDF files or click Load 2 Sample PDFs first.'; return; }
+          const res = mergePdfBytesList(loaded.map((x) => x.bytes), { title: 'Merged PDF — Nana Studio' });
+          if (!res.ok) { status.textContent = res.error; return; }
+          const check = inspectPdfBytesMetadata(res.bytes);
+          downloadBytes(res.bytes, 'merged-offline.pdf');
+          status.textContent = 'Merged ' + res.sourceCount + ' PDF(s) into ' + check.pageCount + ' pages (' + res.bytes.length + ' bytes) & downloaded merged-offline.pdf.';
+        });
+
+        document.getElementById('btnSplit').addEventListener('click', () => {
+          const idx = parseInt(splitSelect.value || '0', 10);
+          const item = loaded[idx];
+          if (!item) { status.textContent = 'Load a PDF first to split pages.'; return; }
+          const res = splitPdfBytesByRanges(item.bytes, rangeBox.value);
+          if (!res.ok) { status.textContent = res.error; return; }
+          const check = inspectPdfBytesMetadata(res.bytes);
+          downloadBytes(res.bytes, 'extracted-pages-' + res.selectedPages.join('-') + '.pdf');
+          status.textContent = 'Extracted pages [' + res.selectedPages.join(', ') + '] (' + check.pageCount + ' page PDF, ' + res.bytes.length + ' bytes).';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL Tracking Stripper & BibTeX / APA | Nana Studio</title>
+  <meta name="description" content="Strip utm_*, fbclid, gclid, and ref tracking params, deduplicate URL lists, and export Obsidian reading lists, BibTeX @online, or APA 7th offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/url-tracking-stripper-bibtex-apa-citations.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="URL Tracking Stripper & BibTeX / APA | Nana Studio" />
+  <meta property="og:description" content="Strip utm_*, fbclid, gclid, and ref tracking params, deduplicate URL lists, and export Obsidian reading lists, BibTeX @online, or APA 7th offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/url-tracking-stripper-bibtex-apa-citations.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"URL Tracking Stripper & BibTeX / APA","url":"https://amiyaaa.com/tools/url-tracking-stripper-bibtex-apa-citations.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which URL tracking parameters are automatically removed while preserving meaningful query strings?","acceptedAnswer":{"@type":"Answer","text":"It removes all utm_* tags, fbclid, gclid, gbraid, wbraid, msclkid, ref, ref_src, igshid, si, spm, mc_cid/mc_eid, and HubSpot parameters while keeping essential query params like ?v=, ?q=, or ?page= intact."}},{"@type":"Question","name":"Can I paste Markdown links or \"Title | URL\" rows to generate BibTeX @online and APA 7th citations?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste raw URLs, \"Title | https://...\" lines, or Obsidian Markdown links — the tool cleans tracking tags, deduplicates identical destinations, and outputs Obsidian reading lists, BibTeX @online entries, and APA 7th citations locally."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Research &amp; Tab Utility &middot; Tracking Stripper + Obsidian / BibTeX @online / APA 7th</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">URL Tracking Stripper & BibTeX / APA</h1>
+        <p class="lead" style="margin-left:0;">Strip utm_*, fbclid, gclid, and ref tracking params, deduplicate URL lists, and export Obsidian reading lists, BibTeX @online, or APA 7th offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Output Format:
+            <select id="modeSel" style="width:auto;">
+              <option value="obsidian">Obsidian Markdown Reading List</option>
+              <option value="bibtex">BibTeX @online Entries</option>
+              <option value="apa">APA 7th Edition Citations</option>
+              <option value="clean">Clean Deduplicated URLs Only</option>
+            </select>
+          </label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Dirty URLs</button>
+          <button id="btnCopyOut" class="btn btn-primary" type="button">Copy Selected Format</button>
+          <button id="btnCopyBib" class="btn btn-secondary" type="button">Copy BibTeX</button>
+          <button id="btnCopyApa" class="btn btn-secondary" type="button">Copy APA 7th</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="urlStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste URLs, "Title | URL", or Markdown Links</span></div>
+            <textarea id="inputBox" placeholder="Local-First Software | https://example.org/local-first?utm_source=hn&amp;fbclid=abc123"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Cleaned Reading List / Citations Output</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Clean Deduplicated URLs</span></div>
+          <textarea id="cleanOut" readonly style="min-height:120px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which URL tracking parameters are automatically removed while preserving meaningful query strings?</h4>
+        <p>It removes all utm_* tags, fbclid, gclid, gbraid, wbraid, msclkid, ref, ref_src, igshid, si, spm, mc_cid/mc_eid, and HubSpot parameters while keeping essential query params like ?v=, ?q=, or ?page= intact.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Can I paste Markdown links or "Title | URL" rows to generate BibTeX @online and APA 7th citations?</h4>
+        <p>Yes. Paste raw URLs, "Title | https://..." lines, or Obsidian Markdown links — the tool cleans tracking tags, deduplicates identical destinations, and outputs Obsidian reading lists, BibTeX @online entries, and APA 7th citations locally.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with TabLoom Extension</h3>
+        <p>Save browser sessions locally in Chrome & Edge Side Panel, auto-dedupe tabs, strip tracking URLs & export Obsidian, BibTeX & APA 7th with TabLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../tabloom/">Get TabLoom Extension</a>
+        <a class="btn btn-secondary" href="../tabloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./har-waterfall-core-web-vitals-analyzer.html">HAR 1.2 & Core Web Vitals Grader</a>
+<a href="./typescript-zod-json-schema-graphql-converter.html">TypeScript → Zod, GraphQL & Proto</a>
+<a href="./fluid-clamp-typography-font-cls-calculator.html">Fluid clamp() & Zero-CLS Font CSS</a>
+<a href="./vscode-snippet-generator-shell-parameterizer.html">VS Code Snippets & Tabstop Expander</a>
+<a href="./laser-grid-logic-puzzle-level-validator.html">Laser Puzzle Validator & Orbit Calc</a>
+<a href="./box-plot-sankey-radar-svg-chart-generator.html">Box Plot & Radar SVG Generator</a></div>
+    </section>
+  
+      <script type="module">
+        import { cleanTrackingUrlsAndCite } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const urlStats = document.getElementById('urlStats');
+        const outBox = document.getElementById('outBox');
+        const cleanOut = document.getElementById('cleanOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { urlStats.innerHTML = ''; outBox.value = ''; cleanOut.value = ''; status.textContent = ''; return; }
+          last = cleanTrackingUrlsAndCite(inputBox.value, modeSel.value);
+          if (!last.ok) { urlStats.innerHTML = ''; outBox.value = last.error; cleanOut.value = ''; status.textContent = last.error; return; }
+          const st = last.stats;
+          urlStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Unique URLs</div><div class="stat-val">' + st.uniqueCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Params Stripped</div><div class="stat-val">' + st.paramsStripped + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Dupes Removed</div><div class="stat-val">' + st.duplicatesRemoved + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Domains</div><div class="stat-val">' + st.domainCount + '</div></div>';
+          outBox.value = last.primaryOutput;
+          cleanOut.value = last.cleanUrlsText;
+          status.textContent = 'Cleaned ' + st.uniqueCount + ' unique URL(s), stripped ' + st.paramsStripped + ' tracking param(s), removed ' + st.duplicatesRemoved + ' duplicate(s).';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = [
+            'Local-First Architecture Guide | https://amiyaaa.com/tools/url-tracking-stripper-bibtex-apa-citations.html?utm_source=twitter&utm_campaign=launch&fbclid=IwAR123',
+            'https://amiyaaa.com/tools/url-tracking-stripper-bibtex-apa-citations.html?gclid=EAIaIQob&ref=share',
+            '[RFC 9110 HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110?utm_medium=social&ref=hn#section-9)',
+            'WebCrypto API Docs | https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API?page=2&utm_content=sidebar&msclkid=9988',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyOut').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.primaryOutput); status.textContent = 'Copied ' + last.mode + ' output.'; });
+        document.getElementById('btnCopyBib').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.bibtex); status.textContent = 'Copied BibTeX @online entries.'; });
+        document.getElementById('btnCopyApa').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.apa7); status.textContent = 'Copied APA 7th citations.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A11yLoom Studio — Offline WCAG 2.2 VPAT Auditor</title>
+  <meta name="description" content="100% offline WCAG 2.2 AA/AAA HTML and ARIA linter, W3C AccName 1.2 screen-reader simulator, tab-order SVG visualizer, and VPAT 2.5 Markdown exporter." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://amiyaaa.com/a11yloom/" />
+  <meta property="og:title" content="A11yLoom Studio — Offline WCAG 2.2 VPAT Auditor" />
+  <meta property="og:description" content="100% offline WCAG 2.2 AA/AAA HTML and ARIA linter, W3C AccName 1.2 screen-reader simulator, tab-order SVG visualizer, and VPAT 2.5 Markdown exporter." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://amiyaaa.com/a11yloom/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "A11yLoom Studio",
+      "softwareVersion": "1.0.0",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "url": "https://amiyaaa.com/a11yloom/",
+      "description": "100% offline WCAG 2.2 AA/AAA HTML and ARIA linter, W3C AccName 1.2 screen-reader simulator, tab-order SVG visualizer, and VPAT 2.5 Markdown exporter.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Nana Studio"
+      }
+    }
+  </script>
+  <script type="module" crossorigin src="./assets/main-Xxo5Fl-Y.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-U_JUNzad.css">
+</head>
+<body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/wcag-22-html-aria-accessibility-auditor.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free WCAG 2.2 A11y Auditor &rarr;</a>
+</div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#131c2e" stroke="#38bdf8" stroke-width="2.5" />
+          <path d="M16 20h32M16 32h32M16 44h32" stroke="#a78bfa" stroke-width="3" stroke-linecap="round" stroke-opacity="0.75" />
+          <path d="M22 14v36M32 14v36M42 14v36" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+          <circle cx="32" cy="32" r="7" fill="#0f172a" stroke="#34d399" stroke-width="3" />
+        </svg>
+        <div>
+          <div class="brand-title-row">
+            <h1>A11yLoom Studio</h1>
+            <span class="version-pill">v1.0.0</span>
+          </div>
+          <p class="brand-subtitle">100% Offline WCAG 2.2 AA/AAA Linter, AccName 1.2 Simulator &amp; VPAT 2.5 Exporter</p>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <span class="offline-badge">Zero Network • Local Engine</span>
+        <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container app-main">
+    <section class="workspace-card" aria-labelledby="source-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="source-heading">HTML &amp; ARIA Source Inspector</h2>
+          <p class="section-hint">Paste any full HTML document or component fragment. All 31 WCAG 2.2 checks execute instantaneously in-browser.</p>
+        </div>
+        <div class="preset-bar" role="group" aria-label="Sample HTML presets">
+          <button type="button" class="btn btn-secondary" data-preset="broken-checkout">Broken Checkout</button>
+          <button type="button" class="btn btn-secondary" data-preset="saas-form">SaaS Form</button>
+          <button type="button" class="btn btn-secondary" data-preset="aaa-dashboard">AAA Dashboard</button>
+          <button type="button" class="btn btn-accent" id="btn-self-audit">Audit This App</button>
+        </div>
+      </div>
+
+      <div class="editor-grid">
+        <div class="editor-column">
+          <div class="editor-label-row">
+            <label for="html-input" class="field-label">HTML Markup Input</label>
+            <span id="editor-stats" class="meta-text">0 lines • 0 chars</span>
+          </div>
+          <textarea
+            id="html-input"
+            class="code-editor"
+            rows="13"
+            spellcheck="false"
+            aria-describedby="editor-help"
+          ></textarea>
+          <p id="editor-help" class="field-help">Tip: Press Audit HTML or switch presets to recalculate findings, AccName 1.2 announcements, SVG structure tree, and VPAT 2.5 Markdown.</p>
+
+          <div class="editor-controls">
+            <div class="checkbox-group">
+              <label class="checkbox-label" for="opt-include-aaa">
+                <input id="opt-include-aaa" type="checkbox" checked />
+                <span>Include Level AAA rules</span>
+              </label>
+              <label class="checkbox-label" for="opt-fragment-mode">
+                <input id="opt-fragment-mode" type="checkbox" />
+                <span>Component fragment mode</span>
+              </label>
+            </div>
+            <div class="action-buttons">
+              <button type="button" class="btn btn-ghost" id="btn-clear-input">Clear</button>
+              <button type="button" class="btn btn-primary" id="btn-run-audit">Run WCAG 2.2 Audit</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="score-column" aria-labelledby="score-heading">
+          <h3 id="score-heading" class="card-subheading">Accessibility Health Score</h3>
+          <div class="score-hero">
+            <div class="score-ring" id="score-ring">
+              <span class="score-value" id="score-value">100</span>
+              <span class="score-max">/100</span>
+            </div>
+            <div class="score-meta">
+              <div class="grade-row">
+                <span class="grade-badge" id="score-grade">A+</span>
+                <span class="conformance-badge" id="conformance-status">Supports</span>
+              </div>
+              <p class="score-caption" id="score-caption">Ready to inspect HTML &amp; ARIA semantics.</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid" aria-label="Audit severity breakdown">
+            <div class="kpi-tile kpi-critical">
+              <span class="kpi-label">Critical</span>
+              <strong class="kpi-num" id="kpi-critical">0</strong>
+            </div>
+            <div class="kpi-tile kpi-serious">
+              <span class="kpi-label">Serious</span>
+              <strong class="kpi-num" id="kpi-serious">0</strong>
+            </div>
+            <div class="kpi-tile kpi-moderate">
+              <span class="kpi-label">Moderate</span>
+              <strong class="kpi-num" id="kpi-moderate">0</strong>
+            </div>
+            <div class="kpi-tile kpi-minor">
+              <span class="kpi-label">Minor</span>
+              <strong class="kpi-num" id="kpi-minor">0</strong>
+            </div>
+          </div>
+
+          <dl class="structure-stats">
+            <div class="stat-row">
+              <dt>Rules Passed</dt>
+              <dd id="stat-rules-passed">0 / 31</dd>
+            </div>
+            <div class="stat-row">
+              <dt>Landmarks / Headings</dt>
+              <dd id="stat-landmarks-headings">0 / 0</dd>
+            </div>
+            <div class="stat-row">
+              <dt>Keyboard Tab Stops</dt>
+              <dd id="stat-tab-stops">0</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+
+    <section class="tabs-shell" aria-labelledby="results-heading">
+      <h2 id="results-heading" class="sr-only">Audit Analysis Views</h2>
+
+      <div class="tablist" role="tablist" aria-label="A11yLoom Studio analysis panels">
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-auditor"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-auditor"
+        >
+          WCAG 2.2 HTML/ARIA Auditor
+          <span class="tab-count" id="badge-findings-count">0</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-tree"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-tree"
+          tabindex="-1"
+        >
+          Landmark, Heading &amp; Tab-Order Tree
+          <span class="tab-count" id="badge-stops-count">0</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-vpat"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-vpat"
+          tabindex="-1"
+        >
+          VPAT 2.5 Report &amp; Fixes
+        </button>
+      </div>
+
+      <!-- TAB 1: WCAG 2.2 HTML/ARIA AUDITOR -->
+      <div id="panel-auditor" class="tab-panel" role="tabpanel" aria-labelledby="tab-auditor">
+        <div class="panel-toolbar">
+          <div class="filter-group">
+            <label for="filter-severity" class="inline-label">Severity</label>
+            <select id="filter-severity" class="select-input">
+              <option value="all">All Severities</option>
+              <option value="critical">Critical</option>
+              <option value="serious">Serious</option>
+              <option value="moderate">Moderate</option>
+              <option value="minor">Minor</option>
+            </select>
+
+            <label for="filter-level" class="inline-label">WCAG Level</label>
+            <select id="filter-level" class="select-input">
+              <option value="all">All Levels (A/AA/AAA)</option>
+              <option value="A">Level A</option>
+              <option value="AA">Level AA</option>
+              <option value="AAA">Level AAA</option>
+            </select>
+          </div>
+
+          <div class="search-group">
+            <label for="filter-query" class="inline-label">Search</label>
+            <input id="filter-query" type="search" class="text-input" placeholder="Rule ID, WCAG SC, selector..." />
+          </div>
+        </div>
+
+        <div id="findings-list" class="findings-list"></div>
+      </div>
+
+      <!-- TAB 2: LANDMARK, HEADING & TAB-ORDER TREE -->
+      <div id="panel-tree" class="tab-panel" role="tabpanel" aria-labelledby="tab-tree" hidden>
+        <div class="tree-svg-card">
+          <div class="card-bar">
+            <h3>Accessibility Structure SVG Tree</h3>
+            <div class="action-buttons">
+              <button type="button" class="btn btn-secondary" id="btn-copy-svg">Copy SVG</button>
+              <button type="button" class="btn btn-secondary" id="btn-download-svg">Download SVG</button>
+            </div>
+          </div>
+          <div id="svg-tree-container" class="svg-preview-box"></div>
+        </div>
+
+        <div class="tree-columns">
+          <div class="subcard">
+            <h3>Heading Outline</h3>
+            <ol id="heading-outline-list" class="outline-list"></ol>
+          </div>
+
+          <div class="subcard">
+            <h3>Keyboard Tab-Order Sequence</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption>Sequential keyboard focus order (positive tabindex before natural DOM order)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Stop</th>
+                    <th scope="col">TabIndex</th>
+                    <th scope="col">Role &amp; Tag</th>
+                    <th scope="col">AccName 1.2</th>
+                    <th scope="col">Line</th>
+                  </tr>
+                </thead>
+                <tbody id="tab-order-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subcard">
+          <h3>W3C AccName 1.2 Screen-Reader Simulator</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Computed accessible names, source cascade, and simulated screen-reader announcements</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Line</th>
+                  <th scope="col">Element / Role</th>
+                  <th scope="col">Computed Name</th>
+                  <th scope="col">AccName Source</th>
+                  <th scope="col">Simulated Screen-Reader Output</th>
+                </tr>
+              </thead>
+              <tbody id="sr-simulator-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: VPAT 2.5 REPORT & FIXES -->
+      <div id="panel-vpat" class="tab-panel" role="tabpanel" aria-labelledby="tab-vpat" hidden>
+        <div class="vpat-meta-grid">
+          <div class="field-stack">
+            <label for="vpat-product" class="field-label">Product Name</label>
+            <input id="vpat-product" type="text" class="text-input" value="Evaluated Web Application" />
+          </div>
+          <div class="field-stack">
+            <label for="vpat-version" class="field-label">Product Version</label>
+            <input id="vpat-version" type="text" class="text-input" value="1.0.0" />
+          </div>
+          <div class="field-stack">
+            <label for="vpat-evaluator" class="field-label">Evaluator</label>
+            <input id="vpat-evaluator" type="text" class="text-input" value="A11yLoom Studio v1.0.0 (Offline)" />
+          </div>
+          <div class="field-stack">
+            <label for="vpat-level" class="field-label">Target Conformance</label>
+            <select id="vpat-level" class="select-input">
+              <option value="AAA">WCAG 2.2 Level AAA</option>
+              <option value="AA">WCAG 2.2 Level AA</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="subcard">
+          <h3>WCAG 2.2 Conformance Matrix</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Per-criterion WCAG 2.2 conformance breakdown</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Criterion</th>
+                  <th scope="col">Level</th>
+                  <th scope="col">Conformance Status</th>
+                  <th scope="col">Findings</th>
+                  <th scope="col">Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="conformance-matrix-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="subcard">
+          <div class="card-bar">
+            <label for="vpat-markdown-output" class="field-label">VPAT 2.5 / ACR Markdown Export</label>
+            <div class="action-buttons">
+              <button type="button" class="btn btn-secondary" id="btn-copy-vpat">Copy Markdown</button>
+              <button type="button" class="btn btn-primary" id="btn-download-vpat">Download VPAT .md</button>
+              <button type="button" class="btn btn-ghost" id="btn-download-json">Export JSON</button>
+            </div>
+          </div>
+          <textarea id="vpat-markdown-output" class="code-editor vpat-output" rows="16" readonly></textarea>
+        </div>
+
+        <div class="subcard">
+          <div class="card-bar">
+            <h3>Consolidated HTML Remediation Diffs</h3>
+            <button type="button" class="btn btn-secondary" id="btn-copy-all-diffs">Copy All Diffs</button>
+          </div>
+          <pre id="all-diffs-pre" class="diff-block"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Nana Studio • A11yLoom Studio v1.0.0 — 100% Client-Side Offline WCAG 2.2 &amp; VPAT 2.5 Engine</p>
+      <nav aria-label="Footer navigation">
+        <a class="footer-link" href="./privacy.html">Privacy &amp; Offline Guarantee</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

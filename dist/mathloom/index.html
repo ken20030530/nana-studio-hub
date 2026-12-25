@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MathLoom Studio — Offline Linear Algebra &amp; LP Lab</title>
+    <meta name="description" content="Compute LU, QR, Jacobi SVD, Cholesky decompositions, Two-Phase Simplex LP optimization, and least-squares curve fitting 100% offline." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://amiyaaa.com/mathloom/" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+
+    <meta property="og:title" content="MathLoom Studio — Offline Linear Algebra &amp; LP Lab" />
+    <meta property="og:description" content="Compute LU, QR, Jacobi SVD, Cholesky decompositions, Two-Phase Simplex LP optimization, and least-squares curve fitting 100% offline." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/mathloom/" />
+    <meta property="og:site_name" content="MathLoom Studio" />
+    <meta property="og:image" content="https://amiyaaa.com/mathloom/icon.svg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MathLoom Studio — Offline Linear Algebra &amp; LP Lab" />
+    <meta name="twitter:description" content="Compute LU, QR, Jacobi SVD, Cholesky decompositions, Two-Phase Simplex LP optimization, and least-squares curve fitting 100% offline." />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MathLoom Studio",
+        "softwareVersion": "1.0.0",
+        "version": "1.0.0",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web Browser",
+        "url": "https://amiyaaa.com/mathloom/",
+        "description": "Compute LU, QR, Jacobi SVD, Cholesky decompositions, Two-Phase Simplex LP optimization, and least-squares curve fitting 100% offline.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Nana Studio",
+          "url": "https://amiyaaa.com/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-VV3f2Bl_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/styles-mprgplUm.css">
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/matrix-qr-svd-simplex-linear-programming-solver.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Matrix & Simplex LP Solver &rarr;</a>
+</div>
+    <div class="app-shell">
+      <header class="top-header">
+        <div class="brand-row">
+          <img src="./icon.svg" alt="MathLoom Studio emblem" class="brand-icon" width="42" height="42" />
+          <div>
+            <div class="brand-kicker">Nana Studio · Linear Algebra &amp; Numerical Optimization v1.0.0</div>
+            <h1>MathLoom Studio</h1>
+          </div>
+        </div>
+        <p class="brand-subtitle">
+          100% offline numerical studio for Partial-Pivoting LU, Householder QR, Jacobi SVD, Cholesky factorization, Two-Phase Primal Simplex LP optimization, least-squares curve fitting, and LaTeX / NumPy / MATLAB export.
+        </p>
+
+        <div class="studio-presets-bar" aria-label="Classic Engineering Presets">
+          <span class="presets-label">Presets</span>
+          <div class="preset-strip" id="studio-presets"></div>
+        </div>
+
+        <nav class="tab-bar" role="tablist" aria-label="MathLoom Workspace Tabs">
+          <button
+            type="button"
+            class="tab-btn active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-matrix"
+            data-tab="matrix"
+            id="tab-btn-matrix"
+          >
+            Matrix Decomp
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-simplex"
+            data-tab="simplex"
+            id="tab-btn-simplex"
+          >
+            Simplex LP
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-curve-export"
+            data-tab="curve-export"
+            id="tab-btn-curve-export"
+          >
+            Curve Fitter + Export
+          </button>
+        </nav>
+      </header>
+
+      <main class="workspace">
+        <!-- TAB 1: MATRIX DECOMPOSITIONS -->
+        <section
+          class="tab-panel active"
+          id="panel-matrix"
+          role="tabpanel"
+          aria-labelledby="tab-btn-matrix"
+        >
+          <div class="split-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2>Matrix Input &amp; Linear System (A·x = b)</h2>
+                <div class="preset-strip" id="matrix-quick-chips"></div>
+              </div>
+
+              <div class="form-stack">
+                <label class="field">
+                  <span>Matrix A (CSV, TSV, spaces, semicolons, or JSON 2D array)</span>
+                  <textarea id="matrix-a-input" rows="6" spellcheck="false"></textarea>
+                </label>
+
+                <label class="field">
+                  <span>Optional RHS Vector b (for exact LU solve A·x = b)</span>
+                  <input type="text" id="matrix-b-input" spellcheck="false" placeholder="e.g. 2.0833, 1.2833, 0.95, 0.7595" />
+                </label>
+              </div>
+
+              <div class="action-row">
+                <button type="button" class="btn primary" id="btn-run-matrix">Decompose Matrix</button>
+                <button type="button" class="btn secondary" id="btn-matrix-export">Open in Export Panel</button>
+              </div>
+              <div id="matrix-error" class="alert-error hidden" role="alert"></div>
+
+              <div class="sub-section">
+                <div class="section-mini-title">Spectral &amp; Structural Summary</div>
+                <div class="kpi-grid" id="matrix-kpis"></div>
+                <div id="matrix-verification-strip" class="verify-strip"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Factorization Explorer</h2>
+                <div class="subtab-bar compact" role="tablist" aria-label="Decomposition View">
+                  <button type="button" class="subtab-btn active" data-decomp="lu" id="subtab-lu">LU &amp; Solve</button>
+                  <button type="button" class="subtab-btn" data-decomp="qr" id="subtab-qr">Householder QR</button>
+                  <button type="button" class="subtab-btn" data-decomp="svd" id="subtab-svd">Jacobi SVD</button>
+                  <button type="button" class="subtab-btn" data-decomp="cholesky" id="subtab-cholesky">Cholesky L·Lᵀ</button>
+                </div>
+              </div>
+
+              <div id="decomp-output-area" class="decomp-output"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: TWO-PHASE PRIMAL SIMPLEX LP -->
+        <section
+          class="tab-panel"
+          id="panel-simplex"
+          role="tabpanel"
+          aria-labelledby="tab-btn-simplex"
+          hidden
+        >
+          <div class="split-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2>Two-Phase Primal Simplex LP Formulation</h2>
+                <div class="preset-strip" id="lp-quick-chips"></div>
+              </div>
+
+              <div class="two-col-fields">
+                <label class="field">
+                  <span>Optimization Sense</span>
+                  <select id="lp-sense">
+                    <option value="max" selected>Maximize Z = cᵀx</option>
+                    <option value="min">Minimize Z = cᵀx</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Decision Variable Names (comma-separated, xᵢ ≥ 0)</span>
+                  <input type="text" id="lp-var-names" value="Turbine, Valve, Sensor" spellcheck="false" />
+                </label>
+              </div>
+
+              <div class="form-stack">
+                <label class="field">
+                  <span>Objective Coefficients c (CSV or whitespace)</span>
+                  <input type="text" id="lp-objective" value="40, 35, 30" spellcheck="false" />
+                </label>
+
+                <label class="field">
+                  <span>Constraints (one per line: <code>a1, a2, ... &lt;=|&gt;=|= rhs | Optional Label</code>)</span>
+                  <textarea id="lp-constraints" rows="6" spellcheck="false"></textarea>
+                </label>
+              </div>
+
+              <div class="action-row">
+                <button type="button" class="btn primary" id="btn-run-simplex">Solve Simplex LP</button>
+                <button type="button" class="btn secondary" id="btn-simplex-export">Export LP Code</button>
+              </div>
+              <div id="lp-error" class="alert-error hidden" role="alert"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Optimal Vertex, Sensitivity &amp; Pivot Trace</h2>
+                <span class="status-badge" id="lp-status-badge">Ready</span>
+              </div>
+              <div id="lp-diagnostic" class="decision-banner"></div>
+              <div class="kpi-grid" id="lp-kpis"></div>
+
+              <div class="sub-section">
+                <div class="section-mini-title">Optimal Decision Vector x*</div>
+                <div class="detail-table-wrap" id="lp-vertex-table"></div>
+              </div>
+
+              <div class="sub-section">
+                <div class="section-mini-title">Slack / Surplus &amp; Shadow Prices (Dual Variables yᵢ)</div>
+                <div class="detail-table-wrap" id="lp-sensitivity-table"></div>
+              </div>
+
+              <div class="sub-section">
+                <div class="section-mini-title">Two-Phase Pivot Iteration History</div>
+                <div class="detail-table-wrap" id="lp-iterations-table"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: LEAST-SQUARES CURVE FITTER + MULTI-FORMAT EXPORT -->
+        <section
+          class="tab-panel"
+          id="panel-curve-export"
+          role="tabpanel"
+          aria-labelledby="tab-btn-curve-export"
+          hidden
+        >
+          <div class="split-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2>Least-Squares Curve Fitter (Householder QR)</h2>
+                <div class="preset-strip" id="curve-quick-chips"></div>
+              </div>
+
+              <div class="two-col-fields">
+                <label class="field">
+                  <span>Regression Model</span>
+                  <select id="curve-model">
+                    <option value="poly1">Linear (Degree 1)</option>
+                    <option value="poly2">Quadratic (Degree 2)</option>
+                    <option value="poly3" selected>Cubic (Degree 3)</option>
+                    <option value="poly4">Quartic (Degree 4)</option>
+                    <option value="poly5">Quintic (Degree 5)</option>
+                    <option value="exponential">Exponential (y = a·e^(bx))</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Plot Title (XML-Escaped)</span>
+                  <input type="text" id="curve-title" value="Cubic Thermal-Load Trajectory Fit" />
+                </label>
+              </div>
+
+              <div class="two-col-fields">
+                <label class="field">
+                  <span>X-Axis Label</span>
+                  <input type="text" id="curve-xlabel" value="Input Load (kW)" />
+                </label>
+                <label class="field">
+                  <span>Y-Axis Label</span>
+                  <input type="text" id="curve-ylabel" value="Response Output (units)" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Observed (x, y) Pairs (CSV, TSV, spaces, or JSON [[x, y], ...])</span>
+                <textarea id="curve-points" rows="6" spellcheck="false"></textarea>
+              </label>
+
+              <div class="action-row">
+                <button type="button" class="btn primary" id="btn-run-curve">Fit Curve &amp; Render SVG</button>
+                <button type="button" class="btn secondary" id="btn-download-curve-svg">Download .SVG</button>
+              </div>
+              <div id="curve-error" class="alert-error hidden" role="alert"></div>
+
+              <div class="kpi-grid" id="curve-kpis"></div>
+              <div class="equation-box" id="curve-equation-box"></div>
+              <div class="svg-stage" id="curve-svg-preview"></div>
+
+              <div class="sub-section">
+                <div class="section-mini-title">Residual Table (y − ŷ)</div>
+                <div class="detail-table-wrap" id="curve-residuals-table"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>Multi-Format Numerical Exporter</h2>
+                <div class="action-inline">
+                  <select id="export-scope" aria-label="Select export scope">
+                    <option value="all" selected>All Computed Modules</option>
+                    <option value="matrix">Matrix Decomp Only</option>
+                    <option value="simplex">Simplex LP Only</option>
+                    <option value="curve">Curve Fitter Only</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="subtab-bar compact" role="tablist" aria-label="Export Format">
+                <button type="button" class="subtab-btn active" data-format="latex" id="export-fmt-latex">LaTeX</button>
+                <button type="button" class="subtab-btn" data-format="numpy" id="export-fmt-numpy">Python NumPy</button>
+                <button type="button" class="subtab-btn" data-format="matlab" id="export-fmt-matlab">MATLAB / Octave</button>
+                <button type="button" class="subtab-btn" data-format="markdown" id="export-fmt-markdown">Markdown Report</button>
+              </div>
+
+              <p class="muted-note">
+                Export publication-ready LaTeX <code>bmatrix</code>/<code>aligned</code> equations, reproducible Python NumPy/SciPy scripts, MATLAB/Octave commands, or a full Markdown numerical verification report.
+              </p>
+
+              <label class="field">
+                <span>Generated Export Source</span>
+                <textarea id="export-code-output" rows="20" readonly spellcheck="false"></textarea>
+              </label>
+
+              <div class="action-row">
+                <button type="button" class="btn primary" id="btn-copy-export">Copy Export</button>
+                <button type="button" class="btn secondary" id="btn-download-export">Download File</button>
+              </div>
+              <div id="export-feedback" class="copy-toast" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <strong>MathLoom Studio v1.0.0</strong> · Pure-TypeScript exact linear algebra &amp; LP engine · 100% offline in your browser with zero server transmission.
+        </div>
+        <nav aria-label="Footer Links">
+          <a href="./privacy.html">Privacy Policy</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

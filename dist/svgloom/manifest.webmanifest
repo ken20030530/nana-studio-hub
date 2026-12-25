@@ -1,0 +1,18 @@
+{
+  "name": "SvgLoom — Vector Path Optimizer & SVG Studio",
+  "short_name": "SvgLoom",
+  "description": "Client-side SVG path optimizer, typed sprite sheet builder, and zero-JS CSS keyframe SVG animator.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

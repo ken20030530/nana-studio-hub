@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOTP URI & HTTP Security Header Audit | Nana Studio</title>
+  <meta name="description" content="Audit otpauth://totp URIs for Base32 entropy and RFC-6238 rules, or grade HSTS, CSP, COOP, and Permissions-Policy headers 0-100 with Cloudflare _headers." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/totp-uri-http-security-headers-auditor.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TOTP URI & HTTP Security Header Audit | Nana Studio" />
+  <meta property="og:description" content="Audit otpauth://totp URIs for Base32 entropy and RFC-6238 rules, or grade HSTS, CSP, COOP, and Permissions-Policy headers 0-100 with Cloudflare _headers." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/totp-uri-http-security-headers-auditor.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"TOTP URI & HTTP Security Header Audit","url":"https://amiyaaa.com/tools/totp-uri-http-security-headers-auditor.html","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does pasting an otpauth://totp URI send my MFA secret to any server?","acceptedAnswer":{"@type":"Answer","text":"Never. All URI parsing, RFC-4648 Base32 entropy checks, and secret masking execute 100% locally in browser JavaScript with zero telemetry or network requests."}},{"@type":"Question","name":"Which HTTP security headers determine the 0-100 security score?","acceptedAnswer":{"@type":"Answer","text":"The grader audits Strict-Transport-Security (HSTS, 22 pts), Content-Security-Policy (CSP, 28 pts), X-Content-Type-Options (14 pts), Referrer-Policy (12 pts), Permissions-Policy (12 pts), and Cross-Origin-Opener-Policy (COOP, 12 pts) and generates a copy-ready Cloudflare Pages _headers block."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Offline Security Auditor &middot; TOTP otpauth:// + HTTP Headers 0–100 + Cloudflare _headers</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">TOTP URI & HTTP Security Header Audit</h1>
+        <p class="lead" style="margin-left:0;">Audit otpauth://totp URIs for Base32 entropy and RFC-6238 rules, or grade HSTS, CSP, COOP, and Permissions-Policy headers 0-100 with Cloudflare _headers.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect (TOTP / Headers)</option>
+              <option value="totp">TOTP otpauth:// URI Audit</option>
+              <option value="headers">HTTP Security Headers 0–100</option>
+            </select>
+          </label>
+          <button id="btnSampleTotp" class="btn btn-secondary" type="button">Load Demo TOTP URI</button>
+          <button id="btnSampleHeaders" class="btn btn-secondary" type="button">Load Weak HTTP Headers</button>
+          <button id="btnCopyReport" class="btn btn-primary" type="button">Copy Audit Report</button>
+          <button id="btnCopyCf" class="btn btn-secondary" type="button">Copy Cloudflare _headers</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="secStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste otpauth://totp/... URI or HTTP Response Headers</span></div>
+            <textarea id="inputBox" placeholder="Strict-Transport-Security: max-age=31536000; includeSubDomains&#10;X-Content-Type-Options: nosniff"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Security Audit Report (0–100 Score &amp; Fixes)</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Hardened Cloudflare Pages _headers Snippet</span></div>
+          <textarea id="cfOut" readonly style="min-height:150px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Does pasting an otpauth://totp URI send my MFA secret to any server?</h4>
+        <p>Never. All URI parsing, RFC-4648 Base32 entropy checks, and secret masking execute 100% locally in browser JavaScript with zero telemetry or network requests.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Which HTTP security headers determine the 0-100 security score?</h4>
+        <p>The grader audits Strict-Transport-Security (HSTS, 22 pts), Content-Security-Policy (CSP, 28 pts), X-Content-Type-Options (14 pts), Referrer-Policy (12 pts), Permissions-Policy (12 pts), and Cross-Origin-Opener-Policy (COOP, 12 pts) and generates a copy-ready Cloudflare Pages _headers block.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with CryptoLoom Workbench</h3>
+        <p>Verify real WebCrypto JWT signatures, inspect ASN.1 PEM/JWK keys, generate SHA/HMAC/UUIDv7 hashes & harden CSP policies 100% offline in CryptoLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../cryptoloom/">Get CryptoLoom Workbench</a>
+        <a class="btn btn-secondary" href="../cryptoloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./prisma-sql-state-machine-mermaid-svg.html">Prisma Schema & FSM → Mermaid SVG</a>
+<a href="./fighting-game-frame-data-punish-calculator.html">Fighting Game Frame Data & Punish</a>
+<a href="./monte-carlo-ev-kelly-criterion-calculator.html">Monte Carlo EV & Fractional Kelly</a>
+<a href="./log-parser-template-cluster-pii-redactor.html">Log Template Cluster & PII Scrubber</a>
+<a href="./git-merge-conflict-resolver-unified-diff.html">Git Conflict Resolver & Unified Diff</a>
+<a href="./url-tracking-stripper-bibtex-apa-citations.html">URL Cleaner → Obsidian, BibTeX & APA</a></div>
+    </section>
+  
+      <script type="module">
+        import { auditTotpUriAndSecurityHeaders } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const secStats = document.getElementById('secStats');
+        const outBox = document.getElementById('outBox');
+        const cfOut = document.getElementById('cfOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { secStats.innerHTML = ''; outBox.value = ''; cfOut.value = ''; status.textContent = ''; return; }
+          last = auditTotpUriAndSecurityHeaders(inputBox.value, modeSel.value);
+          if (!last.ok) { secStats.innerHTML = ''; outBox.value = last.error; cfOut.value = ''; status.textContent = last.error; return; }
+          const extraCard = last.mode === 'totp'
+            ? '<div class="stat-card"><div class="stat-label">Secret Entropy</div><div class="stat-val">' + last.totp.entropyBits + ' bits</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Algorithm / Period</div><div class="stat-val">' + last.totp.algorithm + ' / ' + last.totp.period + 's</div></div>'
+            : '<div class="stat-card"><div class="stat-label">Headers Parsed</div><div class="stat-val">' + last.headersAudit.parsedCount + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Findings</div><div class="stat-val">' + last.findings.length + '</div></div>';
+          secStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Mode</div><div class="stat-val">' + last.mode.toUpperCase() + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Security Score</div><div class="stat-val">' + last.score + ' / 100 (' + last.grade + ')</div></div>' +
+            extraCard;
+          outBox.value = last.reportMarkdown;
+          cfOut.value = last.cloudflareHeadersSnippet || '(Switch to HTTP Headers mode to generate a Cloudflare Pages _headers block)';
+          status.textContent = 'Audited ' + last.mode.toUpperCase() + ' locally — Score ' + last.score + '/100 (Grade ' + last.grade + ').';
+        }
+        document.getElementById('btnSampleTotp').addEventListener('click', () => {
+          modeSel.value = 'totp';
+          inputBox.value = 'otpauth://totp/ExampleApp:alice@example.com?secret=DEMO2345DEMO2345DEMO2345DEMO2345&issuer=ExampleApp&algorithm=SHA256&digits=6&period=30';
+          run();
+        });
+        document.getElementById('btnSampleHeaders').addEventListener('click', () => {
+          modeSel.value = 'headers';
+          inputBox.value = "HTTP/2 200\nStrict-Transport-Security: max-age=3600\nContent-Security-Policy: default-src 'self' 'unsafe-inline'\nX-Content-Type-Options: nosniff\nX-Powered-By: Express";
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyReport').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.reportMarkdown); status.textContent = 'Copied security audit report.'; });
+        document.getElementById('btnCopyCf').addEventListener('click', async () => {
+          if (!last || !last.ok || !last.cloudflareHeadersSnippet) { status.textContent = 'Run HTTP Headers mode first to copy Cloudflare _headers.'; return; }
+          await navigator.clipboard.writeText(last.cloudflareHeadersSnippet);
+          status.textContent = 'Copied hardened Cloudflare _headers snippet.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

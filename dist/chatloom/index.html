@@ -3,20 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ChatLoom — AI Chat to Markdown, Obsidian, Notion &amp; PDF for Chrome</title>
+    <title>ChatLoom — Export AI Chats to Markdown, Obsidian &amp; PDF</title>
     <meta
       name="description"
-      content="Export ChatGPT, Claude, Gemini, and DeepSeek conversations 100% locally inside Chrome's Side Panel. Clean Markdown, code blocks, GFM tables, KaTeX/LaTeX, Obsidian, Notion, Print-Clean PDF, and multi-chat ZIP."
+      content="Export ChatGPT, Claude, Gemini, and DeepSeek chats locally in Chrome and Edge to Markdown, Obsidian Vault ZIP, Notion, code bundles, and PDF."
     />
     <link rel="canonical" href="https://amiyaaa.com/chatloom/" />
-    <meta property="og:title" content="ChatLoom — AI Chat to Markdown &amp; PDF Exporter" />
+    <meta property="og:site_name" content="ChatLoom" />
+    <meta property="og:title" content="ChatLoom — Export AI Chats to Markdown, Obsidian &amp; PDF" />
     <meta
       property="og:description"
-      content="100% local Chrome Side Panel extension for exporting ChatGPT, Claude, Gemini, and DeepSeek with flawless code blocks, tables, and LaTeX."
+      content="Export ChatGPT, Claude, Gemini, and DeepSeek chats locally in Chrome and Edge to Markdown, Obsidian Vault ZIP, Notion, code bundles, and PDF."
     />
     <meta property="og:url" content="https://amiyaaa.com/chatloom/" />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ChatLoom — Export AI Chats to Markdown, Obsidian &amp; PDF" />
+    <meta
+      name="twitter:description"
+      content="Export ChatGPT, Claude, Gemini, and DeepSeek chats locally in Chrome and Edge to Markdown, Obsidian Vault ZIP, Notion, code bundles, and PDF."
+    />
     <link rel="icon" type="image/png" href="./icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ChatLoom",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Edge, Windows, macOS, Linux",
+        "browserRequirements": "Requires Chrome or Microsoft Edge",
+        "softwareVersion": "1.1.0",
+        "isAccessibleForFree": true,
+        "url": "https://amiyaaa.com/chatloom/",
+        "image": "https://amiyaaa.com/chatloom/icon.png",
+        "description": "Export ChatGPT, Claude, Gemini, and DeepSeek chats locally in Chrome and Edge to Markdown, Obsidian Vault ZIP, Notion, code bundles, and PDF.",
+        "featureList": [
+          "Export ChatGPT, Claude, Gemini, and DeepSeek conversations locally",
+          "Clean Markdown with code fences, GFM tables, and LaTeX math",
+          "Offline OpenAI and Claude Archive Splitter to Obsidian Vault ZIP",
+          "Code and Artifact Bundle ZIP exporter with auto-generated README",
+          "Print-Clean PDF and standalone HTML export",
+          "Obsidian YAML frontmatter, Notion callouts, and multi-chat ZIP stash"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://amiyaaa.com/chatloom/"
+        }
+      }
+    </script>
     <style>
       :root {
         --bg: #f8fafc;
@@ -159,6 +196,28 @@
       }
       .card h3 { margin: 0 0 8px; font-size: 16px; }
       .card p { margin: 0; font-size: 14px; color: var(--muted); }
+      .v11-banner {
+        background: linear-gradient(135deg, #eef2ff, #f0fdfa);
+        border: 1px solid var(--indigo-border);
+        border-radius: 16px;
+        padding: 26px;
+        margin-bottom: 26px;
+      }
+      .v11-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--teal);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 18px;
+      }
       .pricing-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -214,22 +273,22 @@
       }
       .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
     </style>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ChatLoom","applicationCategory":"ProductivityApplication","operatingSystem":"Chrome, Edge, Web","url":"https://amiyaaa.com/chatloom/","description":"Export ChatGPT, Claude, Gemini & DeepSeek chats to clean Markdown, LaTeX, Obsidian, Notion & Print-Clean PDF.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
-</head>
+  </head>
   <body>
 <div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
   <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
   <span style="opacity:0.4;">|</span>
-  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">12 Free Online Tools</a>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
   <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/ai-chat-markdown-cleaner.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free AI Chat Cleaner &rarr;</a>
 </div>
     <header>
       <div class="container nav">
         <a class="brand" href="./index.html">
-          <img src="./icon.png" alt="ChatLoom icon" />
+          <img src="./icon.png" alt="ChatLoom icon" width="32" height="32" />
           <span>ChatLoom</span>
         </a>
         <nav class="nav-links">
+          <a href="#whats-new">v1.1.0</a>
           <a href="#features">Features</a>
           <a href="#pricing">Pricing</a>
           <a href="./privacy.html">Privacy</a>
@@ -240,12 +299,12 @@
 
     <main>
       <section class="hero container">
-        <div class="pill">Chrome Side Panel Extension · 100% Local Processing</div>
+        <div class="pill">Chrome &amp; Edge Side Panel Extension · v1.1.0 · 100% Local Processing</div>
         <h1>Weave AI conversations into clean Markdown, Obsidian, Notion &amp; PDF.</h1>
         <p>
-          ChatLoom extracts ChatGPT, Claude, Gemini, and DeepSeek threads right inside Chrome's Side
-          Panel — preserving code language tags, nested lists, GFM tables, and LaTeX math with
-          zero cloud uploads.
+          ChatLoom extracts ChatGPT, Claude, Gemini, and DeepSeek threads right inside your browser
+          Side Panel — now with an offline <strong>Archive Splitter</strong> for OpenAI &amp; Claude
+          exports and 1-click <strong>Code &amp; Artifact Bundle ZIP</strong> extraction.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://amiyaaa.com/tools/ai-chat-markdown-cleaner.html">
@@ -255,7 +314,7 @@
             class="btn btn-outline"
             href="https://buy.polar.sh/polar_cl_OMEhDo7eaMXWZV3EbzIT2l9kxbeQfWRnr4KWN0pB2zy"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Get ChatLoom Pro · $9.99 One-Time
           </a>
@@ -266,6 +325,44 @@
           <span>✓ Zero cloud uploads or tracking</span>
           <span>✓ Works on activeTab only</span>
           <span>✓ 14-day refund policy</span>
+        </div>
+      </section>
+
+      <section id="whats-new" class="section container" style="padding-bottom: 12px;">
+        <div class="v11-banner">
+          <div class="v11-badge">NEW IN v1.1.0</div>
+          <h2 class="section-title" style="text-align: left; margin-bottom: 8px;">
+            Offline Archive Splitter &amp; Code Bundle ZIP
+          </h2>
+          <p class="section-sub" style="text-align: left; margin: 0 0 22px; max-width: 740px;">
+            Built for power users migrating years of AI chat history into Obsidian or turning
+            multi-file coding chats into ready-to-run artifacts — 100% offline in your browser.
+          </p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Offline Archive Splitter (OpenAI &amp; Claude → Obsidian ZIP)</h3>
+              <p>
+                Drop your official OpenAI <code>conversations.json</code> (walks the
+                <code>mapping</code> DAG from <code>current_node</code> to root, skips hidden &amp;
+                tool-metadata nodes, preserves multimodal placeholders) or Anthropic Claude export
+                JSON. Normalizes broken KaTeX <code>\( ... \)</code> / <code>\[ ... \]</code> to
+                <code>$</code> / <code>$$</code> outside code fences, adds Obsidian YAML
+                frontmatter, and packages threads by <code>YYYY-MM/</code> +
+                <code>_Index_MOC.md</code>.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Code &amp; Artifact Bundle ZIP Exporter</h3>
+              <p>
+                Extract every fenced code block across a conversation with smart filename &amp;
+                extension mapping (<code>.ts</code>, <code>.tsx</code>, <code>.py</code>,
+                <code>.sql</code>, <code>.rs</code>, <code>.go</code>, <code>.sh</code>,
+                <code>.mmd</code>, <code>.html</code>, <code>.css</code>, <code>.json</code>, and
+                more) plus an auto-generated <code>README.md</code> index inside a clean
+                <code>.zip</code>.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -339,6 +436,8 @@
               <li>Nested lists, task items, GFM tables &amp; LaTeX ($ / $$)</li>
               <li>Optional metadata header &amp; thinking block toggle</li>
               <li>1-click Copy Markdown, Download .md &amp; Download .json</li>
+              <li>Offline Archive Splitter (OpenAI &amp; Claude JSON → Obsidian ZIP + <code>_Index_MOC.md</code>)</li>
+              <li>Code &amp; Artifact Bundle ZIP Exporter with smart extension mapping &amp; <code>README.md</code></li>
             </ul>
             <a class="btn btn-outline" href="https://amiyaaa.com/tools/ai-chat-markdown-cleaner.html">
               Try Free Web Converter (Extension In Review)
@@ -402,7 +501,7 @@
 
     <footer>
       <div class="container footer-inner">
-        <div>© 2026 ChatLoom · <a href="https://amiyaaa.com/chatloom/">amiyaaa.com/chatloom/</a></div>
+        <div>© 2026 ChatLoom · <a href="https://amiyaaa.com/chatloom/">amiyaaa.com/chatloom</a></div>
         <div class="footer-links">
           <a href="./privacy.html">Privacy Policy</a>
           <a href="./terms.html">Terms &amp; Refunds</a>

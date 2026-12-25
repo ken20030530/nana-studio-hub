@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPv4/IPv6 CIDR & VLSM Subnet Planner | Nana Studio</title>
+  <meta name="description" content="Calculate IPv4 and IPv6 CIDR network ranges, masks, usable hosts, and optimal largest-first VLSM subnets with Terraform HCL output 100% locally offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/ipv4-ipv6-cidr-vlsm-subnet-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="IPv4/IPv6 CIDR & VLSM Subnet Planner | Nana Studio" />
+  <meta property="og:description" content="Calculate IPv4 and IPv6 CIDR network ranges, masks, usable hosts, and optimal largest-first VLSM subnets with Terraform HCL output 100% locally offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/ipv4-ipv6-cidr-vlsm-subnet-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"IPv4/IPv6 CIDR & VLSM Subnet Planner","url":"https://amiyaaa.com/tools/ipv4-ipv6-cidr-vlsm-subnet-calculator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the largest-first VLSM allocator prevent subnet fragmentation?","acceptedAnswer":{"@type":"Answer","text":"It sorts every requested subnet in descending host-count order and allocates each CIDR-aligned block tightly from the base network start, leaving maximum contiguous free CIDR blocks and exporting Terraform HCL."}},{"@type":"Question","name":"Does this CIDR calculator support both IPv4 and 128-bit IPv6 blocks offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. IPv4 calculations use unsigned 32-bit bitwise math (including RFC 3021 /31 and /32 rules) and IPv6 calculations use native BigInt 128-bit arithmetic completely offline with zero network calls."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Network Engineering Tool &middot; IPv4/IPv6 CIDR + Largest-First VLSM + Terraform HCL</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">IPv4/IPv6 CIDR & VLSM Subnet Planner</h1>
+        <p class="lead" style="margin-left:0;">Calculate IPv4 and IPv6 CIDR network ranges, masks, usable hosts, and optimal largest-first VLSM subnets with Terraform HCL output 100% locally offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect (CIDR / VLSM)</option>
+              <option value="cidr">CIDR Breakdown (IPv4 / IPv6)</option>
+              <option value="vlsm">VLSM Multi-Subnet Allocator</option>
+            </select>
+          </label>
+          <button id="btnSampleIpv4" class="btn btn-secondary" type="button">Sample IPv4 CIDR</button>
+          <button id="btnSampleIpv6" class="btn btn-secondary" type="button">Sample IPv6 CIDR</button>
+          <button id="btnSampleVlsm" class="btn btn-secondary" type="button">Sample VLSM Plan</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Markdown Plan</button>
+          <button id="btnCopyTf" class="btn btn-secondary" type="button">Copy Terraform HCL</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="netStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter IPv4/IPv6 CIDR or Multi-Line VLSM Spec</span></div>
+            <textarea id="inputBox" placeholder="10.20.0.0/22&#10;App-Cluster: 200&#10;Database: 50&#10;Management: 24&#10;DMZ: 10"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>CIDR Breakdown / VLSM Allocation Table</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Terraform HCL Locals Snippet</span></div>
+          <textarea id="tfOut" readonly style="min-height:140px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How does the largest-first VLSM allocator prevent subnet fragmentation?</h4>
+        <p>It sorts every requested subnet in descending host-count order and allocates each CIDR-aligned block tightly from the base network start, leaving maximum contiguous free CIDR blocks and exporting Terraform HCL.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does this CIDR calculator support both IPv4 and 128-bit IPv6 blocks offline?</h4>
+        <p>Yes. IPv4 calculations use unsigned 32-bit bitwise math (including RFC 3021 /31 and /32 rules) and IPv6 calculations use native BigInt 128-bit arithmetic completely offline with zero network calls.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with NetLoom Studio</h3>
+        <p>Need IPv6 CIDR planning, optimal VLSM Terraform HCL export, firewall ACL packet simulation & CORS/SPF/DMARC DNS linting? Launch NetLoom Studio free.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../netloom/">Get NetLoom Studio</a>
+        <a class="btn btn-secondary" href="../netloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./dijkstra-shortest-path-dp-table-visualizer.html">Dijkstra & 0/1 Knapsack DP Trace</a>
+<a href="./markdown-kanban-gantt-critical-path.html">Markdown Kanban → CPM Gantt SVG</a>
+<a href="./totp-uri-http-security-headers-auditor.html">TOTP URI & Security Headers Audit</a>
+<a href="./prisma-sql-state-machine-mermaid-svg.html">Prisma Schema & FSM → Mermaid SVG</a>
+<a href="./fighting-game-frame-data-punish-calculator.html">Fighting Game Frame Data & Punish</a>
+<a href="./monte-carlo-ev-kelly-criterion-calculator.html">Monte Carlo EV & Fractional Kelly</a></div>
+    </section>
+  
+      <script type="module">
+        import { calculateCidrAndVlsmOffline } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const netStats = document.getElementById('netStats');
+        const outBox = document.getElementById('outBox');
+        const tfOut = document.getElementById('tfOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { netStats.innerHTML = ''; outBox.value = ''; tfOut.value = ''; status.textContent = ''; return; }
+          last = calculateCidrAndVlsmOffline(inputBox.value, modeSel.value);
+          if (!last.ok) { netStats.innerHTML = ''; outBox.value = last.error; tfOut.value = ''; status.textContent = last.error; return; }
+          if (last.mode === 'vlsm') {
+            netStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Base Block</div><div class="stat-val">' + last.baseCidr + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Subnets</div><div class="stat-val">' + last.stats.subnetCount + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Utilization</div><div class="stat-val">' + last.stats.utilizationPct + '%</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Remaining IPs</div><div class="stat-val">' + last.stats.totalRemaining + '</div></div>';
+            status.textContent = 'Allocated ' + last.allocations.length + ' largest-first VLSM subnets inside ' + last.baseCidr + '.';
+          } else {
+            const c = last.cidrInfo;
+            netStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Canonical CIDR</div><div class="stat-val">' + c.cidr + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Network</div><div class="stat-val">' + c.networkAddress + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Usable Hosts</div><div class="stat-val">' + c.usableHosts + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Scope</div><div class="stat-val" style="font-size:13px;">' + c.scope + '</div></div>';
+            status.textContent = 'Computed IPv' + last.version + ' CIDR breakdown for ' + c.cidr + ' locally.';
+          }
+          outBox.value = last.markdownTable;
+          tfOut.value = last.terraformSnippet;
+        }
+        document.getElementById('btnSampleIpv4').addEventListener('click', () => { modeSel.value = 'cidr'; inputBox.value = '10.24.16.45/22'; run(); });
+        document.getElementById('btnSampleIpv6').addEventListener('click', () => { modeSel.value = 'cidr'; inputBox.value = '2001:db8:abcd::/48'; run(); });
+        document.getElementById('btnSampleVlsm').addEventListener('click', () => {
+          modeSel.value = 'vlsm';
+          inputBox.value = '10.20.0.0/22\nApp-Cluster: 200\nDatabase: 50\nManagement: 24\nDMZ: 10\nWAN-Link: 2';
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownTable); status.textContent = 'Copied Markdown CIDR/VLSM report.'; });
+        document.getElementById('btnCopyTf').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.terraformSnippet); status.textContent = 'Copied Terraform HCL snippet.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

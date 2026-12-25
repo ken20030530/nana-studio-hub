@@ -1,0 +1,19 @@
+{
+  "name": "DockLoom Studio",
+  "short_name": "DockLoom",
+  "description": "100% Offline Dockerfile, Docker Compose & Kubernetes YAML Security Linter, Multi-Stage Image Slimmer & Nginx/Caddy/Systemd Config Compiler.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "categories": ["developer", "security", "utilities"],
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

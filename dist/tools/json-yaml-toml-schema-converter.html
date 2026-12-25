@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON, YAML, TOML & Schema Converter | Nana Studio</title>
+  <meta name="description" content="Auto-detect and convert between JSON, YAML, and TOML locally, and infer JSON Schema Draft-2020-12 definitions strictly inside your browser tab." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/json-yaml-toml-schema-converter.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="JSON, YAML, TOML & Schema Converter | Nana Studio" />
+  <meta property="og:description" content="Auto-detect and convert between JSON, YAML, and TOML locally, and infer JSON Schema Draft-2020-12 definitions strictly inside your browser tab." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/json-yaml-toml-schema-converter.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JSON, YAML, TOML & Schema Converter","url":"https://amiyaaa.com/tools/json-yaml-toml-schema-converter.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the converter auto-detect whether I pasted JSON, YAML, or TOML?","acceptedAnswer":{"@type":"Answer","text":"Yes. It inspects your input syntax automatically, parses JSON, YAML-subset, or TOML-subset strictly in browser memory, and lets you switch outputs between JSON, YAML, TOML, and inferred JSON Schema Draft-2020-12."}},{"@type":"Question","name":"What does the inferred JSON Schema Draft-2020-12 include?","acceptedAnswer":{"@type":"Answer","text":"It recursively detects object properties, required fields, merged array item schemas, integer vs number distinctions, and common string formats such as date-time, date, email, uri, and uuid."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Config &amp; Schema Studio &middot; JSON &harr; YAML &harr; TOML + Draft-2020-12</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">JSON, YAML, TOML & Schema Converter</h1>
+        <p class="lead" style="margin-left:0;">Auto-detect and convert between JSON, YAML, and TOML locally, and infer JSON Schema Draft-2020-12 definitions strictly inside your browser tab.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Target Format:
+            <select id="fmtSel" style="width:auto;">
+              <option value="yaml">YAML</option>
+              <option value="toml">TOML</option>
+              <option value="json">JSON (Formatted)</option>
+              <option value="schema">JSON Schema (Draft-2020-12)</option>
+            </select>
+          </label>
+          <button id="btnSampleJson" class="btn btn-secondary" type="button">Sample JSON</button>
+          <button id="btnSampleYaml" class="btn btn-secondary" type="button">Sample YAML</button>
+          <button id="btnSampleToml" class="btn btn-secondary" type="button">Sample TOML</button>
+          <button id="btnCopyOut" class="btn btn-primary" type="button">Copy Output</button>
+          <button id="btnCopySchema" class="btn btn-secondary" type="button">Copy JSON Schema</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste JSON, YAML, or TOML Input</span></div>
+            <textarea id="inputBox" placeholder='{"service":"amiyaaa-edge","port":8080,"local":true}'></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span id="outLbl">Converted YAML Output</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Inferred JSON Schema (Draft-2020-12)</span></div>
+          <textarea id="schemaOut" readonly style="min-height:170px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Does the converter auto-detect whether I pasted JSON, YAML, or TOML?</h4>
+        <p>Yes. It inspects your input syntax automatically, parses JSON, YAML-subset, or TOML-subset strictly in browser memory, and lets you switch outputs between JSON, YAML, TOML, and inferred JSON Schema Draft-2020-12.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What does the inferred JSON Schema Draft-2020-12 include?</h4>
+        <p>It recursively detects object properties, required fields, merged array item schemas, integer vs number distinctions, and common string formats such as date-time, date, email, uri, and uuid.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with JsonLoom Studio</h3>
+        <p>Explore payloads with RFC-9535 JSONPath, validate JSON Schema, run semantic tree diffs & generate 5-language types 100% offline in JsonLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../jsonloom/">Get JsonLoom Studio</a>
+        <a class="btn btn-secondary" href="../jsonloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./markdown-to-html-slides-deck.html">Markdown → HTML5 Slide Deck</a>
+<a href="./sql-formatter-dialect-index-advisor.html">SQL Formatter & Index Advisor</a>
+<a href="./svg-path-optimizer-sprite-animator.html">SVG Optimizer & CSS Animator</a>
+<a href="./ipv4-ipv6-cidr-vlsm-subnet-calculator.html">IPv4/IPv6 CIDR & VLSM Calculator</a>
+<a href="./dijkstra-shortest-path-dp-table-visualizer.html">Dijkstra & 0/1 Knapsack DP Trace</a>
+<a href="./markdown-kanban-gantt-critical-path.html">Markdown Kanban → CPM Gantt SVG</a></div>
+    </section>
+  
+      <script type="module">
+        import { convertJsonYamlTomlAndSchema } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const fmtSel = document.getElementById('fmtSel');
+        const outLbl = document.getElementById('outLbl');
+        const outBox = document.getElementById('outBox');
+        const schemaOut = document.getElementById('schemaOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { outBox.value = ''; schemaOut.value = ''; status.textContent = ''; return; }
+          last = convertJsonYamlTomlAndSchema(inputBox.value, fmtSel.value);
+          outLbl.textContent = 'Converted ' + fmtSel.value.toUpperCase() + ' Output';
+          if (!last.ok) { outBox.value = ''; schemaOut.value = ''; status.textContent = last.error; return; }
+          outBox.value = last.output;
+          schemaOut.value = last.schemaJson;
+          status.textContent = 'Detected ' + last.detectedFormat.toUpperCase() + ' -> converted to ' + last.targetFormat.toUpperCase() + ' + JSON Schema Draft-2020-12 locally.';
+        }
+        document.getElementById('btnSampleJson').addEventListener('click', () => {
+          inputBox.value = JSON.stringify({ app: 'nana-hub', version: '3.0.0', offline: true, limits: { maxMb: 20, retries: 3 }, tags: ['privacy', 'static'] }, null, 2);
+          fmtSel.value = 'yaml';
+          run();
+        });
+        document.getElementById('btnSampleYaml').addEventListener('click', () => {
+          inputBox.value = 'service: cron-worker\nschedule: "30 9 * * 1-5"\nretries: 3\nenabled: true\nregions:\n  - hkg\n  - nrt';
+          fmtSel.value = 'toml';
+          run();
+        });
+        document.getElementById('btnSampleToml').addEventListener('click', () => {
+          inputBox.value = 'title = "Nana Config"\nport = 8443\n\n[cache]\nenabled = true\nttl_sec = 600';
+          fmtSel.value = 'json';
+          run();
+        });
+        [inputBox, fmtSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyOut').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.output); status.textContent = 'Copied ' + last.targetFormat.toUpperCase() + ' output.'; });
+        document.getElementById('btnCopySchema').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.schemaJson); status.textContent = 'Copied JSON Schema Draft-2020-12.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "A11yLoom Studio",
+  "short_name": "A11yLoom",
+  "version": "1.0.0",
+  "description": "100% Offline WCAG 2.2 AA/AAA HTML & ARIA Linter, AccName 1.2 Screen-Reader Simulator, and VPAT 2.5 Markdown Exporter.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

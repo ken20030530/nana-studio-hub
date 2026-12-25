@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Merge Conflict & Unified Diff Tool | Nana Studio</title>
+  <meta name="description" content="Resolve 2-way and diff3 3-way Git merge conflicts (ours, theirs, or both) and inspect or generate GNU Unified Diff patch stats 100% locally offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/git-merge-conflict-resolver-unified-diff.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Git Merge Conflict & Unified Diff Tool | Nana Studio" />
+  <meta property="og:description" content="Resolve 2-way and diff3 3-way Git merge conflicts (ours, theirs, or both) and inspect or generate GNU Unified Diff patch stats 100% locally offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/git-merge-conflict-resolver-unified-diff.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Git Merge Conflict & Unified Diff Tool","url":"https://amiyaaa.com/tools/git-merge-conflict-resolver-unified-diff.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it support both standard 2-way and Git diff3 3-way conflict markers?","acceptedAnswer":{"@type":"Answer","text":"Yes. It parses standard \u003c\u003c\u003c\u003c\u003c\u003c\u003c / ======= / >>>>>>> blocks as well as diff3 blocks containing the ||||||| common-ancestor section, resolving all hunks with ours, theirs, or both locally."}},{"@type":"Question","name":"Can I also generate or audit GNU Unified Diff patch statistics?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste any git diff / unified patch with @@ -l,s +l,s @@ headers to compute per-file hunk, addition, and deletion counts, or separate two text snapshots with a \"--- AFTER ---\" line to generate a GNU Unified Diff offline."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Git Dev Utility &middot; 2-Way &amp; diff3 Conflict Resolver + GNU Unified Diff Stats</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Git Merge Conflict & Unified Diff Tool</h1>
+        <p class="lead" style="margin-left:0;">Resolve 2-way and diff3 3-way Git merge conflicts (ours, theirs, or both) and inspect or generate GNU Unified Diff patch stats 100% locally offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Strategy / Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="ours">Resolve Conflicts: Ours (HEAD)</option>
+              <option value="theirs">Resolve Conflicts: Theirs (Incoming)</option>
+              <option value="both">Resolve Conflicts: Keep Both</option>
+              <option value="diff">GNU Unified Diff &amp; Patch Stats</option>
+            </select>
+          </label>
+          <button id="btnSampleConflict" class="btn btn-secondary" type="button">Load diff3 Conflict</button>
+          <button id="btnSampleDiff" class="btn btn-secondary" type="button">Load Two-Snapshot Diff</button>
+          <button id="btnCopyOut" class="btn btn-primary" type="button">Copy Resolved / Diff Output</button>
+          <button id="btnCopyReport" class="btn btn-secondary" type="button">Copy Stats Report</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="gitStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste Git Conflict Markers, Unified Patch, or Snapshots (--- AFTER ---)</span></div>
+            <textarea id="inputBox" placeholder="<<<<<<< HEAD&#10;const timeoutMs = 5000;&#10;||||||| base&#10;const timeoutMs = 3000;&#10;=======&#10;const timeoutMs = 8000;&#10;>>>>>>> feature/retry"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Resolved Output / GNU Unified Diff</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Conflict &amp; Patch Statistics Summary</span></div>
+          <textarea id="reportOut" readonly style="min-height:130px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Does it support both standard 2-way and Git diff3 3-way conflict markers?</h4>
+        <p>Yes. It parses standard &lt;&lt;&lt;&lt;&lt;&lt;&lt; / ======= / &gt;&gt;&gt;&gt;&gt;&gt;&gt; blocks as well as diff3 blocks containing the ||||||| common-ancestor section, resolving all hunks with ours, theirs, or both locally.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Can I also generate or audit GNU Unified Diff patch statistics?</h4>
+        <p>Yes. Paste any git diff / unified patch with @@ -l,s +l,s @@ headers to compute per-file hunk, addition, and deletion counts, or separate two text snapshots with a "--- AFTER ---" line to generate a GNU Unified Diff offline.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with MergeLoom Studio</h3>
+        <p>Resolve 3-way diff3 Git conflicts interactively, inspect Myers word diffs, cherry-pick unified patch hunks & audit config drift offline in MergeLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../mergeloom/">Get MergeLoom Studio</a>
+        <a class="btn btn-secondary" href="../mergeloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./url-tracking-stripper-bibtex-apa-citations.html">URL Cleaner → Obsidian, BibTeX & APA</a>
+<a href="./har-waterfall-core-web-vitals-analyzer.html">HAR 1.2 & Core Web Vitals Grader</a>
+<a href="./typescript-zod-json-schema-graphql-converter.html">TypeScript → Zod, GraphQL & Proto</a>
+<a href="./fluid-clamp-typography-font-cls-calculator.html">Fluid clamp() & Zero-CLS Font CSS</a>
+<a href="./vscode-snippet-generator-shell-parameterizer.html">VS Code Snippets & Tabstop Expander</a>
+<a href="./laser-grid-logic-puzzle-level-validator.html">Laser Puzzle Validator & Orbit Calc</a></div>
+    </section>
+  
+      <script type="module">
+        import { resolveGitConflictOrUnifiedDiff } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const gitStats = document.getElementById('gitStats');
+        const outBox = document.getElementById('outBox');
+        const reportOut = document.getElementById('reportOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { gitStats.innerHTML = ''; outBox.value = ''; reportOut.value = ''; status.textContent = ''; return; }
+          last = resolveGitConflictOrUnifiedDiff(inputBox.value, modeSel.value);
+          if (!last.ok) { gitStats.innerHTML = ''; outBox.value = last.error; reportOut.value = ''; status.textContent = last.error; return; }
+          if (last.detectedMode === 'conflict') {
+            const c = last.conflict;
+            gitStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Strategy</div><div class="stat-val">' + c.strategy.toUpperCase() + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Conflicts</div><div class="stat-val">' + c.hunkCount + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">diff3 (3-Way)</div><div class="stat-val">' + c.diff3Count + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Ours vs Theirs</div><div class="stat-val">+' + last.diff.additions + ' / -' + last.diff.deletions + '</div></div>';
+            status.textContent = 'Resolved ' + c.hunkCount + ' conflict hunk(s) using ' + c.strategy.toUpperCase() + ' strategy.';
+          } else {
+            const d = last.diff;
+            gitStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Files</div><div class="stat-val">' + d.fileCount + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Hunks</div><div class="stat-val">' + d.hunkCount + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Additions</div><div class="stat-val">+' + d.additions + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Deletions</div><div class="stat-val">-' + d.deletions + '</div></div>';
+            status.textContent = 'Computed GNU Unified Diff stats: ' + d.hunkCount + ' hunk(s), +' + d.additions + ' / -' + d.deletions + '.';
+          }
+          outBox.value = last.outputText;
+          reportOut.value = last.markdownReport;
+        }
+        document.getElementById('btnSampleConflict').addEventListener('click', () => {
+          modeSel.value = 'ours';
+          inputBox.value = [
+            'export const CONFIG = {',
+            '<<<<<<< HEAD',
+            '  timeoutMs: 5000,',
+            '  retries: 3,',
+            '||||||| merged common ancestors',
+            '  timeoutMs: 3000,',
+            '  retries: 1,',
+            '=======',
+            '  timeoutMs: 8000,',
+            '  retries: 5,',
+            '>>>>>>> feature/backoff',
+            '  localOnly: true,',
+            '};',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleDiff').addEventListener('click', () => {
+          modeSel.value = 'diff';
+          inputBox.value = [
+            '--- BEFORE ---',
+            'port = 8080',
+            'cache_ttl = 60',
+            'telemetry = true',
+            '--- AFTER ---',
+            'port = 8080',
+            'cache_ttl = 300',
+            'telemetry = false',
+            'offline_mode = true',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyOut').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.outputText); status.textContent = 'Copied resolved / unified diff output.'; });
+        document.getElementById('btnCopyReport').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied conflict/diff stats report.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

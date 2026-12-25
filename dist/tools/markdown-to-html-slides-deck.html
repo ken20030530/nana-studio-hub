@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown to HTML5 Slide Deck Tool | Nana Studio</title>
+  <meta name="description" content="Compile Markdown split on --- (preserving code fences) into a standalone single-file HTML5 keyboard slide deck with 4 built-in themes 100% offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/markdown-to-html-slides-deck.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Markdown to HTML5 Slide Deck Tool | Nana Studio" />
+  <meta property="og:description" content="Compile Markdown split on --- (preserving code fences) into a standalone single-file HTML5 keyboard slide deck with 4 built-in themes 100% offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/markdown-to-html-slides-deck.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Markdown to HTML5 Slide Deck Tool","url":"https://amiyaaa.com/tools/markdown-to-html-slides-deck.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will a --- divider inside a fenced code block accidentally split my slide?","acceptedAnswer":{"@type":"Answer","text":"No. The compiler tracks fenced code blocks (backticks and tildes) so horizontal rules inside code examples stay intact while top-level --- lines split cleanly into slides."}},{"@type":"Question","name":"Does the downloaded HTML5 presentation deck work completely offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. The compiled single-file .html deck has zero CDN dependencies and includes arrow/space keyboard navigation, slide overview (O), fullscreen (F), and print-to-PDF layout."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Offline Deck Compiler &middot; Markdown &rarr; Single-File HTML5 Slides</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Markdown to HTML5 Slide Deck Tool</h1>
+        <p class="lead" style="margin-left:0;">Compile Markdown split on --- (preserving code fences) into a standalone single-file HTML5 keyboard slide deck with 4 built-in themes 100% offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Slide Theme:
+            <select id="themeSel" style="width:auto;">
+              <option value="midnight">Midnight Indigo</option>
+              <option value="paper">Clean Paper</option>
+              <option value="solar">Solarized Warm</option>
+              <option value="terminal">Terminal Emerald</option>
+            </select>
+          </label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample 3-Slide Deck</button>
+          <button id="btnDlHtml" class="btn btn-primary" type="button">Download slide-deck.html</button>
+          <button id="btnCopyHtml" class="btn btn-secondary" type="button">Copy Standalone HTML</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Write Markdown Slides (Separate with ---)</span></div>
+            <textarea id="inputBox" placeholder="# Slide One&#10;&#10;---&#10;&#10;## Slide Two&#10;- Bullet point"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Live Interactive Deck Preview (Click inside &amp; use &larr;/&rarr;)</span></div>
+            <iframe id="previewFrame" class="preview-iframe" sandbox="allow-scripts" title="Slide deck preview" style="min-height:320px;"></iframe>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Will a --- divider inside a fenced code block accidentally split my slide?</h4>
+        <p>No. The compiler tracks fenced code blocks (backticks and tildes) so horizontal rules inside code examples stay intact while top-level --- lines split cleanly into slides.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does the downloaded HTML5 presentation deck work completely offline?</h4>
+        <p>Yes. The compiled single-file .html deck has zero CDN dependencies and includes arrow/space keyboard navigation, slide overview (O), fullscreen (F), and print-to-PDF layout.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with MarkdownLoom Studio</h3>
+        <p>Build multi-theme zero-CDN presentation decks and print-clean technical docs with live preview & speaker polish 100% offline in MarkdownLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../markdownloom/">Get MarkdownLoom Studio</a>
+        <a class="btn btn-secondary" href="../markdownloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./sql-formatter-dialect-index-advisor.html">SQL Formatter & Index Advisor</a>
+<a href="./svg-path-optimizer-sprite-animator.html">SVG Optimizer & CSS Animator</a>
+<a href="./ipv4-ipv6-cidr-vlsm-subnet-calculator.html">IPv4/IPv6 CIDR & VLSM Calculator</a>
+<a href="./dijkstra-shortest-path-dp-table-visualizer.html">Dijkstra & 0/1 Knapsack DP Trace</a>
+<a href="./markdown-kanban-gantt-critical-path.html">Markdown Kanban → CPM Gantt SVG</a>
+<a href="./totp-uri-http-security-headers-auditor.html">TOTP URI & Security Headers Audit</a></div>
+    </section>
+  
+      <script type="module">
+        import { compileMarkdownToSlideDeckHtml } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const themeSel = document.getElementById('themeSel');
+        const previewFrame = document.getElementById('previewFrame');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { previewFrame.srcdoc = ''; status.textContent = ''; return; }
+          last = compileMarkdownToSlideDeckHtml(inputBox.value, themeSel.value);
+          if (!last.ok) { previewFrame.srcdoc = ''; status.textContent = last.error; return; }
+          previewFrame.srcdoc = last.html;
+          status.textContent = 'Compiled ' + last.slideCount + ' slide(s) ("' + last.title + '", ' + last.theme + ' theme, ' + last.html.length + ' chars).';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = [
+            '# Local-First Engineering',
+            '> Zero cloud latency, zero vendor lock-in.',
+            '',
+            '---',
+            '',
+            '## Code Fence Safe Splitting',
+            '- Dashes inside code blocks never split slides:',
+            '',
+            '```yaml',
+            '---',
+            'mode: offline',
+            '```',
+            '',
+            '---',
+            '',
+            '## Built-In Keyboard Controls',
+            '1. Press **ArrowRight** or **Space** for next slide',
+            '2. Press **O** for slide grid overview',
+            '3. Press **F** for fullscreen presentation mode',
+          ].join('\n');
+          run();
+        });
+        [inputBox, themeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnDlHtml').addEventListener('click', () => {
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.html], { type: 'text/html;charset=utf-8' }));
+          a.download = 'slide-deck.html';
+          a.click();
+          status.textContent = 'Downloaded standalone slide-deck.html.';
+        });
+        document.getElementById('btnCopyHtml').addEventListener('click', async () => {
+          if (!last || !last.ok) return;
+          await navigator.clipboard.writeText(last.html);
+          status.textContent = 'Copied standalone HTML5 slide deck.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

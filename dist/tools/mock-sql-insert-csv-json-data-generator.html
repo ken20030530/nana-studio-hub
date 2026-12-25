@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seeded Mock SQL INSERT & CSV Generator | Nana Studio</title>
+  <meta name="description" content="Generate deterministic Mulberry32 synthetic SQL INSERT, RFC-4180 CSV, and JSON rows locally using RFC-2606 example domains and RFC-5737 test IPs." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/mock-sql-insert-csv-json-data-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Seeded Mock SQL INSERT & CSV Generator | Nana Studio" />
+  <meta property="og:description" content="Generate deterministic Mulberry32 synthetic SQL INSERT, RFC-4180 CSV, and JSON rows locally using RFC-2606 example domains and RFC-5737 test IPs." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/mock-sql-insert-csv-json-data-generator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Seeded Mock SQL INSERT & CSV Generator","url":"https://amiyaaa.com/tools/mock-sql-insert-csv-json-data-generator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does this mock data generator use Mulberry32 seeding and RFC-2606 / RFC-5737 fixtures?","acceptedAnswer":{"@type":"Answer","text":"Mulberry32 makes every generated SQL INSERT, CSV, and JSON dataset 100% deterministic for reproducible CI tests, while restricting all emails to example.com/org/net and IPv4 addresses to RFC-5737 TEST-NET blocks prevents accidental real-user PII leaks."}},{"@type":"Question","name":"Which SQL dialects and CSV safety guards are built in?","acceptedAnswer":{"@type":"Answer","text":"It supports PostgreSQL, MySQL, and SQLite identifier quoting and boolean literals, escapes single quotes cleanly, neutralizes spreadsheet formula prefixes (=, +, -, @) in RFC-4180 CSV, and executes 100% offline."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Synthetic Data Utility &middot; Mulberry32 Seeded SQL INSERT + RFC-4180 CSV + JSON</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Seeded Mock SQL INSERT & CSV Generator</h1>
+        <p class="lead" style="margin-left:0;">Generate deterministic Mulberry32 synthetic SQL INSERT, RFC-4180 CSV, and JSON rows locally using RFC-2606 example domains and RFC-5737 test IPs.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Output Format:
+            <select id="modeSel" style="width:auto;">
+              <option value="sql">SQL CREATE + INSERT</option>
+              <option value="csv">RFC-4180 CSV</option>
+              <option value="json">Typed JSON Array</option>
+            </select>
+          </label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load SaaS Users Schema</button>
+          <button id="btnCopyPrimary" class="btn btn-primary" type="button">Copy Selected Output</button>
+          <button id="btnCopyCsv" class="btn btn-secondary" type="button">Copy CSV</button>
+          <button id="btnDlSql" class="btn btn-secondary" type="button">Download .sql</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="mockStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Schema Spec (table, rows, seed, dialect + column: type lines)</span></div>
+            <textarea id="inputBox" placeholder="table: users&#10;rows: 8&#10;seed: 42&#10;dialect: postgres&#10;id: id&#10;full_name: name&#10;email: email&#10;role: enum(admin|editor|viewer)&#10;ip_addr: ipv4&#10;active: bool"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Generated Output (SQL / CSV / JSON)</span></div>
+            <textarea id="primaryOut" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>RFC-4180 CSV Output</span></div>
+          <textarea id="csvOut" readonly style="min-height:140px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Why does this mock data generator use Mulberry32 seeding and RFC-2606 / RFC-5737 fixtures?</h4>
+        <p>Mulberry32 makes every generated SQL INSERT, CSV, and JSON dataset 100% deterministic for reproducible CI tests, while restricting all emails to example.com/org/net and IPv4 addresses to RFC-5737 TEST-NET blocks prevents accidental real-user PII leaks.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Which SQL dialects and CSV safety guards are built in?</h4>
+        <p>It supports PostgreSQL, MySQL, and SQLite identifier quoting and boolean literals, escapes single quotes cleanly, neutralizes spreadsheet formula prefixes (=, +, -, @) in RFC-4180 CSV, and executes 100% offline.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with MockLoom Studio</h3>
+        <p>Generate multi-table relational mock schemas with FK topological ordering, Prisma seed.ts, NDJSON & 8-category QA boundary fuzz fixtures offline in MockLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../mockloom/">Get MockLoom Studio</a>
+        <a class="btn btn-secondary" href="../mockloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./git-rebase-dag-conventional-changelog-builder.html">Conventional Changelog & SemVer</a>
+<a href="./wcag-22-html-aria-accessibility-auditor.html">WCAG 2.2 HTML & ARIA Auditor</a>
+<a href="./bionic-speed-reader-flesch-readability-score.html">Bionic Reader & Flesch Readability</a>
+<a href="./dockerfile-docker-compose-security-linter.html">Dockerfile & Compose Linter</a>
+<a href="./ab-test-sample-size-welch-t-bayesian-calculator.html">A/B Power, Welch t & Bayesian Calc</a>
+<a href="./csv-to-latex-booktabs-bibtex-cleaner.html">CSV → LaTeX Booktabs & BibTeX</a></div>
+    </section>
+  
+      <script type="module">
+        import { generateSeededMockSqlAndCsv } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const mockStats = document.getElementById('mockStats');
+        const primaryOut = document.getElementById('primaryOut');
+        const csvOut = document.getElementById('csvOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { mockStats.innerHTML = ''; primaryOut.value = ''; csvOut.value = ''; status.textContent = ''; return; }
+          last = generateSeededMockSqlAndCsv(inputBox.value, modeSel.value);
+          if (!last.ok) { mockStats.innerHTML = ''; primaryOut.value = last.error; csvOut.value = ''; status.textContent = last.error; return; }
+          mockStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Table</div><div class="stat-val">' + last.tableName + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Rows × Cols</div><div class="stat-val">' + last.rowCount + ' × ' + last.columns.length + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Seed</div><div class="stat-val">' + last.seed + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">SQL Dialect</div><div class="stat-val">' + last.dialect + '</div></div>';
+          primaryOut.value = last.primaryOutput;
+          csvOut.value = last.csv;
+          status.textContent = 'Generated ' + last.rowCount + ' deterministic RFC-safe rows locally (seed=' + last.seed + ').';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = [
+            'table: accounts',
+            'rows: 8',
+            'seed: 2026',
+            'dialect: postgres',
+            'id: id',
+            'full_name: name',
+            'email: email',
+            'plan: enum(free|pro|team)',
+            'mrr_usd: float(0..199)',
+            'client_ip: ipv4',
+            'active: bool',
+            'created_at: date',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyPrimary').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.primaryOutput); status.textContent = 'Copied ' + last.mode.toUpperCase() + ' output.'; });
+        document.getElementById('btnCopyCsv').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.csv); status.textContent = 'Copied RFC-4180 CSV.'; });
+        document.getElementById('btnDlSql').addEventListener('click', () => {
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.sql], { type: 'text/sql;charset=utf-8' }));
+          a.download = last.tableName + '-seed.sql';
+          a.click();
+          status.textContent = 'Downloaded ' + last.tableName + '-seed.sql.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

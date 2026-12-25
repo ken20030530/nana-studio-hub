@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bionic Reader & Flesch Readability Tool | Nana Studio</title>
+  <meta name="description" content="Calculate Flesch Reading Ease, Flesch-Kincaid Grade Level, and reading time while generating Bionic-bolded Markdown and HTML 100% locally offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/bionic-speed-reader-flesch-readability-score.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bionic Reader & Flesch Readability Tool | Nana Studio" />
+  <meta property="og:description" content="Calculate Flesch Reading Ease, Flesch-Kincaid Grade Level, and reading time while generating Bionic-bolded Markdown and HTML 100% locally offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/bionic-speed-reader-flesch-readability-score.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Bionic Reader & Flesch Readability Tool","url":"https://amiyaaa.com/tools/bionic-speed-reader-flesch-readability-score.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are Flesch Reading Ease and Flesch-Kincaid Grade Level calculated?","acceptedAnswer":{"@type":"Answer","text":"Flesch Reading Ease equals 206.835 - 1.015 * (words / sentences) - 84.6 * (syllables / words), where 60–70 indicates standard plain English. Flesch-Kincaid Grade equals 0.39 * (words / sentences) + 11.8 * (syllables / words) - 15.59."}},{"@type":"Question","name":"How does Bionic fixation bolding work for Markdown and HTML export?","acceptedAnswer":{"@type":"Answer","text":"It highlights the initial anchor letters of each word (adjustable from 30% to 60% fixation) so your eyes lock onto word prefixes faster, outputting both clean Markdown (**bold**) and HTML-escaped \u003cb class=\"bio\"> markup strictly in your browser."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Reading &amp; Writing Utility &middot; Flesch-Kincaid Readability + Bionic Text Transformer</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Bionic Reader & Flesch Readability Tool</h1>
+        <p class="lead" style="margin-left:0;">Calculate Flesch Reading Ease, Flesch-Kincaid Grade Level, and reading time while generating Bionic-bolded Markdown and HTML 100% locally offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Output View:
+            <select id="modeSel" style="width:auto;">
+              <option value="both">Full Readability + Bionic Markdown</option>
+              <option value="bionic">Bionic Markdown Only</option>
+              <option value="html">Bionic HTML Snippet</option>
+            </select>
+          </label>
+          <label>Fixation %:
+            <input id="fixRange" type="number" min="30" max="60" value="45" style="width:76px;" />
+          </label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Article</button>
+          <button id="btnCopyOut" class="btn btn-primary" type="button">Copy Selected Output</button>
+          <button id="btnCopyHtml" class="btn btn-secondary" type="button">Copy Bionic HTML</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="readStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste Article, Essay, or Documentation Passage</span></div>
+            <textarea id="inputBox" placeholder="Paste any article or study notes to compute Flesch Reading Ease, Flesch-Kincaid Grade, reading time, and Bionic bolding..."></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Readability Report / Bionic Output</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Live Bionic Reading Preview</span></div>
+          <div id="bionicPreview" class="seo-copy" style="margin:0; line-height:1.85; font-size:15.5px;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How are Flesch Reading Ease and Flesch-Kincaid Grade Level calculated?</h4>
+        <p>Flesch Reading Ease equals 206.835 - 1.015 * (words / sentences) - 84.6 * (syllables / words), where 60–70 indicates standard plain English. Flesch-Kincaid Grade equals 0.39 * (words / sentences) + 11.8 * (syllables / words) - 15.59.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How does Bionic fixation bolding work for Markdown and HTML export?</h4>
+        <p>It highlights the initial anchor letters of each word (adjustable from 30% to 60% fixation) so your eyes lock onto word prefixes faster, outputting both clean Markdown (**bold**) and HTML-escaped &lt;b class="bio"&gt; markup strictly in your browser.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with ReadLoom & HexLoom</h3>
+        <p>Read any webpage faster with Bionic fixation, ORP RSVP sprints & Obsidian marginalia in ReadLoom, or unwind with hex strategy puzzles in HexLoom: Terra Pulse.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../readloom/">Get ReadLoom & HexLoom</a>
+        <a class="btn btn-secondary" href="../hexloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./dockerfile-docker-compose-security-linter.html">Dockerfile & Compose Linter</a>
+<a href="./ab-test-sample-size-welch-t-bayesian-calculator.html">A/B Power, Welch t & Bayesian Calc</a>
+<a href="./csv-to-latex-booktabs-bibtex-cleaner.html">CSV → LaTeX Booktabs & BibTeX</a>
+<a href="./qa-bug-report-github-jira-ticket-generator.html">QA Bug Report & Ticket Builder</a>
+<a href="./tactical-dice-probability-ev-simulator.html">Tactical Dice EV & Slot Simulator</a>
+<a href="./spreadsheet-formula-npv-irr-sensitivity-calculator.html">Spreadsheet DAG, NPV & IRR Calc</a></div>
+    </section>
+  
+      <script type="module">
+        import { transformBionicAndReadability } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const fixRange = document.getElementById('fixRange');
+        const readStats = document.getElementById('readStats');
+        const outBox = document.getElementById('outBox');
+        const bionicPreview = document.getElementById('bionicPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { readStats.innerHTML = ''; outBox.value = ''; bionicPreview.innerHTML = ''; status.textContent = ''; return; }
+          const ratio = (parseFloat(fixRange.value) || 45) / 100;
+          last = transformBionicAndReadability(inputBox.value, modeSel.value, ratio);
+          if (!last.ok) { readStats.innerHTML = ''; outBox.value = last.error; bionicPreview.innerHTML = ''; status.textContent = last.error; return; }
+          const st = last.stats;
+          readStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Flesch Ease</div><div class="stat-val">' + st.fleschReadingEase + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">FK Grade Level</div><div class="stat-val">Grade ' + st.fleschKincaidGrade + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Read Time (238wpm)</div><div class="stat-val">' + st.readingTimeLabel + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">RSVP Sprint (450wpm)</div><div class="stat-val">' + st.rsvp450TimeLabel + '</div></div>';
+          outBox.value = last.primaryOutput;
+          bionicPreview.innerHTML = last.bionicHtml;
+          status.textContent = 'Analyzed ' + st.words + ' words (' + st.fleschLabel + ') and generated Bionic preview locally.';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = [
+            'Local-first browser software keeps your drafts, code, and research notes strictly on your own machine. Because computation runs in client-side JavaScript, tools open instantaneously and continue working offline.',
+            'Guided Bionic fixation bolds the leading anchor of each word so readers track dense technical prose smoothly while tracking Flesch-Kincaid clarity before publishing.',
+          ].join('\n\n');
+          run();
+        });
+        [inputBox, modeSel, fixRange].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyOut').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.primaryOutput); status.textContent = 'Copied ' + last.mode + ' output.'; });
+        document.getElementById('btnCopyHtml').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.bionicHtml); status.textContent = 'Copied Bionic HTML snippet.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

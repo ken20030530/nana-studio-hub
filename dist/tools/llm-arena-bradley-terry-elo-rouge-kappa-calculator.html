@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Arena Bradley-Terry, ROUGE & Kappa | Nana Studio</title>
+  <meta name="description" content="Rank LLM pairwise battles with order-invariant Bradley-Terry MLE and Elo, score ROUGE-1/2/L and Cohen Kappa, and export safe SVG charts offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/llm-arena-bradley-terry-elo-rouge-kappa-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LLM Arena Bradley-Terry, ROUGE & Kappa | Nana Studio" />
+  <meta property="og:description" content="Rank LLM pairwise battles with order-invariant Bradley-Terry MLE and Elo, score ROUGE-1/2/L and Cohen Kappa, and export safe SVG charts offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/llm-arena-bradley-terry-elo-rouge-kappa-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LLM Arena Bradley-Terry, ROUGE & Kappa","url":"https://amiyaaa.com/tools/llm-arena-bradley-terry-elo-rouge-kappa-calculator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Bradley-Terry MLE outperform sequential online Elo for LLM leaderboards?","acceptedAnswer":{"@type":"Answer","text":"Sequential Elo depends on the order in which pairwise battles arrive, whereas Bradley-Terry Maximum Likelihood Estimation fits global log-strengths from the full win/loss matrix and is 100% permutation-invariant."}},{"@type":"Question","name":"Can I evaluate ROUGE-1/2/L text overlap and Cohen Kappa inter-annotator agreement in the same tool?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch between Arena (JSONL/CSV pairwise matches), ROUGE-1/2/L (reference vs candidate text), and Cohen Kappa (paired rater labels) to get Markdown tables and XML-escaped SVG bar charts strictly offline."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free LLM &amp; NLP Eval Lab &middot; Permutation-Invariant Bradley-Terry Elo + ROUGE-1/2/L + Cohen Kappa</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">LLM Arena Bradley-Terry, ROUGE & Kappa</h1>
+        <p class="lead" style="margin-left:0;">Rank LLM pairwise battles with order-invariant Bradley-Terry MLE and Elo, score ROUGE-1/2/L and Cohen Kappa, and export safe SVG charts offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Eval Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect</option>
+              <option value="arena">Bradley-Terry Elo Arena</option>
+              <option value="rouge">ROUGE-1 / 2 / L Scorer</option>
+              <option value="kappa">Cohen&apos;s Kappa Agreement</option>
+            </select>
+          </label>
+          <button id="btnSampleArena" class="btn btn-secondary" type="button">Load Arena JSONL</button>
+          <button id="btnSampleRouge" class="btn btn-secondary" type="button">Load ROUGE Pair</button>
+          <button id="btnSampleKappa" class="btn btn-secondary" type="button">Load Kappa Raters</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Markdown Table</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Chart .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="evalStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste Pairwise Matches, ROUGE Reference/Candidate, or Rater Labels</span></div>
+            <textarea id="inputBox" placeholder="model_a,model_b,winner&#10;Model-Alpha,Model-Beta,a&#10;Model-Alpha,Model-Gamma,a&#10;Model-Beta,Model-Gamma,tie"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Leaderboard / Metric Report (Markdown)</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>XML-Safe Inline SVG Bar Chart</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Why does Bradley-Terry MLE outperform sequential online Elo for LLM leaderboards?</h4>
+        <p>Sequential Elo depends on the order in which pairwise battles arrive, whereas Bradley-Terry Maximum Likelihood Estimation fits global log-strengths from the full win/loss matrix and is 100% permutation-invariant.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Can I evaluate ROUGE-1/2/L text overlap and Cohen Kappa inter-annotator agreement in the same tool?</h4>
+        <p>Yes. Switch between Arena (JSONL/CSV pairwise matches), ROUGE-1/2/L (reference vs candidate text), and Cohen Kappa (paired rater labels) to get Markdown tables and XML-escaped SVG bar charts strictly offline.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with EvalLoom Studio</h3>
+        <p>Run full offline LLM & search benchmark suites with 95% bootstrap confidence intervals, NDCG@k, MRR, SQuAD F1 & Fleiss Kappa in EvalLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../evalloom/">Get EvalLoom Studio</a>
+        <a class="btn btn-secondary" href="../evalloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./erlang-c-queueing-latency-slo-burn-rate-calculator.html">Erlang-C M/M/c & SLO Burn-Rate</a>
+<a href="./synthetic-qa-form-test-data-playwright-locator.html">QA Form Fixtures & Playwright</a>
+<a href="./metro-transit-line-transfer-dijkstra-capacity-calculator.html">Metro Dijkstra & Capacity Map</a>
+<a href="./matrix-qr-svd-simplex-linear-programming-solver.html">Matrix LU/QR/SVD & Simplex LP</a>
+<a href="./token-bucket-rate-limiter-kafka-partition-calculator.html">Token Bucket & Kafka Partition Calc</a>
+<a href="./i18n-json-missing-key-icu-plural-auditor.html">i18n JSON Diff & ICU Plural Auditor</a></div>
+    </section>
+  
+      <script type="module">
+        import { computeBradleyTerryRougeAndKappa } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const evalStats = document.getElementById('evalStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { evalStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = computeBradleyTerryRougeAndKappa(inputBox.value, modeSel.value);
+          if (!last.ok) { evalStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          if (last.mode === 'arena') {
+            const top = last.leaderboard[0];
+            evalStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Mode</div><div class="stat-val">Bradley-Terry Elo</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Models / Matches</div><div class="stat-val">' + last.leaderboard.length + ' / ' + last.matchCount + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">#1 Leader</div><div class="stat-val">' + top.model + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Top BT Elo</div><div class="stat-val">' + top.elo + '</div></div>';
+          } else if (last.mode === 'rouge') {
+            const r = last.rouge;
+            evalStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">ROUGE-1 F1</div><div class="stat-val">' + (r.rouge1.f1 * 100).toFixed(2) + '%</div></div>' +
+              '<div class="stat-card"><div class="stat-label">ROUGE-2 F1</div><div class="stat-val">' + (r.rouge2.f1 * 100).toFixed(2) + '%</div></div>' +
+              '<div class="stat-card"><div class="stat-label">ROUGE-L F1</div><div class="stat-val">' + (r.rougeL.f1 * 100).toFixed(2) + '%</div></div>' +
+              '<div class="stat-card"><div class="stat-label">LCS Tokens</div><div class="stat-val">' + r.rougeL.lcs + '</div></div>';
+          } else {
+            const k = last.kappa;
+            evalStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Cohen&apos;s Kappa</div><div class="stat-val">' + k.kappa + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Agreement Band</div><div class="stat-val">' + k.interpretation + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Observed (Po)</div><div class="stat-val">' + (k.observedAgreement * 100).toFixed(1) + '%</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Chance (Pe)</div><div class="stat-val">' + (k.expectedAgreement * 100).toFixed(1) + '%</div></div>';
+          }
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+          status.textContent = 'Computed ' + last.mode.toUpperCase() + ' evaluation and XML-safe SVG chart locally.';
+        }
+        document.getElementById('btnSampleArena').addEventListener('click', () => {
+          modeSel.value = 'arena';
+          inputBox.value = [
+            '{"model_a":"Frontier-Pro","model_b":"Fast-Mini","winner":"a"}',
+            '{"model_a":"Frontier-Pro","model_b":"Fast-Mini","winner":"a"}',
+            '{"model_a":"Frontier-Pro","model_b":"Open-70B","winner":"a"}',
+            '{"model_a":"Frontier-Pro","model_b":"Open-70B","winner":"tie"}',
+            '{"model_a":"Open-70B","model_b":"Fast-Mini","winner":"a"}',
+            '{"model_a":"Open-70B","model_b":"Fast-Mini","winner":"b"}',
+            '{"model_a":"Open-70B","model_b":"Compact-8B","winner":"a"}',
+            '{"model_a":"Fast-Mini","model_b":"Compact-8B","winner":"a"}',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleRouge').addEventListener('click', () => {
+          modeSel.value = 'rouge';
+          inputBox.value = [
+            'reference: The local browser studio computes order invariant Bradley Terry ratings offline.',
+            'candidate: The browser studio computes order invariant Bradley Terry scores completely offline.',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleKappa').addEventListener('click', () => {
+          modeSel.value = 'kappa';
+          inputBox.value = [
+            'raterA: Safe, Safe, Flag, Safe, Flag, Safe, Flag, Safe, Safe, Flag',
+            'raterB: Safe, Safe, Flag, Flag, Flag, Safe, Flag, Safe, Safe, Safe',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied evaluation Markdown table.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok || !last.svg) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'evalloom-' + last.mode + '.svg';
+          a.click();
+          status.textContent = 'Downloaded evalloom-' + last.mode + '.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

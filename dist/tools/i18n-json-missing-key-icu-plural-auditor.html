@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>i18n JSON Diff & ICU Plural Auditor | Nana Studio</title>
+  <meta name="description" content="Audit i18n JSON missing keys, ICU plural syntax, placeholder parity, and UI overflow risks, and export pseudo-locales and TypeScript I18nKey types." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/i18n-json-missing-key-icu-plural-auditor.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="i18n JSON Diff & ICU Plural Auditor | Nana Studio" />
+  <meta property="og:description" content="Audit i18n JSON missing keys, ICU plural syntax, placeholder parity, and UI overflow risks, and export pseudo-locales and TypeScript I18nKey types." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/i18n-json-missing-key-icu-plural-auditor.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"i18n JSON Diff & ICU Plural Auditor","url":"https://amiyaaa.com/tools/i18n-json-missing-key-icu-plural-auditor.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What ICU MessageFormat bugs and placeholder issues does this i18n auditor catch?","acceptedAnswer":{"@type":"Answer","text":"It parses balanced braces and ICU plural/select clauses to flag missing required other {...} branches, invalid CLDR plural categories, unbalanced braces, dropped or unexpected {variables}, and UI string expansion overflow risks."}},{"@type":"Question","name":"Does the deterministic pseudo-locale break ICU syntax or HTML tags?","acceptedAnswer":{"@type":"Answer","text":"No. Pseudo-localization transforms only plain display text with accented characters and vowel expansion while preserving {placeholders}, ICU {count, plural, ...} syntax, and inline HTML tags verbatim."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Localization &amp; i18n Tool &middot; Missing-Key Diff + ICU Plural Validator + Pseudo-Locale + TS Union</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">i18n JSON Diff & ICU Plural Auditor</h1>
+        <p class="lead" style="margin-left:0;">Audit i18n JSON missing keys, ICU plural syntax, placeholder parity, and UI overflow risks, and export pseudo-locales and TypeScript I18nKey types.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSampleI18n" class="btn btn-secondary" type="button">Load EN vs DE Audit Sample</button>
+          <button id="btnCopyTs" class="btn btn-primary" type="button">Copy TypeScript I18nKey</button>
+          <button id="btnCopyPseudo" class="btn btn-secondary" type="button">Copy Pseudo-Locale JSON</button>
+          <button id="btnCopyMd" class="btn btn-secondary" type="button">Copy Audit Report (MD)</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="i18nStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Base Locale (JSON or key=value)</span></div>
+            <textarea id="baseBox" placeholder='{"nav":{"save":"Save"},"cart":{"items":"{count, plural, one {# item} other {# items}}"}}'></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Target Locale (JSON or key=value)</span></div>
+            <textarea id="targetBox" placeholder='{"nav":{"save":"Änderungen speichern"},"cart":{"items":"{count, plural, one {# Artikel}}"}}'></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Missing-Key, ICU Plural &amp; UI Overflow Audit Report</span></div>
+          <textarea id="reportOut" readonly style="min-height:170px;"></textarea>
+        </div>
+        <div class="tool-grid" style="margin-top:16px;">
+          <div>
+            <div class="field-label"><span>Deterministic Pseudo-Locale JSON</span></div>
+            <textarea id="pseudoOut" readonly style="min-height:170px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>TypeScript I18nKey Union &amp; I18nParamsMap</span></div>
+            <textarea id="tsOut" readonly style="min-height:170px;"></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>What ICU MessageFormat bugs and placeholder issues does this i18n auditor catch?</h4>
+        <p>It parses balanced braces and ICU plural/select clauses to flag missing required other {...} branches, invalid CLDR plural categories, unbalanced braces, dropped or unexpected {variables}, and UI string expansion overflow risks.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does the deterministic pseudo-locale break ICU syntax or HTML tags?</h4>
+        <p>No. Pseudo-localization transforms only plain display text with accented characters and vowel expansion while preserving {placeholders}, ICU {count, plural, ...} syntax, and inline HTML tags verbatim.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with I18nLoom Studio</h3>
+        <p>Audit missing keys, validate ICU MessageFormat, convert 5 locale formats (JSON/YAML/PO/XML/Strings) & generate TypeScript types offline in I18nLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../i18nloom/">Get I18nLoom Studio</a>
+        <a class="btn btn-secondary" href="../i18nloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-broken-link-noopener-seo-meta-auditor.html">HTML Link, noopener & SEO Auditor</a>
+<a href="./factory-conveyor-belt-splitter-throughput-calculator.html">Conveyor Belt & Factory Throughput</a>
+<a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner.html">AI Chat & LaTeX Cleaner</a></div>
+    </section>
+  
+      <script type="module">
+        import { auditI18nJsonKeysAndIcuPlurals } from './converters.js';
+        const baseBox = document.getElementById('baseBox');
+        const targetBox = document.getElementById('targetBox');
+        const i18nStats = document.getElementById('i18nStats');
+        const reportOut = document.getElementById('reportOut');
+        const pseudoOut = document.getElementById('pseudoOut');
+        const tsOut = document.getElementById('tsOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!baseBox.value.trim()) { i18nStats.innerHTML = ''; reportOut.value = ''; pseudoOut.value = ''; tsOut.value = ''; status.textContent = ''; return; }
+          last = auditI18nJsonKeysAndIcuPlurals(baseBox.value, targetBox.value);
+          if (!last.ok) { i18nStats.innerHTML = ''; reportOut.value = last.error; pseudoOut.value = ''; tsOut.value = ''; status.textContent = last.error; return; }
+          const st = last.stats;
+          i18nStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Coverage</div><div class="stat-val">' + st.coveragePct + '% (' + st.translatedCount + '/' + st.baseKeyCount + ')</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Missing / Orphan</div><div class="stat-val">' + st.missingCount + ' / ' + st.extraCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">ICU / Placeholder Err</div><div class="stat-val">' + st.icuErrorCount + ' / ' + st.placeholderMismatchCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">UI Overflow Risks</div><div class="stat-val">' + st.overflowRiskCount + '</div></div>';
+          reportOut.value = last.markdownReport;
+          pseudoOut.value = last.pseudoLocaleJson;
+          tsOut.value = last.typescriptTypes;
+          status.textContent = 'Audited ' + st.baseKeyCount + ' base keys with ' + last.issues.length + ' finding(s) locally.';
+        }
+        document.getElementById('btnSampleI18n').addEventListener('click', () => {
+          baseBox.value = JSON.stringify({
+            nav: { save: 'Save', settings: 'Settings' },
+            auth: { welcome: 'Welcome back, {name}!' },
+            cart: { items: '{count, plural, one {# item in cart} other {# items in cart}}' },
+          }, null, 2);
+          targetBox.value = JSON.stringify({
+            nav: { save: 'Änderungen dauerhaft speichern' },
+            auth: { welcome: 'Willkommen zurück, {user}!' },
+            cart: { items: '{count, plural, one {# Artikel im Warenkorb}}' },
+            legacy: { unused: 'Old key' },
+          }, null, 2);
+          run();
+        });
+        [baseBox, targetBox].forEach((el) => el.addEventListener('input', run));
+        document.getElementById('btnCopyTs').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.typescriptTypes); status.textContent = 'Copied TypeScript I18nKey union.'; });
+        document.getElementById('btnCopyPseudo').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.pseudoLocaleJson); status.textContent = 'Copied deterministic pseudo-locale JSON.'; });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied i18n audit Markdown report.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="dl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="dl-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#dl-bg)" stroke="url(#dl-accent)" stroke-width="4"/>
+  <path d="M40 40 C64 40, 64 88, 88 88" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+  <path d="M40 88 C64 88, 64 40, 88 40" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 5"/>
+  <rect x="22" y="26" width="32" height="28" rx="8" fill="#1e293b" stroke="#22d3ee" stroke-width="3.5"/>
+  <rect x="74" y="26" width="32" height="28" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="3.5"/>
+  <rect x="22" y="74" width="32" height="28" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="3.5"/>
+  <rect x="74" y="74" width="32" height="28" rx="8" fill="#1e293b" stroke="#22d3ee" stroke-width="3.5"/>
+  <circle cx="38" cy="40" r="4" fill="#22d3ee"/>
+  <circle cx="90" cy="40" r="4" fill="#a78bfa"/>
+  <circle cx="38" cy="88" r="4" fill="#a78bfa"/>
+  <circle cx="90" cy="88" r="4" fill="#22d3ee"/>
+</svg>

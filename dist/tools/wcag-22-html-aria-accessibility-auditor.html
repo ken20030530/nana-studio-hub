@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WCAG 2.2 HTML & ARIA A11y Auditor | Nana Studio</title>
+  <meta name="description" content="Audit HTML snippets offline for WCAG 2.2 accessibility: lang, heading order, img alt, button and input labels, tabindex, duplicate IDs, and 0-100 score." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/wcag-22-html-aria-accessibility-auditor.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WCAG 2.2 HTML & ARIA A11y Auditor | Nana Studio" />
+  <meta property="og:description" content="Audit HTML snippets offline for WCAG 2.2 accessibility: lang, heading order, img alt, button and input labels, tabindex, duplicate IDs, and 0-100 score." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/wcag-22-html-aria-accessibility-auditor.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WCAG 2.2 HTML & ARIA A11y Auditor","url":"https://amiyaaa.com/tools/wcag-22-html-aria-accessibility-auditor.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which WCAG 2.2 static checks are audited inside this offline HTML accessibility checker?","acceptedAnswer":{"@type":"Answer","text":"It checks \u003chtml lang>, \u003ctitle>, pinch-zoom viewport locks (1.4.4), sequential heading order and empty headings (1.3.1/2.4.6), \u003cimg> alt attributes (1.1.1), \u003cbutton> accessible names (4.1.2), \u003cinput>/\u003cselect>/\u003ctextarea> programmatic labels (3.3.2), positive tabindex (2.4.3), duplicate IDs (4.1.1), and empty/ambiguous links (2.4.4)."}},{"@type":"Question","name":"Does pasting proprietary app markup send any HTML to an external server?","acceptedAnswer":{"@type":"Answer","text":"Never. All static tokenization, scoring (0–100), and actionable remediation suggestions run strictly client-side in your browser with zero network requests."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Accessibility Utility &middot; Static WCAG 2.2 HTML &amp; ARIA Audit (0–100 Score)</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">WCAG 2.2 HTML & ARIA A11y Auditor</h1>
+        <p class="lead" style="margin-left:0;">Audit HTML snippets offline for WCAG 2.2 accessibility: lang, heading order, img alt, button and input labels, tabindex, duplicate IDs, and 0-100 score.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSampleBroken" class="btn btn-secondary" type="button">Load Broken Form Snippet</button>
+          <button id="btnSampleClean" class="btn btn-secondary" type="button">Load Accessible AA Snippet</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy WCAG 2.2 Audit Report</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="a11yStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste HTML Document or Component Markup</span></div>
+            <textarea id="inputBox" placeholder="<html><body><h1>Checkout</h1><h3>Billing</h3><img src=&quot;https://example.com/card.png&quot;><input type=&quot;email&quot; placeholder=&quot;Email&quot;><button></button></body></html>"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>WCAG 2.2 Findings &amp; Actionable Fixes (Markdown)</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which WCAG 2.2 static checks are audited inside this offline HTML accessibility checker?</h4>
+        <p>It checks &lt;html lang&gt;, &lt;title&gt;, pinch-zoom viewport locks (1.4.4), sequential heading order and empty headings (1.3.1/2.4.6), &lt;img&gt; alt attributes (1.1.1), &lt;button&gt; accessible names (4.1.2), &lt;input&gt;/&lt;select&gt;/&lt;textarea&gt; programmatic labels (3.3.2), positive tabindex (2.4.3), duplicate IDs (4.1.1), and empty/ambiguous links (2.4.4).</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does pasting proprietary app markup send any HTML to an external server?</h4>
+        <p>Never. All static tokenization, scoring (0–100), and actionable remediation suggestions run strictly client-side in your browser with zero network requests.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with A11yLoom Studio</h3>
+        <p>Run all 31 WCAG 2.2 AA/AAA rules, simulate W3C AccName 1.2 screen-reader announcements, visualize tab order SVGs & export VPAT 2.5 reports in A11yLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../a11yloom/">Get A11yLoom Studio</a>
+        <a class="btn btn-secondary" href="../a11yloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./bionic-speed-reader-flesch-readability-score.html">Bionic Reader & Flesch Readability</a>
+<a href="./dockerfile-docker-compose-security-linter.html">Dockerfile & Compose Linter</a>
+<a href="./ab-test-sample-size-welch-t-bayesian-calculator.html">A/B Power, Welch t & Bayesian Calc</a>
+<a href="./csv-to-latex-booktabs-bibtex-cleaner.html">CSV → LaTeX Booktabs & BibTeX</a>
+<a href="./qa-bug-report-github-jira-ticket-generator.html">QA Bug Report & Ticket Builder</a>
+<a href="./tactical-dice-probability-ev-simulator.html">Tactical Dice EV & Slot Simulator</a></div>
+    </section>
+  
+      <script type="module">
+        import { auditHtmlSnippetWcag22 } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const a11yStats = document.getElementById('a11yStats');
+        const outBox = document.getElementById('outBox');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { a11yStats.innerHTML = ''; outBox.value = ''; status.textContent = ''; return; }
+          last = auditHtmlSnippetWcag22(inputBox.value);
+          if (!last.ok) { a11yStats.innerHTML = ''; outBox.value = last.error; status.textContent = last.error; return; }
+          a11yStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">WCAG 2.2 Score</div><div class="stat-val">' + last.score + '/100 (' + last.grade + ')</div></div>' +
+            '<div class="stat-card"><div class="stat-label">AA Gate</div><div class="stat-val">' + (last.passAA ? 'PASS' : 'FIX ISSUES') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Critical / Serious</div><div class="stat-val">' + last.severityCounts.critical + ' / ' + last.severityCounts.serious + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Total Findings</div><div class="stat-val">' + last.findings.length + '</div></div>';
+          outBox.value = last.markdownReport;
+          status.textContent = 'Audited HTML snippet locally — Score ' + last.score + '/100 (' + last.findings.length + ' finding(s)).';
+        }
+        document.getElementById('btnSampleBroken').addEventListener('click', () => {
+          inputBox.value = [
+            '<html>',
+            '<head><meta name="viewport" content="width=device-width, maximum-scale=1"></head>',
+            '<body>',
+            '  <h1>Order Summary</h1>',
+            '  <h3>Payment Details</h3>',
+            '  <img src="https://example.com/banner.png">',
+            '  <input id="email" type="email" placeholder="you@example.com" tabindex="3">',
+            '  <div id="email">Duplicate ID container</div>',
+            '  <button><svg viewBox="0 0 16 16"></svg></button>',
+            '  <a href="https://example.com/terms">Click here</a>',
+            '</body>',
+            '</html>',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleClean').addEventListener('click', () => {
+          inputBox.value = [
+            '<html lang="en">',
+            '<head><title>Accessible Checkout</title></head>',
+            '<body>',
+            '  <main>',
+            '    <h1>Order Summary</h1>',
+            '    <h2>Payment Details</h2>',
+            '    <img src="https://example.com/badge.svg" alt="Encrypted local checkout badge">',
+            '    <label for="buyer-email">Email Address</label>',
+            '    <input id="buyer-email" type="email" autocomplete="email">',
+            '    <button type="submit">Complete Purchase</button>',
+            '    <a href="https://example.com/terms">Review Refund Policy</a>',
+            '  </main>',
+            '</body>',
+            '</html>',
+          ].join('\n');
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied WCAG 2.2 audit Markdown report.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "MathLoom Studio",
+  "short_name": "MathLoom",
+  "version": "1.0.0",
+  "description": "100% offline linear algebra decompositions (LU, QR, SVD, Cholesky), Two-Phase Simplex LP solver, least-squares curve fitting, and LaTeX/NumPy/MATLAB export.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090f1d",
+  "theme_color": "#0f172a",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

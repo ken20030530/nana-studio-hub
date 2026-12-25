@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Kanban & CPM Gantt Generator | Nana Studio</title>
+  <meta name="description" content="Parse Obsidian-style Markdown Kanban tasks with est: and dep: metadata into CPM critical path schedules (ES/EF/LS/LF/Float) and SVG Gantt charts offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/markdown-kanban-gantt-critical-path.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Markdown Kanban & CPM Gantt Generator | Nana Studio" />
+  <meta property="og:description" content="Parse Obsidian-style Markdown Kanban tasks with est: and dep: metadata into CPM critical path schedules (ES/EF/LS/LF/Float) and SVG Gantt charts offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/markdown-kanban-gantt-critical-path.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Markdown Kanban & CPM Gantt Generator","url":"https://amiyaaa.com/tools/markdown-kanban-gantt-critical-path.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I declare task duration estimates and dependencies in Markdown Kanban?","acceptedAnswer":{"@type":"Answer","text":"Write standard Obsidian-style headings (## Backlog, ## Doing (WIP: 2)) and task items with IDs plus est: and dep: metadata, e.g. \"- [ ] T2: Build parser est:3d dep:T1\"."}},{"@type":"Question","name":"What happens if my Markdown task dependencies accidentally form a cycle?","acceptedAnswer":{"@type":"Answer","text":"The DAG scheduler runs Kahn topological sort and DFS cycle detection before computing CPM, reporting the exact cycle path witness (e.g. T1 -> T2 -> T1) instead of hanging."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Plain-Text PM Studio &middot; Markdown Kanban &rarr; CPM (ES/EF/LS/LF/Float) + SVG Gantt</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Markdown Kanban & CPM Gantt Generator</h1>
+        <p class="lead" style="margin-left:0;">Parse Obsidian-style Markdown Kanban tasks with est: and dep: metadata into CPM critical path schedules (ES/EF/LS/LF/Float) and SVG Gantt charts offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Sprint Kanban</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy CPM Schedule Table</button>
+          <button id="btnCopySvg" class="btn btn-secondary" type="button">Copy Gantt SVG</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download gantt-cpm.svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="cpmStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste Markdown Kanban (with est: &amp; dep:)</span></div>
+            <textarea id="inputBox" placeholder="## Todo&#10;- [ ] T1: Spec API est:2d&#10;- [ ] T2: Build Core est:4d dep:T1"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>CPM Critical Path Schedule (ES/EF/LS/LF/Float)</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Live Standalone SVG Gantt Timeline</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How do I declare task duration estimates and dependencies in Markdown Kanban?</h4>
+        <p>Write standard Obsidian-style headings (## Backlog, ## Doing (WIP: 2)) and task items with IDs plus est: and dep: metadata, e.g. "- [ ] T2: Build parser est:3d dep:T1".</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What happens if my Markdown task dependencies accidentally form a cycle?</h4>
+        <p>The DAG scheduler runs Kahn topological sort and DFS cycle detection before computing CPM, reporting the exact cycle path witness (e.g. T1 -&gt; T2 -&gt; T1) instead of hanging.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with KanbanLoom Studio</h3>
+        <p>Run full plain-text Markdown Kanban boards with drag-and-drop columns, WIP limit audits, Pomodoro focus timer & Obsidian standup exports in KanbanLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../kanbanloom/">Get KanbanLoom Studio</a>
+        <a class="btn btn-secondary" href="../kanbanloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./totp-uri-http-security-headers-auditor.html">TOTP URI & Security Headers Audit</a>
+<a href="./prisma-sql-state-machine-mermaid-svg.html">Prisma Schema & FSM → Mermaid SVG</a>
+<a href="./fighting-game-frame-data-punish-calculator.html">Fighting Game Frame Data & Punish</a>
+<a href="./monte-carlo-ev-kelly-criterion-calculator.html">Monte Carlo EV & Fractional Kelly</a>
+<a href="./log-parser-template-cluster-pii-redactor.html">Log Template Cluster & PII Scrubber</a>
+<a href="./git-merge-conflict-resolver-unified-diff.html">Git Conflict Resolver & Unified Diff</a></div>
+    </section>
+  
+      <script type="module">
+        import { parseKanbanAndComputeCpmGantt } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const cpmStats = document.getElementById('cpmStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { cpmStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = parseKanbanAndComputeCpmGantt(inputBox.value);
+          if (!last.ok) { cpmStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          cpmStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Total Duration</div><div class="stat-val">' + last.projectDuration + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Tasks</div><div class="stat-val">' + last.tasks.length + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Critical Path</div><div class="stat-val" style="font-size:14px;">' + last.criticalPath.join(' &rarr; ') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">WIP Violations</div><div class="stat-val">' + last.wipViolations.length + '</div></div>';
+          outBox.value = last.markdownTable;
+          svgPreview.innerHTML = last.svg;
+          status.textContent = 'Computed CPM across ' + last.tasks.length + ' tasks (duration ' + last.projectDuration + ', critical: ' + last.criticalPath.join(' -> ') + ').';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = [
+            '## Backlog',
+            '- [x] T1: Define Architecture Spec est:2d',
+            '- [ ] T2: Implement Parser Engine est:4d dep:T1',
+            '- [ ] T3: Design SVG Theme Tokens est:2d dep:T1',
+            '',
+            '## In Progress (WIP: 2)',
+            '- [ ] T4: Wire Gantt Renderer est:3d dep:T2,T3',
+            '- [ ] T5: Write Unit Verification est:2d dep:T2',
+            '',
+            '## Release',
+            '- [ ] T6: Ship Production Build est:1d dep:T4,T5',
+          ].join('\n');
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownTable); status.textContent = 'Copied CPM Markdown table.'; });
+        document.getElementById('btnCopySvg').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.svg); status.textContent = 'Copied SVG Gantt chart.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'kanban-cpm-gantt.svg';
+          a.click();
+          status.textContent = 'Downloaded kanban-cpm-gantt.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

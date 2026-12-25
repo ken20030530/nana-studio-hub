@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline JWT Decoder & CSP Auditor | Nana Studio</title>
+  <meta name="description" content="Decode Base64URL JWT headers and claims (exp/iat/alg:none audit) and grade Content-Security-Policy headers (0-100) with directive fixes 100% offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/jwt-decoder-csp-security-auditor.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Offline JWT Decoder & CSP Auditor | Nana Studio" />
+  <meta property="og:description" content="Decode Base64URL JWT headers and claims (exp/iat/alg:none audit) and grade Content-Security-Policy headers (0-100) with directive fixes 100% offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/jwt-decoder-csp-security-auditor.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Offline JWT Decoder & CSP Auditor","url":"https://amiyaaa.com/tools/jwt-decoder-csp-security-auditor.html","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to paste production JWTs or CSP headers into this offline auditor?","acceptedAnswer":{"@type":"Answer","text":"Yes. Base64URL JWT decoding, claim timestamp checks (exp/iat/nbf), alg:none detection, and CSP directive scoring execute 100% locally in your browser tab with zero network requests."}},{"@type":"Question","name":"Can I verify cryptographic HS256/RS256/ES256 JWT signatures offline too?","acceptedAnswer":{"@type":"Answer","text":"This quick tool decodes and audits JWT structure and CSP directives instantly; for real WebCrypto signature verification, ASN.1 PEM/JWK conversion, and SHA/HMAC/UUIDv7 tools, launch CryptoLoom Workbench at /cryptoloom/."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">100% Offline Security Auditor &middot; JWT Claims + CSP 0–100 Grader</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Offline JWT Decoder & CSP Auditor</h1>
+        <p class="lead" style="margin-left:0;">Decode Base64URL JWT headers and claims (exp/iat/alg:none audit) and grade Content-Security-Policy headers (0-100) with directive fixes 100% offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Audit Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect (JWT or CSP)</option>
+              <option value="jwt">JWT Decoder &amp; Claims Audit</option>
+              <option value="csp">CSP Header Grader (0–100)</option>
+            </select>
+          </label>
+          <button id="btnSampleJwt" class="btn btn-secondary" type="button">Load Sample JWT</button>
+          <button id="btnSampleCsp" class="btn btn-secondary" type="button">Load Sample CSP</button>
+          <button id="btnCopyReport" class="btn btn-primary" type="button">Copy Audit Report (MD)</button>
+          <button id="btnCopyFix" class="btn btn-secondary" type="button">Copy Hardened CSP / JSON</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="secStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste JWT Token or Content-Security-Policy Header</span></div>
+            <textarea id="inputBox" placeholder="Paste a Base64URL JWT or: Content-Security-Policy: default-src 'self'; script-src 'self'"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Decoded Claims / Security Findings &amp; Fixes</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Is it safe to paste production JWTs or CSP headers into this offline auditor?</h4>
+        <p>Yes. Base64URL JWT decoding, claim timestamp checks (exp/iat/nbf), alg:none detection, and CSP directive scoring execute 100% locally in your browser tab with zero network requests.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Can I verify cryptographic HS256/RS256/ES256 JWT signatures offline too?</h4>
+        <p>This quick tool decodes and audits JWT structure and CSP directives instantly; for real WebCrypto signature verification, ASN.1 PEM/JWK conversion, and SHA/HMAC/UUIDv7 tools, launch CryptoLoom Workbench at /cryptoloom/.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with CryptoLoom Workbench</h3>
+        <p>Verify real HS256/RS256/ES256 WebCrypto signatures, build hardened CSP headers, generate SHA/HMAC/UUIDv7 & convert ASN.1 PEM/JWK offline in CryptoLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../cryptoloom/">Get CryptoLoom Workbench</a>
+        <a class="btn btn-secondary" href="../cryptoloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./sql-to-erd-mermaid-svg-diagram.html">SQL DDL → ERD Mermaid & SVG</a>
+<a href="./cron-expression-explainer-timezone.html">Cron Explainer & Next UTC Runs</a>
+<a href="./oklch-tailwind-palette-generator.html">OKLCH 50-950 Tailwind Palette</a>
+<a href="./json-yaml-toml-schema-converter.html">JSON / YAML / TOML & Schema</a>
+<a href="./markdown-to-html-slides-deck.html">Markdown → HTML5 Slide Deck</a>
+<a href="./sql-formatter-dialect-index-advisor.html">SQL Formatter & Index Advisor</a></div>
+    </section>
+  
+      <script type="module">
+        import { auditJwtAndCspOffline } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const secStats = document.getElementById('secStats');
+        const outBox = document.getElementById('outBox');
+        const status = document.getElementById('status');
+        let last = null;
+        function toB64Url(obj) {
+          return btoa(JSON.stringify(obj)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+        function run() {
+          if (!inputBox.value.trim()) { secStats.innerHTML = ''; outBox.value = ''; status.textContent = ''; return; }
+          last = auditJwtAndCspOffline(inputBox.value, modeSel.value);
+          if (!last.ok) { secStats.innerHTML = ''; outBox.value = last.error; status.textContent = last.error; return; }
+          const cls = last.score >= 80 ? 'badge-pass' : last.score >= 55 ? 'badge-warn' : 'badge-fail';
+          secStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Mode</div><div class="stat-val">' + last.mode.toUpperCase() + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Security Score</div><div style="margin-top:6px;"><span class="' + cls + '">' + last.score + '/100 (Grade ' + last.grade + ')</span></div></div>' +
+            '<div class="stat-card"><div class="stat-label">Findings</div><div class="stat-val">' + last.findings.length + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">' + (last.mode === 'jwt' ? 'Algorithm' : 'Directives') + '</div><div class="stat-val">' + (last.mode === 'jwt' ? String(last.claims.alg).replace(/</g, '&lt;') : Object.keys(last.directives).length) + '</div></div>';
+          if (last.mode === 'jwt') {
+            outBox.value = '=== Decoded Header ===\n' + JSON.stringify(last.header, null, 2) + '\n\n=== Decoded Payload ===\n' + JSON.stringify(last.payload, null, 2) + '\n\n' + last.reportMarkdown;
+          } else {
+            outBox.value = last.reportMarkdown;
+          }
+          status.textContent = 'Audited ' + last.mode.toUpperCase() + ' locally — score ' + last.score + '/100 (Grade ' + last.grade + ').';
+        }
+        document.getElementById('btnSampleJwt').addEventListener('click', () => {
+          const now = Math.floor(Date.now() / 1000);
+          inputBox.value = toB64Url({ alg: 'none', typ: 'JWT' }) + '.' + toB64Url({ sub: 'user_42', role: 'admin', iat: now - 7200, exp: now - 600 }) + '.';
+          modeSel.value = 'jwt';
+          run();
+        });
+        document.getElementById('btnSampleCsp').addEventListener('click', () => {
+          inputBox.value = "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' *; img-src * data:;";
+          modeSel.value = 'csp';
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyReport').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.reportMarkdown); status.textContent = 'Copied security audit report.'; });
+        document.getElementById('btnCopyFix').addEventListener('click', async () => {
+          if (!last || !last.ok) return;
+          const txt = last.mode === 'csp' ? 'Content-Security-Policy: ' + last.hardenedCsp : JSON.stringify({ header: last.header, payload: last.payload }, null, 2);
+          await navigator.clipboard.writeText(txt);
+          status.textContent = last.mode === 'csp' ? 'Copied hardened CSP header.' : 'Copied decoded JWT JSON.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

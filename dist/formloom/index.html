@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FormLoom — Local QA Form Vault &amp; Locator Studio</title>
+    <meta
+      name="description"
+      content="FormLoom is a 100% local Chrome &amp; Edge Side Panel QA form vault with RFC-safe synthetic fixtures, form audits, and Playwright/Cypress export."
+    />
+    <link rel="canonical" href="https://amiyaaa.com/formloom/" />
+    <meta property="og:title" content="FormLoom — Local QA Form Vault &amp; Locator Studio" />
+    <meta
+      property="og:description"
+      content="FormLoom is a 100% local Chrome &amp; Edge Side Panel QA form vault with RFC-safe synthetic fixtures, form audits, and Playwright/Cypress export."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/formloom/" />
+    <meta property="og:site_name" content="FormLoom by Nana Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "FormLoom",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Chrome, Microsoft Edge",
+        "softwareVersion": "1.0.0",
+        "url": "https://amiyaaa.com/formloom/",
+        "description": "100% local Chrome and Edge Side Panel QA form-testing profile vault, RFC-safe synthetic fixture injector, accessibility auditor, and Playwright/Cypress locator exporter.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Nana Studio"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #0b1120;
+        --panel: #111827;
+        --card: #172033;
+        --border: #24324a;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --sky: #38bdf8;
+        --emerald: #34d399;
+        --violet: #a78bfa;
+        --amber: #f59e0b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+      }
+      a { color: var(--sky); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: var(--panel);
+        padding: 16px 0;
+      }
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #0284c7, #7c3aed);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        color: #fff;
+      }
+      nav { display: flex; gap: 20px; font-weight: 600; font-size: 0.95rem; }
+      .hero {
+        padding: 64px 0 48px;
+        border-bottom: 1px solid var(--border);
+      }
+      .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+      .badge {
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--emerald);
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.15;
+        margin: 0 0 16px;
+      }
+      .lead {
+        max-width: 720px;
+        color: var(--muted);
+        font-size: 1.1rem;
+        margin: 0 0 28px;
+      }
+      .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .btn-primary { background: #0284c7; color: #fff; }
+      .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+      section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+      h2 { font-size: 1.6rem; margin: 0 0 20px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--sky); }
+      .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      pre {
+        background: #060a14;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        overflow-x: auto;
+        font-family: Consolas, monospace;
+        font-size: 0.88rem;
+        color: #cbd5e1;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th, td {
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.92rem;
+      }
+      th { background: var(--card); color: var(--sky); }
+      footer {
+        padding: 28px 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/synthetic-qa-form-test-data-playwright-locator.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free QA Form & Locator Tool &rarr;</a>
+</div>
+    <header>
+      <div class="wrap nav-bar">
+        <a class="brand" href="https://amiyaaa.com/formloom/">
+          <span class="brand-icon" aria-hidden="true">FL</span>
+          <span>FormLoom v1.0.0</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#permissions">MV3 Security</a>
+          <a href="../tools/synthetic-qa-form-test-data-playwright-locator.html">Interactive Demo</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="badge-row">
+          <span class="badge">100% Local Storage</span>
+          <span class="badge">0 Host Permissions</span>
+          <span class="badge">RFC-2606 &amp; RFC-5737 Safe</span>
+          <span class="badge">Chrome &amp; Edge MV3</span>
+        </div>
+        <h1>QA Form-Testing Profile Vault &amp; Locator Studio for Chrome and Edge</h1>
+        <p class="lead">
+          FormLoom runs entirely inside your browser Side Panel. Generate deterministic RFC-safe
+          synthetic QA personas, inject multi-field forms on demand, audit WCAG accessibility gaps,
+          and export stability-ranked Playwright, Cypress, and Markdown QA test matrices with zero
+          telemetry.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../tools/synthetic-qa-form-test-data-playwright-locator.html">Launch Offline Demo</a>
+          <a class="btn btn-secondary" href="privacy.html">Inspect Privacy Guarantees</a>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Core QA Capabilities</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Deterministic RFC-Safe Fixtures</h3>
+            <p>
+              Seeded Mulberry32 PRNG produces reproducible profiles using <code>@example.com</code>
+              emails, <code>+1-555-01xx</code> fictional phones, RFC-5737 IPv4 addresses, ISO-7812
+              MII-9 Luhn-valid <code>TEST_CARD</code> digits, CJK/RTL locales, and 255-char
+              overflow edge cases.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Smart Field Matching &amp; Injection</h3>
+            <p>
+              Classifies <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and
+              <code>&lt;textarea&gt;</code> controls via <code>autocomplete</code>, native input
+              type, labels, and attributes, firing React/Vue-compatible native events only when you
+              click Fill.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Accessibility &amp; Validation Audit</h3>
+            <p>
+              Scores every inspected form from 0 to 100 across missing accessible labels, missing
+              WCAG 2.1 SC 1.3.5 autocomplete tokens, duplicate DOM IDs, weak text input types, and
+              missing validation constraints.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Playwright, Cypress &amp; Matrix Export</h3>
+            <p>
+              Ranks locators by stability (<code>getByTestId</code>, <code>getByLabel</code>,
+              <code>getByRole</code>, <code>cy.get</code>) and exports runnable specs, Markdown QA
+              matrices, and lossless versioned JSON profile vaults.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="sample-code">
+        <h2>Instant Automation Spec Output</h2>
+        <pre>import { test, expect } from '@playwright/test';
+
+test('fills form using Standard QA Persona (seed 1001)', async ({ page }) =&gt; {
+  await page.goto('https://example.com/qa-sandbox/checkout');
+  await page.getByTestId('checkout-first-name').fill('Alex');
+  await page.getByTestId('checkout-email').fill('alex.fixture@example.com');
+  await page.getByLabel('Contact Phone').fill('+1-555-0142');
+  await page.getByTestId('checkout-test-card').fill('9900-4821-7390-1127');
+});</pre>
+      </section>
+
+      <section id="permissions">
+        <h2>Minimal MV3 Permissions Architecture</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Scope</th>
+              <th>Exact Usage in FormLoom</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sidePanel</code></td>
+              <td>Browser UI</td>
+              <td>Renders the FormLoom QA workbench alongside the active browser tab.</td>
+            </tr>
+            <tr>
+              <td><code>storage</code></td>
+              <td>Local Only</td>
+              <td>Persists synthetic QA profiles exclusively in <code>chrome.storage.local</code>.</td>
+            </tr>
+            <tr>
+              <td><code>activeTab</code></td>
+              <td>User-Initiated</td>
+              <td>Grants temporary access to the active tab only after clicking Inspect or Fill.</td>
+            </tr>
+            <tr>
+              <td><code>scripting</code></td>
+              <td>On-Demand</td>
+              <td>Extracts form descriptors and injects synthetic values when triggered by the user.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>FormLoom v1.0.0 &middot; Built by Nana Studio</span>
+      <span>
+        <a href="https://amiyaaa.com/formloom/">Home</a> &middot;
+        <a href="../tools/synthetic-qa-form-test-data-playwright-locator.html">Demo</a> &middot;
+        <a href="privacy.html">Privacy Policy</a>
+      </span>
+    </footer>
+  </body>
+</html>

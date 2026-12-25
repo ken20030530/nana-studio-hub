@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WCAG Contrast & Tailwind v4 @theme | Nana Studio</title>
+  <meta name="description" content="Audit WCAG 2.1 AA/AAA contrast ratios with nearest-accessible hex suggestions, and convert CSS :root vars into Tailwind v4 @theme and W3C DTCG JSON." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/wcag-color-contrast-tailwind-theme.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WCAG Contrast & Tailwind v4 @theme | Nana Studio" />
+  <meta property="og:description" content="Audit WCAG 2.1 AA/AAA contrast ratios with nearest-accessible hex suggestions, and convert CSS :root vars into Tailwind v4 @theme and W3C DTCG JSON." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/wcag-color-contrast-tailwind-theme.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WCAG Contrast & Tailwind v4 @theme","url":"https://amiyaaa.com/tools/wcag-color-contrast-tailwind-theme.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are WCAG 2.1 AA and AAA contrast ratios and accessible color suggestions calculated?","acceptedAnswer":{"@type":"Answer","text":"It computes exact W3C sRGB relative luminance to test Normal Text (AA >= 4.5:1, AAA >= 7.0:1) and Large Text (AA >= 3.0:1, AAA >= 4.5:1), then searches minimal HSL lightness shifts on your foreground hue to suggest the nearest compliant AA and AAA hex values."}},{"@type":"Question","name":"What does the CSS :root to Tailwind CSS v4 @theme and W3C DTCG converter generate?","acceptedAnswer":{"@type":"Answer","text":"It parses custom properties from your :root stylesheet, maps them into Tailwind v4 CSS-first @theme namespaces (--color-*, --radius-*, --spacing-*, --font-*, --shadow-*), and emits a spec-compliant W3C Design Tokens Community Group JSON file using $value and $type."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free A11y &amp; Design Token Studio &middot; WCAG 2.1 + Tailwind v4 @theme + DTCG</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">WCAG Contrast & Tailwind v4 @theme</h1>
+        <p class="lead" style="margin-left:0;">Audit WCAG 2.1 AA/AAA contrast ratios with nearest-accessible hex suggestions, and convert CSS :root vars into Tailwind v4 @theme and W3C DTCG JSON.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Foreground: <input id="fgPick" type="color" value="#6366f1" /> <input id="fgHex" type="text" value="#6366f1" style="width:96px;" /></label>
+          <label>Background: <input id="bgPick" type="color" value="#ffffff" /> <input id="bgHex" type="text" value="#ffffff" style="width:96px;" /></label>
+          <button id="btnSwap" class="btn btn-secondary" type="button">Swap Colors</button>
+          <button id="btnApplyAA" class="btn btn-secondary" type="button">Apply Nearest AA</button>
+          <button id="btnApplyAAA" class="btn btn-secondary" type="button">Apply Nearest AAA</button>
+        </div>
+        <div id="contrastBox" class="contrast-preview">
+          <div style="font-size:24px; font-weight:800; margin-bottom:6px;">Large Heading Sample (24px Bold)</div>
+          <div style="font-size:16px;">Normal body text sample (16px) — verify crisp readability across light and dark surfaces.</div>
+        </div>
+        <div id="contrastStats" class="stat-grid"></div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+        <div class="controls">
+          <button id="btnSampleCss" class="btn btn-secondary" type="button">Load Sample :root Tokens</button>
+          <button id="btnCopyTw" class="btn btn-primary" type="button">Copy Tailwind v4 @theme</button>
+          <button id="btnCopyDtcg" class="btn btn-secondary" type="button">Copy W3C DTCG JSON</button>
+          <button id="btnDlDtcg" class="btn btn-secondary" type="button">Download tokens.json</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste CSS :root Custom Properties</span></div>
+            <textarea id="cssInput" placeholder=":root {&#10;  --color-primary: #4f46e5;&#10;  --radius-card: 12px;&#10;}"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Tailwind CSS v4 @theme Output</span></div>
+            <textarea id="twOut" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>W3C DTCG Design Tokens JSON ($value / $type)</span></div>
+          <textarea id="dtcgOut" readonly style="min-height:160px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How are WCAG 2.1 AA and AAA contrast ratios and accessible color suggestions calculated?</h4>
+        <p>It computes exact W3C sRGB relative luminance to test Normal Text (AA &gt;= 4.5:1, AAA &gt;= 7.0:1) and Large Text (AA &gt;= 3.0:1, AAA &gt;= 4.5:1), then searches minimal HSL lightness shifts on your foreground hue to suggest the nearest compliant AA and AAA hex values.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What does the CSS :root to Tailwind CSS v4 @theme and W3C DTCG converter generate?</h4>
+        <p>It parses custom properties from your :root stylesheet, maps them into Tailwind v4 CSS-first @theme namespaces (--color-*, --radius-*, --spacing-*, --font-*, --shadow-*), and emits a spec-compliant W3C Design Tokens Community Group JSON file using $value and $type.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with StyleLoom Extension</h3>
+        <p>Inspect live webpage box models, audit element contrast with WCAG/APCA, map CSS Grid/logical props to Tailwind & export full-page Design Tokens in 1 click.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../styleloom/">Get StyleLoom Extension</a>
+        <a class="btn btn-secondary" href="../styleloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./pdf-merge-split-offline.html">Offline PDF Merge, Split & Inspector</a>
+<a href="./svg-to-favicon-pwa-icon-kit.html">SVG → Favicon .ico & PWA Icon Kit</a>
+<a href="./curl-to-fetch-python-typescript.html">cURL → TS, Python, Go & Rust</a>
+<a href="./regex-explainer-redos-checker.html">Regex Explainer & ReDoS Audit</a>
+<a href="./prompt-template-token-counter.html">Prompt Template & Token Counter</a>
+<a href="./csv-diff-comparison-offline.html">Offline CSV / TSV Dataset Diff</a></div>
+    </section>
+  
+      <script type="module">
+        import { auditContrastAndTailwindTheme } from './converters.js';
+        const fgPick = document.getElementById('fgPick');
+        const fgHex = document.getElementById('fgHex');
+        const bgPick = document.getElementById('bgPick');
+        const bgHex = document.getElementById('bgHex');
+        const contrastBox = document.getElementById('contrastBox');
+        const contrastStats = document.getElementById('contrastStats');
+        const cssInput = document.getElementById('cssInput');
+        const twOut = document.getElementById('twOut');
+        const dtcgOut = document.getElementById('dtcgOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function badge(ok, label) {
+          return '<span class="' + (ok ? 'badge-pass' : 'badge-fail') + '">' + label + ': ' + (ok ? 'PASS' : 'FAIL') + '</span>';
+        }
+        function run() {
+          last = auditContrastAndTailwindTheme(cssInput.value, { foreground: fgHex.value, background: bgHex.value });
+          const c = last.contrast;
+          contrastBox.style.color = c.foreground;
+          contrastBox.style.background = c.background;
+          contrastStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Contrast Ratio</div><div class="stat-val">' + c.ratioText + ' (' + c.grade + ')</div></div>' +
+            '<div class="stat-card"><div class="stat-label">WCAG Normal Text</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">' + badge(c.aaNormal, 'AA 4.5') + badge(c.aaaNormal, 'AAA 7.0') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">WCAG Large Text</div><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;">' + badge(c.aaLarge, 'AA 3.0') + badge(c.aaaLarge, 'AAA 4.5') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Nearest Accessible Hex</div><div style="margin-top:4px;font-size:13px;font-weight:700;">' +
+            '<div><span class="swatch-dot" style="background:' + c.suggestedAA.hex + '"></span>AA: ' + c.suggestedAA.hex + ' (' + c.suggestedAA.ratio + ':1)</div>' +
+            '<div><span class="swatch-dot" style="background:' + c.suggestedAAA.hex + '"></span>AAA: ' + c.suggestedAAA.hex + ' (' + c.suggestedAAA.ratio + ':1)</div></div></div>';
+          twOut.value = last.tailwindV4Theme;
+          dtcgOut.value = last.tokenCount ? last.dtcgJson : '';
+          status.textContent = last.tokenCount ? 'Extracted ' + last.tokenCount + ' CSS variables into Tailwind v4 @theme & W3C DTCG JSON.' : 'Contrast ratio: ' + c.ratioText + ' (' + c.grade + ').';
+        }
+        fgPick.addEventListener('input', () => { fgHex.value = fgPick.value; run(); });
+        bgPick.addEventListener('input', () => { bgHex.value = bgPick.value; run(); });
+        fgHex.addEventListener('input', () => { if (/^#[0-9a-f]{6}$/i.test(fgHex.value)) fgPick.value = fgHex.value; run(); });
+        bgHex.addEventListener('input', () => { if (/^#[0-9a-f]{6}$/i.test(bgHex.value)) bgPick.value = bgHex.value; run(); });
+        document.getElementById('btnSwap').addEventListener('click', () => {
+          const tmp = fgHex.value; fgHex.value = bgHex.value; bgHex.value = tmp;
+          if (/^#[0-9a-f]{6}$/i.test(fgHex.value)) fgPick.value = fgHex.value;
+          if (/^#[0-9a-f]{6}$/i.test(bgHex.value)) bgPick.value = bgHex.value;
+          run();
+        });
+        document.getElementById('btnApplyAA').addEventListener('click', () => {
+          if (!last) return;
+          fgHex.value = last.contrast.suggestedAA.hex; fgPick.value = fgHex.value; run();
+        });
+        document.getElementById('btnApplyAAA').addEventListener('click', () => {
+          if (!last) return;
+          fgHex.value = last.contrast.suggestedAAA.hex; fgPick.value = fgHex.value; run();
+        });
+        document.getElementById('btnSampleCss').addEventListener('click', () => {
+          cssInput.value = ':root {\n  --color-primary: #4f46e5;\n  --surface-bg: #f8fafc;\n  --text-main: #0f172a;\n  --radius-card: 16px;\n  --spacing-panel: 24px;\n  --font-sans: Inter, system-ui, sans-serif;\n  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.06);\n}';
+          run();
+        });
+        cssInput.addEventListener('input', run);
+        document.getElementById('btnCopyTw').addEventListener('click', async () => { await navigator.clipboard.writeText(twOut.value); status.textContent = 'Copied Tailwind v4 @theme CSS.'; });
+        document.getElementById('btnCopyDtcg').addEventListener('click', async () => { await navigator.clipboard.writeText(dtcgOut.value); status.textContent = 'Copied W3C DTCG JSON.'; });
+        document.getElementById('btnDlDtcg').addEventListener('click', () => {
+          if (!dtcgOut.value) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([dtcgOut.value], { type: 'application/json;charset=utf-8' }));
+          a.download = 'design-tokens.dtcg.json';
+          a.click();
+          status.textContent = 'Downloaded design-tokens.dtcg.json.';
+        });
+        run();
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dijkstra Shortest Path & DP Visualizer | Nana Studio</title>
+  <meta name="description" content="Trace Dijkstra shortest paths or 0/1 Knapsack dynamic programming tables with step-by-step relaxations and crisp inline SVG diagrams 100% locally offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/dijkstra-shortest-path-dp-table-visualizer.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dijkstra Shortest Path & DP Visualizer | Nana Studio" />
+  <meta property="og:description" content="Trace Dijkstra shortest paths or 0/1 Knapsack dynamic programming tables with step-by-step relaxations and crisp inline SVG diagrams 100% locally offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/dijkstra-shortest-path-dp-table-visualizer.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Dijkstra Shortest Path & DP Visualizer","url":"https://amiyaaa.com/tools/dijkstra-shortest-path-dp-table-visualizer.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Dijkstra reject negative edge weights?","acceptedAnswer":{"@type":"Answer","text":"Dijkstra assumes once a vertex is popped with minimum tentative distance, no later path can improve it. Negative edges break that invariant — use Bellman-Ford inside AlgoLoom Studio (/algoloom/) for negative-weight graphs."}},{"@type":"Question","name":"How are the 0/1 Knapsack optimal items reconstructed from the DP table?","acceptedAnswer":{"@type":"Answer","text":"After filling dp[i][w] = max(dp[i-1][w], dp[i-1][w - wt] + val), the engine backtracks from dp[n][W] to dp[0][0], highlighting every take/skip transition cell in the inline SVG trace."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free CS Algorithm Visualizer &middot; Dijkstra Shortest Path + 0/1 Knapsack DP SVG</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Dijkstra Shortest Path & DP Visualizer</h1>
+        <p class="lead" style="margin-left:0;">Trace Dijkstra shortest paths or 0/1 Knapsack dynamic programming tables with step-by-step relaxations and crisp inline SVG diagrams 100% locally offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Algorithm:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect</option>
+              <option value="dijkstra">Dijkstra Shortest Path</option>
+              <option value="knapsack">0/1 Knapsack DP Table</option>
+            </select>
+          </label>
+          <button id="btnSampleDijkstra" class="btn btn-secondary" type="button">Load Dijkstra Graph</button>
+          <button id="btnSampleKnapsack" class="btn btn-secondary" type="button">Load 0/1 Knapsack</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Trace Report</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Trace .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="algStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Graph Edges (Dijkstra) or Capacity + Items (Knapsack)</span></div>
+            <textarea id="inputBox" placeholder="source: S&#10;target: T&#10;S -> A : 4&#10;S -> B : 2&#10;B -> A : 1&#10;A -> T : 3"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Step-by-Step Markdown Trace / DP Table</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Live Inline SVG Algorithm Visualization</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Why does Dijkstra reject negative edge weights?</h4>
+        <p>Dijkstra assumes once a vertex is popped with minimum tentative distance, no later path can improve it. Negative edges break that invariant — use Bellman-Ford inside AlgoLoom Studio (/algoloom/) for negative-weight graphs.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How are the 0/1 Knapsack optimal items reconstructed from the DP table?</h4>
+        <p>After filling dp[i][w] = max(dp[i-1][w], dp[i-1][w - wt] + val), the engine backtracks from dp[n][W] to dp[0][0], highlighting every take/skip transition cell in the inline SVG trace.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with AlgoLoom Studio</h3>
+        <p>Explore interactive step-by-step traces for Dijkstra, Bellman-Ford, A*, Kruskal MST, Edmonds-Karp Max-Flow, 2D DP tables & crypto math in AlgoLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../algoloom/">Get AlgoLoom Studio</a>
+        <a class="btn btn-secondary" href="../algoloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./markdown-kanban-gantt-critical-path.html">Markdown Kanban → CPM Gantt SVG</a>
+<a href="./totp-uri-http-security-headers-auditor.html">TOTP URI & Security Headers Audit</a>
+<a href="./prisma-sql-state-machine-mermaid-svg.html">Prisma Schema & FSM → Mermaid SVG</a>
+<a href="./fighting-game-frame-data-punish-calculator.html">Fighting Game Frame Data & Punish</a>
+<a href="./monte-carlo-ev-kelly-criterion-calculator.html">Monte Carlo EV & Fractional Kelly</a>
+<a href="./log-parser-template-cluster-pii-redactor.html">Log Template Cluster & PII Scrubber</a></div>
+    </section>
+  
+      <script type="module">
+        import { runShortestPathAndKnapsackDemo } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const algStats = document.getElementById('algStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { algStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = runShortestPathAndKnapsackDemo(inputBox.value, modeSel.value);
+          if (!last.ok) { algStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          if (last.mode === 'dijkstra') {
+            const d = last.dijkstra;
+            algStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Algorithm</div><div class="stat-val">Dijkstra</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Shortest Path</div><div class="stat-val" style="font-size:15px;">' + (d.reachable ? d.path.join(' &rarr; ') : 'Unreachable') + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Total Cost</div><div class="stat-val">' + (d.reachable ? d.totalCost : 'inf') + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Settled Steps</div><div class="stat-val">' + d.steps.length + '</div></div>';
+            status.textContent = d.reachable ? 'Shortest path cost = ' + d.totalCost + ' (' + d.path.join(' -> ') + ').' : 'Target is unreachable from source.';
+          } else {
+            const k = last.knapsack;
+            algStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Algorithm</div><div class="stat-val">0/1 Knapsack</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Optimal Value</div><div class="stat-val">' + k.maxValue + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Weight Used</div><div class="stat-val">' + k.totalWeight + ' / ' + k.capacity + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Items Picked</div><div class="stat-val">' + k.selectedItems.length + ' / ' + k.items.length + '</div></div>';
+            status.textContent = 'Computed ' + (k.items.length + 1) + 'x' + (k.capacity + 1) + ' DP table locally (optimal value = ' + k.maxValue + ').';
+          }
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+        }
+        document.getElementById('btnSampleDijkstra').addEventListener('click', () => {
+          modeSel.value = 'dijkstra';
+          inputBox.value = 'source: S\ntarget: T\nS -> A : 4\nS -> B : 2\nB -> A : 1\nA -> C : 3\nB -> C : 6\nB -> D : 5\nC -> T : 2\nD -> T : 1';
+          run();
+        });
+        document.getElementById('btnSampleKnapsack').addEventListener('click', () => {
+          modeSel.value = 'knapsack';
+          inputBox.value = 'capacity: 7\nServer, w=3, v=40\nBattery, w=2, v=25\nSensor, w=1, v=14\nAntenna, w=4, v=50\nRelay, w=3, v=36';
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied Markdown algorithm trace.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = last.mode + '-trace.svg';
+          a.click();
+          status.textContent = 'Downloaded ' + last.mode + '-trace.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

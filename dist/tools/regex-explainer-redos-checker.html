@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Regex Explainer & ReDoS Audit | Nana Studio</title>
+  <meta name="description" content="Break down ECMAScript regex syntax token by token, inspect capturing groups and flags, and statically audit ReDoS catastrophic backtracking locally." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/regex-explainer-redos-checker.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Offline Regex Explainer & ReDoS Audit | Nana Studio" />
+  <meta property="og:description" content="Break down ECMAScript regex syntax token by token, inspect capturing groups and flags, and statically audit ReDoS catastrophic backtracking locally." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/regex-explainer-redos-checker.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Offline Regex Explainer & ReDoS Audit","url":"https://amiyaaa.com/tools/regex-explainer-redos-checker.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is ReDoS (Regular Expression Denial of Service) and how does static auditing detect it safely?","acceptedAnswer":{"@type":"Answer","text":"ReDoS occurs when an NFA regex engine hits exponential or polynomial backtracking on crafted non-matching input (such as nested quantifiers like ([a-z]+)+ or overlapping alternations like (a|ab)+). This tool analyzes the pattern structure statically in O(n) time without executing the regex against attacker strings, so it can never freeze your browser."}},{"@type":"Question","name":"How should I fix a CRITICAL or WARN ReDoS finding?","acceptedAnswer":{"@type":"Answer","text":"Flatten nested repetitions (e.g. rewrite ([a-z]+)+ as [a-z]+), make alternation branches mutually exclusive, replace greedy .* with specific negated character classes like [^/\\n]+, and bound quantifiers with explicit limits like {1,128}."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Regex Security Tool &middot; Token Explainer + Static ReDoS Auditor</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Offline Regex Explainer & ReDoS Audit</h1>
+        <p class="lead" style="margin-left:0;">Break down ECMAScript regex syntax token by token, inspect capturing groups and flags, and statically audit ReDoS catastrophic backtracking locally.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label style="flex:1; min-width:260px;">Regex Pattern:
+            <input id="patBox" type="text" placeholder="e.g. ^([a-z]+)+$ or ^(?<year>\d{4})-(?<month>\d{2})$" />
+          </label>
+          <label>Flags: <input id="flgBox" type="text" value="g" placeholder="gimsu" style="width:82px;" /></label>
+        </div>
+        <div class="controls">
+          <button id="btnSampleVuln" class="btn btn-secondary" type="button">Load Vulnerable ReDoS Regex</button>
+          <button id="btnSampleSafe" class="btn btn-secondary" type="button">Load Safe ISO Date Regex</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Audit Report (Markdown)</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="redosStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Static ReDoS Findings &amp; Safe Rewrite Advice</span></div>
+            <textarea id="auditOut" readonly></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Token-by-Token &amp; Group Explanation (Markdown)</span></div>
+            <textarea id="explainOut" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>What is ReDoS (Regular Expression Denial of Service) and how does static auditing detect it safely?</h4>
+        <p>ReDoS occurs when an NFA regex engine hits exponential or polynomial backtracking on crafted non-matching input (such as nested quantifiers like ([a-z]+)+ or overlapping alternations like (a|ab)+). This tool analyzes the pattern structure statically in O(n) time without executing the regex against attacker strings, so it can never freeze your browser.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How should I fix a CRITICAL or WARN ReDoS finding?</h4>
+        <p>Flatten nested repetitions (e.g. rewrite ([a-z]+)+ as [a-z]+), make alternation branches mutually exclusive, replace greedy .* with specific negated character classes like [^/\n]+, and bound quantifiers with explicit limits like {1,128}.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with RegexLoom & Log Studio</h3>
+        <p>Want a visual Regex AST explorer, multi-case unit test matrix, 5-language codegen & offline Nginx/JSONL structured log studio? Launch RegexLoom free.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../regexloom/">Get RegexLoom & Log Studio</a>
+        <a class="btn btn-secondary" href="../regexloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./prompt-template-token-counter.html">Prompt Template & Token Counter</a>
+<a href="./csv-diff-comparison-offline.html">Offline CSV / TSV Dataset Diff</a>
+<a href="./jwt-decoder-csp-security-auditor.html">JWT Decoder & CSP Auditor</a>
+<a href="./sql-to-erd-mermaid-svg-diagram.html">SQL DDL → ERD Mermaid & SVG</a>
+<a href="./cron-expression-explainer-timezone.html">Cron Explainer & Next UTC Runs</a>
+<a href="./oklch-tailwind-palette-generator.html">OKLCH 50-950 Tailwind Palette</a></div>
+    </section>
+  
+      <script type="module">
+        import { explainRegexAndAuditRedos } from './converters.js';
+        const patBox = document.getElementById('patBox');
+        const flgBox = document.getElementById('flgBox');
+        const redosStats = document.getElementById('redosStats');
+        const auditOut = document.getElementById('auditOut');
+        const explainOut = document.getElementById('explainOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function riskBadge(level) {
+          const cls = level === 'CRITICAL' ? 'badge-fail' : level === 'WARN' ? 'badge-warn' : 'badge-pass';
+          return '<span class="' + cls + '">' + level + '</span>';
+        }
+        function run() {
+          last = explainRegexAndAuditRedos(patBox.value, flgBox.value);
+          if (!patBox.value.trim()) {
+            redosStats.innerHTML = '';
+            auditOut.value = '';
+            explainOut.value = '';
+            status.textContent = '';
+            return;
+          }
+          if (!last.ok) {
+            redosStats.innerHTML = '<div class="stat-card"><div class="stat-label">Syntax</div><div style="margin-top:6px;"><span class="badge-fail">INVALID</span></div></div>';
+            auditOut.value = last.error;
+            explainOut.value = '';
+            status.textContent = last.error;
+            return;
+          }
+          redosStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">ReDoS Risk</div><div style="margin-top:6px;">' + riskBadge(last.riskLevel) + ' <strong style="margin-left:6px;">' + last.riskScore + '/100</strong></div></div>' +
+            '<div class="stat-card"><div class="stat-label">Tokens Parsed</div><div class="stat-val">' + last.tokens.length + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Groups</div><div class="stat-val">' + last.groups.length + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Findings</div><div class="stat-val">' + last.findings.length + '</div></div>';
+          const auditLines = last.findings.length
+            ? last.findings.map((f, i) => (i + 1) + '. [' + f.severity + '] ' + f.title + '\n   Subpattern: ' + f.subpattern + '\n   Why: ' + f.detail + '\n   Rewrite: ' + f.rewriteAdvice)
+            : ['[SAFE] No catastrophic backtracking anti-patterns detected.\n\nAdvice:\n- ' + last.safeRewriteSuggestions.join('\n- ')];
+          auditOut.value = auditLines.join('\n\n');
+          explainOut.value = last.explanationMarkdown;
+          status.textContent = 'Audited /' + last.pattern + '/' + last.flags + ' statically — Risk: ' + last.riskLevel + '.';
+        }
+        document.getElementById('btnSampleVuln').addEventListener('click', () => {
+          patBox.value = '^([a-zA-Z0-9_]+)+@(a|ab)+\\.com$';
+          flgBox.value = 'i';
+          run();
+        });
+        document.getElementById('btnSampleSafe').addEventListener('click', () => {
+          patBox.value = '^(?<year>\\d{4})-(?<month>0[1-9]|1[0-2])-(?<day>0[1-9]|[12]\\d|3[01])$';
+          flgBox.value = '';
+          run();
+        });
+        [patBox, flgBox].forEach((el) => el.addEventListener('input', run));
+        document.getElementById('btnCopyMd').addEventListener('click', async () => {
+          if (!last || !last.ok) return;
+          await navigator.clipboard.writeText(last.explanationMarkdown);
+          status.textContent = 'Copied Regex & ReDoS Markdown report.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

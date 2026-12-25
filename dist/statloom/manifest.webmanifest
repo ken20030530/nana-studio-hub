@@ -1,0 +1,20 @@
+{
+  "name": "StatLoom Studio",
+  "short_name": "StatLoom",
+  "version": "1.0.0",
+  "description": "100% offline hypothesis testing, A/B power sizing, Bayesian Beta-Binomial inference, and APA 7th formatting workbench.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

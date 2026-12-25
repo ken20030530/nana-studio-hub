@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A/B Power, Welch t & Bayesian Calculator | Nana Studio</title>
+  <meta name="description" content="Compute A/B test sample sizes, days to significance, Welch two-sample t-tests, Bayesian P(B>A) posteriors, and APA 7th sentences 100% offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/ab-test-sample-size-welch-t-bayesian-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="A/B Power, Welch t & Bayesian Calculator | Nana Studio" />
+  <meta property="og:description" content="Compute A/B test sample sizes, days to significance, Welch two-sample t-tests, Bayesian P(B>A) posteriors, and APA 7th sentences 100% offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/ab-test-sample-size-welch-t-bayesian-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"A/B Power, Welch t & Bayesian Calculator","url":"https://amiyaaa.com/tools/ab-test-sample-size-welch-t-bayesian-calculator.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are A/B sample size, Welch degrees of freedom, and Bayesian P(B>A) computed offline?","acceptedAnswer":{"@type":"Answer","text":"A/B sizing uses exact two-proportion normal power quantiles; Welch t-tests compute Welch-Satterthwaite degrees of freedom and exact two-tailed p-values via the regularized incomplete beta function; Bayesian P(B>A) integrates Beta-Binomial posteriors numerically in pure JS."}},{"@type":"Question","name":"Does it format results into publication-ready APA 7th edition sentences?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both A/B proportion z-tests and Welch two-sample t-tests automatically emit APA 7th edition statistical sentences (omitting leading zeros on p-values, using p \u003c .001, reporting t(df), confidence intervals, and Hedges g)."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Statistics Lab &middot; A/B Power Sizing + Welch t-Test + Bayesian Beta-Binomial + APA 7th</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">A/B Power, Welch t & Bayesian Calculator</h1>
+        <p class="lead" style="margin-left:0;">Compute A/B test sample sizes, days to significance, Welch two-sample t-tests, Bayesian P(B>A) posteriors, and APA 7th sentences 100% offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Analysis Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect (A/B or Welch t)</option>
+              <option value="ab">A/B Sample Size + Bayesian P(B&gt;A)</option>
+              <option value="welch">Welch Two-Sample t-Test</option>
+            </select>
+          </label>
+          <button id="btnSampleAb" class="btn btn-secondary" type="button">Load SaaS A/B Funnel</button>
+          <button id="btnSampleWelch" class="btn btn-secondary" type="button">Load Welch Two-Sample</button>
+          <button id="btnCopyApa" class="btn btn-primary" type="button">Copy APA 7th Sentence</button>
+          <button id="btnCopyMd" class="btn btn-secondary" type="button">Copy Full Report</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Plot .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="statCards" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter A/B Funnel Spec OR Group A / Group B Samples</span></div>
+            <textarea id="inputBox" placeholder="baseline: 5%&#10;mde: 15%&#10;alpha: 0.05&#10;power: 0.80&#10;dailyTraffic: 2000&#10;visitorsA: 5000&#10;conversionsA: 250&#10;visitorsB: 5000&#10;conversionsB: 300"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Statistical Report &amp; APA 7th Edition Output</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Live Posterior / Sampling Distribution SVG</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How are A/B sample size, Welch degrees of freedom, and Bayesian P(B&gt;A) computed offline?</h4>
+        <p>A/B sizing uses exact two-proportion normal power quantiles; Welch t-tests compute Welch-Satterthwaite degrees of freedom and exact two-tailed p-values via the regularized incomplete beta function; Bayesian P(B&gt;A) integrates Beta-Binomial posteriors numerically in pure JS.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does it format results into publication-ready APA 7th edition sentences?</h4>
+        <p>Yes. Both A/B proportion z-tests and Welch two-sample t-tests automatically emit APA 7th edition statistical sentences (omitting leading zeros on p-values, using p &lt; .001, reporting t(df), confidence intervals, and Hedges g).</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with StatLoom Studio</h3>
+        <p>Run Welch t-tests, Mann-Whitney U, Chi-Square, One-Way ANOVA, A/B power sizing, Bayesian Beta-Binomial inference & SVG plots offline in StatLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../statloom/">Get StatLoom Studio</a>
+        <a class="btn btn-secondary" href="../statloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./csv-to-latex-booktabs-bibtex-cleaner.html">CSV → LaTeX Booktabs & BibTeX</a>
+<a href="./qa-bug-report-github-jira-ticket-generator.html">QA Bug Report & Ticket Builder</a>
+<a href="./tactical-dice-probability-ev-simulator.html">Tactical Dice EV & Slot Simulator</a>
+<a href="./spreadsheet-formula-npv-irr-sensitivity-calculator.html">Spreadsheet DAG, NPV & IRR Calc</a>
+<a href="./llm-arena-bradley-terry-elo-rouge-kappa-calculator.html">Bradley-Terry Elo, ROUGE & Kappa</a>
+<a href="./erlang-c-queueing-latency-slo-burn-rate-calculator.html">Erlang-C M/M/c & SLO Burn-Rate</a></div>
+    </section>
+  
+      <script type="module">
+        import { computeAbPowerAndWelchT } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const statCards = document.getElementById('statCards');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { statCards.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = computeAbPowerAndWelchT(inputBox.value, modeSel.value);
+          if (!last.ok) { statCards.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          if (last.mode === 'ab') {
+            const a = last.ab;
+            statCards.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Sample / Variant</div><div class="stat-val">' + a.samplePerVariant.toLocaleString('en-US') + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Days to Sig.</div><div class="stat-val">' + a.daysToSignificance + ' days</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Bayesian P(B&gt;A)</div><div class="stat-val">' + last.bayesian.probBGtAPct + '%</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Two-Prop p-value</div><div class="stat-val">' + a.observed.pValue + '</div></div>';
+            status.textContent = 'Computed A/B sample size (' + a.samplePerVariant + '/variant) and Bayesian P(B>A) = ' + last.bayesian.probBGtAPct + '% locally.';
+          } else {
+            const w = last.welch;
+            statCards.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Welch t (df)</div><div class="stat-val">' + w.tStat + ' (' + w.df.toFixed(1) + ')</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Two-Tailed p</div><div class="stat-val">' + (w.pValue < 0.001 ? '< .001' : w.pValue) + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Hedges g</div><div class="stat-val">' + w.hedgesG + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">P(μB &gt; μA)</div><div class="stat-val">' + last.bayesian.probBGtAPct + '%</div></div>';
+            status.textContent = 'Computed Welch t(' + w.df.toFixed(2) + ') = ' + w.tStat + ' and APA 7th sentence locally.';
+          }
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+        }
+        document.getElementById('btnSampleAb').addEventListener('click', () => {
+          modeSel.value = 'ab';
+          inputBox.value = [
+            'baseline: 5%',
+            'mde: 15%',
+            'alpha: 0.05',
+            'power: 0.80',
+            'dailyTraffic: 2000',
+            'visitorsA: 5000',
+            'conversionsA: 250',
+            'visitorsB: 5000',
+            'conversionsB: 300',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleWelch').addEventListener('click', () => {
+          modeSel.value = 'welch';
+          inputBox.value = [
+            'alpha: 0.05',
+            'labelA: Control',
+            'labelB: Treatment',
+            'Group A: 12.1, 13.4, 11.8, 12.9, 13.0, 12.5, 13.2',
+            'Group B: 15.2, 16.0, 14.9, 15.8, 16.3, 15.1, 15.7',
+          ].join('\n');
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyApa').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.apaSentence); status.textContent = 'Copied APA 7th edition sentence.'; });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied statistical Markdown report.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok || !last.svg) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'statloom-' + last.mode + '.svg';
+          a.click();
+          status.textContent = 'Downloaded statloom-' + last.mode + '.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

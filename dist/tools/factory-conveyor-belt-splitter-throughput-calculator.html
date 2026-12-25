@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conveyor Belt & Factory Throughput | Nana Studio</title>
+  <meta name="description" content="Simulate conveyor belts, splitters, mergers, mixers, and smelters offline to detect cycles, compute items/min throughput, and export SVG flow maps." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/factory-conveyor-belt-splitter-throughput-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Conveyor Belt & Factory Throughput | Nana Studio" />
+  <meta property="og:description" content="Simulate conveyor belts, splitters, mergers, mixers, and smelters offline to detect cycles, compute items/min throughput, and export SVG flow maps." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/factory-conveyor-belt-splitter-throughput-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Conveyor Belt & Factory Throughput","url":"https://amiyaaa.com/tools/factory-conveyor-belt-splitter-throughput-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the factory belt calculator detect loops and pinpoint bottleneck machines?","acceptedAnswer":{"@type":"Answer","text":"It runs Kahn topological sort to catch conveyor cycles immediately without infinite loops, then propagates steady-state items/min through splitters, mergers, ratio smelters, and balanced mixers to flag saturated machines and belts."}},{"@type":"Question","name":"Can I model multi-input mixers and unequal splitter ratios?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mixers require balanced supply from all incoming lines (reporting starved branches), and any outgoing edge from a splitter accepts w=\u003cweight> and cap=\u003citems/min> to simulate priority belts and capacity caps."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Factory Logistics Tool &middot; Belt DAG Cycle Detection + Steady-State Items/Min + SVG Flow Map</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Conveyor Belt & Factory Throughput</h1>
+        <p class="lead" style="margin-left:0;">Simulate conveyor belts, splitters, mergers, mixers, and smelters offline to detect cycles, compute items/min throughput, and export SVG flow maps.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSampleFactory" class="btn btn-secondary" type="button">Load Smelter &amp; Splitter Line</button>
+          <button id="btnSampleMixer" class="btn btn-secondary" type="button">Load Balanced Mixer Contract</button>
+          <button id="btnSampleCycle" class="btn btn-secondary" type="button">Load Cycle Detection Demo</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Throughput Report</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Flow Map .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="factoryStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter Sources, Splitters, Mergers, Mixers, Smelters, Sinks &amp; Belt Links</span></div>
+            <textarea id="inputBox" placeholder="source IronMine rate=60&#10;splitter Split1 cap=60&#10;smelter FurnA cap=20&#10;smelter FurnB cap=40&#10;merger Merge1 cap=60&#10;sink Hub cap=120 target=50&#10;IronMine -> Split1&#10;Split1 -> FurnA -> Merge1&#10;Split1 -> FurnB -> Merge1&#10;Merge1 -> Hub"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Steady-State Throughput &amp; Bottleneck Report</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>XML-Safe Inline SVG Factory Flow Diagram (Red Dashed Ring = Bottleneck / Cycle)</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How does the factory belt calculator detect loops and pinpoint bottleneck machines?</h4>
+        <p>It runs Kahn topological sort to catch conveyor cycles immediately without infinite loops, then propagates steady-state items/min through splitters, mergers, ratio smelters, and balanced mixers to flag saturated machines and belts.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Can I model multi-input mixers and unequal splitter ratios?</h4>
+        <p>Yes. Mixers require balanced supply from all incoming lines (reporting starved branches), and any outgoing edge from a splitter accepts w=&lt;weight&gt; and cap=&lt;items/min&gt; to simulate priority belts and capacity caps.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with FactoryLoom: Belt Alchemy</h3>
+        <p>Build deterministic conveyor belts, splitters, mixers, smelters & underground tunnels across 24 contracts and Daily Shifts offline in FactoryLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../factoryloom/">Get FactoryLoom: Belt Alchemy</a>
+        <a class="btn btn-secondary" href="../factoryloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner.html">AI Chat & LaTeX Cleaner</a>
+<a href="./svg-to-png-webp-square-pad.html">SVG/Image → PNG/WebP & Square Pad</a>
+<a href="./json-to-csv-excel-markdown.html">JSON → CSV, Excel & Markdown</a></div>
+    </section>
+  
+      <script type="module">
+        import { simulateConveyorBeltThroughputDag } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const factoryStats = document.getElementById('factoryStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { factoryStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = simulateConveyorBeltThroughputDag(inputBox.value);
+          if (!last.ok) { factoryStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          factoryStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">DAG Status</div><div class="stat-val">' + (last.hasCycle ? 'CYCLE (' + last.cycleNodes.length + ')' : 'Acyclic OK') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Sink Throughput</div><div class="stat-val">' + last.totalSinkThroughput + ' items/min</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Primary Bottleneck</div><div class="stat-val">' + (last.bottleneck ? last.bottleneck.id + ' (' + last.bottleneck.utilizationPct + '%)' : '—') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Contract Target</div><div class="stat-val">' + (last.contractMet ? 'MET' : 'SHORTFALL / HALTED') + '</div></div>';
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+          status.textContent = 'Simulated ' + last.nodes.length + ' machines and ' + last.edges.length + ' conveyor belts locally.';
+        }
+        document.getElementById('btnSampleFactory').addEventListener('click', () => {
+          inputBox.value = [
+            'source IronMine rate=60',
+            'splitter Split1 cap=60',
+            'smelter FurnA cap=20 ratio=1',
+            'smelter FurnB cap=40 ratio=1',
+            'merger Merge1 cap=60',
+            'sink ContractHub cap=120 target=50',
+            'IronMine -> Split1',
+            'Split1 -> FurnA -> Merge1',
+            'Split1 -> FurnB -> Merge1',
+            'Merge1 -> ContractHub',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleMixer').addEventListener('click', () => {
+          inputBox.value = [
+            'source CopperOre rate=40',
+            'source TinOre rate=25',
+            'mixer BronzeMix cap=40 ratio=1',
+            'smelter BronzeSmelt cap=30 ratio=1',
+            'sink Delivery cap=100 target=25',
+            'CopperOre -> BronzeMix',
+            'TinOre -> BronzeMix',
+            'BronzeMix -> BronzeSmelt -> Delivery',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleCycle').addEventListener('click', () => {
+          inputBox.value = [
+            'source Mine rate=50',
+            'merger LoopIn cap=60',
+            'splitter LoopOut cap=60',
+            'sink Hub cap=100',
+            'Mine -> LoopIn -> LoopOut -> Hub',
+            'LoopOut -> LoopIn',
+          ].join('\n');
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied factory throughput Markdown report.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok || !last.svg) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'factoryloom-belt-flow.svg';
+          a.click();
+          status.textContent = 'Downloaded factoryloom-belt-flow.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON & CSV to TypeScript, Zod & SQL | Nana Studio</title>
+  <meta name="description" content="Infer strict TypeScript interfaces, Zod schemas, and PostgreSQL, SQLite, or MySQL CREATE TABLE + INSERT statements from JSON or CSV 100% locally." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/json-csv-to-typescript-sql-schema.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="JSON & CSV to TypeScript, Zod & SQL | Nana Studio" />
+  <meta property="og:description" content="Infer strict TypeScript interfaces, Zod schemas, and PostgreSQL, SQLite, or MySQL CREATE TABLE + INSERT statements from JSON or CSV 100% locally." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/json-csv-to-typescript-sql-schema.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JSON & CSV to TypeScript, Zod & SQL","url":"https://amiyaaa.com/tools/json-csv-to-typescript-sql-schema.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which SQL dialects and data types are automatically inferred?","acceptedAnswer":{"@type":"Answer","text":"It supports PostgreSQL, SQLite, and MySQL. Columns are automatically scanned across all rows to detect integers, floating-point numbers, booleans, ISO dates/timestamps, nested JSON, strings, and nullable fields."}},{"@type":"Question","name":"Does it safely quote SQL identifiers and escape single quotes?","acceptedAnswer":{"@type":"Answer","text":"Yes. Table and column identifiers are sanitized and quoted per dialect (double quotes for PostgreSQL/SQLite, backticks for MySQL), and string values properly escape single quotes to prevent broken SQL dumps."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Schema Generator &middot; TypeScript + Zod + PostgreSQL / SQLite / MySQL</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">JSON & CSV to TypeScript, Zod & SQL</h1>
+        <p class="lead" style="margin-left:0;">Infer strict TypeScript interfaces, Zod schemas, and PostgreSQL, SQLite, or MySQL CREATE TABLE + INSERT statements from JSON or CSV 100% locally.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Table Name: <input id="tblName" type="text" value="products" style="width:140px;" /></label>
+          <label>Interface Name: <input id="ifaceName" type="text" value="ProductRecord" style="width:155px;" /></label>
+          <label>SQL Dialect:
+            <select id="dialect" style="width:auto;">
+              <option value="postgresql">PostgreSQL</option>
+              <option value="sqlite">SQLite</option>
+              <option value="mysql">MySQL</option>
+            </select>
+          </label>
+          <button id="btnSampleJson" class="btn btn-secondary" type="button">Load Sample JSON</button>
+          <button id="btnSampleCsv" class="btn btn-secondary" type="button">Load Sample CSV</button>
+        </div>
+        <div class="controls">
+          <button id="btnCopyTs" class="btn btn-primary" type="button">Copy TypeScript Interface</button>
+          <button id="btnCopyZod" class="btn btn-secondary" type="button">Copy Zod Schema</button>
+          <button id="btnCopySql" class="btn btn-secondary" type="button">Copy SQL DDL + INSERT</button>
+          <button id="btnDlSql" class="btn btn-secondary" type="button">Download .sql</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste JSON Array or CSV / TSV Rows</span></div>
+            <textarea id="inputBox" placeholder='[{"id":1,"name":"CellLoom","price":9.99,"active":true}]'></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>TypeScript Interface &amp; Zod Validation Schema</span></div>
+            <textarea id="tsOut" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Auto-Typed SQL CREATE TABLE &amp; INSERT INTO</span></div>
+          <textarea id="sqlOut" readonly style="min-height:180px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which SQL dialects and data types are automatically inferred?</h4>
+        <p>It supports PostgreSQL, SQLite, and MySQL. Columns are automatically scanned across all rows to detect integers, floating-point numbers, booleans, ISO dates/timestamps, nested JSON, strings, and nullable fields.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does it safely quote SQL identifiers and escape single quotes?</h4>
+        <p>Yes. Table and column identifiers are sanitized and quoted per dialect (double quotes for PostgreSQL/SQLite, backticks for MySQL), and string values properly escape single quotes to prevent broken SQL dumps.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with CellLoom Extension</h3>
+        <p>Extract live webpage tables & ARIA grids straight into auto-typed SQL, TypeScript/Zod schemas, Excel (.xlsx) & Data Profiler stats in Chrome Side Panel.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/jjoegflcmcjndalnihcnhngkdpoaifdd" target="_blank" rel="noopener noreferrer">Get CellLoom Extension</a>
+        <a class="btn btn-secondary" href="../cellloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./wcag-color-contrast-tailwind-theme.html">WCAG Contrast & Tailwind v4 @theme</a>
+<a href="./pdf-merge-split-offline.html">Offline PDF Merge, Split & Inspector</a>
+<a href="./svg-to-favicon-pwa-icon-kit.html">SVG → Favicon .ico & PWA Icon Kit</a>
+<a href="./curl-to-fetch-python-typescript.html">cURL → TS, Python, Go & Rust</a>
+<a href="./regex-explainer-redos-checker.html">Regex Explainer & ReDoS Audit</a>
+<a href="./prompt-template-token-counter.html">Prompt Template & Token Counter</a></div>
+    </section>
+  
+      <script type="module">
+        import { jsonOrCsvToTypeScriptAndSql } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const tblName = document.getElementById('tblName');
+        const ifaceName = document.getElementById('ifaceName');
+        const dialect = document.getElementById('dialect');
+        const tsOut = document.getElementById('tsOut');
+        const sqlOut = document.getElementById('sqlOut');
+        const status = document.getElementById('status');
+        let last = { typescriptInterface: '', zodSchema: '', sqlFull: '', columns: [], rowCount: 0, error: '' };
+        function run() {
+          last = jsonOrCsvToTypeScriptAndSql(inputBox.value, {
+            tableName: tblName.value || 'records',
+            interfaceName: ifaceName.value || '',
+            dialect: dialect.value,
+          });
+          if (last.error && inputBox.value.trim()) {
+            status.textContent = last.error;
+            tsOut.value = '';
+            sqlOut.value = '';
+            return;
+          }
+          tsOut.value = last.columns.length ? last.typescriptInterface + '\n\n' + last.zodSchema : '';
+          sqlOut.value = last.sqlFull;
+          status.textContent = last.columns.length
+            ? 'Inferred ' + last.columns.length + ' typed columns across ' + last.rowCount + ' row(s) (' + dialect.value.toUpperCase() + ').'
+            : '';
+        }
+        document.getElementById('btnSampleJson').addEventListener('click', () => {
+          inputBox.value = JSON.stringify([
+            { id: 1, name: "CellLoom Pro", price: 9.99, active: true, released_at: "2026-12-01T08:00:00Z", notes: null },
+            { id: 2, name: "StyleLoom's Studio", price: 12.99, active: true, released_at: "2026-12-15T12:30:00Z", notes: "Tailwind v4 ready" }
+          ], null, 2);
+          run();
+        });
+        document.getElementById('btnSampleCsv').addEventListener('click', () => {
+          inputBox.value = 'id,product_name,price_usd,is_local,launch_date\n1,CellLoom,9.99,true,2026-12-01\n2,TubeLoom,9.99,true,2026-12-05\n3,VaultLoom,9.99,true,';
+          run();
+        });
+        [inputBox, tblName, ifaceName, dialect].forEach((el) => {
+          el.addEventListener('input', run);
+          el.addEventListener('change', run);
+        });
+        document.getElementById('btnCopyTs').addEventListener('click', async () => { await navigator.clipboard.writeText(last.typescriptInterface); status.textContent = 'Copied TypeScript interface.'; });
+        document.getElementById('btnCopyZod').addEventListener('click', async () => { await navigator.clipboard.writeText(last.zodSchema); status.textContent = 'Copied Zod schema.'; });
+        document.getElementById('btnCopySql').addEventListener('click', async () => { await navigator.clipboard.writeText(last.sqlFull); status.textContent = 'Copied SQL DDL & INSERT.'; });
+        document.getElementById('btnDlSql').addEventListener('click', () => {
+          if (!last.sqlFull) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.sqlFull], { type: 'text/sql;charset=utf-8' }));
+          a.download = (tblName.value || 'schema') + '.sql';
+          a.click();
+          status.textContent = 'Downloaded ' + a.download + '.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

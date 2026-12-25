@@ -1,0 +1,18 @@
+{
+  "name": "JsonLoom — Schema, JSONPath & Transform Studio",
+  "short_name": "JsonLoom",
+  "description": "100% offline JSON, YAML, and TOML workbench: RFC-9535 JSONPath, JSON Schema, RFC-6902/7396 Patch, CSV projection, and 5-lang codegen.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

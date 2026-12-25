@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Formatter, Dialect & Index Tool | Nana Studio</title>
+  <meta name="description" content="Format SQL, convert Postgres, MySQL, and SQLite syntax, flag anti-patterns like SELECT * or missing WHERE, and get CREATE INDEX suggestions offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/sql-formatter-dialect-index-advisor.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SQL Formatter, Dialect & Index Tool | Nana Studio" />
+  <meta property="og:description" content="Format SQL, convert Postgres, MySQL, and SQLite syntax, flag anti-patterns like SELECT * or missing WHERE, and get CREATE INDEX suggestions offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/sql-formatter-dialect-index-advisor.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SQL Formatter, Dialect & Index Tool","url":"https://amiyaaa.com/tools/sql-formatter-dialect-index-advisor.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which SQL anti-patterns does the offline query auditor catch?","acceptedAnswer":{"@type":"Answer","text":"It statically flags SELECT *, leading-wildcard LIKE '%...' searches that bypass B-tree indexes, dangerous UPDATE/DELETE queries missing WHERE, non-SARGable WHERE functions, and unbounded SELECT scans."}},{"@type":"Question","name":"How are composite CREATE INDEX column orders chosen?","acceptedAnswer":{"@type":"Answer","text":"It applies the ESR (Equality -> Sort -> Range) rule across WHERE filters and ORDER BY columns, plus JOIN ON lookup keys, formatted for PostgreSQL, MySQL, or SQLite."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free SQL Studio Tool &middot; Formatter + Dialect Rewrite + ESR Index Advisor</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">SQL Formatter, Dialect & Index Tool</h1>
+        <p class="lead" style="margin-left:0;">Format SQL, convert Postgres, MySQL, and SQLite syntax, flag anti-patterns like SELECT * or missing WHERE, and get CREATE INDEX suggestions offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Target Dialect:
+            <select id="dialSel" style="width:auto;">
+              <option value="postgres">PostgreSQL</option>
+              <option value="mysql">MySQL</option>
+              <option value="sqlite">SQLite</option>
+            </select>
+          </label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Slow Query</button>
+          <button id="btnCopySql" class="btn btn-primary" type="button">Copy Formatted SQL</button>
+          <button id="btnCopyIdx" class="btn btn-secondary" type="button">Copy CREATE INDEX DDL</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="sqlStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste SQL Query (PostgreSQL / MySQL / SQLite)</span></div>
+            <textarea id="inputBox" placeholder="select * from orders where status = 'paid' and note like '%vip%' order by created_at desc"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Formatted &amp; Dialect-Converted SQL</span></div>
+            <textarea id="sqlOut" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Anti-Pattern Audit &amp; CREATE INDEX Recommendations</span></div>
+          <textarea id="auditOut" readonly style="min-height:170px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which SQL anti-patterns does the offline query auditor catch?</h4>
+        <p>It statically flags SELECT *, leading-wildcard LIKE '%...' searches that bypass B-tree indexes, dangerous UPDATE/DELETE queries missing WHERE, non-SARGable WHERE functions, and unbounded SELECT scans.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How are composite CREATE INDEX column orders chosen?</h4>
+        <p>It applies the ESR (Equality -&gt; Sort -&gt; Range) rule across WHERE filters and ORDER BY columns, plus JOIN ON lookup keys, formatted for PostgreSQL, MySQL, or SQLite.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with SqlLoom Studio</h3>
+        <p>Transpile PostgreSQL, MySQL, SQLite & DuckDB queries, inspect EXPLAIN JSON plans & design composite indexes 100% offline in SqlLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../sqlloom/">Get SqlLoom Studio</a>
+        <a class="btn btn-secondary" href="../sqlloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./svg-path-optimizer-sprite-animator.html">SVG Optimizer & CSS Animator</a>
+<a href="./ipv4-ipv6-cidr-vlsm-subnet-calculator.html">IPv4/IPv6 CIDR & VLSM Calculator</a>
+<a href="./dijkstra-shortest-path-dp-table-visualizer.html">Dijkstra & 0/1 Knapsack DP Trace</a>
+<a href="./markdown-kanban-gantt-critical-path.html">Markdown Kanban → CPM Gantt SVG</a>
+<a href="./totp-uri-http-security-headers-auditor.html">TOTP URI & Security Headers Audit</a>
+<a href="./prisma-sql-state-machine-mermaid-svg.html">Prisma Schema & FSM → Mermaid SVG</a></div>
+    </section>
+  
+      <script type="module">
+        import { formatSqlAndAdviseIndexes } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const dialSel = document.getElementById('dialSel');
+        const sqlStats = document.getElementById('sqlStats');
+        const sqlOut = document.getElementById('sqlOut');
+        const auditOut = document.getElementById('auditOut');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { sqlStats.innerHTML = ''; sqlOut.value = ''; auditOut.value = ''; status.textContent = ''; return; }
+          last = formatSqlAndAdviseIndexes(inputBox.value, dialSel.value);
+          if (!last.ok) { sqlStats.innerHTML = ''; sqlOut.value = ''; auditOut.value = last.error; status.textContent = last.error; return; }
+          sqlStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Dialect</div><div class="stat-val">' + last.targetDialect.toUpperCase() + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Anti-Patterns</div><div class="stat-val">' + last.findings.length + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Index Ideas</div><div class="stat-val">' + last.indexSuggestions.length + '</div></div>';
+          sqlOut.value = last.formattedSql;
+          auditOut.value = last.reportMarkdown;
+          status.textContent = 'Formatted for ' + last.targetDialect.toUpperCase() + ' — ' + last.findings.length + ' audit finding(s), ' + last.indexSuggestions.length + ' index suggestion(s).';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = "select * from `orders` o join `customers` c on o.customer_id = c.id where o.status = 'paid' and o.note ilike '%priority%' and o.total_cents >= 5000 order by o.created_at desc limit 50;";
+          run();
+        });
+        [inputBox, dialSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopySql').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.formattedSql); status.textContent = 'Copied formatted SQL.'; });
+        document.getElementById('btnCopyIdx').addEventListener('click', async () => {
+          if (!last || !last.ok || !last.indexSuggestions.length) { status.textContent = 'No index suggestions available for this query.'; return; }
+          await navigator.clipboard.writeText(last.indexSuggestions.map((s) => s.ddl).join('\n'));
+          status.textContent = 'Copied CREATE INDEX DDL.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

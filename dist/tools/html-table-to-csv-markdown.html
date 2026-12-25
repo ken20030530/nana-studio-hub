@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free HTML Table & TSV to CSV / Markdown Converter | Nana Studio</title>
-  <meta name="description" content="Paste any HTML table or spreadsheet cells to convert instantly into Excel-safe UTF-8 CSV, TSV, and clean GitHub/Obsidian Markdown tables — 100% locally in your browser." />
+  <title>HTML Table & TSV to CSV / Markdown | Nana Studio</title>
+  <meta name="description" content="Convert HTML tables, CSV, or spreadsheet TSV cells into Excel-safe UTF-8 CSV and clean GitHub or Obsidian Markdown tables 100% locally in your browser." />
   <link rel="canonical" href="https://amiyaaa.com/tools/html-table-to-csv-markdown.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Free HTML Table & TSV to CSV / Markdown Converter | Nana Studio" />
-  <meta property="og:description" content="Paste any HTML table or spreadsheet cells to convert instantly into Excel-safe UTF-8 CSV, TSV, and clean GitHub/Obsidian Markdown tables — 100% locally in your browser." />
+  <meta property="og:title" content="HTML Table & TSV to CSV / Markdown | Nana Studio" />
+  <meta property="og:description" content="Convert HTML tables, CSV, or spreadsheet TSV cells into Excel-safe UTF-8 CSV and clean GitHub or Obsidian Markdown tables 100% locally in your browser." />
   <meta property="og:url" content="https://amiyaaa.com/tools/html-table-to-csv-markdown.html" />
   <meta property="og:site_name" content="Nana Studio" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free HTML Table & TSV to CSV / Markdown Converter","url":"https://amiyaaa.com/tools/html-table-to-csv-markdown.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HTML Table & TSV to CSV / Markdown","url":"https://amiyaaa.com/tools/html-table-to-csv-markdown.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this HTML table converter protect Excel exports from CSV formula injection?","acceptedAnswer":{"@type":"Answer","text":"Yes. It outputs UTF-8 BOM CSV so Excel preserves Unicode characters and prefixes risky leading characters (=, +, -, @) while escaping quotes and Markdown pipes locally in your browser."}},{"@type":"Question","name":"Are pasted spreadsheet rows or HTML tables uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. All HTML table, colspan, CSV, and TSV parsing runs 100% locally in JavaScript with zero server calls."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -22,10 +23,13 @@
         <span>Nana Studio</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="../#tools">12 Free Tools</a>
-        <a href="../#products">Extensions &amp; Apps</a>
-        <a href="../vaultloom/">VaultLoom</a>
-        <a href="../microloom/">MicroLoom</a>
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
       </nav>
     </div>
   </header>
@@ -33,8 +37,8 @@
     
       <section class="hero" style="padding: 36px 0 12px; text-align: left;">
         <span class="pill">Free Online Utility &middot; 100% Local Processing</span>
-        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free HTML Table & TSV to CSV / Markdown Converter</h1>
-        <p class="lead" style="margin-left:0;">Paste any HTML table or spreadsheet cells to convert instantly into Excel-safe UTF-8 CSV, TSV, and clean GitHub/Obsidian Markdown tables — 100% locally in your browser.</p>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">HTML Table & TSV to CSV / Markdown</h1>
+        <p class="lead" style="margin-left:0;">Convert HTML tables, CSV, or spreadsheet TSV cells into Excel-safe UTF-8 CSV and clean GitHub or Obsidian Markdown tables 100% locally in your browser.</p>
       </section>
       <section class="tool-workspace">
         <div class="controls">
@@ -111,6 +115,21 @@
           status.textContent = 'Downloaded table-export.csv (UTF-8 BOM).';
         });
       </script>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Does this HTML table converter protect Excel exports from CSV formula injection?</h4>
+        <p>Yes. It outputs UTF-8 BOM CSV so Excel preserves Unicode characters and prefixes risky leading characters (=, +, -, @) while escaping quotes and Markdown pipes locally in your browser.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Are pasted spreadsheet rows or HTML tables uploaded to a server?</h4>
+        <p>No. All HTML table, colspan, CSV, and TSV parsing runs 100% locally in JavaScript with zero server calls.</p>
+      </div></div>
+    </section>
+  
     
   </main>
   <footer class="site-footer">

@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TexLoom Studio — Offline LaTeX, BibTeX, Math Tools</title>
+    <meta
+      name="description"
+      content="Compile CSV and Markdown into LaTeX booktabs tables, clean and deduplicate BibTeX libraries, and render offline SVG math with zero CDNs."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0b1019" />
+    <link rel="canonical" href="https://amiyaaa.com/texloom/" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+
+    <meta property="og:title" content="TexLoom Studio — Offline LaTeX, BibTeX, Math Tools" />
+    <meta
+      property="og:description"
+      content="Compile CSV and Markdown into LaTeX booktabs tables, clean and deduplicate BibTeX libraries, and render offline SVG math with zero CDNs."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/texloom/" />
+    <meta property="og:site_name" content="TexLoom Studio" />
+    <meta property="og:image" content="https://amiyaaa.com/texloom/icon.svg" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="TexLoom Studio — Offline LaTeX, BibTeX, Math Tools" />
+    <meta
+      name="twitter:description"
+      content="Compile CSV and Markdown into LaTeX booktabs tables, clean and deduplicate BibTeX libraries, and render offline SVG math with zero CDNs."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "TexLoom Studio",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "url": "https://amiyaaa.com/texloom/",
+        "description": "Compile CSV and Markdown into LaTeX booktabs tables, clean and deduplicate BibTeX libraries, and render offline SVG math with zero CDNs.",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "CSV, TSV, and Markdown to LaTeX booktabs, longtable, tabularx, and matrix compiler",
+          "Pure-TypeScript BibTeX parser, IEEE/ACM field validator, deduplicator, and acronym protector",
+          "Bidirectional Unicode math symbol to LaTeX macro converter",
+          "Zero-CDN offline SVG mathematical formula renderer"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Nana Studio",
+          "url": "https://amiyaaa.com/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-BlK8rZxI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-BywuyAw4.css">
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/csv-to-latex-booktabs-bibtex-cleaner.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free LaTeX & BibTeX Cleaner &rarr;</a>
+</div>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="brand">
+          <img class="brand-icon" src="./icon.svg" alt="TexLoom Studio Logo" width="44" height="44" />
+          <div class="brand-text">
+            <h1>
+              TexLoom Studio
+              <span class="version-pill">v1.0.0</span>
+            </h1>
+            <p class="brand-subtitle">
+              100% Offline Academic LaTeX Table Compiler, BibTeX Cleaner &amp; Zero-CDN SVG Math Workbench
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="offline-badge"><span class="offline-dot"></span>100% Local &amp; Offline</span>
+          <button id="theme-toggle" type="button" class="btn">Light Theme</button>
+          <a class="btn" href="./privacy.html">Privacy</a>
+        </div>
+      </header>
+
+      <nav class="tab-bar" role="tablist" aria-label="TexLoom Studio Tools">
+        <button
+          id="tab-table"
+          type="button"
+          class="tab-btn"
+          role="tab"
+          data-tab="table"
+          aria-selected="true"
+          aria-controls="panel-table"
+        >
+          1. CSV / MD &rarr; LaTeX Table
+        </button>
+        <button
+          id="tab-bibtex"
+          type="button"
+          class="tab-btn"
+          role="tab"
+          data-tab="bibtex"
+          aria-selected="false"
+          aria-controls="panel-bibtex"
+          tabindex="-1"
+        >
+          2. BibTeX Cleaner &amp; Deduper
+        </button>
+        <button
+          id="tab-math"
+          type="button"
+          class="tab-btn"
+          role="tab"
+          data-tab="math"
+          aria-selected="false"
+          aria-controls="panel-math"
+          tabindex="-1"
+        >
+          3. Unicode &harr; LaTeX &amp; SVG Math
+        </button>
+      </nav>
+
+      <main>
+        <!-- TAB 1: LaTeX Table Compiler -->
+        <section
+          id="panel-table"
+          class="tab-panel"
+          role="tabpanel"
+          data-panel="table"
+          aria-labelledby="tab-table"
+        >
+          <div class="toolbar-card">
+            <div class="toolbar-row">
+              <span class="toolbar-label">Presets</span>
+              <div id="table-presets" class="toolbar-row"></div>
+            </div>
+            <div class="toolbar-row">
+              <label class="field-group">
+                <span>Input</span>
+                <select id="table-format">
+                  <option value="auto">Auto-detect</option>
+                  <option value="csv">CSV (RFC-4180)</option>
+                  <option value="tsv">TSV</option>
+                  <option value="markdown">Markdown Pipe</option>
+                </select>
+              </label>
+
+              <label class="field-group">
+                <span>Environment</span>
+                <select id="table-mode">
+                  <option value="booktabs">booktabs (tabular)</option>
+                  <option value="longtable">longtable (multi-page)</option>
+                  <option value="tabularx">tabularx (auto X col)</option>
+                  <option value="bmatrix">bmatrix (matrix)</option>
+                  <option value="pmatrix">pmatrix (matrix)</option>
+                </select>
+              </label>
+
+              <label class="field-group">
+                <span>Bold Best</span>
+                <select id="table-best">
+                  <option value="auto">Auto (min loss / max acc)</option>
+                  <option value="max">Maximum per column</option>
+                  <option value="min">Minimum per column</option>
+                  <option value="none">Off</option>
+                </select>
+              </label>
+
+              <label class="field-group">
+                <span>Caption</span>
+                <input id="table-caption" type="text" placeholder="Table caption..." />
+              </label>
+
+              <label class="field-group">
+                <span>Label</span>
+                <input id="table-label" type="text" placeholder="tab:results" />
+              </label>
+            </div>
+            <div class="toolbar-row">
+              <label class="checkbox-label">
+                <input id="table-siunitx" type="checkbox" />
+                <span>siunitx <code>S</code> columns</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="table-escape" type="checkbox" checked />
+                <span>Escape LaTeX specials</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="table-preserve-math" type="checkbox" checked />
+                <span>Preserve inline <code>$...$</code> math</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="table-twocol" type="checkbox" />
+                <span>Two-column <code>table*</code></span>
+              </label>
+              <label class="checkbox-label">
+                <input id="table-bold-header" type="checkbox" />
+                <span>Bold header row</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Source Table (CSV / TSV / Markdown)</h2>
+              </div>
+              <textarea
+                id="table-input"
+                class="code-area"
+                spellcheck="false"
+                aria-label="Source CSV, TSV, or Markdown table"
+              ></textarea>
+            </div>
+
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Compiled LaTeX Output</h2>
+                <div class="pane-actions">
+                  <button id="table-copy" type="button" class="btn btn-primary">Copy .tex</button>
+                  <button id="table-download" type="button" class="btn">Download .tex</button>
+                </div>
+              </div>
+              <pre id="table-output" class="code-output" aria-live="polite"></pre>
+              <div id="table-status" class="status-strip"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: BibTeX Cleaner & Deduper -->
+        <section
+          id="panel-bibtex"
+          class="tab-panel"
+          role="tabpanel"
+          data-panel="bibtex"
+          aria-labelledby="tab-bibtex"
+          hidden
+        >
+          <div class="toolbar-card">
+            <div class="toolbar-row">
+              <span class="toolbar-label">Presets</span>
+              <div id="bib-presets" class="toolbar-row"></div>
+            </div>
+            <div class="toolbar-row">
+              <label class="checkbox-label">
+                <input id="bib-dedup" type="checkbox" checked />
+                <span>Deduplicate (DOI / Title+Year)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="bib-merge" type="checkbox" checked />
+                <span>Merge missing fields from duplicates</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="bib-normalize-keys" type="checkbox" checked />
+                <span>Normalize keys (<code>FirstAuthorYearFirstWord</code>)</span>
+              </label>
+              <label class="checkbox-label">
+                <input id="bib-acronyms" type="checkbox" checked />
+                <span>Protect uppercase acronyms (<code>{GPU}</code>, <code>{LLM}</code>)</span>
+              </label>
+
+              <label class="field-group">
+                <span>Sort</span>
+                <select id="bib-sort">
+                  <option value="key">Citation Key (A-Z)</option>
+                  <option value="year-desc">Year (Newest first)</option>
+                  <option value="year-asc">Year (Oldest first)</option>
+                  <option value="author">First Author (A-Z)</option>
+                  <option value="original">Original Order</option>
+                </select>
+              </label>
+
+              <label class="field-group">
+                <span>Export View</span>
+                <select id="bib-view">
+                  <option value="bib">Clean .bib</option>
+                  <option value="ieee">IEEE Plaintext</option>
+                  <option value="apa">APA Plaintext</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Raw BibTeX Library (.bib)</h2>
+              </div>
+              <textarea
+                id="bib-input"
+                class="code-area"
+                spellcheck="false"
+                aria-label="Raw BibTeX entries"
+              ></textarea>
+            </div>
+
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Cleaned Output</h2>
+                <div class="pane-actions">
+                  <button id="bib-copy" type="button" class="btn btn-primary">Copy Output</button>
+                  <button id="bib-download" type="button" class="btn">Download</button>
+                </div>
+              </div>
+              <pre id="bib-output" class="code-output" aria-live="polite"></pre>
+              <div id="bib-status" class="status-strip"></div>
+            </div>
+          </div>
+
+          <div class="audit-grid">
+            <div class="audit-card">
+              <h3>IEEE / ACM Required Field Audit</h3>
+              <div id="bib-issues-list"></div>
+            </div>
+            <div class="audit-card">
+              <h3>Deduplication Log</h3>
+              <div id="bib-dupes-list"></div>
+            </div>
+            <div class="audit-card">
+              <h3>Citation Key Remapping</h3>
+              <div id="bib-keys-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Unicode <-> LaTeX & Zero-CDN SVG Math -->
+        <section
+          id="panel-math"
+          class="tab-panel"
+          role="tabpanel"
+          data-panel="math"
+          aria-labelledby="tab-math"
+          hidden
+        >
+          <div class="toolbar-card">
+            <div class="toolbar-row">
+              <span class="toolbar-label">Presets</span>
+              <div id="math-presets" class="toolbar-row"></div>
+            </div>
+            <div class="toolbar-row">
+              <span class="toolbar-label">Quick Symbols</span>
+              <div id="math-symbol-palette" class="symbol-palette"></div>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">Unicode Math Symbols</h2>
+                <div class="pane-actions">
+                  <button id="btn-unicode-to-latex" type="button" class="btn btn-primary">
+                    Unicode &rarr; LaTeX
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="math-unicode-input"
+                class="code-area compact"
+                spellcheck="false"
+                aria-label="Unicode mathematical expression"
+              ></textarea>
+            </div>
+
+            <div class="pane">
+              <div class="pane-header">
+                <h2 class="pane-title">LaTeX Math Expression</h2>
+                <div class="pane-actions">
+                  <button id="btn-latex-to-unicode" type="button" class="btn">
+                    LaTeX &rarr; Unicode
+                  </button>
+                  <button id="math-copy-latex" type="button" class="btn">Copy LaTeX</button>
+                </div>
+              </div>
+              <textarea
+                id="math-latex-input"
+                class="code-area compact"
+                spellcheck="false"
+                aria-label="LaTeX mathematical expression"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="pane">
+            <div class="pane-header">
+              <h2 class="pane-title">Zero-CDN Offline SVG Math Preview</h2>
+              <div class="pane-actions">
+                <label class="field-group">
+                  <span>Size <span id="math-font-size-val">26px</span></span>
+                  <input id="math-font-size" type="range" min="16" max="42" value="26" />
+                </label>
+                <label class="field-group">
+                  <span>SVG Theme</span>
+                  <select id="math-svg-theme">
+                    <option value="light">Paper Light</option>
+                    <option value="dark">Slate Dark</option>
+                    <option value="transparent">Transparent</option>
+                  </select>
+                </label>
+                <label class="checkbox-label">
+                  <input id="math-display-mode" type="checkbox" checked />
+                  <span>Display Mode</span>
+                </label>
+                <button id="math-copy-svg" type="button" class="btn btn-primary">Copy SVG</button>
+                <button id="math-download-svg" type="button" class="btn">Download .svg</button>
+              </div>
+            </div>
+            <div id="math-svg-preview" class="svg-preview-stage" aria-live="polite"></div>
+            <details style="padding: 8px 14px; border-top: 1px solid var(--border)">
+              <summary style="cursor: pointer; font-size: 0.82rem; color: var(--text-muted)">
+                Inspect Standalone SVG Markup
+              </summary>
+              <pre id="math-svg-code" class="code-output wrap" style="min-height: 120px; margin-top: 8px"></pre>
+            </details>
+            <div id="math-status" class="status-strip"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>TexLoom Studio v1.0.0 &middot; Built by Nana Studio &middot; Runs 100% locally in your browser with zero external CDNs.</span>
+        <div class="footer-links">
+          <a href="./privacy.html">Privacy Policy</a>
+        </div>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

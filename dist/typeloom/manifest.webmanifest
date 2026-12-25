@@ -1,0 +1,19 @@
+{
+  "name": "TypeLoom Studio",
+  "short_name": "TypeLoom",
+  "version": "1.0.0",
+  "description": "100% offline fluid CSS clamp() typography scale, vertical rhythm, and zero-CLS @font-face fallback metric matcher.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

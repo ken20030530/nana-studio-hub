@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free AI Chat Markdown & KaTeX LaTeX Cleaner (Obsidian / Notion) | Nana Studio</title>
-  <meta name="description" content="Clean copied ChatGPT, Claude, Gemini & DeepSeek conversations: strip UI noise, fix unclosed code fences, normalize KaTeX math ($ / $$) and wrap Obsidian callouts." />
+  <title>AI Chat Markdown & LaTeX Cleaner | Nana Studio</title>
+  <meta name="description" content="Clean copied ChatGPT, Claude, Gemini, and DeepSeek threads: strip UI noise, fix unclosed code fences, normalize KaTeX math, and wrap Obsidian callouts." />
   <link rel="canonical" href="https://amiyaaa.com/tools/ai-chat-markdown-cleaner.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Free AI Chat Markdown & KaTeX LaTeX Cleaner (Obsidian / Notion) | Nana Studio" />
-  <meta property="og:description" content="Clean copied ChatGPT, Claude, Gemini & DeepSeek conversations: strip UI noise, fix unclosed code fences, normalize KaTeX math ($ / $$) and wrap Obsidian callouts." />
+  <meta property="og:title" content="AI Chat Markdown & LaTeX Cleaner | Nana Studio" />
+  <meta property="og:description" content="Clean copied ChatGPT, Claude, Gemini, and DeepSeek threads: strip UI noise, fix unclosed code fences, normalize KaTeX math, and wrap Obsidian callouts." />
   <meta property="og:url" content="https://amiyaaa.com/tools/ai-chat-markdown-cleaner.html" />
   <meta property="og:site_name" content="Nana Studio" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free AI Chat Markdown & KaTeX LaTeX Cleaner (Obsidian / Notion)","url":"https://amiyaaa.com/tools/ai-chat-markdown-cleaner.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AI Chat Markdown & LaTeX Cleaner","url":"https://amiyaaa.com/tools/ai-chat-markdown-cleaner.html","applicationCategory":"ProductivityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this cleaner fix copied ChatGPT or Claude LaTeX math for Obsidian?","acceptedAnswer":{"@type":"Answer","text":"It converts escaped inline \\(...\\) and block \\[...\\] delimiters into standard $ and $$ KaTeX blocks, strips leftover UI labels like \"Copy code\", and closes dangling code fences."}},{"@type":"Question","name":"Does Obsidian mode format user and assistant turns as callouts?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choosing \"Obsidian Callouts + YAML\" adds YAML frontmatter and wraps each speaker turn in [!question] and [!abstract] callout blocks locally."}}]}</script>
 </head>
 <body>
   <header class="site-header">
@@ -22,10 +23,13 @@
         <span>Nana Studio</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="../#tools">12 Free Tools</a>
-        <a href="../#products">Extensions &amp; Apps</a>
-        <a href="../vaultloom/">VaultLoom</a>
-        <a href="../microloom/">MicroLoom</a>
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
       </nav>
     </div>
   </header>
@@ -33,8 +37,8 @@
     
       <section class="hero" style="padding: 36px 0 12px; text-align: left;">
         <span class="pill">Free AI Notes Utility &middot; KaTeX &amp; Obsidian Ready</span>
-        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Free AI Chat Markdown & KaTeX LaTeX Cleaner (Obsidian / Notion)</h1>
-        <p class="lead" style="margin-left:0;">Clean copied ChatGPT, Claude, Gemini & DeepSeek conversations: strip UI noise, fix unclosed code fences, normalize KaTeX math ($ / $$) and wrap Obsidian callouts.</p>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">AI Chat Markdown & LaTeX Cleaner</h1>
+        <p class="lead" style="margin-left:0;">Clean copied ChatGPT, Claude, Gemini, and DeepSeek threads: strip UI noise, fix unclosed code fences, normalize KaTeX math, and wrap Obsidian callouts.</p>
       </section>
       <section class="tool-workspace">
         <div class="controls">
@@ -73,12 +77,12 @@
     </section>
     <section class="seo-copy" style="margin-top:0;">
       <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
-      <div class="related-tools"><a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
-<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
-<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a>
-<a href="./svg-to-png-webp-square-pad.html">SVG/Image → PNG/WebP & Square Pad</a>
+      <div class="related-tools"><a href="./svg-to-png-webp-square-pad.html">SVG/Image → PNG/WebP & Square Pad</a>
 <a href="./json-to-csv-excel-markdown.html">JSON → CSV, Excel & Markdown</a>
-<a href="./csv-to-markdown-html-json.html">CSV / Excel → Markdown, HTML & JSON</a></div>
+<a href="./csv-to-markdown-html-json.html">CSV / Excel → Markdown, HTML & JSON</a>
+<a href="./youtube-timestamp-chapter-formatter.html">YouTube Chapters & Study Prompt</a>
+<a href="./px-to-rem-tailwind-scale.html">CSS px → rem & Tailwind Scale</a>
+<a href="./svg-to-react-jsx-data-uri.html">SVG → React JSX & CSS Data URI</a></div>
     </section>
   
       <script type="module">
@@ -106,6 +110,21 @@
           status.textContent = 'Downloaded ai-chat-clean.md.';
         });
       </script>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How does this cleaner fix copied ChatGPT or Claude LaTeX math for Obsidian?</h4>
+        <p>It converts escaped inline \(...\) and block \[...\] delimiters into standard $ and $$ KaTeX blocks, strips leftover UI labels like "Copy code", and closes dangling code fences.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does Obsidian mode format user and assistant turns as callouts?</h4>
+        <p>Yes. Choosing "Obsidian Callouts + YAML" adds YAML frontmatter and wraps each speaker turn in [!question] and [!abstract] callout blocks locally.</p>
+      </div></div>
+    </section>
+  
     
   </main>
   <footer class="site-footer">

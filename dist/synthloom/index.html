@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>SynthLoom: Pulse Protocol — Cyberpunk Rhythm Tactics</title>
+    <meta
+      name="description"
+      content="Master the beat on a 9x9 neon grid in SynthLoom: Pulse Protocol, an offline cyberpunk rhythm-tactics roguelite with bosses, augments, and daily runs."
+    />
+    <link rel="canonical" href="https://amiyaaa.com/synthloom/" />
+    <meta property="og:title" content="SynthLoom: Pulse Protocol — Cyberpunk Rhythm Tactics" />
+    <meta
+      property="og:description"
+      content="Master the beat on a 9x9 neon grid in SynthLoom: Pulse Protocol, an offline cyberpunk rhythm-tactics roguelite with bosses, augments, and daily runs."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/synthloom/" />
+    <meta name="theme-color" content="#070812" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "SynthLoom: Pulse Protocol",
+        "alternateName": "SynthLoom",
+        "description": "Master the beat on a 9x9 neon grid in SynthLoom: Pulse Protocol, an offline cyberpunk rhythm-tactics roguelite with bosses, augments, and daily runs.",
+        "url": "https://amiyaaa.com/synthloom/",
+        "genre": ["Rhythm", "Tactical", "Roguelite", "Cyberpunk"],
+        "gamePlatform": ["Web Browser", "HTML5"],
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "playMode": "SinglePlayer",
+        "softwareVersion": "1.0.0",
+        "author": {
+          "@type": "Organization",
+          "name": "Nana Studio"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-CwX1bU_f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUYOSn6D.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud-top">
+        <div class="brand-cluster">
+          <span class="brand-title">SYNTHLOOM</span>
+          <span class="brand-sub">PULSE PROTOCOL v1.0.0</span>
+        </div>
+        <div class="stat-pills">
+          <div class="pill"><span class="pill-label">SECTOR</span><span id="hud-sector" class="pill-value">1 / 9</span></div>
+          <div class="pill"><span class="pill-label">BPM</span><span id="hud-bpm" class="pill-value">120</span></div>
+          <div class="pill"><span class="pill-label">SYNC</span><span id="hud-sync" class="pill-value accent-cyan">1x</span></div>
+          <div class="pill"><span class="pill-label">SCORE</span><span id="hud-score" class="pill-value accent-gold">0</span></div>
+          <div class="pill"><span class="pill-label">HP</span><span id="hud-hp" class="pill-value accent-pink">40/40</span></div>
+          <div class="pill"><span class="pill-label">SHD</span><span id="hud-shield" class="pill-value accent-cyan">0</span></div>
+          <div class="pill"><span class="pill-label">EN</span><span id="hud-energy" class="pill-value accent-lime">6/10</span></div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-assist" class="btn-chip" type="button" title="Toggle Rhythm-Assist Mode (T)">ASSIST: OFF</button>
+          <button id="btn-mute" class="btn-chip" type="button" title="Toggle Synth Audio (M)">AUDIO: ON</button>
+          <button id="btn-codex" class="btn-chip" type="button" title="Codex & Save Import/Export">CODEX</button>
+          <button id="btn-menu" class="btn-chip" type="button" title="Open Main Menu">MENU</button>
+        </div>
+      </header>
+
+      <main class="stage-layout">
+        <section class="canvas-shell">
+          <canvas id="game-canvas" width="720" height="780" aria-label="SynthLoom 9x9 cyberpunk rhythm-tactics grid"></canvas>
+          <div id="toast-bar" class="toast-bar" aria-live="polite"></div>
+        </section>
+
+        <aside class="control-deck">
+          <div class="panel">
+            <div class="panel-title">TACTICAL PROTOCOLS</div>
+            <div class="skill-grid">
+              <button id="skill-dash" class="skill-btn" type="button" data-skill="phase_dash">
+                <span class="skill-key">1 / Q</span>
+                <span class="skill-name">Phase Dash</span>
+                <span class="skill-meta">1 EN · Pierce 2+</span>
+                <span class="skill-cd" id="cd-phase_dash">READY</span>
+              </button>
+              <button id="skill-cleave" class="skill-btn" type="button" data-skill="pulse_cleave">
+                <span class="skill-key">2 / E</span>
+                <span class="skill-name">Pulse Cleave</span>
+                <span class="skill-meta">2 EN · Frontal Arc</span>
+                <span class="skill-cd" id="cd-pulse_cleave">READY</span>
+              </button>
+              <button id="skill-parry" class="skill-btn" type="button" data-skill="aegis_parry">
+                <span class="skill-key">3 / R</span>
+                <span class="skill-name">Aegis Parry</span>
+                <span class="skill-meta">1 EN · Reflect+Stun</span>
+                <span class="skill-cd" id="cd-aegis_parry">READY</span>
+              </button>
+              <button id="skill-emp" class="skill-btn" type="button" data-skill="emp_surge">
+                <span class="skill-key">4 / F</span>
+                <span class="skill-name">EMP Surge</span>
+                <span class="skill-meta">4 EN · AoE Stun</span>
+                <span class="skill-cd" id="cd-emp_surge">READY</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">NAVIGATION &amp; BEAT SYNC</div>
+            <div class="dpad-grid">
+              <button class="dpad-btn empty" type="button" disabled tabindex="-1"></button>
+              <button class="dpad-btn" type="button" data-move="0,-1" aria-label="Move North">▲</button>
+              <button class="dpad-btn empty" type="button" disabled tabindex="-1"></button>
+              <button class="dpad-btn" type="button" data-move="-1,0" aria-label="Move West">◀</button>
+              <button class="dpad-btn wait-btn" type="button" id="btn-wait" aria-label="Wait and Recharge">SYNC</button>
+              <button class="dpad-btn" type="button" data-move="1,0" aria-label="Move East">▶</button>
+              <button class="dpad-btn empty" type="button" disabled tabindex="-1"></button>
+              <button class="dpad-btn" type="button" data-move="0,1" aria-label="Move South">▼</button>
+              <button class="dpad-btn empty" type="button" disabled tabindex="-1"></button>
+            </div>
+            <p class="hint-text">WASD / Arrows move &amp; strike · 1-4 skills · Space sync charge · Click adjacent tile</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">ACTIVE AUGMENTS (<span id="augment-count">0</span>)</div>
+            <div id="augment-list" class="augment-chips">
+              <span class="muted">Clear a sector to draft cybernetics.</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">COMBAT TELEMETRY</div>
+            <ul id="combat-log" class="combat-log"></ul>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Main Menu Overlay -->
+      <div id="overlay-menu" class="overlay visible">
+        <div class="modal-card">
+          <div class="kicker">NANA STUDIO // HTML5 EDITION v1.0.0</div>
+          <h1>SYNTHLOOM: PULSE PROTOCOL</h1>
+          <p class="lead">
+            A 100% offline cyberpunk rhythm-tactics roguelite on a 9×9 neon grid. Move on the beat, read telegraphed laser lanes, chain 4× Sync Multipliers, and dismantle three Sector Bosses.
+          </p>
+          <div class="menu-stats" id="menu-stats"></div>
+          <div class="seed-row">
+            <label for="input-seed">Custom Seed (optional)</label>
+            <input id="input-seed" type="text" placeholder="Random or enter seed..." maxlength="32" />
+          </div>
+          <div class="menu-buttons">
+            <button id="btn-start-standard" class="btn-primary" type="button">START STANDARD RUN</button>
+            <button id="btn-start-daily" class="btn-secondary" type="button">DAILY SECTOR RUN</button>
+            <button id="btn-menu-codex" class="btn-ghost" type="button">CODEX &amp; SAVE CODE</button>
+          </div>
+          <div class="toggle-row">
+            <label><input id="chk-menu-assist" type="checkbox" /> Rhythm-Assist Mode (Auto-Snap Beat)</label>
+            <label><input id="chk-menu-mute" type="checkbox" /> Start Muted</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Augmentation Draft Overlay -->
+      <div id="overlay-draft" class="overlay">
+        <div class="modal-card wide">
+          <div class="kicker">SECTOR CLEARED // CYBERNETIC DRAFT</div>
+          <h2 id="draft-title">SELECT AN AUGMENTATION</h2>
+          <p class="lead">Stackable neural modules persist across all remaining sectors and Endless Overclock.</p>
+          <div id="draft-cards" class="draft-grid"></div>
+        </div>
+      </div>
+
+      <!-- Victory / Endless Choice Overlay -->
+      <div id="overlay-victory" class="overlay">
+        <div class="modal-card">
+          <div class="kicker accent-lime">PROTOCOL COMPLETE // SECTOR 9 CLEARED</div>
+          <h2>OMEGA-09 SYNTH ARCHITECT DISMANTLED</h2>
+          <p class="lead">You conquered all 9 sectors! Push deeper into Endless Overclock or lock in your run card.</p>
+          <pre id="victory-summary" class="summary-card"></pre>
+          <div class="menu-buttons">
+            <button id="btn-enter-endless" class="btn-primary" type="button">ENTER ENDLESS OVERCLOCK (SECTOR 10+)</button>
+            <button id="btn-copy-victory" class="btn-secondary" type="button">COPY SHAREABLE RUN CARD</button>
+            <button id="btn-victory-menu" class="btn-ghost" type="button">RETURN TO MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="overlay-gameover" class="overlay">
+        <div class="modal-card">
+          <div class="kicker accent-pink">SIGNAL LOST // RUN TERMINATED</div>
+          <h2 id="gameover-title">SYSTEM DESYNCHRONIZED</h2>
+          <pre id="gameover-summary" class="summary-card"></pre>
+          <div class="menu-buttons">
+            <button id="btn-retry" class="btn-primary" type="button">REBOOT SAME MODE</button>
+            <button id="btn-copy-gameover" class="btn-secondary" type="button">COPY SHAREABLE RUN CARD</button>
+            <button id="btn-gameover-menu" class="btn-ghost" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Codex & Save Overlay -->
+      <div id="overlay-codex" class="overlay">
+        <div class="modal-card wide">
+          <div class="kicker">NEURAL ARCHIVE // LOCALSTORAGE + FNV-1A CHECKSUM</div>
+          <h2>CODEX &amp; SAVE TRANSFER</h2>
+          <div id="codex-stats" class="menu-stats"></div>
+          <div id="codex-lists" class="codex-grid"></div>
+          <div class="save-box">
+            <label for="save-code-area">Base64 FNV-1a Save Code (Export / Import)</label>
+            <textarea id="save-code-area" rows="3" spellcheck="false" placeholder="Click Export or paste SLPP1:... code here"></textarea>
+            <div class="save-actions">
+              <button id="btn-export-save" class="btn-secondary" type="button">EXPORT CODE</button>
+              <button id="btn-import-save" class="btn-primary" type="button">IMPORT CODE</button>
+              <button id="btn-copy-save" class="btn-ghost" type="button">COPY CODE</button>
+              <button id="btn-close-codex" class="btn-ghost" type="button">CLOSE</button>
+            </div>
+            <div id="save-status" class="save-status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metro Transit Dijkstra & Capacity Map | Nana Studio</title>
+  <meta name="description" content="Analyze metro networks offline: count cross-river rail bridges, trace transfer-weighted Dijkstra shortest paths, find bottlenecks, and export SVG maps." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/metro-transit-line-transfer-dijkstra-capacity-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Metro Transit Dijkstra & Capacity Map | Nana Studio" />
+  <meta property="og:description" content="Analyze metro networks offline: count cross-river rail bridges, trace transfer-weighted Dijkstra shortest paths, find bottlenecks, and export SVG maps." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/metro-transit-line-transfer-dijkstra-capacity-calculator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Metro Transit Dijkstra & Capacity Map","url":"https://amiyaaa.com/tools/metro-transit-line-transfer-dijkstra-capacity-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does transfer-penalty-weighted Dijkstra route passengers across multi-line metro networks?","acceptedAnswer":{"@type":"Answer","text":"The graph expands every station into (station, line) states so riding a segment costs Euclidean travel time while switching lines at an interchange adds your configured transfer penalty in minutes."}},{"@type":"Question","name":"How are cross-river rail bridges and bottleneck stations calculated?","acceptedAnswer":{"@type":"Answer","text":"Every rail segment is tested against all river polylines using exact 2D segment-segment intersection to count bridge crossings, while all-pairs shortest-path transit and transfer flows are summed against each station line capacity to rank bottlenecks."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Transit Graph Lab &middot; Cross-River Bridges + Transfer Dijkstra + Bottleneck SVG Map</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Metro Transit Dijkstra & Capacity Map</h1>
+        <p class="lead" style="margin-left:0;">Analyze metro networks offline: count cross-river rail bridges, trace transfer-weighted Dijkstra shortest paths, find bottlenecks, and export SVG maps.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSampleCity" class="btn btn-secondary" type="button">Load River City Metro</button>
+          <button id="btnSampleLoop" class="btn btn-secondary" type="button">Load Express Loop Network</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Network Report (MD)</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Metro Map .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="metroStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Enter Stations, River Polyline, Rail Lines &amp; Origin/Destination</span></div>
+            <textarea id="inputBox" placeholder="station West (80, 140) circle demand=120&#10;station Hub (260, 140) triangle demand=210&#10;station East (440, 140) square demand=150&#10;river (180, 30) -> (190, 280)&#10;line Red #ef4444: West - Hub - East&#10;origin: West&#10;destination: East"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Dijkstra Shortest Path, Bridges &amp; Capacity Ranking</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>XML-Safe Inline SVG Metro Network Map (Yellow Dashed = Shortest Path, Red Ring = Bottleneck)</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How does transfer-penalty-weighted Dijkstra route passengers across multi-line metro networks?</h4>
+        <p>The graph expands every station into (station, line) states so riding a segment costs Euclidean travel time while switching lines at an interchange adds your configured transfer penalty in minutes.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How are cross-river rail bridges and bottleneck stations calculated?</h4>
+        <p>Every rail segment is tested against all river polylines using exact 2D segment-segment intersection to count bridge crossings, while all-pairs shortest-path transit and transfer flows are summed against each station line capacity to rank bottlenecks.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with RailsLoom: Metro Pulse</h3>
+        <p>Design sleek metro lines, cross-river bridges & express loops across 20 world-inspired transit maps and Daily Commute runs offline in RailsLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../railsloom/">Get RailsLoom: Metro Pulse</a>
+        <a class="btn btn-secondary" href="../railsloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./matrix-qr-svd-simplex-linear-programming-solver.html">Matrix LU/QR/SVD & Simplex LP</a>
+<a href="./token-bucket-rate-limiter-kafka-partition-calculator.html">Token Bucket & Kafka Partition Calc</a>
+<a href="./i18n-json-missing-key-icu-plural-auditor.html">i18n JSON Diff & ICU Plural Auditor</a>
+<a href="./html-broken-link-noopener-seo-meta-auditor.html">HTML Link, noopener & SEO Auditor</a>
+<a href="./factory-conveyor-belt-splitter-throughput-calculator.html">Conveyor Belt & Factory Throughput</a>
+<a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a></div>
+    </section>
+  
+      <script type="module">
+        import { validateMetroGraphTransferAndCapacity } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const metroStats = document.getElementById('metroStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { metroStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = validateMetroGraphTransferAndCapacity(inputBox.value);
+          if (!last.ok) { metroStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          const r = last.route;
+          metroStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Cross-River Bridges</div><div class="stat-val">' + last.bridges.totalCrossings + ' (' + last.bridges.uniqueCorridors + ' corridor)</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Shortest Path</div><div class="stat-val">' + (r.reachable ? r.totalMinutes + ' min (' + r.transfers + ' xfer)' : 'Unreachable') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Top Bottleneck</div><div class="stat-val">' + (last.bottleneck ? last.bottleneck.station + ' (' + last.bottleneck.utilizationPct + '%)' : '—') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Stations / Lines</div><div class="stat-val">' + last.stations.length + ' / ' + last.lines.length + '</div></div>';
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+          status.textContent = 'Validated ' + last.stations.length + ' stations, ' + last.bridges.totalCrossings + ' river bridge crossing(s), and shortest path locally.';
+        }
+        document.getElementById('btnSampleCity').addEventListener('click', () => {
+          inputBox.value = [
+            'station WestPort (70, 170) circle demand=130',
+            'station OldTown (170, 120) triangle demand=150',
+            'station Central (310, 160) star demand=220',
+            'station TechPark (470, 110) square demand=170',
+            'station NorthBay (310, 50) circle demand=140',
+            'station SouthDock (320, 290) triangle demand=160',
+            'river (235, 20) -> (245, 160) -> (225, 330)',
+            'line Red #ef4444: WestPort - OldTown - Central - TechPark',
+            'line Blue #3b82f6: NorthBay - Central - SouthDock',
+            'origin: WestPort',
+            'destination: SouthDock',
+            'transferPenalty: 4',
+            'trainCapacity: 180',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSampleLoop').addEventListener('click', () => {
+          inputBox.value = [
+            'station Harbor (80, 180) circle demand=140',
+            'station Midtown (250, 80) square demand=190',
+            'station Civic (430, 140) star demand=210',
+            'station Airport (430, 290) triangle demand=180',
+            'station Riverside (240, 280) circle demand=150',
+            'river (160, 20) -> (180, 200) -> (165, 340)',
+            'line Circle #10b981 loop: Harbor - Midtown - Civic - Airport - Riverside',
+            'line Express #f59e0b: Harbor - Civic',
+            'origin: Harbor',
+            'destination: Airport',
+            'transferPenalty: 3',
+            'trainCapacity: 200',
+          ].join('\n');
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied metro transit analysis Markdown.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok || !last.svg) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'railsloom-metro-map.svg';
+          a.click();
+          status.textContent = 'Downloaded railsloom-metro-map.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="I18nLoom logo">
+  <defs>
+    <linearGradient id="loom-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#131c31" />
+      <stop offset="100%" stop-color="#0b101b" />
+    </linearGradient>
+    <linearGradient id="loom-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5eead4" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#loom-bg)" stroke="#293859" stroke-width="2" />
+  <circle cx="32" cy="32" r="18" fill="none" stroke="url(#loom-accent)" stroke-width="2.5" />
+  <ellipse cx="32" cy="32" rx="9" ry="18" fill="none" stroke="#5eead4" stroke-width="2" opacity="0.85" />
+  <line x1="14" y1="26" x2="50" y2="26" stroke="#818cf8" stroke-width="2" opacity="0.9" />
+  <line x1="14" y1="38" x2="50" y2="38" stroke="#5eead4" stroke-width="2" opacity="0.9" />
+  <circle cx="24" cy="26" r="2.6" fill="#edf2ff" />
+  <circle cx="40" cy="38" r="2.6" fill="#edf2ff" />
+</svg>

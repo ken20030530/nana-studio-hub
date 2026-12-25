@@ -1,0 +1,18 @@
+{
+  "name": "MockLoom Studio",
+  "short_name": "MockLoom",
+  "description": "100% offline seeded relational synthetic data, FK-consistent SQL/CSV/JSONL/Prisma seed generator, and QA edge-case fuzz fixture studio.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#14b8a6",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

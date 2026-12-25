@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — RepoLoom Offline LLM Context Packager</title>
+    <meta
+      name="description"
+      content="RepoLoom Privacy Policy: 100% client-side offline codebase packing in browser memory with zero uploads, zero telemetry, and local secret redaction."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://amiyaaa.com/repoloom/privacy.html" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <meta name="theme-color" content="#0b0f17" />
+    <meta property="og:site_name" content="RepoLoom" />
+    <meta property="og:title" content="Privacy Policy — RepoLoom Offline LLM Context Packager" />
+    <meta
+      property="og:description"
+      content="100% client-side offline codebase packaging in browser memory with zero server uploads, zero telemetry, and local secret redaction."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/repoloom/privacy.html" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0f17;
+        --panel: #111827;
+        --border: #1f2937;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #38bdf8;
+        --green: #34d399;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        padding: 2rem 1rem 4rem;
+      }
+      .container {
+        max-width: 780px;
+        margin: 0 auto;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 2rem 2.25rem;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.92rem;
+        margin-bottom: 1.25rem;
+      }
+      .back:hover { text-decoration: underline; }
+      h1 {
+        margin: 0 0 0.4rem;
+        font-size: 1.8rem;
+        letter-spacing: -0.02em;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        background: rgba(52, 211, 153, 0.14);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        color: var(--green);
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+      h2 {
+        margin-top: 1.75rem;
+        font-size: 1.15rem;
+        color: #f9fafb;
+      }
+      p, li { color: var(--muted); }
+      ul { padding-left: 1.25rem; }
+      strong { color: var(--text); }
+      footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <a class="back" href="./">&larr; Back to RepoLoom</a>
+      <h1>RepoLoom Privacy Policy</h1>
+      <div class="badge">100% Client-Side &middot; Zero Server Uploads</div>
+
+      <p>
+        <strong>RepoLoom</strong> (a Nana Studio web application) is engineered to package source code repositories
+        for Large Language Models completely inside your web browser. Your source code, archive files, and secrets
+        never leave your device.
+      </p>
+
+      <h2>1. Local-Only File Processing</h2>
+      <ul>
+        <li>Folder selections, drag-and-drop directories, and <code>.zip</code> archives are parsed entirely in browser memory using standard Web File APIs and client-side decompression (<code>fflate</code>).</li>
+        <li>Secret scanning, redaction, signature skeletonization, token estimation, chunk planning, and output formatting execute locally in JavaScript.</li>
+        <li>RepoLoom makes <strong>zero network requests</strong> containing your file names, directory trees, source code, or redaction findings.</li>
+      </ul>
+
+      <h2>2. Browser Storage</h2>
+      <p>
+        RepoLoom stores only your preferred UI language (<code>en</code> or <code>zh_TW</code>) in browser
+        <code>localStorage</code>. No file contents or project data are persisted after you close or reload the tab.
+      </p>
+
+      <h2>3. Secret Redaction Disclaimer</h2>
+      <p>
+        The built-in Secret Redaction Shield detects common API keys, tokens, PEM private keys, JWTs, database URLs
+        with credentials, and <code>.env</code> secrets offline before you copy or export context. While designed for
+        high precision, pattern-based scanning cannot guarantee detection of proprietary or custom secret formats.
+        Always review exported context before sharing with external services.
+      </p>
+
+      <h2>4. Third-Party Services &amp; Analytics</h2>
+      <p>
+        RepoLoom does not embed advertising trackers, session replay scripts, or third-party analytics SDKs.
+      </p>
+
+      <footer>
+        RepoLoom v1.2.0 &middot; Nana Studio &middot; Offline-First Developer Tooling
+      </footer>
+    </main>
+  </body>
+</html>

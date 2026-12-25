@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laser Grid Validator & Orbit Physics Lab | Nana Studio</title>
+  <meta name="description" content="Validate 2D laser-mirror grid puzzles with live SVG raycast checks, or calculate Newtonian drift-thrust delta-V and orbit sling vectors offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/laser-grid-logic-puzzle-level-validator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Laser Grid Validator & Orbit Physics Lab | Nana Studio" />
+  <meta property="og:description" content="Validate 2D laser-mirror grid puzzles with live SVG raycast checks, or calculate Newtonian drift-thrust delta-V and orbit sling vectors offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/laser-grid-logic-puzzle-level-validator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Laser Grid Validator & Orbit Physics Lab","url":"https://amiyaaa.com/tools/laser-grid-logic-puzzle-level-validator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which symbols are supported in the 2D laser-mirror grid puzzle validator?","acceptedAnswer":{"@type":"Answer","text":"Use >, \u003c, ^, v, or S for directional emitters, / and \\\\ for 45-degree and 135-degree mirrors, + for beam splitters, # for walls, . for open cells, and T for target receptors. Infinite mirror loops are detected safely with state-visited cycle guards."}},{"@type":"Question","name":"What equations are used in the Newtonian drift-thrust delta-V and orbit sling calculator?","acceptedAnswer":{"@type":"Answer","text":"It uses the Tsiolkovsky rocket equation (deltaV = Isp * 9.80665 * ln(wetMass / dryMass)), initial and dry thrust acceleration, plus circular grapple-tether orbital mechanics (centripetal acceleration v^2 / r, G-load, tether tension, and orbital period)."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Game Design &amp; Physics Tool &middot; 2D Laser Raycast Validator + Newtonian Orbit Sling Calc</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Laser Grid Validator & Orbit Physics Lab</h1>
+        <p class="lead" style="margin-left:0;">Validate 2D laser-mirror grid puzzles with live SVG raycast checks, or calculate Newtonian drift-thrust delta-V and orbit sling vectors offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect</option>
+              <option value="laser">2D Laser-Mirror Puzzle Raycast</option>
+              <option value="physics">Newtonian Drift-Thrust &amp; Orbit Sling</option>
+            </select>
+          </label>
+          <button id="btnSampleLaser" class="btn btn-secondary" type="button">Load Laser Puzzle Grid</button>
+          <button id="btnSamplePhysics" class="btn btn-secondary" type="button">Load Drift/Orbit Physics</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Validation Report</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Diagram .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="gameStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste 2D Laser Grid OR Newtonian Thrust / Orbit Parameters</span></div>
+            <textarea id="inputBox" placeholder=">..\\..&#10;.#.+T&#10;..\\/.."></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Raycast Validation / Physics Telemetry Report</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Live Interactive SVG Raycast / Vector Diagram</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which symbols are supported in the 2D laser-mirror grid puzzle validator?</h4>
+        <p>Use &gt;, &lt;, ^, v, or S for directional emitters, / and \\ for 45-degree and 135-degree mirrors, + for beam splitters, # for walls, . for open cells, and T for target receptors. Infinite mirror loops are detected safely with state-visited cycle guards.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What equations are used in the Newtonian drift-thrust delta-V and orbit sling calculator?</h4>
+        <p>It uses the Tsiolkovsky rocket equation (deltaV = Isp * 9.80665 * ln(wetMass / dryMass)), initial and dry thrust acceleration, plus circular grapple-tether orbital mechanics (centripetal acceleration v^2 / r, G-load, tether tension, and orbital period).</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with GridLoom & VectorLoom</h3>
+        <p>Play 25+ handcrafted RGB laser-mirror puzzles in GridLoom: Quantum Relay or sling asteroids with Newtonian drift physics in VectorLoom: Drift Survivors.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../gridloom/">Get GridLoom & VectorLoom</a>
+        <a class="btn btn-secondary" href="../vectorloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./box-plot-sankey-radar-svg-chart-generator.html">Box Plot & Radar SVG Generator</a>
+<a href="./mock-sql-insert-csv-json-data-generator.html">Mock SQL INSERT & CSV Generator</a>
+<a href="./git-rebase-dag-conventional-changelog-builder.html">Conventional Changelog & SemVer</a>
+<a href="./wcag-22-html-aria-accessibility-auditor.html">WCAG 2.2 HTML & ARIA Auditor</a>
+<a href="./bionic-speed-reader-flesch-readability-score.html">Bionic Reader & Flesch Readability</a>
+<a href="./dockerfile-docker-compose-security-linter.html">Dockerfile & Compose Linter</a></div>
+    </section>
+  
+      <script type="module">
+        import { validateLaserGridOrPhysicsPreset } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const gameStats = document.getElementById('gameStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { gameStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = validateLaserGridOrPhysicsPreset(inputBox.value, modeSel.value);
+          if (!last.ok) { gameStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          if (last.mode === 'laser') {
+            const l = last.laser;
+            gameStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Puzzle Status</div><div class="stat-val">' + (l.solvable ? 'SOLVED' : 'UNSOLVED') + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Targets Hit</div><div class="stat-val">' + l.hitTargets + '/' + l.totalTargets + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Reflections / Splits</div><div class="stat-val">' + l.reflections + ' / ' + l.splits + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Beam Steps</div><div class="stat-val">' + l.steps + (l.cycleDetected ? ' (Cycle)' : '') + '</div></div>';
+            status.textContent = 'Raycasted ' + l.cols + 'x' + l.rows + ' grid: ' + l.hitTargets + '/' + l.totalTargets + ' targets hit.';
+          } else {
+            const p = last.physics;
+            gameStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Delta-V</div><div class="stat-val">' + p.deltaV + ' m/s</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Max Burn</div><div class="stat-val">' + p.maxBurnSec + ' s</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Sling Load</div><div class="stat-val">' + p.gLoad + ' G</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Tether Tension</div><div class="stat-val">' + p.tetherTensionN + ' N</div></div>';
+            status.textContent = 'Computed Newtonian delta-V (' + p.deltaV + ' m/s) & orbital sling metrics locally.';
+          }
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+        }
+        document.getElementById('btnSampleLaser').addEventListener('click', () => {
+          modeSel.value = 'laser';
+          inputBox.value = [
+            '>...\\..',
+            '..#.+T.',
+            '....\\T.',
+          ].join('\n');
+          run();
+        });
+        document.getElementById('btnSamplePhysics').addEventListener('click', () => {
+          modeSel.value = 'physics';
+          inputBox.value = 'dryMass: 1200\nfuelMass: 800\nthrust: 18000\nisp: 320\nvx: 40\nvy: 15\ntetherRadius: 120\ntangentialSpeed: 95';
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied validation/physics Markdown report.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok || !last.svg) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'grid-vector-' + last.mode + '.svg';
+          a.click();
+          status.textContent = 'Downloaded grid-vector-' + last.mode + '.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

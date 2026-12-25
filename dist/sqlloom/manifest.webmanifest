@@ -1,0 +1,17 @@
+{
+  "name": "SqlLoom — SQL Studio, Migration Linter & ORM Compiler",
+  "short_name": "SqlLoom",
+  "description": "Local-first SQL studio: format & transpile 4 dialects, lint zero-downtime DDL migrations, compile Drizzle/SQLAlchemy ORM, and inspect EXPLAIN JSON.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1117",
+  "theme_color": "#14b8a6",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

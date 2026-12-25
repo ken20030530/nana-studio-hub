@@ -3,12 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AssetLoom — Webpage Image, SVG &amp; Asset Studio for Chrome</title>
-    <meta
-      name="description"
-      content="Extract webpage images, high-res srcset variants, inline SVGs, and CSS backgrounds in Chrome's Side Panel. Batch convert to PNG/JPG/WebP, pad to 1000x1000 e-commerce squares, and export ZIPs 100% locally."
-    />
+    <title>AssetLoom — Webpage Image, SVG &amp; Icon Kit Studio</title>
+    <meta name="description" content="Extract webpage images, max-res srcset, inline SVGs, and CSS backgrounds locally in Chrome and Edge. Export Favicon kits, React/Vue SVGs, and ZIPs." />
+    <link rel="canonical" href="https://amiyaaa.com/assetloom/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AssetLoom" />
+    <meta property="og:url" content="https://amiyaaa.com/assetloom/" />
+    <meta property="og:title" content="AssetLoom — Webpage Image, SVG &amp; Icon Kit Studio" />
+    <meta property="og:description" content="Extract webpage images, max-res srcset, inline SVGs, and CSS backgrounds locally in Chrome and Edge. Export Favicon kits, React/Vue SVGs, and ZIPs." />
+    <meta property="og:image" content="https://amiyaaa.com/assetloom/icon.png" />
     <link rel="icon" type="image/png" href="./icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "AssetLoom",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Chrome, Edge",
+        "softwareVersion": "1.1.0",
+        "url": "https://amiyaaa.com/assetloom/",
+        "image": "https://amiyaaa.com/assetloom/icon.png",
+        "description": "Extract webpage images, max-res srcset, inline SVGs, and CSS backgrounds locally in Chrome and Edge. Export Favicon kits, React/Vue SVGs, and ZIPs.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "AssetLoom Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "AssetLoom Pro",
+            "price": "9.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    </script>
     <style>
       :root {
         --bg: #f8fafc;
@@ -223,17 +254,12 @@
       }
       .footer-links { display: flex; gap: 18px; }
     </style>
-    <link rel="canonical" href="https://amiyaaa.com/assetloom/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://amiyaaa.com/assetloom/" />
-  <meta property="og:site_name" content="Nana Studio" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AssetLoom","applicationCategory":"DesignApplication","operatingSystem":"Chrome, Edge, Web","url":"https://amiyaaa.com/assetloom/","description":"Capture high-res srcset images, inline SVGs & CSS backgrounds. Batch convert PNG/WebP, 1000px square pad & ZIP.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
-</head>
+  </head>
   <body>
 <div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
   <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
   <span style="opacity:0.4;">|</span>
-  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">12 Free Online Tools</a>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
   <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/svg-to-png-webp-square-pad.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free SVG/WebP Padder &rarr;</a>
 </div>
     <header>
@@ -253,13 +279,13 @@
 
     <main>
       <section class="hero container">
-        <div class="pill">Chrome Side Panel Studio · 100% Local Processing</div>
+        <div class="pill">v1.1.0 · Chrome &amp; Edge Side Panel Studio · 100% Local Processing</div>
         <h1>Inspect, convert, and batch-export <span>every webpage asset</span> in 1 click.</h1>
         <p>
-          AssetLoom scans <code>&lt;img&gt;</code> tags, auto-picks the highest-resolution
-          <code>srcset</code> variant, serializes inline <code>&lt;svg&gt;</code> icons (even
-          sprite <code>&lt;use&gt;</code> references), and grabs CSS background images right inside
-          Chrome's Side Panel.
+          AssetLoom scans <code>&lt;img&gt;</code> tags, auto-deduplicates responsive variants to
+          keep the sharpest resolution, serializes inline <code>&lt;svg&gt;</code> icons, and turns
+          them into <strong>Favicon &amp; PWA Icon Kits</strong> or
+          <strong>React TSX / Vue SFC components</strong> right inside Chrome &amp; Edge's Side Panel.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="https://amiyaaa.com/tools/svg-to-png-webp-square-pad.html">
@@ -290,6 +316,35 @@
           assets without cloud uploads.
         </p>
         <div class="grid-3">
+          <div class="card">
+            <span class="card-tag mint">NEW IN v1.1.0 · FREE</span>
+            <h3>Canonical Responsive Variant Deduplication</h3>
+            <p>
+              Automatically groups duplicate responsive variants (<code>-300x200</code>,
+              <code>@2x</code>, <code>?w=...</code>, Cloudflare &amp; Cloudinary transforms) by
+              canonical base URL and keeps the highest-resolution copy cleanly.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-tag">NEW IN v1.1.0 · PRO</span>
+            <h3>1-Click Favicon &amp; PWA Icon Kit</h3>
+            <p>
+              Turn any extracted logo into a deploy-ready ZIP containing a pure binary
+              <code>favicon.ico</code> (16/32/48px), <code>180px</code> Apple Touch icon,
+              <code>192px</code> &amp; <code>512px</code> + <code>512px maskable</code> safe-zone
+              PNGs, <code>manifest.webmanifest</code>, and <code>&lt;head&gt;</code> HTML tags.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-tag">NEW IN v1.1.0 · PRO</span>
+            <h3>Batch SVG → React TSX &amp; Vue SFC</h3>
+            <p>
+              Optimize inline SVGs, convert kebab-case attributes to camelCase JSX, normalize
+              <code>currentColor</code>, generate sanitized PascalCase components
+              (<code>SVGProps&lt;SVGSVGElement&gt;</code> &amp; Vue 3 SFC), and bundle a barrel
+              <code>index.ts</code> inside one ZIP.
+            </p>
+          </div>
           <div class="card">
             <span class="card-tag mint">FREE</span>
             <h3>Max-Res <code>srcset</code> &amp; <code>&lt;picture&gt;</code> Picker</h3>
@@ -358,6 +413,7 @@
             <div class="price-note">Free forever · No account required</div>
             <ul class="checklist">
               <li>Scan <code>&lt;img&gt;</code>, max-res <code>srcset</code>, <code>&lt;picture&gt;</code>, inline <code>&lt;svg&gt;</code> &amp; CSS backgrounds</li>
+              <li>Canonical base-URL deduplication grouping responsive variants (<code>-300x200</code>, <code>@2x</code>, <code>?w=</code>)</li>
               <li>Visual thumbnail grid with transparency checkerboard &amp; dimensions</li>
               <li>Click any card to scroll &amp; highlight the asset directly on the page</li>
               <li>Unlimited single asset downloads &amp; 1-click Copy SVG code</li>
@@ -378,6 +434,8 @@
               <li>Local Canvas Batch Converter (Original / PNG / JPG / WebP + quality slider)</li>
               <li>E-Commerce Square White Padding (<code>1000×1000</code> &amp; <code>1200×1200</code>)</li>
               <li>Auto-named Batch ZIP export with custom prefix &amp; dimensions</li>
+              <li>1-Click Favicon &amp; PWA Icon Kit (binary <code>.ico</code>, 16–512px + maskable, <code>manifest.webmanifest</code> &amp; <code>&lt;head&gt;</code> tags)</li>
+              <li>Batch SVG → React TSX &amp; Vue SFC component ZIP with <code>currentColor</code> &amp; barrel <code>index.ts</code></li>
             </ul>
             <a
               class="btn btn-primary"

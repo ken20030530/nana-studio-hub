@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL DDL to ERD Mermaid & SVG Tool | Nana Studio</title>
+  <meta name="description" content="Parse SQL CREATE TABLE and FOREIGN KEY constraints into Mermaid erDiagram syntax and crisp XML-escaped inline SVG ERD diagrams 100% locally offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/sql-to-erd-mermaid-svg-diagram.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SQL DDL to ERD Mermaid & SVG Tool | Nana Studio" />
+  <meta property="og:description" content="Parse SQL CREATE TABLE and FOREIGN KEY constraints into Mermaid erDiagram syntax and crisp XML-escaped inline SVG ERD diagrams 100% locally offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/sql-to-erd-mermaid-svg-diagram.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SQL DDL to ERD Mermaid & SVG Tool","url":"https://amiyaaa.com/tools/sql-to-erd-mermaid-svg-diagram.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which SQL foreign key styles does the ERD generator recognize?","acceptedAnswer":{"@type":"Answer","text":"It parses both inline column REFERENCES target(col) clauses, table-level FOREIGN KEY (col) REFERENCES target(col) constraints, and separate ALTER TABLE ... ADD FOREIGN KEY statements across PostgreSQL, MySQL, and SQLite."}},{"@type":"Question","name":"Is the generated SVG safe to embed directly in documentation or GitHub READMEs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every table and column identifier is XML-escaped and the exported .svg contains zero scripts or external font dependencies."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Schema Visualizer &middot; SQL DDL &rarr; Mermaid erDiagram + Inline SVG</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">SQL DDL to ERD Mermaid & SVG Tool</h1>
+        <p class="lead" style="margin-left:0;">Parse SQL CREATE TABLE and FOREIGN KEY constraints into Mermaid erDiagram syntax and crisp XML-escaped inline SVG ERD diagrams 100% locally offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample E-Commerce DDL</button>
+          <button id="btnCopyMermaid" class="btn btn-primary" type="button">Copy Mermaid erDiagram</button>
+          <button id="btnCopySvg" class="btn btn-secondary" type="button">Copy Inline SVG</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download erd.svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="erdStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste SQL CREATE TABLE DDL</span></div>
+            <textarea id="inputBox" placeholder="CREATE TABLE users (id BIGINT PRIMARY KEY, email VARCHAR(255) UNIQUE);"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Mermaid erDiagram Output</span></div>
+            <textarea id="mermaidOut" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Live Crisp SVG ERD Preview</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Which SQL foreign key styles does the ERD generator recognize?</h4>
+        <p>It parses both inline column REFERENCES target(col) clauses, table-level FOREIGN KEY (col) REFERENCES target(col) constraints, and separate ALTER TABLE ... ADD FOREIGN KEY statements across PostgreSQL, MySQL, and SQLite.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Is the generated SVG safe to embed directly in documentation or GitHub READMEs?</h4>
+        <p>Yes. Every table and column identifier is XML-escaped and the exported .svg contains zero scripts or external font dependencies.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with DiagramLoom Studio</h3>
+        <p>Turn SQL schemas, JSON architecture topologies, outlines & sequence DSL into editable SVG/PNG diagrams and Mermaid code offline in DiagramLoom Studio.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../diagramloom/">Get DiagramLoom Studio</a>
+        <a class="btn btn-secondary" href="../diagramloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./cron-expression-explainer-timezone.html">Cron Explainer & Next UTC Runs</a>
+<a href="./oklch-tailwind-palette-generator.html">OKLCH 50-950 Tailwind Palette</a>
+<a href="./json-yaml-toml-schema-converter.html">JSON / YAML / TOML & Schema</a>
+<a href="./markdown-to-html-slides-deck.html">Markdown → HTML5 Slide Deck</a>
+<a href="./sql-formatter-dialect-index-advisor.html">SQL Formatter & Index Advisor</a>
+<a href="./svg-path-optimizer-sprite-animator.html">SVG Optimizer & CSS Animator</a></div>
+    </section>
+  
+      <script type="module">
+        import { sqlDdlToErdMermaidAndSvg } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const mermaidOut = document.getElementById('mermaidOut');
+        const erdStats = document.getElementById('erdStats');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { erdStats.innerHTML = ''; mermaidOut.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = sqlDdlToErdMermaidAndSvg(inputBox.value);
+          if (!last.ok) { erdStats.innerHTML = ''; mermaidOut.value = ''; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          erdStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Tables</div><div class="stat-val">' + last.stats.tableCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Columns</div><div class="stat-val">' + last.stats.columnCount + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">FK Relations</div><div class="stat-val">' + last.stats.relationCount + '</div></div>';
+          mermaidOut.value = last.mermaid;
+          svgPreview.innerHTML = last.svg;
+          status.textContent = 'Parsed ' + last.stats.tableCount + ' tables & ' + last.stats.relationCount + ' foreign key relation(s) locally.';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = [
+            'CREATE TABLE users (',
+            '  id BIGINT PRIMARY KEY,',
+            '  email VARCHAR(255) UNIQUE NOT NULL,',
+            '  plan VARCHAR(32) NOT NULL',
+            ');',
+            '',
+            'CREATE TABLE orders (',
+            '  id BIGINT PRIMARY KEY,',
+            '  user_id BIGINT NOT NULL REFERENCES users(id),',
+            '  total_cents INT NOT NULL,',
+            '  created_at TIMESTAMPTZ NOT NULL',
+            ');',
+            '',
+            'CREATE TABLE order_items (',
+            '  id BIGINT PRIMARY KEY,',
+            '  order_id BIGINT NOT NULL,',
+            '  sku VARCHAR(64) NOT NULL,',
+            '  qty INT NOT NULL,',
+            '  FOREIGN KEY (order_id) REFERENCES orders(id)',
+            ');',
+          ].join('\n');
+          run();
+        });
+        inputBox.addEventListener('input', run);
+        document.getElementById('btnCopyMermaid').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.mermaid); status.textContent = 'Copied Mermaid erDiagram.'; });
+        document.getElementById('btnCopySvg').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.svg); status.textContent = 'Copied inline SVG markup.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'sql-erd-diagram.svg';
+          a.click();
+          status.textContent = 'Downloaded sql-erd-diagram.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

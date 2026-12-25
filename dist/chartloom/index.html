@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChartLoom Studio — Offline Publication SVG Charts</title>
+    <meta
+      name="description"
+      content="Compile publication-grade zero-JS SVG Box, Violin, Sankey, Radar, Error-Bar, and Heatmap charts offline with Okabe-Ito palettes and LaTeX export."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0072B2" />
+    <link rel="canonical" href="https://amiyaaa.com/chartloom/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ChartLoom Studio" />
+    <meta property="og:title" content="ChartLoom Studio — Offline Publication SVG Charts" />
+    <meta
+      property="og:description"
+      content="Compile publication-grade zero-JS SVG Box, Violin, Sankey, Radar, Error-Bar, and Heatmap charts offline with Okabe-Ito palettes and LaTeX export."
+    />
+    <meta property="og:url" content="https://amiyaaa.com/chartloom/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ChartLoom Studio",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web Browser",
+        "softwareVersion": "1.0.0",
+        "url": "https://amiyaaa.com/chartloom/",
+        "description": "Compile publication-grade zero-JS SVG Box, Violin, Sankey, Radar, Error-Bar, and Heatmap charts offline with Okabe-Ito palettes and LaTeX export.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Nana Studio",
+          "url": "https://amiyaaa.com/"
+        }
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/main-B3KK_N7v.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/styles-CJga5vJD.css">
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/box-plot-sankey-radar-svg-chart-generator.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free Box & Radar SVG Tool &rarr;</a>
+</div>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img src="./icon.svg" alt="ChartLoom Studio emblem" class="brand-icon" width="36" height="36" />
+          <div>
+            <h1 class="brand-title">ChartLoom Studio <span class="badge-version">v1.0.0</span></h1>
+            <p class="brand-sub">100% Offline Publication-Grade Zero-JS Scientific &amp; Business SVG Compiler</p>
+          </div>
+        </div>
+        <nav class="topbar-nav" aria-label="Studio navigation">
+          <span class="pill-offline">Offline-First • Zero Telemetry</span>
+          <a class="nav-link" href="./privacy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="chart-tabs-bar" aria-label="Chart Type Selector">
+        <div class="tabs-list" role="tablist" id="chart-tablist">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-chart-type="box-violin">
+            Box &amp; Violin
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-chart-type="sankey">
+            Sankey Flow
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-chart-type="radar">
+            Radar / Spider
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-chart-type="error-bar">
+            Error-Bar + R²
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-chart-type="heatmap">
+            Matrix Heatmap
+          </button>
+        </div>
+        <p class="chart-tagline" id="chart-tagline"></p>
+      </section>
+
+      <div class="studio-grid">
+        <section class="panel controls-panel" aria-label="Chart Configuration and Data Editor">
+          <div class="panel-section">
+            <h2 class="section-heading">Typography &amp; Labels</h2>
+            <div class="field-grid">
+              <label class="field">
+                <span>Chart Title</span>
+                <input id="input-title" type="text" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Subtitle</span>
+                <input id="input-subtitle" type="text" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>X-Axis Label</span>
+                <input id="input-xlabel" type="text" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Y-Axis Label</span>
+                <input id="input-ylabel" type="text" autocomplete="off" />
+              </label>
+            </div>
+            <div class="chart-specific-controls" id="chart-specific-controls"></div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-row">
+              <h2 class="section-heading">Publication Palette &amp; Contrast</h2>
+              <span class="contrast-badge" id="palette-contrast-badge">WCAG AAA</span>
+            </div>
+            <div class="palette-grid" id="palette-selector" role="radiogroup" aria-label="Colorblind-safe palette selector"></div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-row">
+              <h2 class="section-heading">Dataset Editor</h2>
+              <div class="editor-actions">
+                <div class="segmented" role="group" aria-label="Data editor format">
+                  <button type="button" class="seg-btn active" id="btn-format-json" data-format="json">JSON</button>
+                  <button type="button" class="seg-btn" id="btn-format-csv" data-format="csv">CSV</button>
+                </div>
+                <button type="button" class="btn-ghost" id="btn-reset-preset">Reset Preset</button>
+              </div>
+            </div>
+            <textarea
+              id="dataset-editor"
+              class="code-editor"
+              rows="14"
+              spellcheck="false"
+              aria-label="Chart dataset input"
+            ></textarea>
+            <div class="error-banner" id="compile-error" role="alert" hidden></div>
+          </div>
+        </section>
+
+        <section class="panel preview-panel" aria-label="Live SVG Preview and Academic Export">
+          <div class="section-row preview-header">
+            <h2 class="section-heading">Live Zero-JS Vector SVG Preview</h2>
+            <div class="diagnostics-pills" id="diagnostics-pills"></div>
+          </div>
+
+          <div class="svg-stage" id="svg-preview-stage" aria-live="polite"></div>
+
+          <div class="export-bar">
+            <button type="button" class="btn-primary" id="btn-download-svg">Download .SVG</button>
+            <button type="button" class="btn-secondary" id="btn-copy-svg">Copy SVG</button>
+            <button type="button" class="btn-secondary" id="btn-download-latex">Download .TEX</button>
+            <button type="button" class="btn-secondary" id="btn-download-typst">Download .TYP</button>
+            <button type="button" class="btn-secondary" id="btn-download-md">Download .MD</button>
+            <span class="copy-toast" id="copy-toast" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="panel-section export-code-section">
+            <div class="section-row">
+              <div class="segmented" role="tablist" aria-label="Export snippet format" id="export-tablist">
+                <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-export="latex">
+                  LaTeX / Overleaf
+                </button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-export="typst">
+                  Typst
+                </button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-export="markdown">
+                  Markdown + Table
+                </button>
+                <button type="button" class="seg-btn" role="tab" aria-selected="false" data-export="svg">
+                  Raw SVG XML
+                </button>
+              </div>
+              <button type="button" class="btn-ghost" id="btn-copy-snippet">Copy Snippet</button>
+            </div>
+            <pre class="export-preview"><code id="export-code-output"></code></pre>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>ChartLoom Studio v1.0.0 — Nana Studio • Pure Offline Vector SVG Compiler (Zero External Fonts, Zero JS-in-SVG)</p>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+
+  </body>
+</html>

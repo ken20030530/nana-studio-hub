@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAR 1.2 Waterfall & Core Web Vitals Tool | Nana Studio</title>
+  <meta name="description" content="Analyze HAR 1.2 request counts, transfer bytes, and render-blocking scripts or grade LCP, INP, CLS, FCP, and TTFB metrics 100% locally offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/har-waterfall-core-web-vitals-analyzer.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="HAR 1.2 Waterfall & Core Web Vitals Tool | Nana Studio" />
+  <meta property="og:description" content="Analyze HAR 1.2 request counts, transfer bytes, and render-blocking scripts or grade LCP, INP, CLS, FCP, and TTFB metrics 100% locally offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/har-waterfall-core-web-vitals-analyzer.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HAR 1.2 Waterfall & Core Web Vitals Tool","url":"https://amiyaaa.com/tools/har-waterfall-core-web-vitals-analyzer.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does this HAR 1.2 analyzer extract without uploading my browser trace?","acceptedAnswer":{"@type":"Answer","text":"It runs 100% locally in your browser to summarize total request counts, HTTP status breakdowns, compressed vs uncompressed transfer bytes, Cache-Control immutable coverage, slowest resources, and render-blocking scripts or stylesheets — with a live SVG waterfall."}},{"@type":"Question","name":"Which official Google Core Web Vitals thresholds are used to grade LCP, INP, CLS, FCP, and TTFB?","acceptedAnswer":{"@type":"Answer","text":"Good thresholds are LCP \u003c= 2500ms, INP \u003c= 200ms, CLS \u003c= 0.1, FCP \u003c= 1800ms, and TTFB \u003c= 800ms. Poor thresholds are LCP > 4000ms, INP > 500ms, CLS > 0.25, FCP > 3000ms, and TTFB > 1800ms."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Web Perf Utility &middot; HAR 1.2 Waterfall + Core Web Vitals (LCP/INP/CLS/FCP/TTFB)</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">HAR 1.2 Waterfall & Core Web Vitals Tool</h1>
+        <p class="lead" style="margin-left:0;">Analyze HAR 1.2 request counts, transfer bytes, and render-blocking scripts or grade LCP, INP, CLS, FCP, and TTFB metrics 100% locally offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Mode:
+            <select id="modeSel" style="width:auto;">
+              <option value="auto">Auto-Detect (HAR JSON or CWV)</option>
+              <option value="har">HAR 1.2 Waterfall Audit</option>
+              <option value="cwv">Core Web Vitals Grader</option>
+            </select>
+          </label>
+          <button id="btnSampleHar" class="btn btn-secondary" type="button">Load Sample HAR 1.2</button>
+          <button id="btnSampleCwv" class="btn btn-secondary" type="button">Load Sample CWV Metrics</button>
+          <button id="btnCopyMd" class="btn btn-primary" type="button">Copy Markdown Report</button>
+          <button id="btnDlSvg" class="btn btn-secondary" type="button">Download Chart .svg</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="perfStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste HAR 1.2 JSON or CWV Metrics (LCP, INP, CLS, FCP, TTFB)</span></div>
+            <textarea id="inputBox" placeholder="LCP: 2150ms&#10;INP: 185ms&#10;CLS: 0.07&#10;FCP: 1320ms&#10;TTFB: 540ms"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Performance Audit &amp; Remediation Report (Markdown)</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Live Waterfall / Core Web Vitals Threshold SVG</span></div>
+          <div id="svgPreview" class="preview-canvas-wrap" style="overflow:auto;"></div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>What does this HAR 1.2 analyzer extract without uploading my browser trace?</h4>
+        <p>It runs 100% locally in your browser to summarize total request counts, HTTP status breakdowns, compressed vs uncompressed transfer bytes, Cache-Control immutable coverage, slowest resources, and render-blocking scripts or stylesheets — with a live SVG waterfall.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Which official Google Core Web Vitals thresholds are used to grade LCP, INP, CLS, FCP, and TTFB?</h4>
+        <p>Good thresholds are LCP &lt;= 2500ms, INP &lt;= 200ms, CLS &lt;= 0.1, FCP &lt;= 1800ms, and TTFB &lt;= 800ms. Poor thresholds are LCP &gt; 4000ms, INP &gt; 500ms, CLS &gt; 0.25, FCP &gt; 3000ms, and TTFB &gt; 1800ms.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with PerfLoom Studio</h3>
+        <p>Inspect full HAR 1.2 waterfall timelines, Brotli/Gzip savings, Cache-Control audits & Vite/Webpack squarified bundle treemaps offline in PerfLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../perfloom/">Get PerfLoom Studio</a>
+        <a class="btn btn-secondary" href="../perfloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./typescript-zod-json-schema-graphql-converter.html">TypeScript → Zod, GraphQL & Proto</a>
+<a href="./fluid-clamp-typography-font-cls-calculator.html">Fluid clamp() & Zero-CLS Font CSS</a>
+<a href="./vscode-snippet-generator-shell-parameterizer.html">VS Code Snippets & Tabstop Expander</a>
+<a href="./laser-grid-logic-puzzle-level-validator.html">Laser Puzzle Validator & Orbit Calc</a>
+<a href="./box-plot-sankey-radar-svg-chart-generator.html">Box Plot & Radar SVG Generator</a>
+<a href="./mock-sql-insert-csv-json-data-generator.html">Mock SQL INSERT & CSV Generator</a></div>
+    </section>
+  
+      <script type="module">
+        import { analyzeHarAndCoreWebVitals } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const modeSel = document.getElementById('modeSel');
+        const perfStats = document.getElementById('perfStats');
+        const outBox = document.getElementById('outBox');
+        const svgPreview = document.getElementById('svgPreview');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { perfStats.innerHTML = ''; outBox.value = ''; svgPreview.innerHTML = ''; status.textContent = ''; return; }
+          last = analyzeHarAndCoreWebVitals(inputBox.value, modeSel.value);
+          if (!last.ok) { perfStats.innerHTML = ''; outBox.value = last.error; svgPreview.innerHTML = ''; status.textContent = last.error; return; }
+          if (last.mode === 'har') {
+            const h = last.har;
+            perfStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">Requests</div><div class="stat-val">' + h.requestCount + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Transfer Bytes</div><div class="stat-val">' + (h.totalTransferBytes / 1024).toFixed(1) + ' KB</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Render-Blocking</div><div class="stat-val">' + h.renderBlockingCount + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Waterfall Span</div><div class="stat-val">' + h.pageLoadSpanMs + ' ms</div></div>';
+            status.textContent = 'Analyzed ' + h.requestCount + ' HAR entries (' + h.renderBlockingCount + ' render-blocking) locally.';
+          } else {
+            const c = last.cwv;
+            perfStats.innerHTML =
+              '<div class="stat-card"><div class="stat-label">CWV Score</div><div class="stat-val">' + c.score + '/100 (' + c.grade + ')</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Core Assessment</div><div class="stat-val">' + (c.coreWebVitalsPass ? 'PASS' : 'NEEDS WORK') + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Good Metrics</div><div class="stat-val">' + c.goodCount + '/' + c.metrics.length + '</div></div>' +
+              '<div class="stat-card"><div class="stat-label">Poor Metrics</div><div class="stat-val">' + c.poorCount + '</div></div>';
+            status.textContent = 'Graded ' + c.metrics.length + ' Core Web Vitals metrics — Score ' + c.score + '/100.';
+          }
+          outBox.value = last.markdownReport;
+          svgPreview.innerHTML = last.svg;
+        }
+        document.getElementById('btnSampleHar').addEventListener('click', () => {
+          modeSel.value = 'har';
+          inputBox.value = JSON.stringify({
+            log: {
+              version: '1.2',
+              pages: [{ id: 'p1', pageTimings: { onContentLoad: 780 } }],
+              entries: [
+                { startedDateTime: '2026-12-25T07:00:00.000Z', time: 180, request: { method: 'GET', url: 'https://amiyaaa.com/' }, response: { status: 200, _transferSize: 6400, headers: [{ name: 'content-encoding', value: 'br' }], content: { size: 18500, mimeType: 'text/html' } } },
+                { startedDateTime: '2026-12-25T07:00:00.190Z', time: 210, request: { method: 'GET', url: 'https://amiyaaa.com/styles.css' }, response: { status: 200, _transferSize: 9200, headers: [{ name: 'cache-control', value: 'public, max-age=31536000, immutable' }], content: { size: 28000, mimeType: 'text/css' } } },
+                { startedDateTime: '2026-12-25T07:00:00.210Z', time: 340, request: { method: 'GET', url: 'https://amiyaaa.com/vendor-blocking.js' }, response: { status: 200, _transferSize: 54000, headers: [], content: { size: 162000, mimeType: 'application/javascript' } } },
+                { startedDateTime: '2026-12-25T07:00:00.560Z', time: 145, request: { method: 'GET', url: 'https://amiyaaa.com/hero.webp' }, response: { status: 200, _transferSize: 38200, headers: [{ name: 'cache-control', value: 'public, max-age=31536000, immutable' }], content: { size: 38200, mimeType: 'image/webp' } } },
+              ],
+            },
+          }, null, 2);
+          run();
+        });
+        document.getElementById('btnSampleCwv').addEventListener('click', () => {
+          modeSel.value = 'cwv';
+          inputBox.value = 'LCP: 2.3s\nINP: 175ms\nCLS: 0.08\nFCP: 1.45s\nTTFB: 620ms';
+          run();
+        });
+        [inputBox, modeSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyMd').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.markdownReport); status.textContent = 'Copied Markdown performance audit report.'; });
+        document.getElementById('btnDlSvg').addEventListener('click', () => {
+          if (!last || !last.ok || !last.svg) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          a.download = 'perfloom-' + last.mode + '.svg';
+          a.click();
+          status.textContent = 'Downloaded perfloom-' + last.mode + '.svg.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

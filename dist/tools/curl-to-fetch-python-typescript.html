@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cURL to TS, Python, Go & Rust Tool | Nana Studio</title>
+  <meta name="description" content="Convert cURL commands into TypeScript fetch, Python httpx, Go net/http, and Rust reqwest with 1-click Auth and Cookie secret redaction 100% offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/curl-to-fetch-python-typescript.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="cURL to TS, Python, Go & Rust Tool | Nana Studio" />
+  <meta property="og:description" content="Convert cURL commands into TypeScript fetch, Python httpx, Go net/http, and Rust reqwest with 1-click Auth and Cookie secret redaction 100% offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/curl-to-fetch-python-typescript.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"cURL to TS, Python, Go & Rust Tool","url":"https://amiyaaa.com/tools/curl-to-fetch-python-typescript.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to paste cURL commands containing Bearer tokens or session cookies here?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything is parsed 100% locally in your browser with zero network calls, and the built-in Auth/Cookie Redaction Shield automatically masks Authorization headers, Cookies, API key headers, and sensitive query parameters before you share generated snippets."}},{"@type":"Question","name":"Which cURL flags and output languages are supported?","acceptedAnswer":{"@type":"Answer","text":"It parses POSIX single/double quotes, backslash continuations, -X/--request, -H/--header, -b/--cookie, -u/--user, -d/--data-raw, -G/--get, and JSON payloads, generating idiomatic TypeScript fetch, Python httpx, Go net/http, Rust reqwest, and clean normalized cURL."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free API Codegen &middot; TypeScript + Python + Go + Rust &middot; Secret Redaction Shield</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">cURL to TS, Python, Go & Rust Tool</h1>
+        <p class="lead" style="margin-left:0;">Convert cURL commands into TypeScript fetch, Python httpx, Go net/http, and Rust reqwest with 1-click Auth and Cookie secret redaction 100% offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label><input id="optRedact" type="checkbox" checked /> Redact Auth / Cookie / API Keys</label>
+          <label>Output Language:
+            <select id="langSel" style="width:auto;">
+              <option value="typescriptFetch">TypeScript (fetch)</option>
+              <option value="pythonHttpx">Python (httpx)</option>
+              <option value="goNetHttp">Go (net/http)</option>
+              <option value="rustReqwest">Rust (reqwest)</option>
+              <option value="normalizedCurl">Normalized cURL</option>
+            </select>
+          </label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample cURL</button>
+          <button id="btnCopy" class="btn btn-primary" type="button">Copy Active Snippet</button>
+          <button id="btnCopyAll" class="btn btn-secondary" type="button">Copy All 4 Languages</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="curlStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste cURL Command (from Chrome DevTools or Terminal)</span></div>
+            <textarea id="inputBox" placeholder="curl -X POST 'https://api.example.com/v1/orders' -H 'Authorization: Bearer ...' -d '{&quot;plan&quot;:&quot;pro&quot;}'"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span id="outTitle">Generated TypeScript (fetch) Snippet</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Is it safe to paste cURL commands containing Bearer tokens or session cookies here?</h4>
+        <p>Yes. Everything is parsed 100% locally in your browser with zero network calls, and the built-in Auth/Cookie Redaction Shield automatically masks Authorization headers, Cookies, API key headers, and sensitive query parameters before you share generated snippets.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Which cURL flags and output languages are supported?</h4>
+        <p>It parses POSIX single/double quotes, backslash continuations, -X/--request, -H/--header, -b/--cookie, -u/--user, -d/--data-raw, -G/--get, and JSON payloads, generating idiomatic TypeScript fetch, Python httpx, Go net/http, Rust reqwest, and clean normalized cURL.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with ApiLoom Studio</h3>
+        <p>Need full offline HAR waterfall inspection, PII/cookie sanitization, OpenAPI 3.x TypeScript SDK generation & deterministic Zod mocks? Launch ApiLoom free.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../apiloom/">Get ApiLoom Studio</a>
+        <a class="btn btn-secondary" href="../apiloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./regex-explainer-redos-checker.html">Regex Explainer & ReDoS Audit</a>
+<a href="./prompt-template-token-counter.html">Prompt Template & Token Counter</a>
+<a href="./csv-diff-comparison-offline.html">Offline CSV / TSV Dataset Diff</a>
+<a href="./jwt-decoder-csp-security-auditor.html">JWT Decoder & CSP Auditor</a>
+<a href="./sql-to-erd-mermaid-svg-diagram.html">SQL DDL → ERD Mermaid & SVG</a>
+<a href="./cron-expression-explainer-timezone.html">Cron Explainer & Next UTC Runs</a></div>
+    </section>
+  
+      <script type="module">
+        import { curlToCodeSnippets } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const outBox = document.getElementById('outBox');
+        const outTitle = document.getElementById('outTitle');
+        const optRedact = document.getElementById('optRedact');
+        const langSel = document.getElementById('langSel');
+        const curlStats = document.getElementById('curlStats');
+        const status = document.getElementById('status');
+        let last = null;
+        const labels = {
+          typescriptFetch: 'Generated TypeScript (fetch) Snippet',
+          pythonHttpx: 'Generated Python (httpx) Snippet',
+          goNetHttp: 'Generated Go (net/http) Snippet',
+          rustReqwest: 'Generated Rust (reqwest) Snippet',
+          normalizedCurl: 'Normalized cURL Command',
+        };
+        function renderOut() {
+          outTitle.textContent = labels[langSel.value] || 'Generated Code';
+          if (!last || !last.ok) { outBox.value = ''; return; }
+          outBox.value = last[langSel.value] || '';
+        }
+        function run() {
+          last = curlToCodeSnippets(inputBox.value, { redactSecrets: optRedact.checked });
+          if (!inputBox.value.trim()) {
+            curlStats.innerHTML = '';
+            outBox.value = '';
+            status.textContent = '';
+            return;
+          }
+          if (!last.ok) {
+            curlStats.innerHTML = '';
+            outBox.value = '';
+            status.textContent = last.error;
+            return;
+          }
+          const p = last.parsed;
+          curlStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">HTTP Method</div><div class="stat-val">' + String(p.method).replace(/</g, '&lt;') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Headers</div><div class="stat-val">' + p.headers.length + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Body Mode</div><div class="stat-val">' + (p.isJson ? 'JSON' : p.body ? 'Raw Text' : 'None') + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Secret Shield</div><div class="stat-val">' + (p.redactedCount ? p.redactedCount + ' Masked' : p.sensitiveFindings.length ? p.sensitiveFindings.length + ' Exposed' : 'Clean') + '</div></div>';
+          renderOut();
+          status.textContent = p.redactedCount
+            ? 'Converted locally & masked ' + p.redactedCount + ' sensitive field(s): ' + p.redactedItems.join(', ') + '.'
+            : 'Converted cURL command to 4 languages locally.';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = [
+            "curl -X POST 'https://api.example.com/v1/deploy?api_key=demo_key_123' \\",
+            "  -H 'Authorization: Bearer demo_jwt_token_value' \\",
+            "  -H 'Cookie: session_id=abc987; theme=dark' \\",
+            "  -H 'Content-Type: application/json' \\",
+            "  --data-raw '{\"project\":\"nana-studio\",\"region\":\"edge\",\"dryRun\":true}'"
+          ].join('\n');
+          run();
+        });
+        [inputBox, optRedact].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        langSel.addEventListener('change', renderOut);
+        document.getElementById('btnCopy').addEventListener('click', async () => {
+          if (!outBox.value) return;
+          await navigator.clipboard.writeText(outBox.value);
+          status.textContent = 'Copied ' + labels[langSel.value] + '.';
+        });
+        document.getElementById('btnCopyAll').addEventListener('click', async () => {
+          if (!last || !last.ok) return;
+          const combined = [
+            '// === TypeScript (fetch) ===\n' + last.typescriptFetch,
+            '# === Python (httpx) ===\n' + last.pythonHttpx,
+            '// === Go (net/http) ===\n' + last.goNetHttp,
+            '// === Rust (reqwest) ===\n' + last.rustReqwest,
+          ].join('\n\n');
+          await navigator.clipboard.writeText(combined);
+          status.textContent = 'Copied all 4 language snippets.';
+        });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkLoom — Local SEO Meta and Link Security Extension</title>
+    <meta
+      name="description"
+      content="LinkLoom is a 100% local Chrome and Edge Side Panel for SEO meta checks, broken hash anchor detection, rel=noopener audits, SERP previews, and JSON-LD."
+    />
+    <link rel="canonical" href="https://amiyaaa.com/linkloom/" />
+    <meta property="og:title" content="LinkLoom — Local SEO Meta and Link Security Extension" />
+    <meta
+      property="og:description"
+      content="LinkLoom is a 100% local Chrome and Edge Side Panel for SEO meta checks, broken hash anchor detection, rel=noopener audits, SERP previews, and JSON-LD."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amiyaaa.com/linkloom/" />
+    <meta property="og:site_name" content="LinkLoom by Nana Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "LinkLoom",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Chrome, Microsoft Edge",
+        "softwareVersion": "1.0.0",
+        "url": "https://amiyaaa.com/linkloom/",
+        "description": "100% local Chrome and Edge Side Panel for SEO meta checks, heading outlines, JSON-LD syntax validation, broken in-page hash anchors, rel=noopener link security, mixed content, image CLS, and SERP/OpenGraph previews.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Nana Studio"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #0a101e;
+        --panel: #101829;
+        --card: #162238;
+        --border: #243652;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --cyan: #22d3ee;
+        --emerald: #34d399;
+        --violet: #a78bfa;
+        --amber: #f59e0b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+      }
+      a { color: var(--cyan); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: var(--panel);
+        padding: 16px 0;
+      }
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #0891b2, #10b981);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        color: #fff;
+      }
+      nav { display: flex; gap: 20px; font-weight: 600; font-size: 0.95rem; }
+      .hero {
+        padding: 64px 0 48px;
+        border-bottom: 1px solid var(--border);
+      }
+      .badge-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+      .badge {
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--emerald);
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.15;
+        margin: 0 0 16px;
+      }
+      .lead {
+        max-width: 740px;
+        color: var(--muted);
+        font-size: 1.08rem;
+        margin: 0 0 28px;
+      }
+      .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+      .btn {
+        display: inline-block;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .btn-primary { background: #0891b2; color: #fff; }
+      .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+      section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+      h2 { font-size: 1.6rem; margin: 0 0 20px; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--cyan); }
+      .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      pre {
+        background: #060b16;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        overflow-x: auto;
+        font-family: Consolas, monospace;
+        font-size: 0.88rem;
+        color: #cbd5e1;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th, td {
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.92rem;
+      }
+      th { background: var(--card); color: var(--cyan); }
+      footer {
+        padding: 28px 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
+  <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span><a href="https://amiyaaa.com/tools/html-broken-link-noopener-seo-meta-auditor.html" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try Free HTML Link & SEO Auditor &rarr;</a>
+</div>
+    <header>
+      <div class="wrap nav-bar">
+        <a class="brand" href="https://amiyaaa.com/linkloom/">
+          <span class="brand-icon" aria-hidden="true">LL</span>
+          <span>LinkLoom v1.0.0</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#permissions">MV3 Security</a>
+          <a href="../tools/html-broken-link-noopener-seo-meta-auditor.html">Interactive Demo</a>
+          <a href="./privacy.html">Privacy Policy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="badge-row">
+          <span class="badge">100% Static Local DOM</span>
+          <span class="badge">0 Host Permissions</span>
+          <span class="badge">Zero Cross-Origin Pings</span>
+          <span class="badge">Chrome &amp; Edge MV3</span>
+        </div>
+        <h1>Local SEO Meta, Broken Link &amp; Security Attribute Side Panel</h1>
+        <p class="lead">
+          LinkLoom inspects the active browser tab on demand inside your Side Panel without firing
+          a single external request. Audit title and meta description bounds, H1 heading outlines,
+          JSON-LD syntax, broken <code>#hash</code> anchors, unsafe <code>target="_blank"</code>
+          links, mixed <code>http://</code> assets, tracking parameters, and image CLS risks locally.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../tools/html-broken-link-noopener-seo-meta-auditor.html">Launch Offline Demo</a>
+          <a class="btn btn-secondary" href="./privacy.html">Read Privacy Policy</a>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Four Built-in Local Audit Engines</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>SEO Meta &amp; JSON-LD Auditor</h3>
+            <p>
+              Validates <code>&lt;title&gt;</code> (30–65ch), <code>&lt;meta description&gt;</code>
+              (70–165ch), <code>canonical</code>, <code>robots</code>, <code>&lt;html lang&gt;</code>,
+              H1 uniqueness, heading level skips, 4/4 OpenGraph tags, Twitter Card, and
+              <code>application/ld+json</code> parsing with a 0–100 Page SEO Health Score.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Static Link &amp; Security Auditor</h3>
+            <p>
+              Runs 100% locally on DOM snapshots with zero outbound HTTP pings: catches empty or
+              <code>javascript:</code> links, dead in-page <code>#hash</code> anchors, missing
+              <code>rel="noopener"</code> on <code>target="_blank"</code>, mixed <code>http://</code>
+              resources, duplicate <code>utm_*</code>/<code>fbclid</code> parameters, and image
+              <code>alt</code> / <code>width</code>+<code>height</code> CLS hazards.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Google SERP &amp; OpenGraph Cards</h3>
+            <p>
+              Simulates desktop Google Search snippet truncation and renders an OpenGraph social
+              share card with missing-tag diagnostics so launch pages look crisp before deployment.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Markdown, CSV &amp; Snapshot Export</h3>
+            <p>
+              Export actionable Markdown checklists, RFC-4180 CSV issue sheets, or versioned
+              <code>linkloom.snapshot.v1</code> JSON files to share offline audits across teams.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="sample-report">
+        <h2>Sample Markdown Audit Output</h2>
+        <pre># LinkLoom Audit Report — https://example.com/product/launch-2026
+- SEO Health Score: 52/100 (Grade D) | Link &amp; Security Score: 46/100 (Grade F)
+- [ ] [ERROR] META_DESC_MISSING: Missing &lt;meta name="description"&gt; tag.
+- [ ] [ERROR] JSONLD_SYNTAX_ERROR: JSON-LD script #1 failed JSON.parse.
+- [ ] [ERROR] BROKEN_HASH_ANCHOR: #pricing-faq does not match any DOM id/name.
+- [ ] [ERROR] UNSAFE_TARGET_BLANK: External _blank link lacks rel="noopener".
+- [ ] [ERROR] MIXED_CONTENT_ACTIVE: Active http:// script inside https:// page.</pre>
+      </section>
+
+      <section id="permissions">
+        <h2>Minimal MV3 Permissions Architecture</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>Scope</th>
+              <th>Exact Usage in LinkLoom</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sidePanel</code></td>
+              <td>Browser UI</td>
+              <td>Displays the LinkLoom audit workbench alongside the current browser tab.</td>
+            </tr>
+            <tr>
+              <td><code>storage</code></td>
+              <td>Local Only</td>
+              <td>Stores saved DOM audit snapshots strictly inside <code>chrome.storage.local</code>.</td>
+            </tr>
+            <tr>
+              <td><code>activeTab</code></td>
+              <td>User-Initiated</td>
+              <td>Grants temporary read-only access to the active tab only when you click <em>Scan Tab</em>.</td>
+            </tr>
+            <tr>
+              <td><code>scripting</code></td>
+              <td>On-Demand</td>
+              <td>Runs one local read-only DOM snapshot extractor inside the active tab with zero network calls.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>LinkLoom v1.0.0 &middot; Built by Nana Studio</span>
+      <span>
+        <a href="https://amiyaaa.com/linkloom/">Home</a> &middot;
+        <a href="../tools/html-broken-link-noopener-seo-meta-auditor.html">Demo</a> &middot;
+        <a href="./privacy.html">Privacy Policy</a>
+      </span>
+    </footer>
+  </body>
+</html>

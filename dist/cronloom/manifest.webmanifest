@@ -1,0 +1,18 @@
+{
+  "name": "CronLoom — Cron & Timezone Schedule Workbench",
+  "short_name": "CronLoom",
+  "description": "100% offline 5/6-field cron parser, bilingual EN/zh-TW explainer, multi-timezone simulator, collision detector, DevOps config generator & .ics exporter.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

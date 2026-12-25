@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Bug Report & Ticket Sanitizer Tool | Nana Studio</title>
+  <meta name="description" content="Format QA reproduction steps into clean GitHub Issue, Jira Wiki, or Linear Markdown while stripping emails, query tokens, and auth headers locally." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/qa-bug-report-github-jira-ticket-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="QA Bug Report & Ticket Sanitizer Tool | Nana Studio" />
+  <meta property="og:description" content="Format QA reproduction steps into clean GitHub Issue, Jira Wiki, or Linear Markdown while stripping emails, query tokens, and auth headers locally." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/qa-bug-report-github-jira-ticket-generator.html" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QA Bug Report & Ticket Sanitizer Tool","url":"https://amiyaaa.com/tools/qa-bug-report-github-jira-ticket-generator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What sensitive fields are scrubbed locally before generating a QA bug ticket?","acceptedAnswer":{"@type":"Answer","text":"Before emitting GitHub Issue Markdown, Jira Wiki markup, or Linear Markdown, the local sanitizer automatically strips email addresses, sensitive URL query parameters (token, code, session, key, sig, password), Cookie headers, and Authorization/Bearer tokens with zero server calls."}},{"@type":"Question","name":"Can I switch between GitHub Issues, Jira Wiki, and Linear without rewriting my repro steps?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste your notes once (Title, Severity, URL, numbered steps, Expected/Actual, and Console logs) and switch target trackers instantaneously — GitHub uses collapsible \u003cdetails> and checkboxes, Jira uses h1./h2. and {code}, and Linear uses clean Markdown."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#tools">65 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free QA Engineering Tool &middot; Local Token/Email Sanitizer &rarr; GitHub, Jira &amp; Linear Tickets</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">QA Bug Report & Ticket Sanitizer Tool</h1>
+        <p class="lead" style="margin-left:0;">Format QA reproduction steps into clean GitHub Issue, Jira Wiki, or Linear Markdown while stripping emails, query tokens, and auth headers locally.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <label>Tracker Format:
+            <select id="targetSel" style="width:auto;">
+              <option value="github">GitHub Issue Markdown</option>
+              <option value="jira">Jira Wiki Markup</option>
+              <option value="linear">Linear Markdown</option>
+            </select>
+          </label>
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Bug + Dirty Logs</button>
+          <button id="btnCopyPrimary" class="btn btn-primary" type="button">Copy Selected Ticket</button>
+          <button id="btnCopyJira" class="btn btn-secondary" type="button">Copy Jira Wiki</button>
+          <button id="btnCopyLinear" class="btn btn-secondary" type="button">Copy Linear MD</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div id="qaStats" class="stat-grid"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste QA Repro Steps, URL, Expected/Actual &amp; Console Logs</span></div>
+            <textarea id="inputBox" placeholder="Title: Checkout discount fails&#10;Severity: Critical&#10;URL: https://staging.example.test/checkout?cart=42&amp;token=sample_val&#10;1. Open checkout as qa@example.com&#10;Expected: $49.50&#10;Actual: $99.00"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Sanitized Tracker Ticket Output</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>What sensitive fields are scrubbed locally before generating a QA bug ticket?</h4>
+        <p>Before emitting GitHub Issue Markdown, Jira Wiki markup, or Linear Markdown, the local sanitizer automatically strips email addresses, sensitive URL query parameters (token, code, session, key, sig, password), Cookie headers, and Authorization/Bearer tokens with zero server calls.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Can I switch between GitHub Issues, Jira Wiki, and Linear without rewriting my repro steps?</h4>
+        <p>Yes. Paste your notes once (Title, Severity, URL, numbered steps, Expected/Actual, and Console logs) and switch target trackers instantaneously — GitHub uses collapsible &lt;details&gt; and checkboxes, Jira uses h1./h2. and {code}, and Linear uses clean Markdown.</p>
+      </div></div>
+    </section>
+  
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with MarkLoom</h3>
+        <p>Capture live tab URLs, CSS selectors, console snapshots & structured repro steps right inside your Chrome or Edge Side Panel with zero telemetry in MarkLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../markloom/">Get MarkLoom</a>
+        <a class="btn btn-secondary" href="../markloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./tactical-dice-probability-ev-simulator.html">Tactical Dice EV & Slot Simulator</a>
+<a href="./spreadsheet-formula-npv-irr-sensitivity-calculator.html">Spreadsheet DAG, NPV & IRR Calc</a>
+<a href="./llm-arena-bradley-terry-elo-rouge-kappa-calculator.html">Bradley-Terry Elo, ROUGE & Kappa</a>
+<a href="./erlang-c-queueing-latency-slo-burn-rate-calculator.html">Erlang-C M/M/c & SLO Burn-Rate</a>
+<a href="./synthetic-qa-form-test-data-playwright-locator.html">QA Form Fixtures & Playwright</a>
+<a href="./metro-transit-line-transfer-dijkstra-capacity-calculator.html">Metro Dijkstra & Capacity Map</a></div>
+    </section>
+  
+      <script type="module">
+        import { formatQaBugTicketAndSanitize } from './converters.js';
+        const inputBox = document.getElementById('inputBox');
+        const targetSel = document.getElementById('targetSel');
+        const qaStats = document.getElementById('qaStats');
+        const outBox = document.getElementById('outBox');
+        const status = document.getElementById('status');
+        let last = null;
+        function run() {
+          if (!inputBox.value.trim()) { qaStats.innerHTML = ''; outBox.value = ''; status.textContent = ''; return; }
+          last = formatQaBugTicketAndSanitize(inputBox.value, targetSel.value);
+          if (!last.ok) { qaStats.innerHTML = ''; outBox.value = last.error; status.textContent = last.error; return; }
+          const r = last.redactions;
+          qaStats.innerHTML =
+            '<div class="stat-card"><div class="stat-label">Tracker Format</div><div class="stat-val">' + last.target.toUpperCase() + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Repro Steps</div><div class="stat-val">' + last.ticket.steps.length + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Items Redacted</div><div class="stat-val">' + r.total + '</div></div>' +
+            '<div class="stat-card"><div class="stat-label">Breakdown</div><div class="stat-val">' + r.queryParams + 'q / ' + r.emails + 'e / ' + r.authTokens + 't</div></div>';
+          outBox.value = last.primaryOutput;
+          status.textContent = 'Formatted sanitized ' + last.target.toUpperCase() + ' ticket (' + r.total + ' sensitive item(s) scrubbed locally).';
+        }
+        document.getElementById('btnSample').addEventListener('click', () => {
+          inputBox.value = [
+            'Title: Checkout promo discount does not recalculate order total',
+            'Severity: Critical',
+            'URL: https://staging.example.test/checkout?cart=42&code=promo_secret_77&session=sess_99182',
+            'Environment: Chrome 131 · 1440x900 · Windows 11',
+            '1. [Navigate] Sign in as buyer@example.com and open staging checkout',
+            '2. [Input] Enter promo code SPRING-50 in [data-testid="promo-code-input"]',
+            '3. [Click] Submit via [data-testid="checkout-submit"]',
+            'Expected: Order total updates from $99.00 to $49.50',
+            'Actual: Order total remains $99.00 after 422 response',
+            'Console:',
+            '[ERROR] POST https://api.example.test/v1/discounts?key=demo_val_4412 failed (422) for ops@example.org',
+            '[WARN] Authorization: Bearer demo_session_bearer_551209 rejected on retry',
+          ].join('\n');
+          run();
+        });
+        [inputBox, targetSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+        document.getElementById('btnCopyPrimary').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.primaryOutput); status.textContent = 'Copied ' + last.target.toUpperCase() + ' ticket.'; });
+        document.getElementById('btnCopyJira').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.jira); status.textContent = 'Copied Jira Wiki markup.'; });
+        document.getElementById('btnCopyLinear').addEventListener('click', async () => { if (!last || !last.ok) return; await navigator.clipboard.writeText(last.linear); status.textContent = 'Copied Linear Markdown ticket.'; });
+      </script>
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

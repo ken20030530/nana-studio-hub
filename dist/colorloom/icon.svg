@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ColorLoom icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0b0e14"/>
+    </linearGradient>
+    <linearGradient id="loom1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <g transform="translate(20, 22)">
+    <rect x="0" y="0" width="16" height="84" rx="8" fill="#dbeafe"/>
+    <rect x="24" y="8" width="16" height="68" rx="8" fill="#60a5fa"/>
+    <rect x="48" y="0" width="16" height="84" rx="8" fill="url(#loom1)"/>
+    <rect x="72" y="12" width="16" height="60" rx="8" fill="#312e81"/>
+    <circle cx="56" cy="42" r="10" fill="#ffffff" fill-opacity="0.92"/>
+  </g>
+</svg>

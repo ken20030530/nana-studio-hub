@@ -1,0 +1,18 @@
+{
+  "name": "CryptoLoom Security Workbench",
+  "short_name": "CryptoLoom",
+  "description": "Offline WebCrypto security workbench: verify JWTs, audit TOTP otpauth URIs, grade HTTP headers and CSP, generate UUIDv7/hashes, convert PEM/JWK.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
