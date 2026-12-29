@@ -58,15 +58,15 @@ const PRODUCTS = [
   {
     slug: 'styleloom',
     name: 'StyleLoom',
-    badge: 'MV3 Side Panel Studio',
+    badge: 'Live on Edge Add-ons',
     price: '$12.99 One-Time Pro',
     priceNum: '12.99',
     category: 'DeveloperApplication',
     tagline: 'Visual CSS box-model inspector, Tailwind CSS / React JSX converter & full-page Design Token extractor.',
-    primaryLabel: 'Explore StyleLoom',
-    primaryUrl: '/styleloom/',
-    secondaryLabel: 'Try CSS → Tailwind Free',
-    secondaryUrl: '/tools/css-to-tailwind.html',
+    primaryLabel: 'Install Free on Edge',
+    primaryUrl: 'https://microsoftedge.microsoft.com/addons/detail/bhimibemiggamdkojnjjkngpikjmnlbg',
+    secondaryLabel: 'Product & Pro Key',
+    secondaryUrl: '/styleloom/',
     checkoutUrl: 'https://buy.polar.sh/polar_cl_BIbstfp87t4gzwYEeIffJey2sHHa1ValycTj32m3SWO',
     toolUrl: '/tools/css-to-tailwind.html',
     toolLabel: 'Free CSS → Tailwind Tool',
@@ -75,15 +75,15 @@ const PRODUCTS = [
   {
     slug: 'chatloom',
     name: 'ChatLoom',
-    badge: 'MV3 AI Exporter',
+    badge: 'Live on Edge Add-ons',
     price: '$9.99 One-Time Pro',
     priceNum: '9.99',
     category: 'ProductivityApplication',
     tagline: 'Export ChatGPT, Claude, Gemini & DeepSeek chats to clean Markdown, LaTeX, Obsidian, Notion & Print-Clean PDF.',
-    primaryLabel: 'Explore ChatLoom',
-    primaryUrl: '/chatloom/',
-    secondaryLabel: 'Try AI Chat Cleaner Free',
-    secondaryUrl: '/tools/ai-chat-markdown-cleaner.html',
+    primaryLabel: 'Install Free on Edge',
+    primaryUrl: 'https://microsoftedge.microsoft.com/addons/detail/pjhdcnpmfohjnaknjeeibdmadnejiifm',
+    secondaryLabel: 'Product & Pro Key',
+    secondaryUrl: '/chatloom/',
     checkoutUrl: 'https://buy.polar.sh/polar_cl_OMEhDo7eaMXWZV3EbzIT2l9kxbeQfWRnr4KWN0pB2zy',
     toolUrl: '/tools/ai-chat-markdown-cleaner.html',
     toolLabel: 'Free AI Chat Cleaner',
@@ -92,15 +92,15 @@ const PRODUCTS = [
   {
     slug: 'assetloom',
     name: 'AssetLoom',
-    badge: 'MV3 Asset Extractor',
+    badge: 'Live on Edge Add-ons',
     price: '$9.99 One-Time Pro',
     priceNum: '9.99',
     category: 'DesignApplication',
     tagline: 'Capture high-res srcset images, inline SVGs & CSS backgrounds. Batch convert PNG/WebP, 1000px square pad & ZIP.',
-    primaryLabel: 'Explore AssetLoom',
-    primaryUrl: '/assetloom/',
-    secondaryLabel: 'Try Image Padder Free',
-    secondaryUrl: '/tools/svg-to-png-webp-square-pad.html',
+    primaryLabel: 'Install Free on Edge',
+    primaryUrl: 'https://microsoftedge.microsoft.com/addons/detail/fnhjniplnoenbbmoeiakaliepmbjlpja',
+    secondaryLabel: 'Product & Pro Key',
+    secondaryUrl: '/assetloom/',
     checkoutUrl: 'https://buy.polar.sh/polar_cl_3CDXrey2d8HaprWDIUZlQrysz3TjI9SWTWbNO2Z85kz',
     toolUrl: '/tools/svg-to-png-webp-square-pad.html',
     toolLabel: 'Free SVG/WebP Padder',
@@ -2029,6 +2029,7 @@ ${ldScripts}
         <span>Nana Studio</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="${homeHref}#pro-pass">Pro Bundle</a>
         <a href="${homeHref}#tools">65 Free Tools</a>
         <a href="${homeHref}#products">60 Products</a>
         <a href="${isSubpage ? '../mathloom/' : './mathloom/'}">MathLoom</a>
@@ -2112,12 +2113,54 @@ function buildHomepage() {
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#tools">Try 65 Free Online Tools</a>
+          <a class="btn btn-secondary" href="#pro-pass">Unlock Flagship Pro Apps</a>
           <a class="btn btn-secondary" href="#products">Browse 60 Privacy-First Products</a>
         </div>
         <div class="trust-bar">
           <span>Zero Tracking &amp; Telemetry</span>
-          <span>Works Offline After Load</span>
-          <span>65 Free Online Tools + 60 Privacy-First Products</span>
+          <span>5/5 Live on Microsoft Edge Add-ons</span>
+          <span>2/2 Live on Chrome Web Store</span>
+        </div>
+      </section>
+
+      <section id="pro-pass" class="block">
+        <div class="section-head">
+          <h2>Flagship Pro Extensions &amp; Offline Studio — Zero Subscriptions</h2>
+          <p>Install free on Microsoft Edge (5/5 live) or Chrome Web Store (2/2 live). Optional one-time lifetime Pro license keys via Polar.sh ($62.94 total catalog value, up to 3 devices, 14-day refund).</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="badge">6-App Flagship Suite</span>
+              <span class="price">One-Time Keys</span>
+            </div>
+            <h3>Install Free &amp; Unlock Any Pro App</h3>
+            <p>All 5 MV3 Side Panel extensions are now live on Microsoft Edge Add-ons (CellLoom &amp; TubeLoom also live on Chrome Web Store). Pick an individual one-time Pro unlock below — no recurring fees ever.</p>
+            <div class="card-actions" style="flex-wrap: wrap;">
+              <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_qOzPNZP8ub10QcPO3pvOPOLyQsWPjsdtHqDYu2ZZn3Q" target="_blank" rel="noopener noreferrer">CellLoom Pro · $9.99</a>
+              <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_umXwIxE1GtLkeGFwjfIqJVyeubKiw4nm12aUU0mkkzH" target="_blank" rel="noopener noreferrer">TubeLoom Pro · $9.99</a>
+              <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_BIbstfp87t4gzwYEeIffJey2sHHa1ValycTj32m3SWO" target="_blank" rel="noopener noreferrer">StyleLoom Pro · $12.99</a>
+              <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_OMEhDo7eaMXWZV3EbzIT2l9kxbeQfWRnr4KWN0pB2zy" target="_blank" rel="noopener noreferrer">ChatLoom Pro · $9.99</a>
+              <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_3CDXrey2d8HaprWDIUZlQrysz3TjI9SWTWbNO2Z85kz" target="_blank" rel="noopener noreferrer">AssetLoom Pro · $9.99</a>
+              <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_nTeEnPK4X3glEeeTqKkmXU815jJmJYPwHoMkJ03qg1q" target="_blank" rel="noopener noreferrer">VaultLoom Pro · $9.99</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-top">
+              <span class="badge">5/5 Edge &amp; 2/2 Chrome</span>
+              <span class="price">Free to Install</span>
+            </div>
+            <h3>Direct Browser Store Downloads</h3>
+            <p>Try every extension completely free before upgrading. Zero accounts, zero cloud uploads, and 100% client-side processing verified in DevTools Network tab.</p>
+            <div class="card-actions" style="flex-wrap: wrap;">
+              <a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/pifdjdamnbabgnpaeckcifdpphmbkfod" target="_blank" rel="noopener noreferrer">CellLoom (Edge)</a>
+              <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/dhjcdaobfbgionepjlccdlbpgbcjofml" target="_blank" rel="noopener noreferrer">TubeLoom (Edge)</a>
+              <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/bhimibemiggamdkojnjjkngpikjmnlbg" target="_blank" rel="noopener noreferrer">StyleLoom (Edge)</a>
+              <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/pjhdcnpmfohjnaknjeeibdmadnejiifm" target="_blank" rel="noopener noreferrer">ChatLoom (Edge)</a>
+              <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/fnhjniplnoenbbmoeiakaliepmbjlpja" target="_blank" rel="noopener noreferrer">AssetLoom (Edge)</a>
+              <a class="btn btn-secondary" href="./vaultloom/">VaultLoom (Web)</a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -2166,6 +2209,7 @@ function renderToolCta(tool) {
       <div class="card-actions">
         <a class="btn btn-primary" href="${href}"${target}>Get ${tool.ctaName}</a>
         <a class="btn btn-secondary" href="..${tool.ctaProductUrl}">Learn More</a>
+        <a class="btn btn-secondary" href="../#pro-pass">All Pro Apps &rarr;</a>
       </div>
     </section>
     <section class="seo-copy" style="margin-top:0;">
@@ -9070,6 +9114,8 @@ function postProcessProductSubsites() {
   <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
   <span style="opacity:0.4;">|</span>
   <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <span style="opacity:0.4;">|</span>
+  <a href="https://amiyaaa.com/#pro-pass" style="color:#fde68a;font-weight:600;text-decoration:none;">Pro Apps &rarr;</a>
   ${p.toolUrl ? `<span style="opacity:0.4;">|</span><a href="https://amiyaaa.com${p.toolUrl}" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try ${p.toolLabel} &rarr;</a>` : ''}
 </div>`;
           html = html.replace(/<body([^>]*)>/i, `<body$1>\n${ecoBar}`);
@@ -9097,6 +9143,36 @@ function postProcessProductSubsites() {
       }
     }
   }
+}
+
+function build404Page() {
+  let html = renderLayout({
+    title: '404 Page Not Found — Nana Studio Offline Browser Tools',
+    description:
+      'The requested page was not found on Nana Studio. Explore 65 free 100% offline browser developer tools and 60 privacy-first web apps at amiyaaa.com.',
+    canonicalPath: '/404.html',
+    jsonLd: null,
+    bodyHtml: `
+      <section class="hero">
+        <span class="pill">HTTP 404 &middot; Page Not Found</span>
+        <h1>We could not find that page</h1>
+        <p class="lead">
+          That link may have moved or been mistyped. Explore all 65 free 100% offline browser tools, 5 live Microsoft Edge extensions, or 60 privacy-first products below.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/">Go to Homepage</a>
+          <a class="btn btn-secondary" href="/#tools">Browse 65 Free Tools</a>
+          <a class="btn btn-secondary" href="/#pro-pass">View Pro Extensions</a>
+        </div>
+      </section>
+    `,
+    isSubpage: false,
+  });
+  html = html
+    .replace(/<\/head>/i, '  <meta name="robots" content="noindex" />\n</head>')
+    .replace(/href="\.\/styles\.css"/g, 'href="/styles.css"')
+    .replace(/href="\.\//g, 'href="/');
+  fs.writeFileSync(path.join(DIST, '404.html'), html, 'utf-8');
 }
 
 function buildSeoMetadata() {
@@ -9160,6 +9236,7 @@ function main() {
     copyDirClean(p.sourceDir, targetDir);
   }
   postProcessProductSubsites();
+  build404Page();
   buildSeoMetadata();
   packZip();
   console.log('BUILD_OK dist ready at', DIST);
