@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base64, Hex & Data URI Converter | Nana Studio</title>
+  <meta name="description" content="Encode or decode Base64, Base64URL, hex, and data URIs offline, sniff PNG, JPEG, PDF, or ZIP magic bytes, and compute a SHA-256 digest locally." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/base64-file-hex-data-uri-offline" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Base64, Hex & Data URI Converter | Nana Studio" />
+  <meta property="og:description" content="Encode or decode Base64, Base64URL, hex, and data URIs offline, sniff PNG, JPEG, PDF, or ZIP magic bytes, and compute a SHA-256 digest locally." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/base64-file-hex-data-uri-offline" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Base64, Hex & Data URI Converter","url":"https://amiyaaa.com/tools/base64-file-hex-data-uri-offline","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between Base64 and Base64URL?","acceptedAnswer":{"@type":"Answer","text":"Both follow RFC 4648. Standard Base64 uses + and / with = padding, while Base64URL swaps in - and _ and usually drops padding so the value is safe inside URLs, filenames and JWT segments. This tool outputs both."}},{"@type":"Question","name":"Can it detect what kind of file a Base64 string contains?","acceptedAnswer":{"@type":"Answer","text":"Yes. After decoding, it sniffs magic bytes for PNG, JPEG, WebP, GIF, AVIF, PDF and ZIP, recognizes SVG, JSON and UTF-8 text, and builds a correct data URI plus a hex dump of the first 256 bytes."}},{"@type":"Question","name":"How is the SHA-256 digest computed without uploading the file?","acceptedAnswer":{"@type":"Answer","text":"A pure JavaScript FIPS 180-4 SHA-256 implementation hashes the decoded bytes inside your browser. It matches the NIST test vector: abc hashes to ba7816bf...f20015ad."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#pro-pass">Pro Bundle</a>
+        <a href="../#tools">70 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Developer Utility &middot; RFC 4648 &middot; FIPS 180-4 SHA-256</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">Base64, Hex & Data URI Converter</h1>
+        <p class="lead" style="margin-left:0;">Encode or decode Base64, Base64URL, hex, and data URIs offline, sniff PNG, JPEG, PDF, or ZIP magic bytes, and compute a SHA-256 digest locally.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" style="max-width:240px;" />
+          <label>Input is:
+            <select id="optFrom" style="width:auto;">
+              <option value="auto">Auto-detect</option>
+              <option value="text">Plain UTF-8 text</option>
+              <option value="base64">Base64</option>
+              <option value="base64url">Base64URL</option>
+              <option value="hex">Hex</option>
+              <option value="datauri">Data URI</option>
+            </select>
+          </label>
+          <label><input id="optWrap" type="checkbox" /> Wrap Base64 at 76 chars (MIME)</label>
+          <button id="btnConvert" class="btn btn-primary" type="button">Convert</button>
+          <button id="btnSampleText" class="btn btn-secondary" type="button">Sample Text</button>
+          <button id="btnSamplePng" class="btn btn-secondary" type="button">Sample PNG Data URI</button>
+          <button id="btnSampleHex" class="btn btn-secondary" type="button">Sample PDF Hex</button>
+          <button id="btnDownload" class="btn btn-secondary" type="button">Download Decoded File</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Input (text, Base64, Base64URL, hex or data: URI)</span></div>
+            <textarea id="inputBox" placeholder="Paste text, aGVsbG8=, 68 65 6c 6c 6f or data:image/png;base64,..."></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Decoded UTF-8 Text</span></div>
+            <textarea id="outText" readonly></textarea>
+          </div>
+        </div>
+        <div class="tool-grid" style="margin-top:16px;">
+          <div>
+            <div class="field-label"><span>Base64</span><button class="btn btn-secondary" type="button" data-copy="outB64">Copy Base64</button></div>
+            <textarea id="outB64" readonly style="min-height:110px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Base64URL</span><button class="btn btn-secondary" type="button" data-copy="outB64Url">Copy Base64URL</button></div>
+            <textarea id="outB64Url" readonly style="min-height:110px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Hex</span><button class="btn btn-secondary" type="button" data-copy="outHex">Copy Hex</button></div>
+            <textarea id="outHex" readonly style="min-height:110px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Data URI</span><button class="btn btn-secondary" type="button" data-copy="outDataUri">Copy Data URI</button></div>
+            <textarea id="outDataUri" readonly style="min-height:110px;"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>SHA-256 Digest</span><button class="btn btn-secondary" type="button" data-copy="outSha">Copy SHA-256</button></div>
+          <input id="outSha" type="text" readonly />
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Hex Dump (first 256 bytes)</span></div>
+          <textarea id="outDump" readonly style="min-height:160px; font-family: Consolas, Menlo, monospace;"></textarea>
+        </div>
+      </section>
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with VaultLoom Offline Workbench</h3>
+        <p>Run batch offline PDF merge/split, image conversion & file inspection workflows with zero cloud uploads in the VaultLoom Offline Workbench.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../vaultloom/">Get VaultLoom Offline Workbench</a>
+        <a class="btn btn-secondary" href="../vaultloom/">Learn More</a>
+        <a class="btn btn-secondary" href="../#pro-pass">All Pro Apps &rarr;</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-table-to-csv-markdown">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner">AI Chat & LaTeX Cleaner</a>
+<a href="./svg-to-png-webp-square-pad">SVG/Image → PNG/WebP & Square Pad</a>
+<a href="./json-to-csv-excel-markdown">JSON → CSV, Excel & Markdown</a></div>
+    </section>
+  
+      <script type="module">
+        import { convertBase64HexDataUri } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const status = $('status');
+        const outIds = ['outText', 'outB64', 'outB64Url', 'outHex', 'outDataUri', 'outSha', 'outDump'];
+        let last = null;
+        function render() {
+          if (!last.ok) {
+            outIds.forEach((id) => { $(id).value = ''; });
+            status.textContent = last.error;
+            return;
+          }
+          $('outText').value = last.isUtf8 ? last.text : '(binary data is not valid UTF-8 text)';
+          $('outB64').value = last.base64;
+          $('outB64Url').value = last.base64url;
+          $('outHex').value = last.hex;
+          $('outDataUri').value = last.dataUri;
+          $('outSha').value = last.sha256;
+          $('outDump').value = last.hexDump;
+          status.textContent = 'Decoded ' + last.byteLength + ' bytes from ' + last.from + ' input: ' + last.mime.label + ' (' + last.mime.effective + ').';
+        }
+        function runText() {
+          last = convertBase64HexDataUri($('inputBox').value, { from: $('optFrom').value, lineWrap: $('optWrap').checked ? 76 : 0 });
+          render();
+        }
+        $('btnConvert').addEventListener('click', runText);
+        $('inputBox').addEventListener('input', runText);
+        $('optFrom').addEventListener('change', runText);
+        $('optWrap').addEventListener('change', runText);
+        $('btnSampleText').addEventListener('click', () => {
+          $('optFrom').value = 'auto';
+          $('inputBox').value = 'Hello from Nana Studio! 100% offline Base64, hex and SHA-256.';
+          runText();
+        });
+        $('btnSamplePng').addEventListener('click', () => {
+          $('optFrom').value = 'auto';
+          $('inputBox').value = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+          runText();
+        });
+        $('btnSampleHex').addEventListener('click', () => {
+          $('optFrom').value = 'hex';
+          $('inputBox').value = '25 50 44 46 2d 31 2e 37 0a 25 e2 e3 cf d3';
+          runText();
+        });
+        $('filePick').addEventListener('change', async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          last = convertBase64HexDataUri(new Uint8Array(await f.arrayBuffer()), { mime: f.type || '', lineWrap: $('optWrap').checked ? 76 : 0 });
+          $('inputBox').value = '';
+          render();
+          if (last.ok) status.textContent = 'Encoded ' + f.name + ' (' + last.byteLength + ' bytes, ' + last.mime.label + ') locally.';
+        });
+        document.querySelectorAll('[data-copy]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const el = $(btn.getAttribute('data-copy'));
+            if (!el.value) return;
+            await navigator.clipboard.writeText(el.value);
+            status.textContent = btn.textContent + ': copied to clipboard.';
+          });
+        });
+        $('btnDownload').addEventListener('click', () => {
+          if (!last || !last.ok) runText();
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.bytes], { type: last.mime.effective }));
+          a.download = 'decoded.' + last.mime.ext;
+          a.click();
+          status.textContent = 'Downloaded decoded.' + last.mime.ext + ' (' + last.byteLength + ' bytes).';
+        });
+      </script>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>What is the difference between Base64 and Base64URL?</h4>
+        <p>Both follow RFC 4648. Standard Base64 uses + and / with = padding, while Base64URL swaps in - and _ and usually drops padding so the value is safe inside URLs, filenames and JWT segments. This tool outputs both.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Can it detect what kind of file a Base64 string contains?</h4>
+        <p>Yes. After decoding, it sniffs magic bytes for PNG, JPEG, WebP, GIF, AVIF, PDF and ZIP, recognizes SVG, JSON and UTF-8 text, and builds a correct data URI plus a hex dump of the first 256 bytes.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>How is the SHA-256 digest computed without uploading the file?</h4>
+        <p>A pure JavaScript FIPS 180-4 SHA-256 implementation hashes the decoded bytes inside your browser. It matches the NIST test vector: abc hashes to ba7816bf...f20015ad.</p>
+      </div></div>
+    </section>
+  
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

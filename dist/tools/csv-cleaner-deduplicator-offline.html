@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV Cleaner & Deduplicator Offline | Nana Studio</title>
+  <meta name="description" content="Clean and deduplicate CSV or TSV files offline with RFC 4180 parsing, key-column dedupe, whitespace trim, ISO date normalization, and PII masking." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/csv-cleaner-deduplicator-offline" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CSV Cleaner & Deduplicator Offline | Nana Studio" />
+  <meta property="og:description" content="Clean and deduplicate CSV or TSV files offline with RFC 4180 parsing, key-column dedupe, whitespace trim, ISO date normalization, and PII masking." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/csv-cleaner-deduplicator-offline" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CSV Cleaner & Deduplicator Offline","url":"https://amiyaaa.com/tools/csv-cleaner-deduplicator-offline","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the CSV deduplicator decide which rows are duplicates?","acceptedAnswer":{"@type":"Answer","text":"Pick one or more key columns such as Email or SKU (leave the box empty to compare whole rows). Values are trimmed and whitespace-collapsed first, and the optional case-insensitive switch treats ALICE@EXAMPLE.COM and alice@example.com as the same key. The first occurrence is kept."}},{"@type":"Question","name":"Which date formats are normalized to ISO YYYY-MM-DD?","acceptedAnswer":{"@type":"Answer","text":"Whole-cell dates such as 2026/12/31, 12/31/2026, 31.12.2026, Jan 5, 2026 and 5 January 2026 are validated (including leap years) and rewritten to 2026-12-31. Ambiguous 01/02/2026 style dates follow your MDY or DMY preference."}},{"@type":"Question","name":"Is my CSV uploaded anywhere when masking emails, phones or card numbers?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing, deduplication and PII masking (emails, phone numbers and Luhn-valid card numbers keep only the last 4 digits) all run in JavaScript inside your browser tab with zero network requests."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#pro-pass">Pro Bundle</a>
+        <a href="../#tools">70 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Data Utility &middot; RFC 4180 &middot; 100% Local Processing</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">CSV Cleaner & Deduplicator Offline</h1>
+        <p class="lead" style="margin-left:0;">Clean and deduplicate CSV or TSV files offline with RFC 4180 parsing, key-column dedupe, whitespace trim, ISO date normalization, and PII masking.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" accept=".csv,.tsv,.txt,text/csv" style="max-width:240px;" />
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample CSV</button>
+          <button id="btnClean" class="btn btn-primary" type="button">Clean &amp; Deduplicate</button>
+          <button id="btnCopy" class="btn btn-secondary" type="button">Copy CSV</button>
+          <button id="btnDownload" class="btn btn-secondary" type="button">Download UTF-8 CSV</button>
+        </div>
+        <div class="controls">
+          <label>Key columns: <input id="optKeys" type="text" placeholder="Email, SKU (empty = whole row)" style="width:220px;" /></label>
+          <label><input id="optCase" type="checkbox" checked /> Case-insensitive keys</label>
+          <label><input id="optWs" type="checkbox" checked /> Collapse whitespace</label>
+          <label><input id="optDates" type="checkbox" checked /> Dates to YYYY-MM-DD</label>
+          <label>Ambiguous dates:
+            <select id="optOrder" style="width:auto;">
+              <option value="MDY">MM/DD/YYYY</option>
+              <option value="DMY">DD/MM/YYYY</option>
+            </select>
+          </label>
+          <label><input id="optPii" type="checkbox" /> Mask PII (email, phone, card)</label>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste CSV, TSV or semicolon data</span></div>
+            <textarea id="inputBox" placeholder="Name,Email,Signup Date&#10;Alice,alice@example.com,12/31/2026"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Cleaned &amp; Deduplicated CSV</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Summary, Warnings &amp; Removed Duplicates</span></div>
+          <textarea id="summaryBox" readonly style="min-height:140px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with CellLoom Extension</h3>
+        <p>Scrape live webpage tables and ARIA grids, then clean, dedupe and export native Excel (.xlsx), CSV & JSON in 1 click inside the Chrome Side Panel.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/jjoegflcmcjndalnihcnhngkdpoaifdd" target="_blank" rel="noopener noreferrer">Get CellLoom Extension</a>
+        <a class="btn btn-secondary" href="../cellloom/">Learn More</a>
+        <a class="btn btn-secondary" href="../#pro-pass">All Pro Apps &rarr;</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./og-image-social-card-generator">OG Image & Social Card Kit</a>
+<a href="./avif-webp-to-png-jpg-offline">AVIF / WebP → PNG / JPG + ZIP</a>
+<a href="./markdown-to-docx-word-offline">Markdown → Word DOCX</a>
+<a href="./base64-file-hex-data-uri-offline">Base64, Hex & Data URI + SHA-256</a>
+<a href="./html-table-to-csv-markdown">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown">SRT / VTT → Markdown Notes</a></div>
+    </section>
+  
+      <script type="module">
+        import { cleanAndDeduplicateCsv } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const NL = String.fromCharCode(10);
+        const status = $('status');
+        let last = null;
+        function run() {
+          last = cleanAndDeduplicateCsv($('inputBox').value, {
+            keyColumns: $('optKeys').value,
+            caseInsensitive: $('optCase').checked,
+            collapseWhitespace: $('optWs').checked,
+            normalizeDates: $('optDates').checked,
+            dateOrder: $('optOrder').value,
+            maskPii: $('optPii').checked,
+          });
+          if (!last.ok) {
+            $('outBox').value = '';
+            $('summaryBox').value = '';
+            status.textContent = last.error;
+            return;
+          }
+          $('outBox').value = last.csvText;
+          const dupLines = last.duplicates.slice(0, 100).map((d) => 'Row ' + d.row + ' duplicates row ' + d.keptRow + ' (' + d.key + ')');
+          $('summaryBox').value = last.summary
+            + (last.warnings.length ? NL + NL + 'Warnings:' + NL + last.warnings.join(NL) : '')
+            + (dupLines.length ? NL + NL + 'Removed duplicates:' + NL + dupLines.join(NL) : '');
+          status.textContent = 'Cleaned ' + last.stats.inputRows + ' rows into ' + last.stats.outputRows + ' unique rows locally (' + last.stats.duplicatesRemoved + ' duplicates removed).';
+        }
+        $('btnSample').addEventListener('click', () => {
+          $('inputBox').value = [
+            'Name,Email,Phone,Signup Date,Plan',
+            '  Alice   Chen ,alice@example.com,+1 (415) 555-0100,12/31/2026,Pro',
+            'alice chen,ALICE@example.com,+1 415 555 0100,2026/12/31,Pro',
+            '"Bob, Jr.",bob@example.org,0912-345-678,"Jan 5, 2026",Free',
+            'Carol Diaz,carol@example.net,+44 20 7946 0958,31.01.2026,Team',
+            '',
+            'Bob Junior,BOB@EXAMPLE.ORG,0912 345 678,2026-01-05,Free',
+          ].join(NL);
+          $('optKeys').value = 'Email';
+          $('optCase').checked = true;
+          run();
+        });
+        $('filePick').addEventListener('change', async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          $('inputBox').value = await f.text();
+          run();
+        });
+        ['optCase', 'optWs', 'optDates', 'optOrder', 'optPii'].forEach((id) => $(id).addEventListener('change', run));
+        $('optKeys').addEventListener('change', run);
+        $('btnClean').addEventListener('click', run);
+        $('btnCopy').addEventListener('click', async () => {
+          if (!last || !last.ok) run();
+          if (!last || !last.ok) return;
+          await navigator.clipboard.writeText(last.csvText);
+          status.textContent = 'Copied cleaned CSV to clipboard.';
+        });
+        $('btnDownload').addEventListener('click', () => {
+          if (!last || !last.ok) run();
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.csv], { type: 'text/csv;charset=utf-8' }));
+          a.download = 'cleaned-deduplicated.csv';
+          a.click();
+          status.textContent = 'Downloaded cleaned-deduplicated.csv (UTF-8 BOM, Excel-safe).';
+        });
+      </script>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How does the CSV deduplicator decide which rows are duplicates?</h4>
+        <p>Pick one or more key columns such as Email or SKU (leave the box empty to compare whole rows). Values are trimmed and whitespace-collapsed first, and the optional case-insensitive switch treats ALICE@EXAMPLE.COM and alice@example.com as the same key. The first occurrence is kept.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Which date formats are normalized to ISO YYYY-MM-DD?</h4>
+        <p>Whole-cell dates such as 2026/12/31, 12/31/2026, 31.12.2026, Jan 5, 2026 and 5 January 2026 are validated (including leap years) and rewritten to 2026-12-31. Ambiguous 01/02/2026 style dates follow your MDY or DMY preference.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Is my CSV uploaded anywhere when masking emails, phones or card numbers?</h4>
+        <p>No. Parsing, deduplication and PII masking (emails, phone numbers and Luhn-valid card numbers keep only the last 4 digits) all run in JavaScript inside your browser tab with zero network requests.</p>
+      </div></div>
+    </section>
+  
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

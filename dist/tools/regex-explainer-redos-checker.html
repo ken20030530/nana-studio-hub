@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Offline Regex Explainer & ReDoS Audit | Nana Studio</title>
   <meta name="description" content="Break down ECMAScript regex syntax token by token, inspect capturing groups and flags, and statically audit ReDoS catastrophic backtracking locally." />
-  <link rel="canonical" href="https://amiyaaa.com/tools/regex-explainer-redos-checker.html" />
+  <link rel="canonical" href="https://amiyaaa.com/tools/regex-explainer-redos-checker" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Offline Regex Explainer & ReDoS Audit | Nana Studio" />
   <meta property="og:description" content="Break down ECMAScript regex syntax token by token, inspect capturing groups and flags, and statically audit ReDoS catastrophic backtracking locally." />
-  <meta property="og:url" content="https://amiyaaa.com/tools/regex-explainer-redos-checker.html" />
+  <meta property="og:url" content="https://amiyaaa.com/tools/regex-explainer-redos-checker" />
   <meta property="og:site_name" content="Nana Studio" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Offline Regex Explainer & ReDoS Audit","url":"https://amiyaaa.com/tools/regex-explainer-redos-checker.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Offline Regex Explainer & ReDoS Audit","url":"https://amiyaaa.com/tools/regex-explainer-redos-checker","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is ReDoS (Regular Expression Denial of Service) and how does static auditing detect it safely?","acceptedAnswer":{"@type":"Answer","text":"ReDoS occurs when an NFA regex engine hits exponential or polynomial backtracking on crafted non-matching input (such as nested quantifiers like ([a-z]+)+ or overlapping alternations like (a|ab)+). This tool analyzes the pattern structure statically in O(n) time without executing the regex against attacker strings, so it can never freeze your browser."}},{"@type":"Question","name":"How should I fix a CRITICAL or WARN ReDoS finding?","acceptedAnswer":{"@type":"Answer","text":"Flatten nested repetitions (e.g. rewrite ([a-z]+)+ as [a-z]+), make alternation branches mutually exclusive, replace greedy .* with specific negated character classes like [^/\\n]+, and bound quantifiers with explicit limits like {1,128}."}}]}</script>
 </head>
 <body>
@@ -24,7 +24,7 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="../#pro-pass">Pro Bundle</a>
-        <a href="../#tools">65 Free Tools</a>
+        <a href="../#tools">70 Free Tools</a>
         <a href="../#products">60 Products</a>
         <a href="../mathloom/">MathLoom</a>
         <a href="../streamloom/">StreamLoom</a>
@@ -95,12 +95,12 @@
     </section>
     <section class="seo-copy" style="margin-top:0;">
       <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
-      <div class="related-tools"><a href="./prompt-template-token-counter.html">Prompt Template & Token Counter</a>
-<a href="./csv-diff-comparison-offline.html">Offline CSV / TSV Dataset Diff</a>
-<a href="./jwt-decoder-csp-security-auditor.html">JWT Decoder & CSP Auditor</a>
-<a href="./sql-to-erd-mermaid-svg-diagram.html">SQL DDL → ERD Mermaid & SVG</a>
-<a href="./cron-expression-explainer-timezone.html">Cron Explainer & Next UTC Runs</a>
-<a href="./oklch-tailwind-palette-generator.html">OKLCH 50-950 Tailwind Palette</a></div>
+      <div class="related-tools"><a href="./prompt-template-token-counter">Prompt Template & Token Counter</a>
+<a href="./csv-diff-comparison-offline">Offline CSV / TSV Dataset Diff</a>
+<a href="./jwt-decoder-csp-security-auditor">JWT Decoder & CSP Auditor</a>
+<a href="./sql-to-erd-mermaid-svg-diagram">SQL DDL → ERD Mermaid & SVG</a>
+<a href="./cron-expression-explainer-timezone">Cron Explainer & Next UTC Runs</a>
+<a href="./oklch-tailwind-palette-generator">OKLCH 50-950 Tailwind Palette</a></div>
     </section>
   
       <script type="module">

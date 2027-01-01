@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVIF & WebP to PNG / JPG Converter | Nana Studio</title>
+  <meta name="description" content="Convert AVIF and WebP images to PNG or JPG in your browser, inspect magic bytes and pixel dimensions, and batch download a ZIP with zero uploads." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/avif-webp-to-png-jpg-offline" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AVIF & WebP to PNG / JPG Converter | Nana Studio" />
+  <meta property="og:description" content="Convert AVIF and WebP images to PNG or JPG in your browser, inspect magic bytes and pixel dimensions, and batch download a ZIP with zero uploads." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/avif-webp-to-png-jpg-offline" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AVIF & WebP to PNG / JPG Converter","url":"https://amiyaaa.com/tools/avif-webp-to-png-jpg-offline","applicationCategory":"MultimediaApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert AVIF or WebP to PNG or JPG without uploading?","acceptedAnswer":{"@type":"Answer","text":"Drop one or more .avif or .webp files, pick PNG (lossless) or JPG (with quality and background color), and click Convert. Your browser decodes each image and re-encodes it on a local canvas, then packs everything into a ZIP."}},{"@type":"Question","name":"What does the magic-byte inspector check?","acceptedAnswer":{"@type":"Answer","text":"It reads file headers instead of trusting extensions: AVIF ftyp brands and the ispe size box, WebP VP8, VP8L and VP8X chunks, PNG IHDR, JPEG SOF0 and SOF2 frames and GIF logical screens, reporting the real format and pixel dimensions."}},{"@type":"Question","name":"Why did an AVIF file fail to convert?","acceptedAnswer":{"@type":"Answer","text":"Decoding uses the native browser codec. Recent Chrome, Edge, Firefox and Safari support AVIF; older browsers may not. The inspector still shows the AVIF header and dimensions even when the browser cannot decode pixels."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#pro-pass">Pro Bundle</a>
+        <a href="../#tools">70 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Image Utility &middot; Batch ZIP &middot; Zero Uploads</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">AVIF & WebP to PNG / JPG Converter</h1>
+        <p class="lead" style="margin-left:0;">Convert AVIF and WebP images to PNG or JPG in your browser, inspect magic bytes and pixel dimensions, and batch download a ZIP with zero uploads.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" multiple accept="image/avif,image/webp,image/png,image/jpeg,image/gif,.avif,.webp" style="max-width:260px;" />
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample WebP</button>
+          <label>Output:
+            <select id="optFmt" style="width:auto;">
+              <option value="image/png">PNG (lossless)</option>
+              <option value="image/jpeg">JPG</option>
+            </select>
+          </label>
+          <label>JPG quality: <input id="optQuality" type="number" min="40" max="100" value="90" style="width:70px;" /></label>
+          <label>JPG background: <input id="optBg" type="color" value="#ffffff" /></label>
+          <label>Max width px: <input id="optMaxW" type="number" min="0" value="0" style="width:90px;" /></label>
+          <button id="btnConvert" class="btn btn-primary" type="button">Convert All</button>
+          <button id="btnZip" class="btn btn-secondary" type="button">Download ZIP</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="field-label"><span>Magic-Byte Header Inspection</span></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead><tr><th style="text-align:left;">File</th><th style="text-align:left;">Format</th><th style="text-align:left;">Dimensions</th><th style="text-align:left;">Size</th><th style="text-align:left;">Header Details</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Conversion Log</span></div>
+          <textarea id="logBox" readonly style="min-height:120px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with AssetLoom Extension</h3>
+        <p>Batch-scrape every image on a webpage, convert AVIF/WebP to PNG/JPG and download tidy ZIP bundles 100% locally with AssetLoom.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../assetloom/">Get AssetLoom Extension</a>
+        <a class="btn btn-secondary" href="../assetloom/">Learn More</a>
+        <a class="btn btn-secondary" href="../#pro-pass">All Pro Apps &rarr;</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./markdown-to-docx-word-offline">Markdown → Word DOCX</a>
+<a href="./base64-file-hex-data-uri-offline">Base64, Hex & Data URI + SHA-256</a>
+<a href="./html-table-to-csv-markdown">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner">AI Chat & LaTeX Cleaner</a></div>
+    </section>
+  
+      <script type="module">
+        import { inspectImageHeaderAndPackZip } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const NL = String.fromCharCode(10);
+        const status = $('status');
+        let files = [];
+        let lastZip = null;
+        function fmtBytes(n) {
+          return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
+        }
+        function inspect() {
+          const res = inspectImageHeaderAndPackZip(files, { zip: false });
+          const tbody = $('tbody');
+          tbody.textContent = '';
+          if (!res.ok) {
+            status.textContent = res.error;
+            return res;
+          }
+          for (const im of res.images) {
+            const tr = document.createElement('tr');
+            [im.name, im.format.toUpperCase(), im.width + ' x ' + im.height, fmtBytes(im.bytes), im.details].forEach((v) => {
+              const td = document.createElement('td');
+              td.textContent = v;
+              td.style.padding = '6px 8px';
+              td.style.borderTop = '1px solid #e2e8f0';
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          }
+          status.textContent = 'Inspected ' + res.count + ' file(s): ' + res.validCount + ' valid image header(s). Click Convert All.';
+          return res;
+        }
+        async function loadSource(entry, mime) {
+          const blob = new Blob([entry.bytes], { type: mime });
+          if (typeof createImageBitmap === 'function') {
+            try {
+              return await createImageBitmap(blob);
+            } catch (err) {
+              /* fall back to HTMLImageElement decoding */
+            }
+          }
+          return await new Promise((resolve, reject) => {
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+            img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('decode failed')); };
+            img.src = url;
+          });
+        }
+        async function convertAll() {
+          if (!files.length) {
+            status.textContent = 'Add AVIF or WebP files first.';
+            return;
+          }
+          const info = inspect();
+          const type = $('optFmt').value;
+          const ext = type === 'image/png' ? 'png' : 'jpg';
+          const quality = Math.min(1, Math.max(0.4, Number($('optQuality').value) / 100));
+          const maxW = Math.max(0, Number($('optMaxW').value) || 0);
+          const out = [];
+          const log = [];
+          for (let i = 0; i < files.length; i += 1) {
+            const meta = info.images[i];
+            try {
+              const src = await loadSource(files[i], meta.mime);
+              let w = src.width;
+              let h = src.height;
+              if (maxW && w > maxW) {
+                h = Math.round((h * maxW) / w);
+                w = maxW;
+              }
+              const c = document.createElement('canvas');
+              c.width = w;
+              c.height = h;
+              const ctx = c.getContext('2d');
+              if (ext === 'jpg') {
+                ctx.fillStyle = $('optBg').value;
+                ctx.fillRect(0, 0, w, h);
+              }
+              ctx.drawImage(src, 0, 0, w, h);
+              const blob = await new Promise((resolve) => c.toBlob(resolve, type, quality));
+              if (!blob) throw new Error('encode failed');
+              const name = meta.name.replace(/[.][^.]+$/, '') + '.' + ext;
+              out.push({ name, bytes: new Uint8Array(await blob.arrayBuffer()) });
+              log.push('OK   ' + meta.name + ' (' + meta.format + ' ' + meta.width + 'x' + meta.height + ') -> ' + name + ' ' + w + 'x' + h + ' ' + fmtBytes(blob.size));
+            } catch (err) {
+              log.push('FAIL ' + meta.name + ' (' + meta.format + '): this browser could not decode it.');
+            }
+          }
+          if (!out.length) {
+            lastZip = null;
+            $('logBox').value = log.join(NL);
+            status.textContent = 'No files could be converted in this browser.';
+            return;
+          }
+          const packed = inspectImageHeaderAndPackZip(out, { zip: true, manifest: true, zipDate: new Date() });
+          lastZip = packed.zip;
+          $('logBox').value = log.join(NL) + NL + NL + 'ZIP ready: ' + packed.zipEntries.length + ' entries, ' + fmtBytes(packed.zip.length) + ' (PKZIP STORE + CRC32).';
+          status.textContent = 'Converted ' + out.length + ' of ' + files.length + ' image(s) locally. Click Download ZIP.';
+        }
+        $('filePick').addEventListener('change', async (e) => {
+          files = [];
+          for (const f of Array.from(e.target.files || [])) files.push({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
+          lastZip = null;
+          inspect();
+        });
+        $('btnSample').addEventListener('click', async () => {
+          const c = document.createElement('canvas');
+          c.width = 480;
+          c.height = 270;
+          const ctx = c.getContext('2d');
+          const g = ctx.createLinearGradient(0, 0, 480, 270);
+          g.addColorStop(0, '#4f46e5');
+          g.addColorStop(1, '#10b981');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 480, 270);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 34px sans-serif';
+          ctx.fillText('Nana Studio WebP', 70, 148);
+          const blob = await new Promise((resolve) => c.toBlob(resolve, 'image/webp', 0.9));
+          if (!blob) {
+            status.textContent = 'This browser cannot encode a sample WebP.';
+            return;
+          }
+          files = [{ name: 'sample-card.webp', bytes: new Uint8Array(await blob.arrayBuffer()) }];
+          lastZip = null;
+          inspect();
+        });
+        $('btnConvert').addEventListener('click', convertAll);
+        $('btnZip').addEventListener('click', async () => {
+          if (!lastZip) await convertAll();
+          if (!lastZip) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([lastZip], { type: 'application/zip' }));
+          a.download = 'converted-images.zip';
+          a.click();
+          status.textContent = 'Downloaded converted-images.zip.';
+        });
+      </script>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>How do I convert AVIF or WebP to PNG or JPG without uploading?</h4>
+        <p>Drop one or more .avif or .webp files, pick PNG (lossless) or JPG (with quality and background color), and click Convert. Your browser decodes each image and re-encodes it on a local canvas, then packs everything into a ZIP.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What does the magic-byte inspector check?</h4>
+        <p>It reads file headers instead of trusting extensions: AVIF ftyp brands and the ispe size box, WebP VP8, VP8L and VP8X chunks, PNG IHDR, JPEG SOF0 and SOF2 frames and GIF logical screens, reporting the real format and pixel dimensions.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Why did an AVIF file fail to convert?</h4>
+        <p>Decoding uses the native browser codec. Recent Chrome, Edge, Firefox and Safari support AVIF; older browsers may not. The inspector still shows the AVIF header and dimensions even when the browser cannot decode pixels.</p>
+      </div></div>
+    </section>
+  
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

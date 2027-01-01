@@ -1,5 +1,7 @@
 /**
- * Pure client-side & Node-compatible converters for Nana Studio (amiyaaa.com) 65 free SEO tools (63 engines).
+ * Pure client-side & Node-compatible converters for Nana Studio (amiyaaa.com) 70 free SEO tools (68 engines).
+ * v3.9.0 adds: cleanAndDeduplicateCsv, generateOgSocialCardKit, inspectImageHeaderAndPackZip,
+ * convertMarkdownToDocxBytes and convertBase64HexDataUri.
  * Zero external dependencies, 100% local execution.
  */
 
@@ -836,9 +838,9 @@ const UTF8_ENC = new TextEncoder();
  * @param {Array<{ name: string, data?: Uint8Array | string, content?: Uint8Array | string }>} entries
  * @returns {Uint8Array}
  */
-export function buildStoredZipBytes(entries) {
+export function buildStoredZipBytes(entries, options = {}) {
   const items = [];
-  const now = new Date();
+  const now = options && options.date instanceof Date && !Number.isNaN(options.date.getTime()) ? options.date : new Date();
   const dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((now.getSeconds() >> 1) & 0x1f);
   const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0x0f) << 5) | (now.getDate() & 0x1f);
 
@@ -21615,5 +21617,1442 @@ export function simulateConveyorBeltThroughputDag(gridSpec) {
     contractMet,
     svg,
     markdownReport,
+  };
+}
+
+// ============================================================================
+// v3.9.0 Growth-Radar Micro-Tools (66-70): CSV Cleaner, OG Card Kit, Image Header
+// Inspector + ZIP, Markdown -> DOCX (OOXML) and Base64 / Hex / Data URI + SHA-256.
+// All engines are pure, deterministic, zero-eval and run in Node.js & browsers.
+// ============================================================================
+
+const V39_FIXED_ZIP_DATE = new Date(2026, 0, 1, 0, 0, 0);
+
+function v39XmlEscape(value) {
+  return String(value ?? '')
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function v39AttrEscape(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function v39ToBytes(value) {
+  if (value instanceof Uint8Array) return value;
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  if (Array.isArray(value)) return Uint8Array.from(value);
+  return UTF8_ENC.encode(String(value ?? ''));
+}
+
+function v39Pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+function v39Crc32Hex(bytes) {
+  return crc32Bytes(bytes).toString(16).padStart(8, '0');
+}
+
+// ============================================================================
+// 66. CSV Cleaner & Deduplicator (RFC 4180 parser, key dedupe, dates, PII mask)
+// ============================================================================
+
+function v39CountOutsideQuotes(line, delimiter) {
+  let inQuotes = false;
+  let count = 0;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i];
+    if (ch === '"') inQuotes = !inQuotes;
+    else if (ch === delimiter && !inQuotes) count += 1;
+  }
+  return count;
+}
+
+function v39DetectDelimiter(text) {
+  const lines = text.split(/\r\n|\n|\r/).filter((l) => l.trim()).slice(0, 12);
+  let best = ',';
+  let bestScore = -1;
+  for (const d of [',', '\t', ';', '|']) {
+    if (!lines.length) break;
+    const counts = lines.map((l) => v39CountOutsideQuotes(l, d));
+    if (counts[0] === 0) continue;
+    const consistent = counts.filter((c) => c === counts[0]).length;
+    const score = consistent * 1000 + counts[0];
+    if (score > bestScore) {
+      bestScore = score;
+      best = d;
+    }
+  }
+  return best;
+}
+
+function v39ParseRfc4180(text, delimiter) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+  let quotedCell = false;
+  let i = 0;
+  const n = text.length;
+  while (i < n) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          cell += '"';
+          i += 2;
+          continue;
+        }
+        inQuotes = false;
+        i += 1;
+        continue;
+      }
+      cell += ch;
+      i += 1;
+      continue;
+    }
+    if (ch === '"' && !quotedCell && cell.trim() === '') {
+      inQuotes = true;
+      quotedCell = true;
+      cell = '';
+      i += 1;
+      continue;
+    }
+    if (ch === delimiter) {
+      row.push(cell);
+      cell = '';
+      quotedCell = false;
+      i += 1;
+      continue;
+    }
+    if (ch === '\r' || ch === '\n') {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+      quotedCell = false;
+      i += ch === '\r' && text[i + 1] === '\n' ? 2 : 1;
+      continue;
+    }
+    cell += ch;
+    i += 1;
+  }
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return { rows, unterminatedQuote: inQuotes };
+}
+
+const V39_MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+
+function v39MonthFromName(name) {
+  const lower = String(name).toLowerCase().replace(/\.$/, '');
+  if (lower.length < 3) return 0;
+  const idx = V39_MONTHS.findIndex((m) => m.startsWith(lower) || (lower === 'sept' && m === 'september'));
+  return idx >= 0 ? idx + 1 : 0;
+}
+
+function v39IsValidYmd(y, m, d) {
+  if (!Number.isInteger(y) || y < 1000 || y > 9999 || m < 1 || m > 12 || d < 1) return false;
+  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const dim = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return d <= dim[m - 1];
+}
+
+/**
+ * Normalizes a whole-cell date to ISO YYYY-MM-DD, or returns null when the cell is not a date.
+ * @param {string} value
+ * @param {'MDY'|'DMY'} order tie-breaker for ambiguous 01/02/2026 style dates
+ */
+export function normalizeCsvDateCell(value, order = 'MDY') {
+  const v = String(value ?? '').trim();
+  let y;
+  let mo;
+  let d;
+  let m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(v);
+  if (m) {
+    y = Number(m[1]);
+    mo = Number(m[2]);
+    d = Number(m[3]);
+  } else if ((m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/.exec(v))) {
+    const a = Number(m[1]);
+    const b = Number(m[2]);
+    y = Number(m[3]);
+    if (a > 12) {
+      d = a;
+      mo = b;
+    } else if (b > 12) {
+      mo = a;
+      d = b;
+    } else if (order === 'DMY') {
+      d = a;
+      mo = b;
+    } else {
+      mo = a;
+      d = b;
+    }
+  } else if ((m = /^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})$/.exec(v))) {
+    mo = v39MonthFromName(m[1]);
+    d = Number(m[2]);
+    y = Number(m[3]);
+  } else if ((m = /^(\d{1,2})(?:st|nd|rd|th)?[\s-]+([A-Za-z]{3,9})\.?,?[\s-]+(\d{4})$/.exec(v))) {
+    d = Number(m[1]);
+    mo = v39MonthFromName(m[2]);
+    y = Number(m[3]);
+  } else {
+    return null;
+  }
+  if (!v39IsValidYmd(y, mo, d)) return null;
+  return `${y}-${v39Pad2(mo)}-${v39Pad2(d)}`;
+}
+
+function v39LuhnValid(digits) {
+  let sum = 0;
+  let dbl = false;
+  for (let i = digits.length - 1; i >= 0; i -= 1) {
+    let n = digits.charCodeAt(i) - 48;
+    if (dbl) {
+      n *= 2;
+      if (n > 9) n -= 9;
+    }
+    sum += n;
+    dbl = !dbl;
+  }
+  return digits.length >= 13 && sum % 10 === 0;
+}
+
+function v39MaskDigitsKeepLast(str, keep) {
+  const total = (str.match(/\d/g) || []).length;
+  let seen = 0;
+  return str.replace(/\d/g, (dgt) => {
+    seen += 1;
+    return seen > total - keep ? dgt : '*';
+  });
+}
+
+function v39MaskPiiInCell(value, counters) {
+  let out = value;
+  out = out.replace(/\b([A-Za-z0-9])[A-Za-z0-9._%+-]*@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})\b/g, (_, first, domain) => {
+    counters.emails += 1;
+    return `${first}***@${domain}`;
+  });
+  out = out.replace(/\b\d(?:[ -]?\d){12,18}\b/g, (match) => {
+    const digits = match.replace(/\D/g, '');
+    if (digits.length < 13 || digits.length > 19 || !v39LuhnValid(digits)) return match;
+    counters.cards += 1;
+    return v39MaskDigitsKeepLast(match, 4);
+  });
+  out = out.replace(/(?:\+\d{1,3}[\s.-]?)?(?:\(\d{1,4}\)[\s.-]?)?\d{2,4}(?:[\s.-]\d{2,4}){1,3}\b|\+\d{8,15}\b/g, (match) => {
+    const digits = match.replace(/\D/g, '');
+    if (digits.length < 8 || digits.length > 15) return match;
+    if (!/^\+/.test(match) && !/[\s().-]/.test(match)) return match;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(match)) return match;
+    counters.phones += 1;
+    return v39MaskDigitsKeepLast(match, 4);
+  });
+  return out;
+}
+
+function v39EscapeCsvOut(value, formulaGuard) {
+  let s = String(value ?? '');
+  if (formulaGuard && (/^[=+@\t\r]/.test(s) || (/^-/.test(s) && !/^-\d+(?:\.\d+)?$/.test(s)))) {
+    s = "'" + s;
+  }
+  if (/[",\r\n]/.test(s) || /^\s|\s$/.test(s)) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+/**
+ * Cleans & deduplicates CSV/TSV text fully offline.
+ * @param {string} input raw CSV / TSV / semicolon text (UTF-8 BOM tolerated)
+ * @param {{ delimiter?: 'auto'|','|'\t'|';'|'|', hasHeader?: boolean, keyColumns?: Array<string|number>|string,
+ *   caseInsensitive?: boolean, trim?: boolean, collapseWhitespace?: boolean, normalizeDates?: boolean,
+ *   dateOrder?: 'MDY'|'DMY', maskPii?: boolean, removeEmptyRows?: boolean, formulaGuard?: boolean }} options
+ */
+export function cleanAndDeduplicateCsv(input, options = {}) {
+  const opts = {
+    delimiter: 'auto',
+    hasHeader: true,
+    keyColumns: [],
+    caseInsensitive: false,
+    trim: true,
+    collapseWhitespace: true,
+    normalizeDates: true,
+    dateOrder: 'MDY',
+    maskPii: false,
+    removeEmptyRows: true,
+    formulaGuard: true,
+    ...options,
+  };
+  const raw = String(input ?? '').replace(/^\uFEFF/, '');
+  const empty = {
+    ok: false,
+    error: '',
+    delimiter: ',',
+    headers: [],
+    rows: [],
+    csv: '',
+    csvText: '',
+    keyColumns: [],
+    duplicates: [],
+    warnings: [],
+    stats: null,
+    summary: '',
+  };
+  if (!raw.trim()) return { ...empty, error: 'Paste CSV or TSV data first.' };
+
+  const delimiter = opts.delimiter && opts.delimiter !== 'auto' ? opts.delimiter : v39DetectDelimiter(raw);
+  const parsed = v39ParseRfc4180(raw, delimiter);
+  const warnings = [];
+  if (parsed.unterminatedQuote) warnings.push('Unterminated quoted field detected; the remaining text was kept in the last cell.');
+
+  const counters = { emails: 0, phones: 0, cards: 0 };
+  let cellsTrimmed = 0;
+  let datesNormalized = 0;
+  const cleanCell = (cell, isHeader) => {
+    let v = String(cell ?? '');
+    const before = v;
+    if (opts.trim) v = v.trim();
+    if (opts.collapseWhitespace) v = v.replace(/[ \t\u00A0]+/g, ' ');
+    if (v !== before) cellsTrimmed += 1;
+    if (isHeader) return v;
+    if (opts.normalizeDates) {
+      const iso = normalizeCsvDateCell(v, opts.dateOrder);
+      if (iso && iso !== v) {
+        v = iso;
+        datesNormalized += 1;
+      }
+    }
+    return v;
+  };
+
+  let matrix = parsed.rows;
+  let emptyRowsRemoved = 0;
+  if (opts.removeEmptyRows) {
+    const kept = matrix.filter((r) => r.some((c) => String(c).trim() !== ''));
+    emptyRowsRemoved = matrix.length - kept.length;
+    matrix = kept;
+  }
+  if (!matrix.length) return { ...empty, delimiter, error: 'No non-empty rows found.' };
+
+  const width = matrix.reduce((w, r) => Math.max(w, r.length), 0);
+  let headers;
+  let body;
+  if (opts.hasHeader) {
+    headers = matrix[0].map((h) => cleanCell(h, true));
+    body = matrix.slice(1);
+  } else {
+    headers = [];
+    body = matrix;
+  }
+  for (let c = 0; c < width; c += 1) {
+    if (!headers[c]) headers[c] = `column_${c + 1}`;
+  }
+  const inputRows = body.length;
+  const cleanedRows = body.map((r) => {
+    const out = [];
+    for (let c = 0; c < width; c += 1) out.push(cleanCell(r[c] ?? '', false));
+    return out;
+  });
+
+  let keySpec = opts.keyColumns;
+  if (typeof keySpec === 'string') keySpec = keySpec.split(',').map((s) => s.trim()).filter(Boolean);
+  if (!Array.isArray(keySpec)) keySpec = [];
+  const keyIdx = [];
+  for (const k of keySpec) {
+    let idx = -1;
+    if (typeof k === 'number' || /^\d+$/.test(String(k))) {
+      idx = Number(k);
+      if (idx >= width) idx = -1;
+    } else {
+      idx = headers.findIndex((h) => h.toLowerCase() === String(k).trim().toLowerCase());
+    }
+    if (idx < 0) warnings.push(`Unknown key column "${k}" ignored.`);
+    else if (!keyIdx.includes(idx)) keyIdx.push(idx);
+  }
+  const effectiveKeys = keyIdx.length ? keyIdx : headers.map((_, i) => i);
+
+  const seen = new Map();
+  const rows = [];
+  const duplicates = [];
+  cleanedRows.forEach((r, i) => {
+    let key = effectiveKeys.map((idx) => r[idx] ?? '').join('\u0001');
+    if (opts.caseInsensitive) key = key.toLowerCase();
+    const rowNumber = i + (opts.hasHeader ? 2 : 1);
+    if (seen.has(key)) {
+      const keyDisplay = key.split('\u0001').join(' | ');
+      duplicates.push({ row: rowNumber, keptRow: seen.get(key), key: opts.maskPii ? v39MaskPiiInCell(keyDisplay, { emails: 0, phones: 0, cards: 0 }) : keyDisplay });
+      return;
+    }
+    seen.set(key, rowNumber);
+    // Dedupe on the unmasked cleaned values, then mask PII only in the kept output rows.
+    rows.push(opts.maskPii ? r.map((c) => v39MaskPiiInCell(c, counters)) : r);
+  });
+
+  const lines = [headers, ...rows].map((r) => r.map((c) => v39EscapeCsvOut(c, opts.formulaGuard)).join(','));
+  const csvText = lines.join('\r\n');
+  const stats = {
+    inputRows,
+    outputRows: rows.length,
+    columns: width,
+    duplicatesRemoved: duplicates.length,
+    emptyRowsRemoved,
+    cellsTrimmed,
+    datesNormalized,
+    piiMasked: { ...counters, total: counters.emails + counters.phones + counters.cards },
+  };
+  const delimiterName = delimiter === '\t' ? 'TAB' : delimiter === ',' ? 'comma' : delimiter === ';' ? 'semicolon' : 'pipe';
+  const summary = [
+    `Delimiter: ${delimiterName}`,
+    `Rows: ${inputRows} -> ${rows.length} (${duplicates.length} duplicates removed, ${emptyRowsRemoved} empty rows dropped)`,
+    `Key columns: ${effectiveKeys.map((i) => headers[i]).join(', ')}${opts.caseInsensitive ? ' (case-insensitive)' : ''}`,
+    `Cells trimmed: ${cellsTrimmed} | Dates normalized: ${datesNormalized}`,
+    `PII masked: ${stats.piiMasked.total} (emails ${counters.emails}, phones ${counters.phones}, cards ${counters.cards})`,
+  ].join('\n');
+  return {
+    ok: true,
+    error: '',
+    delimiter,
+    headers,
+    rows,
+    csv: '\uFEFF' + csvText,
+    csvText,
+    keyColumns: effectiveKeys.map((i) => headers[i]),
+    duplicates,
+    warnings,
+    stats,
+    summary,
+  };
+}
+
+// ============================================================================
+// 67. OG Image & Social Card Kit (1200x630 SVG + og:* / twitter:* meta tags)
+// ============================================================================
+
+export const OG_CARD_THEMES = {
+  midnight: { label: 'Midnight Indigo', bg1: '#0f172a', bg2: '#312e81', accent: '#818cf8', title: '#f8fafc', text: '#cbd5e1', chipBg: '#1e293b', chipText: '#e0e7ff', mono: false },
+  aurora: { label: 'Aurora Gradient', bg1: '#064e3b', bg2: '#6d28d9', accent: '#34d399', title: '#ffffff', text: '#e2e8f0', chipBg: '#0f3d33', chipText: '#d1fae5', mono: false },
+  terminal: { label: 'Terminal Green', bg1: '#030712', bg2: '#052e16', accent: '#22c55e', title: '#dcfce7', text: '#86efac', chipBg: '#0b1f12', chipText: '#bbf7d0', mono: true },
+  paper: { label: 'Paper Light', bg1: '#ffffff', bg2: '#e0e7ff', accent: '#4f46e5', title: '#0f172a', text: '#334155', chipBg: '#eef2ff', chipText: '#3730a3', mono: false },
+};
+
+function v39WrapText(text, maxChars, maxLines) {
+  const words = String(text ?? '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const lines = [];
+  let current = '';
+  let truncated = false;
+  for (let w of words) {
+    while (w.length > maxChars) {
+      if (current) {
+        lines.push(current);
+        current = '';
+      }
+      lines.push(w.slice(0, maxChars));
+      w = w.slice(maxChars);
+    }
+    const candidate = current ? `${current} ${w}` : w;
+    if (candidate.length <= maxChars) current = candidate;
+    else {
+      lines.push(current);
+      current = w;
+    }
+  }
+  if (current) lines.push(current);
+  if (lines.length > maxLines) {
+    truncated = true;
+    lines.length = maxLines;
+    let last = lines[maxLines - 1];
+    if (last.length > maxChars - 3) last = last.slice(0, maxChars - 3).replace(/\s+\S*$/, '') || last.slice(0, maxChars - 3);
+    lines[maxLines - 1] = `${last.trim()}...`;
+  }
+  return { lines, truncated };
+}
+
+function v39Truncate(text, max) {
+  const s = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 3);
+  return `${(cut.replace(/\s+\S*$/, '') || cut).trim()}...`;
+}
+
+/**
+ * Builds a deterministic 1200x630 SVG social preview card plus complete og:* & twitter:* meta tags.
+ * @param {{ title?: string, description?: string, siteName?: string, domain?: string, author?: string, badge?: string,
+ *   theme?: 'midnight'|'aurora'|'terminal'|'paper', url?: string, imageUrl?: string, imageAlt?: string, twitterHandle?: string }} config
+ */
+export function generateOgSocialCardKit(config = {}) {
+  const title = String(config.title ?? '').replace(/\s+/g, ' ').trim();
+  const description = String(config.description ?? '').replace(/\s+/g, ' ').trim();
+  if (!title) {
+    return { ok: false, error: 'A title is required to build the social card.', svg: '', metaTags: '', checks: null };
+  }
+  const themeKey = Object.prototype.hasOwnProperty.call(OG_CARD_THEMES, config.theme) ? config.theme : 'midnight';
+  const th = OG_CARD_THEMES[themeKey];
+  const siteName = String(config.siteName ?? '').trim();
+  const domain = String(config.domain ?? '').trim().replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const author = String(config.author ?? '').trim();
+  const badge = String(config.badge ?? '').trim();
+  const url = String(config.url ?? '').trim();
+  const imageUrl = String(config.imageUrl ?? '').trim();
+  const imageAlt = String(config.imageAlt ?? '').trim() || title;
+  const handle = String(config.twitterHandle ?? '').trim().replace(/^@?/, '@');
+
+  const W = 1200;
+  const H = 630;
+  const font = th.mono ? 'JetBrains Mono, Consolas, Menlo, monospace' : 'Inter, Segoe UI, Helvetica, Arial, sans-serif';
+  const titleSize = title.length <= 42 ? 68 : 56;
+  const titleMaxChars = titleSize === 68 ? (th.mono ? 24 : 28) : th.mono ? 29 : 34;
+  const titleWrap = v39WrapText(title, titleMaxChars, 3);
+  const descWrap = v39WrapText(description, th.mono ? 52 : 62, 2);
+
+  const parts = [];
+  parts.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${v39XmlEscape(title)}">`);
+  parts.push(`<defs><linearGradient id="ogbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${th.bg1}"/><stop offset="1" stop-color="${th.bg2}"/></linearGradient></defs>`);
+  parts.push(`<rect width="${W}" height="${H}" fill="url(#ogbg)"/>`);
+  parts.push(`<circle cx="1060" cy="110" r="220" fill="${th.accent}" fill-opacity="0.12"/>`);
+  parts.push(`<circle cx="1150" cy="560" r="140" fill="${th.accent}" fill-opacity="0.08"/>`);
+  parts.push(`<rect x="0" y="0" width="${W}" height="12" fill="${th.accent}"/>`);
+
+  let y = 96;
+  if (badge) {
+    const label = v39Truncate(badge, 40);
+    const chipW = Math.round(40 + label.length * 12.2);
+    parts.push(`<rect x="80" y="${y - 30}" width="${chipW}" height="44" rx="22" fill="${th.chipBg}" stroke="${th.accent}" stroke-opacity="0.55"/>`);
+    parts.push(`<text x="100" y="${y}" font-family="${font}" font-size="21" font-weight="700" fill="${th.chipText}">${v39XmlEscape(label)}</text>`);
+    y += 40;
+  }
+  y += titleSize + 20;
+  for (const line of titleWrap.lines) {
+    parts.push(`<text x="80" y="${y}" font-family="${font}" font-size="${titleSize}" font-weight="800" fill="${th.title}">${v39XmlEscape(line)}</text>`);
+    y += Math.round(titleSize * 1.18);
+  }
+  y += 12;
+  for (const line of descWrap.lines) {
+    parts.push(`<text x="80" y="${y}" font-family="${font}" font-size="30" font-weight="400" fill="${th.text}">${v39XmlEscape(line)}</text>`);
+    y += 42;
+  }
+
+  const footerY = 560;
+  let chipX = 80;
+  for (const chip of [domain, author ? `by ${author}` : '']) {
+    if (!chip) continue;
+    const label = v39Truncate(chip, 36);
+    const chipW = Math.round(40 + label.length * 12.6);
+    parts.push(`<rect x="${chipX}" y="${footerY - 32}" width="${chipW}" height="48" rx="24" fill="${th.chipBg}"/>`);
+    parts.push(`<text x="${chipX + 20}" y="${footerY}" font-family="${font}" font-size="22" font-weight="600" fill="${th.chipText}">${v39XmlEscape(label)}</text>`);
+    chipX += chipW + 16;
+  }
+  if (siteName) {
+    parts.push(`<text x="1120" y="${footerY}" text-anchor="end" font-family="${font}" font-size="24" font-weight="800" fill="${th.accent}">${v39XmlEscape(v39Truncate(siteName, 30))}</text>`);
+  }
+  parts.push('</svg>');
+  const svg = parts.join('\n');
+
+  const metaTitle = v39Truncate(title, 70);
+  const metaDesc = v39Truncate(description, 200);
+  const warnings = [];
+  if (title.length < 15) warnings.push(`Title is short (${title.length} chars); aim for 30-60 characters.`);
+  if (title.length > 60) warnings.push(`Title is ${title.length} chars; most platforms truncate og:title after ~60 characters.`);
+  if (!description) warnings.push('Description is empty; add 110-160 characters for rich previews.');
+  else if (description.length > 160) warnings.push(`Description is ${description.length} chars; Facebook/LinkedIn truncate after ~160 characters.`);
+  else if (description.length < 55) warnings.push(`Description is short (${description.length} chars); aim for 110-160 characters.`);
+  if (url && !/^https:\/\//i.test(url)) warnings.push('og:url should be an absolute https:// URL.');
+  if (imageUrl && !/^https:\/\//i.test(imageUrl)) warnings.push('og:image should be an absolute https:// URL so crawlers can fetch it.');
+  if (!imageUrl) warnings.push('Set the public https:// URL where you will host the exported 1200x630 PNG.');
+  if (titleWrap.truncated) warnings.push('Title was shortened with an ellipsis to fit 3 lines on the card.');
+  if (descWrap.truncated) warnings.push('Description was shortened with an ellipsis to fit 2 lines on the card.');
+
+  const meta = [];
+  const push = (attr, key, value) => {
+    if (value) meta.push(`<meta ${attr}="${key}" content="${v39AttrEscape(value)}" />`);
+  };
+  push('property', 'og:type', 'website');
+  push('property', 'og:title', metaTitle);
+  push('property', 'og:description', metaDesc);
+  push('property', 'og:url', url);
+  push('property', 'og:site_name', siteName);
+  push('property', 'og:image', imageUrl);
+  if (imageUrl) {
+    push('property', 'og:image:width', '1200');
+    push('property', 'og:image:height', '630');
+    push('property', 'og:image:alt', imageAlt);
+  }
+  push('name', 'twitter:card', 'summary_large_image');
+  push('name', 'twitter:title', metaTitle);
+  push('name', 'twitter:description', metaDesc);
+  push('name', 'twitter:image', imageUrl);
+  if (imageUrl) push('name', 'twitter:image:alt', imageAlt);
+  if (handle.length > 1) push('name', 'twitter:site', handle);
+
+  return {
+    ok: true,
+    error: '',
+    width: W,
+    height: H,
+    theme: themeKey,
+    themes: Object.keys(OG_CARD_THEMES),
+    svg,
+    titleLines: titleWrap.lines,
+    descriptionLines: descWrap.lines,
+    metaTags: meta.join('\n'),
+    checks: {
+      titleLength: title.length,
+      descriptionLength: description.length,
+      titleTruncated: titleWrap.truncated || metaTitle !== title,
+      descriptionTruncated: descWrap.truncated || metaDesc !== description,
+      warnings,
+    },
+  };
+}
+
+// ============================================================================
+// 68. AVIF / WebP / PNG / JPEG / GIF magic-byte inspector + PKZIP STORE packer
+// ============================================================================
+
+function v39Ascii(bytes, start, len) {
+  let s = '';
+  for (let i = start; i < start + len && i < bytes.length; i += 1) s += String.fromCharCode(bytes[i]);
+  return s;
+}
+
+function v39U32be(b, o) {
+  return ((b[o] << 24) >>> 0) + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3];
+}
+
+function v39U16be(b, o) {
+  return (b[o] << 8) | b[o + 1];
+}
+
+function v39U16le(b, o) {
+  return b[o] | (b[o + 1] << 8);
+}
+
+function v39U24le(b, o) {
+  return b[o] | (b[o + 1] << 8) | (b[o + 2] << 16);
+}
+
+/**
+ * Inspects image magic bytes and intrinsic dimensions without decoding pixels.
+ * @param {Uint8Array} bytes
+ */
+export function inspectImageHeaderBytes(bytes) {
+  const b = v39ToBytes(bytes);
+  const res = { format: 'unknown', mime: 'application/octet-stream', width: 0, height: 0, valid: false, details: '' };
+  if (b.length >= 24 && b[0] === 0x89 && v39Ascii(b, 1, 3) === 'PNG' && b[4] === 0x0d && b[5] === 0x0a && b[6] === 0x1a && b[7] === 0x0a) {
+    res.format = 'png';
+    res.mime = 'image/png';
+    if (v39Ascii(b, 12, 4) === 'IHDR') {
+      res.width = v39U32be(b, 16);
+      res.height = v39U32be(b, 20);
+      res.valid = res.width > 0 && res.height > 0;
+      res.details = `IHDR bitDepth=${b[24] ?? '?'} colorType=${b[25] ?? '?'}`;
+    } else res.details = 'PNG signature without IHDR chunk';
+    return res;
+  }
+  if (b.length >= 4 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) {
+    res.format = 'jpeg';
+    res.mime = 'image/jpeg';
+    let o = 2;
+    while (o + 4 <= b.length) {
+      if (b[o] !== 0xff) {
+        o += 1;
+        continue;
+      }
+      const marker = b[o + 1];
+      if (marker === 0xff) {
+        o += 1;
+        continue;
+      }
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        o += 2;
+        continue;
+      }
+      if (marker === 0xd9 || marker === 0xda) break;
+      const len = v39U16be(b, o + 2);
+      if (len < 2) break;
+      const isSof = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
+      if (isSof && o + 9 <= b.length) {
+        res.height = v39U16be(b, o + 5);
+        res.width = v39U16be(b, o + 7);
+        res.valid = res.width > 0 && res.height > 0;
+        const kind = marker === 0xc0 ? 'SOF0 baseline' : marker === 0xc2 ? 'SOF2 progressive' : `SOF${marker - 0xc0}`;
+        res.details = `${kind} components=${b[o + 9] ?? '?'}`;
+        return res;
+      }
+      o += 2 + len;
+    }
+    res.details = 'JPEG SOI found but no SOF frame header';
+    return res;
+  }
+  if (b.length >= 16 && v39Ascii(b, 0, 4) === 'RIFF' && v39Ascii(b, 8, 4) === 'WEBP') {
+    res.format = 'webp';
+    res.mime = 'image/webp';
+    const chunk = v39Ascii(b, 12, 4);
+    if (chunk === 'VP8 ' && b.length >= 30) {
+      if (b[23] === 0x9d && b[24] === 0x01 && b[25] === 0x2a) {
+        res.width = v39U16le(b, 26) & 0x3fff;
+        res.height = v39U16le(b, 28) & 0x3fff;
+        res.valid = res.width > 0 && res.height > 0;
+        res.details = 'VP8 lossy';
+      } else res.details = 'VP8 chunk with invalid start code';
+    } else if (chunk === 'VP8L' && b.length >= 25) {
+      if (b[20] === 0x2f) {
+        const bits = (b[21] | (b[22] << 8) | (b[23] << 16) | (b[24] << 24)) >>> 0;
+        res.width = (bits & 0x3fff) + 1;
+        res.height = ((bits >>> 14) & 0x3fff) + 1;
+        res.valid = true;
+        res.details = `VP8L lossless alpha=${(bits >>> 28) & 1}`;
+      } else res.details = 'VP8L chunk with invalid signature';
+    } else if (chunk === 'VP8X' && b.length >= 30) {
+      const flags = b[20];
+      res.width = v39U24le(b, 24) + 1;
+      res.height = v39U24le(b, 27) + 1;
+      res.valid = true;
+      res.details = `VP8X extended alpha=${(flags >> 4) & 1} animation=${(flags >> 1) & 1}`;
+    } else res.details = `Unknown WebP chunk "${chunk}"`;
+    return res;
+  }
+  if (b.length >= 12 && v39Ascii(b, 4, 4) === 'ftyp') {
+    const boxSize = v39U32be(b, 0);
+    const brands = [];
+    for (let o = 8; o + 4 <= Math.min(b.length, boxSize || 32); o += 4) {
+      if (o === 12) continue;
+      brands.push(v39Ascii(b, o, 4));
+    }
+    const isAvif = brands.some((br) => br === 'avif' || br === 'avis');
+    const isHeic = brands.some((br) => /^(heic|heix|hevc|heim|heis|mif1)$/.test(br));
+    if (isAvif || isHeic) {
+      res.format = isAvif ? 'avif' : 'heic';
+      res.mime = isAvif ? 'image/avif' : 'image/heic';
+      const limit = Math.min(b.length - 16, 1 << 20);
+      for (let o = 4; o <= limit; o += 1) {
+        if (b[o] === 0x69 && b[o + 1] === 0x73 && b[o + 2] === 0x70 && b[o + 3] === 0x65) {
+          res.width = v39U32be(b, o + 8);
+          res.height = v39U32be(b, o + 12);
+          res.valid = res.width > 0 && res.height > 0;
+          break;
+        }
+      }
+      res.details = `ftyp brands=${brands.join(',')}${res.valid ? ' ispe found' : ' (no ispe property)'}`;
+      return res;
+    }
+  }
+  if (b.length >= 10 && (v39Ascii(b, 0, 6) === 'GIF87a' || v39Ascii(b, 0, 6) === 'GIF89a')) {
+    res.format = 'gif';
+    res.mime = 'image/gif';
+    res.width = v39U16le(b, 6);
+    res.height = v39U16le(b, 8);
+    res.valid = res.width > 0 && res.height > 0;
+    res.details = v39Ascii(b, 0, 6);
+    return res;
+  }
+  res.details = 'Unrecognized magic bytes';
+  return res;
+}
+
+/**
+ * Inspects every entry's image header and optionally packs all entries into a PKZIP STORE archive.
+ * @param {Array<{ name: string, bytes?: Uint8Array|ArrayBuffer, data?: Uint8Array|ArrayBuffer }>} entries
+ * @param {{ zip?: boolean, manifest?: boolean, zipDate?: Date }} options
+ */
+export function inspectImageHeaderAndPackZip(entries, options = {}) {
+  const opts = { zip: true, manifest: false, zipDate: V39_FIXED_ZIP_DATE, ...options };
+  const list = Array.isArray(entries) ? entries : [];
+  if (!list.length) return { ok: false, error: 'Add at least one image file.', images: [], zip: null, totalBytes: 0 };
+  const usedNames = new Set();
+  const images = [];
+  const zipEntries = [];
+  let totalBytes = 0;
+  for (const entry of list) {
+    const bytes = v39ToBytes(entry.bytes ?? entry.data ?? new Uint8Array(0));
+    let name = String(entry.name || 'image.bin').replace(/\\/g, '/').split('/').pop() || 'image.bin';
+    if (usedNames.has(name.toLowerCase())) {
+      const dot = name.lastIndexOf('.');
+      const base = dot > 0 ? name.slice(0, dot) : name;
+      const ext = dot > 0 ? name.slice(dot) : '';
+      let k = 2;
+      while (usedNames.has(`${base}-${k}${ext}`.toLowerCase())) k += 1;
+      name = `${base}-${k}${ext}`;
+    }
+    usedNames.add(name.toLowerCase());
+    const info = inspectImageHeaderBytes(bytes);
+    totalBytes += bytes.length;
+    images.push({ name, bytes: bytes.length, crc32: v39Crc32Hex(bytes), ...info });
+    zipEntries.push({ name, data: bytes });
+  }
+  let zip = null;
+  if (opts.zip) {
+    if (opts.manifest) {
+      const manifest = images.map(({ name, format, mime, width, height, bytes, crc32 }) => ({ name, format, mime, width, height, bytes, crc32 }));
+      zipEntries.push({ name: 'manifest.json', data: JSON.stringify({ generator: 'Nana Studio offline image converter', files: manifest }, null, 2) });
+    }
+    zip = buildStoredZipBytes(zipEntries, { date: opts.zipDate });
+  }
+  return {
+    ok: true,
+    error: '',
+    count: images.length,
+    images,
+    totalBytes,
+    validCount: images.filter((im) => im.valid).length,
+    zip,
+    zipEntries: zipEntries.map((e) => e.name),
+  };
+}
+
+// ============================================================================
+// 69. Markdown -> Word .docx (pure-JS OOXML WordprocessingML + PKZIP STORE)
+// ============================================================================
+
+const V39_W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+const V39_R_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const V39_XML_HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+
+function v39IsWordChar(ch) {
+  return !!ch && /[A-Za-z0-9]/.test(ch);
+}
+
+function v39ParseMdInline(text) {
+  const runs = [];
+  let bold = false;
+  let italic = false;
+  let buf = '';
+  const flush = () => {
+    if (buf) {
+      runs.push({ text: buf, bold, italic, code: false, link: '' });
+      buf = '';
+    }
+  };
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i];
+    if (ch === '\\' && i + 1 < text.length && /[\\`*_[\]()#+\-.!|~>]/.test(text[i + 1])) {
+      buf += text[i + 1];
+      i += 2;
+      continue;
+    }
+    if (ch === '`') {
+      const end = text.indexOf('`', i + 1);
+      if (end > i) {
+        flush();
+        runs.push({ text: text.slice(i + 1, end), bold, italic, code: true, link: '' });
+        i = end + 1;
+        continue;
+      }
+    }
+    if (ch === '[') {
+      const m = /^\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/.exec(text.slice(i));
+      if (m) {
+        flush();
+        const href = /^(https?:|mailto:)/i.test(m[2]) ? m[2] : '';
+        for (const inner of v39ParseMdInline(m[1])) {
+          runs.push({ ...inner, bold: bold || inner.bold, italic: italic || inner.italic, link: href });
+        }
+        i += m[0].length;
+        continue;
+      }
+    }
+    if (ch === '*' || ch === '_') {
+      let count = 1;
+      while (text[i + count] === ch && count < 3) count += 1;
+      const prev = text[i - 1];
+      const next = text[i + count];
+      if (ch === '_' && v39IsWordChar(prev) && v39IsWordChar(next)) {
+        buf += ch.repeat(count);
+        i += count;
+        continue;
+      }
+      const marker = ch.repeat(count);
+      const closing = text.indexOf(marker, i + count);
+      const closingState = (count === 1 && italic) || (count === 2 && bold) || (count === 3 && bold && italic);
+      if (closingState || (closing > i + count && next !== ' ')) {
+        flush();
+        if (count === 1 || count === 3) italic = !italic;
+        if (count === 2 || count === 3) bold = !bold;
+        i += count;
+        continue;
+      }
+    }
+    buf += ch;
+    i += 1;
+  }
+  flush();
+  return runs;
+}
+
+function v39RunXml(run) {
+  const props = [];
+  if (run.code) props.push('<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/>');
+  if (run.bold) props.push('<w:b/>');
+  if (run.italic) props.push('<w:i/>');
+  if (run.link) props.push('<w:color w:val="1D4ED8"/>');
+  if (run.code) props.push('<w:sz w:val="20"/>');
+  if (run.link) props.push('<w:u w:val="single"/>');
+  if (run.code) props.push('<w:shd w:val="clear" w:color="auto" w:fill="EEF2F7"/>');
+  const rPr = props.length ? `<w:rPr>${props.join('')}</w:rPr>` : '';
+  return `<w:r>${rPr}<w:t xml:space="preserve">${v39XmlEscape(run.text)}</w:t></w:r>`;
+}
+
+function v39SplitTableRow(line) {
+  let s = line.trim();
+  if (s.startsWith('|')) s = s.slice(1);
+  if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1);
+  const cells = [];
+  let cur = '';
+  for (let i = 0; i < s.length; i += 1) {
+    if (s[i] === '\\' && s[i + 1] === '|') {
+      cur += '|';
+      i += 1;
+    } else if (s[i] === '|') {
+      cells.push(cur.trim());
+      cur = '';
+    } else cur += s[i];
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+
+function v39IsTableSeparator(line) {
+  return /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(line || '') && /\|/.test(line || '');
+}
+
+const V39_LIST_RE = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/;
+const V39_FENCE_RE = /^\s*(```+|~~~+)\s*([\w+#.-]*)\s*$/;
+const V39_HEADING_RE = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/;
+const V39_HR_RE = /^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/;
+
+function v39ParseMarkdownBlocks(markdown) {
+  const lines = String(markdown ?? '').replace(/\r\n?/g, '\n').split('\n');
+  const blocks = [];
+  let i = 0;
+  const isBlockStart = (ln, next) =>
+    V39_FENCE_RE.test(ln) || V39_HEADING_RE.test(ln) || V39_HR_RE.test(ln) || V39_LIST_RE.test(ln) || /^\s*>/.test(ln) || (ln.includes('|') && v39IsTableSeparator(next));
+  while (i < lines.length) {
+    const line = lines[i];
+    if (!line.trim()) {
+      i += 1;
+      continue;
+    }
+    const fence = V39_FENCE_RE.exec(line);
+    if (fence) {
+      const marker = fence[1];
+      const code = [];
+      i += 1;
+      while (i < lines.length && !(lines[i].trim().startsWith(marker[0].repeat(3)) && lines[i].trim().replace(/[`~]/g, '') === '')) {
+        code.push(lines[i].replace(/\t/g, '    '));
+        i += 1;
+      }
+      i += 1;
+      blocks.push({ type: 'code', lang: fence[2] || '', lines: code });
+      continue;
+    }
+    const heading = V39_HEADING_RE.exec(line);
+    if (heading) {
+      blocks.push({ type: 'heading', level: Math.min(4, heading[1].length), text: heading[2] });
+      i += 1;
+      continue;
+    }
+    if (V39_HR_RE.test(line)) {
+      blocks.push({ type: 'hr' });
+      i += 1;
+      continue;
+    }
+    if (line.includes('|') && v39IsTableSeparator(lines[i + 1])) {
+      const header = v39SplitTableRow(line);
+      const aligns = v39SplitTableRow(lines[i + 1]).map((c) => (/^:-+:$/.test(c) ? 'center' : /-:$/.test(c) ? 'right' : 'left'));
+      const rows = [];
+      i += 2;
+      while (i < lines.length && lines[i].trim() && lines[i].includes('|')) {
+        rows.push(v39SplitTableRow(lines[i]));
+        i += 1;
+      }
+      blocks.push({ type: 'table', header, aligns, rows });
+      continue;
+    }
+    if (V39_LIST_RE.test(line)) {
+      const items = [];
+      while (i < lines.length) {
+        const m = V39_LIST_RE.exec(lines[i]);
+        if (m) {
+          const indent = m[1].replace(/\t/g, '    ').length;
+          const ordered = /\d/.test(m[2]);
+          let text = m[3];
+          const task = /^\[([ xX])\]\s+(.*)$/.exec(text);
+          if (task) text = `${task[1] === ' ' ? '\u2610' : '\u2611'} ${task[2]}`;
+          items.push({ level: Math.min(2, Math.floor(indent / 2)), ordered, start: ordered ? parseInt(m[2], 10) : 1, text });
+          i += 1;
+        } else if (lines[i].trim() && /^\s{2,}\S/.test(lines[i]) && items.length) {
+          items[items.length - 1].text += ` ${lines[i].trim()}`;
+          i += 1;
+        } else break;
+      }
+      blocks.push({ type: 'list', items });
+      continue;
+    }
+    if (/^\s*>/.test(line)) {
+      const quote = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])) {
+        quote.push(lines[i].replace(/^\s*>\s?/, ''));
+        i += 1;
+      }
+      blocks.push({ type: 'quote', text: quote.join(' ').trim() });
+      continue;
+    }
+    const para = [line.trim()];
+    i += 1;
+    while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i], lines[i + 1])) {
+      para.push(lines[i].trim());
+      i += 1;
+    }
+    blocks.push({ type: 'paragraph', text: para.join(' ') });
+  }
+  return blocks;
+}
+
+function v39NumberingXml(orderedNumIds) {
+  const bulletChars = ['\u2022', '\u25E6', '\u25AA'];
+  const orderedFmts = [
+    ['decimal', '%1.'],
+    ['lowerLetter', '%2.'],
+    ['lowerRoman', '%3.'],
+  ];
+  const lvl = (ilvl, fmt, text) =>
+    `<w:lvl w:ilvl="${ilvl}"><w:start w:val="1"/><w:numFmt w:val="${fmt}"/><w:lvlText w:val="${text}"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="${720 * (ilvl + 1)}" w:hanging="360"/></w:pPr></w:lvl>`;
+  const bullets = bulletChars.map((c, k) => lvl(k, 'bullet', c)).join('');
+  const ordered = orderedFmts.map(([fmt, text], k) => lvl(k, fmt, text)).join('');
+  const nums = [`<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>`];
+  for (const { numId, start, ilvl } of orderedNumIds) {
+    nums.push(`<w:num w:numId="${numId}"><w:abstractNumId w:val="1"/><w:lvlOverride w:ilvl="${ilvl}"><w:startOverride w:val="${start}"/></w:lvlOverride></w:num>`);
+  }
+  return `${V39_XML_HEAD}<w:numbering xmlns:w="${V39_W_NS}"><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/>${bullets}</w:abstractNum><w:abstractNum w:abstractNumId="1"><w:multiLevelType w:val="hybridMultilevel"/>${ordered}</w:abstractNum>${nums.join('')}</w:numbering>`;
+}
+
+function v39StylesXml() {
+  const heading = (n, size, color) =>
+    `<w:style w:type="paragraph" w:styleId="Heading${n}"><w:name w:val="heading ${n}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="9"/><w:qFormat/><w:pPr><w:keepNext/><w:keepLines/><w:spacing w:before="${n === 1 ? 360 : 240}" w:after="120"/><w:outlineLvl w:val="${n - 1}"/></w:pPr><w:rPr><w:b/><w:color w:val="${color}"/><w:sz w:val="${size}"/><w:szCs w:val="${size}"/></w:rPr></w:style>`;
+  const border = '<w:top w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>';
+  return [
+    V39_XML_HEAD,
+    `<w:styles xmlns:w="${V39_W_NS}">`,
+    '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:eastAsia="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>',
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>',
+    heading(1, 36, '1E3A8A'),
+    heading(2, 30, '1E40AF'),
+    heading(3, 26, '1D4ED8'),
+    heading(4, 24, '334155'),
+    '<w:style w:type="paragraph" w:styleId="ListParagraph"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/><w:uiPriority w:val="34"/><w:qFormat/><w:pPr><w:spacing w:after="60"/><w:ind w:left="720"/><w:contextualSpacing/></w:pPr></w:style>',
+    '<w:style w:type="paragraph" w:styleId="CodeBlock"><w:name w:val="Code Block"/><w:basedOn w:val="Normal"/><w:qFormat/><w:pPr><w:shd w:val="clear" w:color="auto" w:fill="F1F5F9"/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:left="284" w:right="284"/></w:pPr><w:rPr><w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr></w:style>',
+    '<w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="29"/><w:qFormat/><w:pPr><w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="94A3B8"/></w:pBdr><w:ind w:left="567"/></w:pPr><w:rPr><w:i/><w:color w:val="475569"/></w:rPr></w:style>',
+    `<w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/><w:basedOn w:val="TableNormal"/><w:uiPriority w:val="59"/><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:tblPr><w:tblBorders>${border}</w:tblBorders></w:tblPr></w:style>`,
+    '<w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:uiPriority w:val="99"/><w:semiHidden/><w:unhideWhenUsed/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style>',
+    '</w:styles>',
+  ].join('');
+}
+
+/**
+ * Converts Markdown into a valid Word .docx (OOXML) package entirely offline.
+ * @param {string} markdown
+ * @param {{ pageSize?: 'A4'|'Letter', fileName?: string, zipDate?: Date }} options
+ * @returns {{ ok: boolean, error: string, bytes: Uint8Array|null, fileName: string, documentXml: string, parts: string[], stats: object|null }}
+ */
+export function convertMarkdownToDocxBytes(markdown, options = {}) {
+  const opts = { pageSize: 'A4', fileName: 'document.docx', zipDate: V39_FIXED_ZIP_DATE, ...options };
+  const src = String(markdown ?? '');
+  if (!src.trim()) return { ok: false, error: 'Paste Markdown first.', bytes: null, fileName: opts.fileName, documentXml: '', parts: [], stats: null };
+  const blocks = v39ParseMarkdownBlocks(src);
+  const stats = { headings: 0, paragraphs: 0, listItems: 0, tables: 0, codeBlocks: 0, quotes: 0, links: 0, words: 0 };
+  const links = [];
+  const linkIds = new Map();
+  const orderedNumIds = [];
+  let nextNumId = 2;
+  const body = [];
+
+  const runsXml = (text) =>
+    v39ParseMdInline(text)
+      .map((run) => {
+        stats.words += run.text.split(/\s+/).filter(Boolean).length;
+        if (!run.link) return v39RunXml(run);
+        stats.links += 1;
+        if (!linkIds.has(run.link)) {
+          const id = `rId${3 + links.length}`;
+          linkIds.set(run.link, id);
+          links.push({ id, target: run.link });
+        }
+        return `<w:hyperlink r:id="${linkIds.get(run.link)}" w:history="1">${v39RunXml(run)}</w:hyperlink>`;
+      })
+      .join('');
+  const para = (pPr, inner) => `<w:p>${pPr ? `<w:pPr>${pPr}</w:pPr>` : ''}${inner}</w:p>`;
+
+  for (const block of blocks) {
+    if (block.type === 'heading') {
+      stats.headings += 1;
+      body.push(para(`<w:pStyle w:val="Heading${block.level}"/>`, runsXml(block.text)));
+    } else if (block.type === 'paragraph') {
+      stats.paragraphs += 1;
+      body.push(para('', runsXml(block.text)));
+    } else if (block.type === 'quote') {
+      stats.quotes += 1;
+      body.push(para('<w:pStyle w:val="Quote"/>', runsXml(block.text)));
+    } else if (block.type === 'hr') {
+      body.push(para('<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="CBD5E1"/></w:pBdr>', ''));
+    } else if (block.type === 'code') {
+      stats.codeBlocks += 1;
+      const codeLines = block.lines.length ? block.lines : [''];
+      codeLines.forEach((ln, idx) => {
+        const spacing = idx === codeLines.length - 1 ? '<w:spacing w:after="160"/>' : '';
+        const inner = ln ? `<w:r><w:t xml:space="preserve">${v39XmlEscape(ln)}</w:t></w:r>` : '';
+        body.push(para(`<w:pStyle w:val="CodeBlock"/>${spacing}`, inner));
+      });
+    } else if (block.type === 'list') {
+      const activeOrdered = [0, 0, 0];
+      let prevLevel = -1;
+      for (const item of block.items) {
+        stats.listItems += 1;
+        if (item.level < prevLevel) for (let l = item.level + 1; l < 3; l += 1) activeOrdered[l] = 0;
+        let numId = 1;
+        if (item.ordered) {
+          if (!activeOrdered[item.level]) {
+            activeOrdered[item.level] = nextNumId;
+            orderedNumIds.push({ numId: nextNumId, start: item.start, ilvl: item.level });
+            nextNumId += 1;
+          }
+          numId = activeOrdered[item.level];
+        } else activeOrdered[item.level] = 0;
+        prevLevel = item.level;
+        body.push(para(`<w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="${item.level}"/><w:numId w:val="${numId}"/></w:numPr>`, runsXml(item.text)));
+      }
+    } else if (block.type === 'table') {
+      stats.tables += 1;
+      const cols = Math.max(block.header.length, ...block.rows.map((r) => r.length));
+      const totalTwips = opts.pageSize === 'Letter' ? 9360 : 9026;
+      const colW = Math.floor(totalTwips / cols);
+      const cell = (text, align, isHeader) => {
+        const jc = align && align !== 'left' ? `<w:jc w:val="${align}"/>` : '';
+        const shd = isHeader ? '<w:shd w:val="clear" w:color="auto" w:fill="E2E8F0"/>' : '';
+        const inner = isHeader ? runsXml(`**${String(text).replace(/\*\*/g, '')}**`) : runsXml(text);
+        return `<w:tc><w:tcPr><w:tcW w:w="${colW}" w:type="dxa"/>${shd}</w:tcPr>${para(`<w:spacing w:after="0"/>${jc}`, inner)}</w:tc>`;
+      };
+      const row = (cells, isHeader) => {
+        const out = [];
+        for (let c = 0; c < cols; c += 1) out.push(cell(cells[c] ?? '', block.aligns[c], isHeader));
+        return `<w:tr>${isHeader ? '<w:trPr><w:tblHeader/></w:trPr>' : ''}${out.join('')}</w:tr>`;
+      };
+      const grid = Array.from({ length: cols }, () => `<w:gridCol w:w="${colW}"/>`).join('');
+      body.push(
+        `<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="5000" w:type="pct"/><w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr><w:tblGrid>${grid}</w:tblGrid>${row(block.header, true)}${block.rows.map((r) => row(r, false)).join('')}</w:tbl>`
+      );
+      body.push(para('', ''));
+    }
+  }
+  if (!body.length) body.push(para('', ''));
+  const pg = opts.pageSize === 'Letter' ? '<w:pgSz w:w="12240" w:h="15840"/>' : '<w:pgSz w:w="11906" w:h="16838"/>';
+  const documentXml = `${V39_XML_HEAD}<w:document xmlns:w="${V39_W_NS}" xmlns:r="${V39_R_NS}"><w:body>${body.join('')}<w:sectPr>${pg}<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+
+  const contentTypes = `${V39_XML_HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/></Types>`;
+  const rootRels = `${V39_XML_HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const docRels = `${V39_XML_HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>${links
+    .map((l) => `<Relationship Id="${l.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${v39XmlEscape(l.target)}" TargetMode="External"/>`)
+    .join('')}</Relationships>`;
+
+  const files = [
+    { name: '[Content_Types].xml', data: contentTypes },
+    { name: '_rels/.rels', data: rootRels },
+    { name: 'word/_rels/document.xml.rels', data: docRels },
+    { name: 'word/document.xml', data: documentXml },
+    { name: 'word/styles.xml', data: v39StylesXml() },
+    { name: 'word/numbering.xml', data: v39NumberingXml(orderedNumIds) },
+  ];
+  const bytes = buildStoredZipBytes(files, { date: opts.zipDate });
+  const fileName = /\.docx$/i.test(opts.fileName) ? opts.fileName : `${opts.fileName}.docx`;
+  return { ok: true, error: '', bytes, fileName, documentXml, parts: files.map((f) => f.name), stats: { ...stats, blocks: blocks.length, bytes: bytes.length } };
+}
+
+// ============================================================================
+// 70. Base64 / Base64URL / Hex / Data URI converter + MIME sniffer + SHA-256
+// ============================================================================
+
+const V39_B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const V39_B64_LOOKUP = (() => {
+  const t = new Int16Array(128).fill(-1);
+  for (let i = 0; i < V39_B64.length; i += 1) t[V39_B64.charCodeAt(i)] = i;
+  return t;
+})();
+
+export function bytesToBase64Rfc4648(bytes, urlSafe = false) {
+  const b = v39ToBytes(bytes);
+  let out = '';
+  let i = 0;
+  for (; i + 2 < b.length; i += 3) {
+    const n = (b[i] << 16) | (b[i + 1] << 8) | b[i + 2];
+    out += V39_B64[(n >> 18) & 63] + V39_B64[(n >> 12) & 63] + V39_B64[(n >> 6) & 63] + V39_B64[n & 63];
+  }
+  const rem = b.length - i;
+  if (rem === 1) {
+    const n = b[i] << 16;
+    out += `${V39_B64[(n >> 18) & 63]}${V39_B64[(n >> 12) & 63]}==`;
+  } else if (rem === 2) {
+    const n = (b[i] << 16) | (b[i + 1] << 8);
+    out += `${V39_B64[(n >> 18) & 63]}${V39_B64[(n >> 12) & 63]}${V39_B64[(n >> 6) & 63]}=`;
+  }
+  if (urlSafe) return out.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return out;
+}
+
+export function base64Rfc4648ToBytes(input) {
+  let s = String(input ?? '').replace(/\s+/g, '');
+  if (/[-_]/.test(s) && !/[+/]/.test(s)) s = s.replace(/-/g, '+').replace(/_/g, '/');
+  if (!/^[A-Za-z0-9+/]*={0,2}$/.test(s)) throw new Error('Invalid Base64: only A-Z, a-z, 0-9, +, / (or -, _) and trailing = padding are allowed.');
+  const unpadded = s.replace(/=+$/, '');
+  if (unpadded.length % 4 === 1) throw new Error('Invalid Base64 length: a single trailing character cannot encode a byte.');
+  if (s.includes('=') && s.length % 4 !== 0) throw new Error('Invalid Base64 padding: padded input length must be a multiple of 4.');
+  const outLen = Math.floor((unpadded.length * 3) / 4);
+  const out = new Uint8Array(outLen);
+  let buffer = 0;
+  let bits = 0;
+  let o = 0;
+  for (let i = 0; i < unpadded.length; i += 1) {
+    buffer = (buffer << 6) | V39_B64_LOOKUP[unpadded.charCodeAt(i)];
+    bits += 6;
+    if (bits >= 8) {
+      bits -= 8;
+      out[o] = (buffer >> bits) & 0xff;
+      o += 1;
+    }
+  }
+  return out;
+}
+
+function v39HexToBytes(input) {
+  const s = String(input ?? '')
+    .replace(/0x/gi, '')
+    .replace(/[\s:,;-]+/g, '');
+  if (!/^[0-9a-fA-F]*$/.test(s)) throw new Error('Invalid hex: only 0-9 and a-f are allowed (spaces, colons and 0x prefixes are ignored).');
+  if (s.length % 2 !== 0) throw new Error('Invalid hex: odd number of hex digits.');
+  const out = new Uint8Array(s.length / 2);
+  for (let i = 0; i < out.length; i += 1) out[i] = parseInt(s.substr(i * 2, 2), 16);
+  return out;
+}
+
+function v39BytesToHex(bytes, sep = '') {
+  const parts = [];
+  for (let i = 0; i < bytes.length; i += 1) parts.push(bytes[i].toString(16).padStart(2, '0'));
+  return parts.join(sep);
+}
+
+function v39PercentDecodeToBytes(payload) {
+  const out = [];
+  for (let i = 0; i < payload.length; i += 1) {
+    const ch = payload[i];
+    if (ch === '%' && /^[0-9a-fA-F]{2}$/.test(payload.substr(i + 1, 2))) {
+      out.push(parseInt(payload.substr(i + 1, 2), 16));
+      i += 2;
+    } else {
+      for (const byte of UTF8_ENC.encode(ch)) out.push(byte);
+    }
+  }
+  return Uint8Array.from(out);
+}
+
+function v39DecodeUtf8Strict(bytes) {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return null;
+  }
+}
+
+const V39_SHA256_K = new Uint32Array([
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
+  0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13,
+  0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+  0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+]);
+
+/**
+ * FIPS 180-4 SHA-256 over a Uint8Array (pure JS, synchronous).
+ * @param {Uint8Array|string} input
+ * @returns {string} 64-char lowercase hex digest
+ */
+export function sha256HexFips(input) {
+  const msg = v39ToBytes(input);
+  const bitLenHi = Math.floor((msg.length * 8) / 0x100000000);
+  const bitLenLo = (msg.length * 8) >>> 0;
+  const padLen = ((msg.length + 9 + 63) >> 6) << 6;
+  const data = new Uint8Array(padLen);
+  data.set(msg);
+  data[msg.length] = 0x80;
+  const dv = new DataView(data.buffer);
+  dv.setUint32(padLen - 8, bitLenHi, false);
+  dv.setUint32(padLen - 4, bitLenLo, false);
+  const h = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+  const w = new Uint32Array(64);
+  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let off = 0; off < padLen; off += 64) {
+    for (let t = 0; t < 16; t += 1) w[t] = dv.getUint32(off + t * 4, false);
+    for (let t = 16; t < 64; t += 1) {
+      const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+      const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, hh] = h;
+    for (let t = 0; t < 64; t += 1) {
+      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (hh + S1 + ch + V39_SHA256_K[t] + w[t]) >>> 0;
+      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      hh = g;
+      g = f;
+      f = e;
+      e = (d + t1) >>> 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (t1 + t2) >>> 0;
+    }
+    h[0] = (h[0] + a) >>> 0;
+    h[1] = (h[1] + b) >>> 0;
+    h[2] = (h[2] + c) >>> 0;
+    h[3] = (h[3] + d) >>> 0;
+    h[4] = (h[4] + e) >>> 0;
+    h[5] = (h[5] + f) >>> 0;
+    h[6] = (h[6] + g) >>> 0;
+    h[7] = (h[7] + hh) >>> 0;
+  }
+  return Array.from(h, (x) => x.toString(16).padStart(8, '0')).join('');
+}
+
+/**
+ * Sniffs a MIME type from leading magic bytes (PNG/JPEG/WebP/GIF/PDF/ZIP) or UTF-8 text.
+ * @param {Uint8Array} bytes
+ */
+export function sniffBinaryMime(bytes) {
+  const b = v39ToBytes(bytes);
+  const starts = (sig, offset = 0) => sig.every((v, k) => b[offset + k] === v);
+  if (b.length >= 8 && starts([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return { mime: 'image/png', ext: 'png', label: 'PNG image' };
+  if (b.length >= 3 && starts([0xff, 0xd8, 0xff])) return { mime: 'image/jpeg', ext: 'jpg', label: 'JPEG image' };
+  if (b.length >= 12 && v39Ascii(b, 0, 4) === 'RIFF' && v39Ascii(b, 8, 4) === 'WEBP') return { mime: 'image/webp', ext: 'webp', label: 'WebP image' };
+  if (b.length >= 6 && (v39Ascii(b, 0, 6) === 'GIF87a' || v39Ascii(b, 0, 6) === 'GIF89a')) return { mime: 'image/gif', ext: 'gif', label: 'GIF image' };
+  if (b.length >= 5 && v39Ascii(b, 0, 5) === '%PDF-') return { mime: 'application/pdf', ext: 'pdf', label: 'PDF document' };
+  if (b.length >= 4 && starts([0x50, 0x4b]) && ((b[2] === 0x03 && b[3] === 0x04) || (b[2] === 0x05 && b[3] === 0x06))) return { mime: 'application/zip', ext: 'zip', label: 'ZIP archive' };
+  if (b.length >= 12 && v39Ascii(b, 4, 4) === 'ftyp' && /avi[fs]/.test(v39Ascii(b, 8, 24))) return { mime: 'image/avif', ext: 'avif', label: 'AVIF image' };
+  const text = v39DecodeUtf8Strict(b);
+  // eslint-disable-next-line no-control-regex
+  if (text !== null && !/[\u0000-\u0008\u000E-\u001F]/.test(text)) {
+    if (/^\s*<svg[\s>]/i.test(text) || /^\s*<\?xml[\s\S]*<svg[\s>]/i.test(text)) return { mime: 'image/svg+xml', ext: 'svg', label: 'SVG image (UTF-8 text)' };
+    if (/^\s*[{[]/.test(text)) {
+      try {
+        JSON.parse(text);
+        return { mime: 'application/json', ext: 'json', label: 'JSON (UTF-8 text)' };
+      } catch {
+        /* not JSON */
+      }
+    }
+    return { mime: 'text/plain', ext: 'txt', label: 'UTF-8 text' };
+  }
+  return { mime: 'application/octet-stream', ext: 'bin', label: 'Binary data' };
+}
+
+function v39HexDump(bytes, maxBytes = 256) {
+  const lines = [];
+  const n = Math.min(bytes.length, maxBytes);
+  for (let off = 0; off < n; off += 16) {
+    const slice = bytes.subarray(off, Math.min(off + 16, n));
+    const hex = Array.from(slice, (x) => x.toString(16).padStart(2, '0')).join(' ').padEnd(47, ' ');
+    const ascii = Array.from(slice, (x) => (x >= 0x20 && x < 0x7f ? String.fromCharCode(x) : '.')).join('');
+    lines.push(`${off.toString(16).padStart(8, '0')}  ${hex}  |${ascii}|`);
+  }
+  if (bytes.length > maxBytes) lines.push(`... (${bytes.length - maxBytes} more bytes)`);
+  return lines.join('\n');
+}
+
+function v39DetectInputFormat(str) {
+  const s = str.trim();
+  if (/^data:/i.test(s)) return 'datauri';
+  const compact = s.replace(/\s+/g, '');
+  if (/^(0x)?[0-9a-fA-F]{2}([\s:,-]*(0x)?[0-9a-fA-F]{2})*$/.test(s) && compact.replace(/0x/gi, '').replace(/[:,-]/g, '').length % 2 === 0 && (/[\s:,-]|0x/i.test(s) || compact.length >= 8) && !/^[0-9]+$/.test(compact)) return 'hex';
+  if (compact.length >= 8 && /^[A-Za-z0-9+/]+={0,2}$/.test(compact) && compact.length % 4 === 0 && /[0-9+/=]|[A-Z].*[a-z]|[a-z].*[A-Z]/.test(compact)) return 'base64';
+  if (compact.length >= 8 && /^[A-Za-z0-9_-]+$/.test(compact) && /[-_]/.test(compact) && compact.length % 4 !== 1) return 'base64url';
+  return 'text';
+}
+
+/**
+ * RFC 4648 Base64 / Base64URL / Hex / Data URI encoder-decoder with MIME sniffing & SHA-256.
+ * @param {string|Uint8Array|ArrayBuffer} input
+ * @param {{ from?: 'auto'|'text'|'base64'|'base64url'|'hex'|'datauri'|'bytes', mime?: string, lineWrap?: number, dumpBytes?: number }} options
+ */
+export function convertBase64HexDataUri(input, options = {}) {
+  const opts = { from: 'auto', mime: '', lineWrap: 0, dumpBytes: 256, ...options };
+  const fail = (error, from) => ({ ok: false, error, from, bytes: null, byteLength: 0, base64: '', base64url: '', hex: '', dataUri: '', text: null, isUtf8: false, mime: null, sha256: '', hexDump: '' });
+  let bytes;
+  let from = opts.from;
+  let declaredMime = '';
+  try {
+    if (input instanceof Uint8Array || input instanceof ArrayBuffer || ArrayBuffer.isView(input)) {
+      bytes = v39ToBytes(input);
+      from = 'bytes';
+    } else {
+      const str = String(input ?? '');
+      if (!str.length) return fail('Paste text, Base64, hex or a data: URI first.', from);
+      if (from === 'auto') from = v39DetectInputFormat(str);
+      if (from === 'text') bytes = UTF8_ENC.encode(str);
+      else if (from === 'base64' || from === 'base64url') bytes = base64Rfc4648ToBytes(str);
+      else if (from === 'hex') bytes = v39HexToBytes(str);
+      else if (from === 'datauri') {
+        const m = /^data:([^,]*),([\s\S]*)$/i.exec(str.trim());
+        if (!m) throw new Error('Invalid data URI: expected data:[<mime>][;base64],<payload>.');
+        const meta = m[1];
+        const isB64 = /;base64$/i.test(meta);
+        declaredMime = meta.replace(/;base64$/i, '').split(';')[0].trim().toLowerCase();
+        bytes = isB64 ? base64Rfc4648ToBytes(m[2]) : v39PercentDecodeToBytes(m[2]);
+      } else throw new Error(`Unknown input format "${from}".`);
+    }
+  } catch (err) {
+    return fail(err && err.message ? err.message : String(err), from);
+  }
+  const sniffed = sniffBinaryMime(bytes);
+  const mime = opts.mime || declaredMime || sniffed.mime;
+  let base64 = bytesToBase64Rfc4648(bytes);
+  const base64Plain = base64;
+  if (opts.lineWrap && opts.lineWrap >= 4) {
+    const width = Math.floor(opts.lineWrap / 4) * 4;
+    const chunks = [];
+    for (let i = 0; i < base64.length; i += width) chunks.push(base64.slice(i, i + width));
+    base64 = chunks.join('\r\n');
+  }
+  const text = v39DecodeUtf8Strict(bytes);
+  return {
+    ok: true,
+    error: '',
+    from,
+    bytes,
+    byteLength: bytes.length,
+    base64,
+    base64url: bytesToBase64Rfc4648(bytes, true),
+    hex: v39BytesToHex(bytes),
+    hexSpaced: v39BytesToHex(bytes.subarray(0, 4096), ' '),
+    dataUri: `data:${mime};base64,${base64Plain}`,
+    text,
+    isUtf8: text !== null,
+    mime: { ...sniffed, declared: declaredMime || null, effective: mime },
+    sha256: sha256HexFips(bytes),
+    hexDump: v39HexDump(bytes, opts.dumpBytes),
   };
 }

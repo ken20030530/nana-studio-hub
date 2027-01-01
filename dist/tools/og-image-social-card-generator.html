@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OG Image & Social Card Generator | Nana Studio</title>
+  <meta name="description" content="Design a 1200x630 Open Graph social card with 4 developer themes, export PNG, WebP, or SVG, and copy complete og and twitter meta tags 100% offline." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/og-image-social-card-generator" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OG Image & Social Card Generator | Nana Studio" />
+  <meta property="og:description" content="Design a 1200x630 Open Graph social card with 4 developer themes, export PNG, WebP, or SVG, and copy complete og and twitter meta tags 100% offline." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/og-image-social-card-generator" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OG Image & Social Card Generator","url":"https://amiyaaa.com/tools/og-image-social-card-generator","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What size should an Open Graph image be?","acceptedAnswer":{"@type":"Answer","text":"Use 1200x630 pixels (1.91:1). This generator always renders exactly 1200x630, which Facebook, LinkedIn, Slack, Discord and X (Twitter summary_large_image) display without cropping."}},{"@type":"Question","name":"Which meta tags does the social card kit generate?","acceptedAnswer":{"@type":"Answer","text":"It outputs og:type, og:title, og:description, og:url, og:site_name, og:image with width, height and alt, plus twitter:card, twitter:title, twitter:description, twitter:image, twitter:image:alt and twitter:site, all HTML-escaped."}},{"@type":"Question","name":"Are my titles or exported PNG files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The SVG card is built by a deterministic JavaScript function and rasterized to PNG or WebP with a local browser canvas. Nothing leaves your device."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#pro-pass">Pro Bundle</a>
+        <a href="../#tools">70 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">Free Design Utility &middot; 1200x630 &middot; 100% Local Canvas Export</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">OG Image & Social Card Generator</h1>
+        <p class="lead" style="margin-left:0;">Design a 1200x630 Open Graph social card with 4 developer themes, export PNG, WebP, or SVG, and copy complete og and twitter meta tags 100% offline.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Card</button>
+          <label>Theme:
+            <select id="ogTheme" style="width:auto;">
+              <option value="midnight">Midnight Indigo</option>
+              <option value="aurora">Aurora Gradient</option>
+              <option value="terminal">Terminal Green</option>
+              <option value="paper">Paper Light</option>
+            </select>
+          </label>
+          <button id="btnPng" class="btn btn-primary" type="button">Export PNG</button>
+          <button id="btnWebp" class="btn btn-secondary" type="button">Export WebP</button>
+          <button id="btnSvg" class="btn btn-secondary" type="button">Download SVG</button>
+          <button id="btnCopyMeta" class="btn btn-secondary" type="button">Copy Meta Tags</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Title</span></div>
+            <input id="ogTitle" type="text" placeholder="Ship local-first apps faster" />
+            <div class="field-label" style="margin-top:10px;"><span>Description</span></div>
+            <textarea id="ogDesc" style="min-height:90px;" placeholder="One or two sentences shown under the title"></textarea>
+            <div class="field-label" style="margin-top:10px;"><span>Badge / Site name / Domain / Author / X handle</span></div>
+            <input id="ogBadge" type="text" placeholder="New Release" />
+            <input id="ogSite" type="text" placeholder="Nana Studio" style="margin-top:6px;" />
+            <input id="ogDomain" type="text" placeholder="amiyaaa.com" style="margin-top:6px;" />
+            <input id="ogAuthor" type="text" placeholder="Author name" style="margin-top:6px;" />
+            <input id="ogHandle" type="text" placeholder="@handle" style="margin-top:6px;" />
+            <div class="field-label" style="margin-top:10px;"><span>Page URL &amp; hosted image URL (https)</span></div>
+            <input id="ogUrl" type="text" placeholder="https://example.com/blog/post" />
+            <input id="ogImage" type="text" placeholder="https://example.com/og/post.png" style="margin-top:6px;" />
+          </div>
+          <div>
+            <div class="field-label"><span>Live 1200x630 Preview</span></div>
+            <img id="preview" alt="Open Graph social card preview" width="1200" height="630" style="width:100%; height:auto; border-radius:12px; border:1px solid #e2e8f0; background:#0f172a;" />
+            <div class="field-label" style="margin-top:12px;"><span>Length Checks &amp; Warnings</span></div>
+            <textarea id="checksBox" readonly style="min-height:110px;"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>og:* &amp; twitter:* Meta Tags (paste into &lt;head&gt;)</span></div>
+          <textarea id="metaOut" readonly style="min-height:180px;"></textarea>
+        </div>
+      </section>
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with AssetLoom Extension</h3>
+        <p>Grab high-res webpage images, SVG icons & social preview assets in bulk and export clean ZIP kits locally with the AssetLoom Side Panel extension.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../assetloom/">Get AssetLoom Extension</a>
+        <a class="btn btn-secondary" href="../assetloom/">Learn More</a>
+        <a class="btn btn-secondary" href="../#pro-pass">All Pro Apps &rarr;</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./avif-webp-to-png-jpg-offline">AVIF / WebP → PNG / JPG + ZIP</a>
+<a href="./markdown-to-docx-word-offline">Markdown → Word DOCX</a>
+<a href="./base64-file-hex-data-uri-offline">Base64, Hex & Data URI + SHA-256</a>
+<a href="./html-table-to-csv-markdown">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind">CSS → Tailwind & JSX</a></div>
+    </section>
+  
+      <script type="module">
+        import { generateOgSocialCardKit } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const NL = String.fromCharCode(10);
+        const status = $('status');
+        const fields = ['ogTitle', 'ogDesc', 'ogBadge', 'ogSite', 'ogDomain', 'ogAuthor', 'ogHandle', 'ogUrl', 'ogImage', 'ogTheme'];
+        let last = null;
+        let previewUrl = '';
+        function run() {
+          last = generateOgSocialCardKit({
+            title: $('ogTitle').value,
+            description: $('ogDesc').value,
+            badge: $('ogBadge').value,
+            siteName: $('ogSite').value,
+            domain: $('ogDomain').value,
+            author: $('ogAuthor').value,
+            twitterHandle: $('ogHandle').value,
+            url: $('ogUrl').value,
+            imageUrl: $('ogImage').value,
+            theme: $('ogTheme').value,
+          });
+          if (!last.ok) {
+            status.textContent = last.error;
+            $('metaOut').value = '';
+            return;
+          }
+          if (previewUrl) URL.revokeObjectURL(previewUrl);
+          previewUrl = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          $('preview').src = previewUrl;
+          $('metaOut').value = last.metaTags;
+          const w = last.checks.warnings;
+          $('checksBox').value = 'Title: ' + last.checks.titleLength + ' chars | Description: ' + last.checks.descriptionLength + ' chars' + NL
+            + (w.length ? w.map((x) => '- ' + x).join(NL) : 'No warnings: title and description fit social preview limits.');
+          status.textContent = 'Rendered 1200x630 ' + last.theme + ' social card locally.';
+        }
+        function saveBlob(blob, name) {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = name;
+          a.click();
+          status.textContent = 'Downloaded ' + name + '.';
+        }
+        function exportRaster(type, ext) {
+          if (!last || !last.ok) run();
+          if (!last || !last.ok) return;
+          const url = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = 1200;
+            c.height = 630;
+            c.getContext('2d').drawImage(img, 0, 0, 1200, 630);
+            URL.revokeObjectURL(url);
+            c.toBlob((b) => {
+              if (!b) {
+                status.textContent = 'This browser cannot encode ' + ext.toUpperCase() + ' from canvas.';
+                return;
+              }
+              saveBlob(b, 'og-social-card-1200x630.' + ext);
+            }, type, 0.92);
+          };
+          img.onerror = () => { status.textContent = 'Could not rasterize the SVG card in this browser.'; };
+          img.src = url;
+        }
+        $('btnSample').addEventListener('click', () => {
+          $('ogTitle').value = 'Ship Privacy-First Local Tools Without a Backend';
+          $('ogDesc').value = 'Seventy free offline developer utilities that run 100% in your browser tab with zero uploads, zero tracking and zero subscriptions.';
+          $('ogBadge').value = 'Nana Studio v3.9';
+          $('ogSite').value = 'Nana Studio';
+          $('ogDomain').value = 'amiyaaa.com';
+          $('ogAuthor').value = 'Nana';
+          $('ogHandle').value = '@nanastudio';
+          $('ogUrl').value = 'https://amiyaaa.com/';
+          $('ogImage').value = 'https://amiyaaa.com/og/nana-studio-card.png';
+          run();
+        });
+        fields.forEach((id) => $(id).addEventListener('input', run));
+        $('ogTheme').addEventListener('change', run);
+        $('btnPng').addEventListener('click', () => exportRaster('image/png', 'png'));
+        $('btnWebp').addEventListener('click', () => exportRaster('image/webp', 'webp'));
+        $('btnSvg').addEventListener('click', () => {
+          if (!last || !last.ok) run();
+          if (!last || !last.ok) return;
+          saveBlob(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }), 'og-social-card-1200x630.svg');
+        });
+        $('btnCopyMeta').addEventListener('click', async () => {
+          if (!last || !last.ok) run();
+          if (!last || !last.ok) return;
+          await navigator.clipboard.writeText(last.metaTags);
+          status.textContent = 'Copied og:* and twitter:* meta tags.';
+        });
+      </script>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>What size should an Open Graph image be?</h4>
+        <p>Use 1200x630 pixels (1.91:1). This generator always renders exactly 1200x630, which Facebook, LinkedIn, Slack, Discord and X (Twitter summary_large_image) display without cropping.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Which meta tags does the social card kit generate?</h4>
+        <p>It outputs og:type, og:title, og:description, og:url, og:site_name, og:image with width, height and alt, plus twitter:card, twitter:title, twitter:description, twitter:image, twitter:image:alt and twitter:site, all HTML-escaped.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Are my titles or exported PNG files uploaded to a server?</h4>
+        <p>No. The SVG card is built by a deterministic JavaScript function and rasterized to PNG or WebP with a local browser canvas. Nothing leaves your device.</p>
+      </div></div>
+    </section>
+  
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>

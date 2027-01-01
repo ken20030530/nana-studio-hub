@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Token Bucket & Kafka Partition Calc | Nana Studio</title>
   <meta name="description" content="Simulate Token Bucket and GCRA burst 429 trajectories, size Kafka partitions, RF disk capacity, and lag ETA, and export Envoy, Redis, and SVG charts." />
-  <link rel="canonical" href="https://amiyaaa.com/tools/token-bucket-rate-limiter-kafka-partition-calculator.html" />
+  <link rel="canonical" href="https://amiyaaa.com/tools/token-bucket-rate-limiter-kafka-partition-calculator" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Token Bucket & Kafka Partition Calc | Nana Studio" />
   <meta property="og:description" content="Simulate Token Bucket and GCRA burst 429 trajectories, size Kafka partitions, RF disk capacity, and lag ETA, and export Envoy, Redis, and SVG charts." />
-  <meta property="og:url" content="https://amiyaaa.com/tools/token-bucket-rate-limiter-kafka-partition-calculator.html" />
+  <meta property="og:url" content="https://amiyaaa.com/tools/token-bucket-rate-limiter-kafka-partition-calculator" />
   <meta property="og:site_name" content="Nana Studio" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Token Bucket & Kafka Partition Calc","url":"https://amiyaaa.com/tools/token-bucket-rate-limiter-kafka-partition-calculator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Token Bucket & Kafka Partition Calc","url":"https://amiyaaa.com/tools/token-bucket-rate-limiter-kafka-partition-calculator","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do Token Bucket and GCRA (Generic Cell Rate Algorithm) compare on burst traffic?","acceptedAnswer":{"@type":"Answer","text":"Token Bucket refills tokens continuously up to burst capacity, whereas GCRA tracks a single Theoretical Arrival Time (TAT) with emission interval T = 1/rate and burst tolerance tau = (burst - 1)*T, delivering identical allow/429 decisions with O(1) state."}},{"@type":"Question","name":"How are Kafka partition counts, replicated disk capacity, and consumer lag catch-up ETA computed?","acceptedAnswer":{"@type":"Answer","text":"Partitions equal max(ceil(ingress/producerCap), ceil(ingress/consumerCap)), disk multiplies daily ingress by retention days and replication factor (plus 25% headroom), and catch-up ETA divides current lag by net drain (consumeRate - produceRate)."}}]}</script>
 </head>
 <body>
@@ -24,7 +24,7 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="../#pro-pass">Pro Bundle</a>
-        <a href="../#tools">65 Free Tools</a>
+        <a href="../#tools">70 Free Tools</a>
         <a href="../#products">60 Products</a>
         <a href="../mathloom/">MathLoom</a>
         <a href="../streamloom/">StreamLoom</a>
@@ -105,12 +105,12 @@
     </section>
     <section class="seo-copy" style="margin-top:0;">
       <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
-      <div class="related-tools"><a href="./i18n-json-missing-key-icu-plural-auditor.html">i18n JSON Diff & ICU Plural Auditor</a>
-<a href="./html-broken-link-noopener-seo-meta-auditor.html">HTML Link, noopener & SEO Auditor</a>
-<a href="./factory-conveyor-belt-splitter-throughput-calculator.html">Conveyor Belt & Factory Throughput</a>
-<a href="./html-table-to-csv-markdown.html">HTML Table → CSV & Markdown</a>
-<a href="./srt-vtt-to-markdown.html">SRT / VTT → Markdown Notes</a>
-<a href="./css-to-tailwind.html">CSS → Tailwind & JSX</a></div>
+      <div class="related-tools"><a href="./i18n-json-missing-key-icu-plural-auditor">i18n JSON Diff & ICU Plural Auditor</a>
+<a href="./html-broken-link-noopener-seo-meta-auditor">HTML Link, noopener & SEO Auditor</a>
+<a href="./factory-conveyor-belt-splitter-throughput-calculator">Conveyor Belt & Factory Throughput</a>
+<a href="./csv-cleaner-deduplicator-offline">CSV Cleaner & Deduplicator</a>
+<a href="./og-image-social-card-generator">OG Image & Social Card Kit</a>
+<a href="./avif-webp-to-png-jpg-offline">AVIF / WebP → PNG / JPG + ZIP</a></div>
     </section>
   
       <script type="module">

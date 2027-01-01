@@ -1,13 +1,15 @@
 /**
- * Comprehensive verification suite for Nana Studio (amiyaaa.com) v3.7 Mega-Hub:
- * 1. Real unit tests for all 63 pure JS converter engines (65 free tools) in src/converters.mjs
- * 2. Full dist/ file completeness checks (root, 65 SEO tools, 60 product apps, sitemap 126 URLs, robots/IndexNow)
- * 3. Zero-SEO-warning audit across homepage + all 65 tools: <title> 40-58 chars, <meta description> 120-155 chars,
- *    complete OpenGraph tags, SoftwareApplication + FAQPage JSON-LD on 65/65 tools, VideoGame JSON-LD on 10 games, valid inline JS
- * 4. Canonical SEO audit: 0 ken20030530.github.io leaks, 100% amiyaaa.com canonical coverage, 0 broken relative links (>= 180 HTML pages)
+ * Comprehensive verification suite for Nana Studio (amiyaaa.com) v3.9 Mega-Hub:
+ * 1. Real unit tests for all 68 pure JS converter engines (70 free tools) in src/converters.mjs
+ * 2. Full dist/ file completeness checks (root, 70 SEO tools, 60 product apps, sitemap 131 extensionless URLs, robots/IndexNow)
+ * 3. Zero-SEO-warning audit across homepage + all 70 tools: <title> 40-58 chars, <meta description> 120-155 chars,
+ *    complete OpenGraph tags, SoftwareApplication + FAQPage JSON-LD on 70/70 tools, VideoGame JSON-LD on 10 games, valid inline JS
+ * 4. Canonical SEO audit: 0 ken20030530.github.io leaks, 100% amiyaaa.com canonical coverage, 0 broken relative links
+ *    (Cloudflare Pages Pretty URLs aware) and 0 internal /tools/*.html links that would trigger 308 redirects
  * 5. Strict secret/PEM/JWT literal scan across all dist/, zero-eval check on src/converters.mjs & flat-root ZIP integrity check
  */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -82,6 +84,17 @@ import {
   auditI18nJsonKeysAndIcuPlurals,
   auditHtmlLinksAndSerpMetaOffline,
   simulateConveyorBeltThroughputDag,
+  cleanAndDeduplicateCsv,
+  normalizeCsvDateCell,
+  generateOgSocialCardKit,
+  inspectImageHeaderAndPackZip,
+  inspectImageHeaderBytes,
+  convertMarkdownToDocxBytes,
+  convertBase64HexDataUri,
+  bytesToBase64Rfc4648,
+  base64Rfc4648ToBytes,
+  sha256HexFips,
+  sniffBinaryMime,
 } from '../src/converters.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -89,6 +102,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const ZIP = path.join(ROOT, 'release', 'nana-studio-hub.zip');
+const PYTHON_BIN = process.platform === 'win32' ? 'python' : 'python3';
 
 let passed = 0;
 function test(name, fn) {
@@ -97,7 +111,7 @@ function test(name, fn) {
   console.log(`  PASS: ${name}`);
 }
 
-console.log('=== 1. All 63 Converter Engine Unit Tests (65 Tools) ===');
+console.log('=== 1. All 68 Converter Engine Unit Tests (70 Tools) ===');
 test('1. HTML table with colspan -> CSV (UTF-8 BOM + formula guard) & GFM Markdown', () => {
   const res = htmlOrTsvToCsvAndMarkdown(
     '<table><tr><th>Name</th><th colspan="2">Metrics</th></tr><tr><td>=SUM(A1)</td><td>100|ok</td><td>200</td></tr></table>'
@@ -271,7 +285,7 @@ with zipfile.ZipFile(io.BytesIO(data)) as zf:
     assert "Linear Algebra Notes" in txt
 print("PURE_JS_ZIP_OK", len(names))
 `;
-  const pyOut = execFileSync('python', ['-c', pyCheck], { encoding: 'utf-8' });
+  const pyOut = execFileSync(PYTHON_BIN, ['-c', pyCheck], { encoding: 'utf-8' });
   assert.ok(pyOut.includes('PURE_JS_ZIP_OK 2'));
 });
 
@@ -2078,6 +2092,367 @@ test('64. Factory Conveyor Belt, Splitter, Merger, Mixer & Smelter DAG Throughpu
   assert.ok(cyclic.svg.includes('CYCLE DETECTED'));
 });
 
+test('65. CSV Cleaner: RFC 4180 quotes, case-insensitive key dedupe, ISO dates, PII masking, formula guard & UTF-8 BOM', () => {
+  const input = [
+    '\uFEFFName,Email,Phone,Card,Joined',
+    '  Alice   Chen ,alice@example.com,+1 (415) 555-0100,4111 1111 1111 1111,12/31/2026',
+    'alice chen,ALICE@example.com,+1 415 555 0100,,2026/12/31',
+    '"Bob, ""BJ"" Jr.","bob@example.org","line1\nline2",,"Jan 5, 2026"',
+    '',
+    'Carol,carol@example.net,,=SUM(A1),31.01.2026',
+  ].join('\r\n');
+  const res = cleanAndDeduplicateCsv(input, { keyColumns: ['email'], caseInsensitive: true, maskPii: true });
+  assert.equal(res.ok, true);
+  assert.equal(res.delimiter, ',');
+  assert.deepEqual(res.headers, ['Name', 'Email', 'Phone', 'Card', 'Joined']);
+  assert.deepEqual(res.keyColumns, ['Email']);
+  assert.equal(res.stats.inputRows, 4);
+  assert.equal(res.stats.outputRows, 3);
+  assert.equal(res.stats.duplicatesRemoved, 1);
+  assert.equal(res.stats.emptyRowsRemoved, 1);
+  assert.deepEqual({ row: res.duplicates[0].row, keptRow: res.duplicates[0].keptRow }, { row: 3, keptRow: 2 });
+  assert.ok(!res.duplicates[0].key.includes('alice@'), 'Duplicate key preview must stay PII-masked');
+  assert.deepEqual(res.rows[0], ['Alice Chen', 'a***@example.com', '+* (***) ***-0100', '**** **** **** 1111', '2026-12-31']);
+  assert.deepEqual(res.rows[1], ['Bob, "BJ" Jr.', 'b***@example.org', 'line1\nline2', '', '2026-01-05']);
+  assert.equal(res.rows[2][4], '2026-01-31', '31.01.2026 must resolve as DMY because 31 > 12');
+  assert.deepEqual(res.stats.piiMasked, { emails: 3, phones: 1, cards: 1, total: 5 });
+  assert.ok(res.csv.startsWith('\uFEFF'));
+  assert.ok(res.csvText.startsWith('Name,Email,Phone,Card,Joined\r\n'));
+  assert.ok(res.csvText.includes('"Bob, ""BJ"" Jr."'));
+  assert.ok(res.csvText.includes('"line1\nline2"'));
+  assert.ok(res.csvText.includes("'=SUM(A1)"), 'Formula-injection guard must prefix =SUM');
+  assert.ok(res.csvText.includes("'+* (***) ***-0100"), 'Leading + must be formula-guarded');
+
+  const tsv = cleanAndDeduplicateCsv('a\tb\n01/02/2026\tx\n01/02/2026\tx\n-5\ty\n', { dateOrder: 'DMY' });
+  assert.equal(tsv.delimiter, '\t');
+  assert.equal(tsv.stats.outputRows, 2, 'Whole-row dedupe when no key columns given');
+  assert.equal(tsv.rows[0][0], '2026-02-01');
+  assert.ok(tsv.csvText.includes('\r\n-5,y'), 'Negative numbers must not be formula-guarded');
+
+  const luhnBad = cleanAndDeduplicateCsv('id,card,note\n1,1234 5678 9012 3456,order 20261231\n', { maskPii: true });
+  assert.equal(luhnBad.rows[0][1], '1234 5678 9012 3456', 'Luhn-invalid digit runs must not be masked');
+  assert.equal(luhnBad.stats.piiMasked.total, 0);
+  const unknownKey = cleanAndDeduplicateCsv('a,b\n1,2\n1,3\n', { keyColumns: 'a, missing' });
+  assert.equal(unknownKey.stats.outputRows, 1);
+  assert.ok(unknownKey.warnings.some((w) => w.includes('missing')));
+
+  assert.equal(normalizeCsvDateCell('2024-02-29'), '2024-02-29');
+  assert.equal(normalizeCsvDateCell('2025-02-29'), null, '2025 is not a leap year');
+  assert.equal(normalizeCsvDateCell('March 3rd, 2026'), '2026-03-03');
+  assert.equal(normalizeCsvDateCell('7 Sept 2026'), '2026-09-07');
+  assert.equal(normalizeCsvDateCell('13/13/2026'), null);
+  assert.equal(normalizeCsvDateCell('12345'), null);
+  assert.equal(cleanAndDeduplicateCsv('   ').ok, false);
+});
+
+test('66. OG Social Card Kit: deterministic XML-escaped 1200x630 SVG, 4 themes, og:* & twitter:* meta tags, truncation checks', () => {
+  const cfg = {
+    title: 'Ship <Local> & "Private" Tools',
+    description: 'Seventy free offline developer tools that run in your browser with zero uploads.',
+    siteName: 'Nana Studio',
+    domain: 'https://amiyaaa.com/',
+    author: 'Nana',
+    badge: 'v3.9.0',
+    theme: 'midnight',
+    url: 'https://amiyaaa.com/',
+    imageUrl: 'https://amiyaaa.com/og/card.png',
+    twitterHandle: 'nanastudio',
+  };
+  const og = generateOgSocialCardKit(cfg);
+  assert.equal(og.ok, true);
+  assert.equal(og.width, 1200);
+  assert.equal(og.height, 630);
+  assert.deepEqual(og.themes, ['midnight', 'aurora', 'terminal', 'paper']);
+  assert.ok(og.svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"'));
+  assert.ok(og.svg.includes('Ship &lt;Local&gt; &amp; &quot;Private&quot; Tools'));
+  assert.ok(!og.svg.includes('<Local>'));
+  assert.ok(!/<script/i.test(og.svg));
+  assert.ok(og.svg.includes('>amiyaaa.com</text>'), 'Domain chip must strip protocol & trailing slash');
+  assert.ok(og.svg.includes('>by Nana</text>'));
+  assert.equal(og.svg, generateOgSocialCardKit(cfg).svg, 'SVG output must be deterministic');
+  for (const tag of [
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:title" content="Ship &lt;Local&gt; &amp; &quot;Private&quot; Tools" />',
+    '<meta property="og:url" content="https://amiyaaa.com/" />',
+    '<meta property="og:image" content="https://amiyaaa.com/og/card.png" />',
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
+    '<meta name="twitter:site" content="@nanastudio" />',
+  ]) {
+    assert.ok(og.metaTags.includes(tag), `Missing meta tag ${tag}`);
+  }
+  assert.deepEqual(og.checks.warnings, []);
+  assert.equal(og.checks.titleTruncated, false);
+
+  const long = generateOgSocialCardKit({
+    title: 'An extremely long headline about privacy-first local-first browser developer tooling that keeps going well beyond every limit',
+    description: 'x'.repeat(200),
+    theme: 'terminal',
+    url: 'http://insecure.example.com/',
+  });
+  assert.equal(long.ok, true);
+  assert.equal(long.theme, 'terminal');
+  assert.ok(long.svg.includes('JetBrains Mono'));
+  assert.equal(long.checks.titleTruncated, true);
+  assert.ok(long.titleLines.length <= 3 && long.titleLines[long.titleLines.length - 1].endsWith('...'));
+  assert.ok(long.checks.warnings.some((w) => w.includes('truncate')));
+  assert.ok(long.checks.warnings.some((w) => w.includes('og:url should be an absolute https://')));
+  assert.equal(generateOgSocialCardKit({ title: 'Fallback theme check title', theme: 'nope' }).theme, 'midnight');
+  assert.equal(generateOgSocialCardKit({ title: '   ' }).ok, false);
+
+  const py = `
+import base64, xml.dom.minidom
+doc = xml.dom.minidom.parseString(base64.b64decode("${Buffer.from(og.svg).toString('base64')}"))
+assert doc.documentElement.getAttribute("width") == "1200"
+print("OG_SVG_WELLFORMED_OK")
+`;
+  assert.ok(execFileSync(PYTHON_BIN, ['-c', py], { encoding: 'utf-8' }).includes('OG_SVG_WELLFORMED_OK'));
+});
+
+test('67. Image header inspector (AVIF ispe, WebP VP8/VP8L/VP8X, PNG IHDR, JPEG SOF2, GIF) + deterministic PKZIP STORE', () => {
+  const ascii = (s) => [...s].map((c) => c.charCodeAt(0));
+  const u32be = (n) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
+  const u32le = (n) => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+  const u16le = (n) => [n & 255, (n >>> 8) & 255];
+  const u24le = (n) => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255];
+  const png = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, ...u32be(13), ...ascii('IHDR'), ...u32be(1200), ...u32be(630), 8, 6, 0, 0, 0]);
+  const jpeg = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, ...ascii('JFIF'), 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0xff, 0xc2, 0x00, 0x11, 0x08, 0x01, 0xe0, 0x02, 0x80, 0x03, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1, 0xff, 0xd9]);
+  const riff = (chunk, payload) => Uint8Array.from([...ascii('RIFF'), ...u32le(4 + 8 + payload.length), ...ascii('WEBP'), ...ascii(chunk), ...u32le(payload.length), ...payload]);
+  const vp8 = riff('VP8 ', [0x10, 0x02, 0x00, 0x9d, 0x01, 0x2a, ...u16le(800), ...u16le(600), 0, 0]);
+  const vp8lBits = (319 | (199 << 14) | (1 << 28)) >>> 0;
+  const vp8l = riff('VP8L', [0x2f, ...u32le(vp8lBits), 0, 0, 0]);
+  const vp8x = riff('VP8X', [0x10, 0, 0, 0, ...u24le(1919), ...u24le(1079)]);
+  const avif = Uint8Array.from([...u32be(24), ...ascii('ftyp'), ...ascii('avif'), 0, 0, 0, 0, ...ascii('mif1'), ...ascii('miaf'), ...u32be(20), ...ascii('ispe'), 0, 0, 0, 0, ...u32be(3840), ...u32be(2160)]);
+  const gif = Uint8Array.from([...ascii('GIF89a'), ...u16le(16), ...u16le(24), 0, 0, 0]);
+  const junk = Uint8Array.from([1, 2, 3, 4]);
+
+  assert.deepEqual(
+    [png, jpeg, vp8, vp8l, vp8x, avif, gif, junk].map((b) => {
+      const r = inspectImageHeaderBytes(b);
+      return `${r.format}:${r.width}x${r.height}:${r.valid}`;
+    }),
+    ['png:1200x630:true', 'jpeg:640x480:true', 'webp:800x600:true', 'webp:320x200:true', 'webp:1920x1080:true', 'avif:3840x2160:true', 'gif:16x24:true', 'unknown:0x0:false']
+  );
+  assert.ok(inspectImageHeaderBytes(jpeg).details.startsWith('SOF2 progressive'));
+  assert.ok(inspectImageHeaderBytes(vp8l).details.includes('alpha=1'));
+  assert.ok(inspectImageHeaderBytes(avif).details.includes('ispe found'));
+
+  const entries = [
+    { name: 'card.png', bytes: png },
+    { name: 'photo.jpg', bytes: jpeg },
+    { name: 'lossy.webp', bytes: vp8 },
+    { name: 'lossless.webp', bytes: vp8l.buffer },
+    { name: 'C:\\shots\\lossless.webp', bytes: vp8x },
+    { name: 'hero.avif', bytes: avif },
+    { name: 'dot.gif', bytes: gif },
+    { name: 'notes.bin', data: junk },
+  ];
+  const res = inspectImageHeaderAndPackZip(entries, { manifest: true });
+  assert.equal(res.ok, true);
+  assert.equal(res.count, 8);
+  assert.equal(res.validCount, 7);
+  assert.equal(res.images[4].name, 'lossless-2.webp', 'Duplicate basenames must be de-conflicted');
+  assert.deepEqual(res.zipEntries.slice(-1), ['manifest.json']);
+  assert.deepEqual([...res.zip.subarray(0, 4)], [0x50, 0x4b, 0x03, 0x04]);
+  assert.deepEqual(Buffer.from(res.zip), Buffer.from(inspectImageHeaderAndPackZip(entries, { manifest: true }).zip), 'Fixed-date ZIP must be byte-identical');
+  assert.equal(inspectImageHeaderAndPackZip(entries, { zip: false }).zip, null);
+  assert.equal(inspectImageHeaderAndPackZip([]).ok, false);
+
+  const py = `
+import base64, io, json, zipfile, zlib
+data = base64.b64decode("${Buffer.from(res.zip).toString('base64')}")
+with zipfile.ZipFile(io.BytesIO(data)) as zf:
+    assert zf.testzip() is None
+    names = zf.namelist()
+    assert names[-1] == "manifest.json" and len(names) == 9, names
+    manifest = json.loads(zf.read("manifest.json"))
+    assert len(manifest["files"]) == 8
+    for f in manifest["files"]:
+        assert format(zlib.crc32(zf.read(f["name"])) & 0xffffffff, "08x") == f["crc32"], f["name"]
+    assert zf.getinfo("hero.avif").compress_type == zipfile.ZIP_STORED
+print("IMAGE_ZIP_OK", len(names))
+`;
+  assert.ok(execFileSync(PYTHON_BIN, ['-c', py], { encoding: 'utf-8' }).includes('IMAGE_ZIP_OK 9'));
+});
+
+test('68. Markdown -> DOCX: valid PKZIP + OOXML parts, headings H1-H4, runs, lists, code, links & GFM tables', () => {
+  const md = [
+    '# Quarterly Report',
+    '',
+    'Some **bold**, *italic*, ***both***, `inline <code>` and a [link](https://amiyaaa.com/) with snake_case_var kept.',
+    '',
+    '## Lists',
+    '',
+    '- alpha',
+    '- beta',
+    '  - nested beta',
+    '- [x] done task',
+    '',
+    '3. third',
+    '4. fourth',
+    '',
+    '### Table',
+    '',
+    '| Metric | Q3 | Q4 |',
+    '|:--|:-:|--:|',
+    '| Tools | 65 | 70 |',
+    '| Pipes | 2 \\| 3 | ok |',
+    '',
+    '```js',
+    'if (a < b && c > d) {',
+    '\treturn "x";',
+    '}',
+    '```',
+    '',
+    '> Quoted insight',
+    '',
+    '---',
+    '',
+    '##### Deep Heading',
+  ].join('\n');
+  const res = convertMarkdownToDocxBytes(md, { pageSize: 'Letter', fileName: 'report' });
+  assert.equal(res.ok, true);
+  assert.equal(res.fileName, 'report.docx');
+  assert.deepEqual(res.parts, ['[Content_Types].xml', '_rels/.rels', 'word/_rels/document.xml.rels', 'word/document.xml', 'word/styles.xml', 'word/numbering.xml']);
+  assert.equal(res.stats.headings, 4);
+  assert.equal(res.stats.tables, 1);
+  assert.equal(res.stats.codeBlocks, 1);
+  assert.equal(res.stats.listItems, 6);
+  assert.equal(res.stats.links, 1);
+  assert.equal(res.stats.quotes, 1);
+  const x = res.documentXml;
+  for (const needle of [
+    '<w:pStyle w:val="Heading1"/>',
+    '<w:pStyle w:val="Heading2"/>',
+    '<w:pStyle w:val="Heading3"/>',
+    '<w:pStyle w:val="Heading4"/>',
+    '<w:rPr><w:b/></w:rPr><w:t xml:space="preserve">bold</w:t>',
+    '<w:rPr><w:i/></w:rPr><w:t xml:space="preserve">italic</w:t>',
+    '<w:rPr><w:b/><w:i/></w:rPr><w:t xml:space="preserve">both</w:t>',
+    'w:ascii="Consolas"',
+    'inline &lt;code&gt;',
+    '<w:hyperlink r:id="rId3" w:history="1">',
+    'snake_case_var',
+    '<w:numPr><w:ilvl w:val="1"/><w:numId w:val="1"/></w:numPr>',
+    '<w:numId w:val="2"/>',
+    '\u2611 done task',
+    '<w:tbl>',
+    '<w:trPr><w:tblHeader/></w:trPr>',
+    '<w:jc w:val="center"/>',
+    '<w:jc w:val="right"/>',
+    '2 | 3',
+    'if (a &lt; b &amp;&amp; c &gt; d) {',
+    '    return &quot;x&quot;;',
+    '<w:pStyle w:val="Quote"/>',
+    '<w:pgSz w:w="12240" w:h="15840"/>',
+  ]) {
+    assert.ok(x.includes(needle), `document.xml missing ${needle}`);
+  }
+  assert.deepEqual([...res.bytes.subarray(0, 4)], [0x50, 0x4b, 0x03, 0x04]);
+  assert.ok(Buffer.from(res.bytes).toString('utf8').includes(x), 'STORE zip must embed word/document.xml verbatim');
+  assert.deepEqual(Buffer.from(res.bytes), Buffer.from(convertMarkdownToDocxBytes(md, { pageSize: 'Letter', fileName: 'report' }).bytes), 'DOCX bytes must be deterministic');
+  assert.equal(convertMarkdownToDocxBytes('   ').ok, false);
+
+  const py = `
+import base64, io, zipfile, xml.dom.minidom
+data = base64.b64decode("${Buffer.from(res.bytes).toString('base64')}")
+with zipfile.ZipFile(io.BytesIO(data)) as zf:
+    assert zf.testzip() is None
+    names = zf.namelist()
+    for required in ["[Content_Types].xml", "_rels/.rels", "word/_rels/document.xml.rels", "word/document.xml", "word/styles.xml", "word/numbering.xml"]:
+        assert required in names, required
+    for n in names:
+        xml.dom.minidom.parseString(zf.read(n))
+    ct = zf.read("[Content_Types].xml").decode()
+    assert "wordprocessingml.document.main+xml" in ct
+    doc = xml.dom.minidom.parseString(zf.read("word/document.xml"))
+    W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+    assert len(doc.getElementsByTagNameNS(W, "tbl")) == 1
+    assert len(doc.getElementsByTagNameNS(W, "tr")) == 3
+    rels = zf.read("word/_rels/document.xml.rels").decode()
+    assert 'Target="https://amiyaaa.com/" TargetMode="External"' in rels
+    assert "w:abstractNum" in zf.read("word/numbering.xml").decode()
+print("DOCX_OOXML_OK", len(names))
+`;
+  assert.ok(execFileSync(PYTHON_BIN, ['-c', py], { encoding: 'utf-8' }).includes('DOCX_OOXML_OK 6'));
+});
+
+test('69. Base64/Base64URL/Hex/Data URI: RFC 4648 vectors, strict errors, MIME sniffing & FIPS 180-4 SHA-256 (NIST "abc")', () => {
+  assert.equal(sha256HexFips('abc'), 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+  assert.equal(sha256HexFips(''), 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+  assert.equal(sha256HexFips('abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq'), '248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1');
+  for (let len = 0; len <= 130; len += 1) {
+    const buf = Uint8Array.from({ length: len }, (_, i) => (i * 131 + len * 7) & 255);
+    assert.equal(sha256HexFips(buf), createHash('sha256').update(buf).digest('hex'), `SHA-256 mismatch at length ${len}`);
+  }
+
+  const abc = convertBase64HexDataUri('abc', { from: 'text' });
+  assert.equal(abc.ok, true);
+  assert.equal(abc.sha256, 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+  assert.equal(abc.base64, 'YWJj');
+  assert.equal(abc.hex, '616263');
+  assert.equal(abc.dataUri, 'data:text/plain;base64,YWJj');
+
+  const vectors = { '': '', f: 'Zg==', fo: 'Zm8=', foo: 'Zm9v', foob: 'Zm9vYg==', fooba: 'Zm9vYmE=', foobar: 'Zm9vYmFy' };
+  for (const [plain, b64] of Object.entries(vectors)) {
+    assert.equal(bytesToBase64Rfc4648(new TextEncoder().encode(plain)), b64, `RFC 4648 encode "${plain}"`);
+    assert.equal(new TextDecoder().decode(base64Rfc4648ToBytes(b64)), plain, `RFC 4648 decode "${b64}"`);
+    assert.equal(bytesToBase64Rfc4648(new TextEncoder().encode(plain)), Buffer.from(plain).toString('base64'));
+  }
+  const fbfffe = Uint8Array.from([0xfb, 0xff, 0xfe]);
+  assert.equal(bytesToBase64Rfc4648(fbfffe), '+//+');
+  assert.equal(bytesToBase64Rfc4648(fbfffe, true), '-__-');
+  assert.deepEqual([...convertBase64HexDataUri('-__-', { from: 'base64url' }).bytes], [0xfb, 0xff, 0xfe]);
+
+  const url = convertBase64HexDataUri('PDw_Pz8-Pg');
+  assert.equal(url.from, 'base64url');
+  assert.equal(url.text, '<<???>>');
+  assert.equal(url.base64, 'PDw/Pz8+Pg==');
+
+  const pngUri = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+  const png = convertBase64HexDataUri(pngUri);
+  assert.equal(png.from, 'datauri');
+  assert.equal(png.byteLength, 70);
+  assert.equal(png.mime.mime, 'image/png');
+  assert.equal(png.mime.declared, 'image/png');
+  assert.equal(png.isUtf8, false);
+  assert.equal(png.text, null);
+  assert.equal(png.dataUri, pngUri, 'Data URI must round-trip');
+  assert.ok(png.hexDump.startsWith('00000000  89 50 4e 47 0d 0a 1a 0a'));
+  assert.equal(png.sha256, createHash('sha256').update(Buffer.from(pngUri.split(',')[1], 'base64')).digest('hex'));
+
+  const hex = convertBase64HexDataUri('0x25 0x50 0x44 0x46 2d 31 2e 37');
+  assert.equal(hex.from, 'hex');
+  assert.equal(hex.text, '%PDF-1.7');
+  assert.equal(hex.mime.mime, 'application/pdf');
+  const pct = convertBase64HexDataUri('data:,Hello%2C%20World%21');
+  assert.equal(pct.text, 'Hello, World!');
+  assert.equal(pct.mime.effective, 'text/plain');
+  const bytesIn = convertBase64HexDataUri(Uint8Array.from([0, 1, 2, 255]));
+  assert.equal(bytesIn.from, 'bytes');
+  assert.equal(bytesIn.mime.mime, 'application/octet-stream');
+  assert.equal(bytesIn.base64url, 'AAEC_w');
+  const wrapped = convertBase64HexDataUri(new Uint8Array(100), { lineWrap: 76 });
+  assert.ok(wrapped.base64.includes('\r\n') && wrapped.base64.split('\r\n').every((l) => l.length <= 76));
+  assert.ok(!wrapped.dataUri.includes('\r\n'), 'Data URI must never contain line breaks');
+
+  assert.match(convertBase64HexDataUri('abc$', { from: 'base64' }).error, /Invalid Base64/);
+  assert.match(convertBase64HexDataUri('Zg=', { from: 'base64' }).error, /padding/);
+  assert.match(convertBase64HexDataUri('ZmA9Z', { from: 'base64' }).error, /length/);
+  assert.match(convertBase64HexDataUri('abc', { from: 'hex' }).error, /odd number/);
+  assert.match(convertBase64HexDataUri('xyz1', { from: 'hex' }).error, /Invalid hex/);
+  assert.equal(convertBase64HexDataUri('', {}).ok, false);
+
+  assert.equal(sniffBinaryMime(Uint8Array.from([0xff, 0xd8, 0xff, 0xe0])).mime, 'image/jpeg');
+  assert.equal(sniffBinaryMime(new TextEncoder().encode('GIF89a\x01\x00')).mime, 'image/gif');
+  assert.equal(sniffBinaryMime(Uint8Array.from([...Buffer.from('RIFF'), 0, 0, 0, 0, ...Buffer.from('WEBPVP8 ')])).mime, 'image/webp');
+  assert.equal(sniffBinaryMime(buildStoredZipBytes([{ name: 'a.txt', data: 'a' }])).mime, 'application/zip');
+  assert.equal(sniffBinaryMime(new TextEncoder().encode('{"a":1}')).mime, 'application/json');
+  assert.equal(sniffBinaryMime(new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"></svg>')).mime, 'image/svg+xml');
+  assert.equal(sniffBinaryMime(new TextEncoder().encode('plain words')).mime, 'text/plain');
+});
+
 console.log('\n=== 2. Dist Completeness, SEO Canonicals, SERP Bounds & Link Checks ===');
 const toolFiles = [
   'html-table-to-csv-markdown.html',
@@ -2145,6 +2520,11 @@ const toolFiles = [
   'i18n-json-missing-key-icu-plural-auditor.html',
   'html-broken-link-noopener-seo-meta-auditor.html',
   'factory-conveyor-belt-splitter-throughput-calculator.html',
+  'csv-cleaner-deduplicator-offline.html',
+  'og-image-social-card-generator.html',
+  'avif-webp-to-png-jpg-offline.html',
+  'markdown-to-docx-word-offline.html',
+  'base64-file-hex-data-uri-offline.html',
 ];
 
 const productSlugs = [
@@ -2226,8 +2606,8 @@ const requiredFiles = [
   ...utilitySlugs.map((slug) => `${slug}/privacy.html`),
 ];
 
-test('All required dist files (65 tools + 60 subsites + metadata) exist & sitemap has 126 URLs', () => {
-  assert.equal(toolFiles.length, 65, 'Must test all 65 SEO tool files');
+test('All required dist files (70 tools + 60 subsites + metadata) exist & sitemap has 131 unique extensionless URLs', () => {
+  assert.equal(toolFiles.length, 70, 'Must test all 70 SEO tool files');
   assert.equal(productSlugs.length, 60, 'Must test all 60 product subsites');
   assert.equal(gameSlugs.length, 10, 'Must cover all 10 HTML5 game subsites');
   assert.equal(utilitySlugs.length, 50, 'Must cover all 50 utility/extension subsites');
@@ -2237,17 +2617,27 @@ test('All required dist files (65 tools + 60 subsites + metadata) exist & sitema
   }
   const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf-8');
   const locMatches = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locMatches.length, 126, `Expected 126 canonical URLs in sitemap.xml, got ${locMatches.length}`);
-  assert.equal(new Set(locMatches).size, 126, 'All 126 sitemap URLs must be unique');
+  assert.equal(locMatches.length, 131, `Expected 131 canonical URLs in sitemap.xml, got ${locMatches.length}`);
+  assert.equal(new Set(locMatches).size, 131, 'All 131 sitemap URLs must be unique');
   assert.ok(locMatches.every((u) => u.startsWith('https://amiyaaa.com/')), 'All sitemap URLs must use https://amiyaaa.com/');
+  assert.ok(!locMatches.some((u) => u.endsWith('.html')), 'sitemap.xml must not contain .html URLs (prevents Cloudflare Pages 308 redirects)');
+  const toolLocs = locMatches.filter((u) => u.startsWith('https://amiyaaa.com/tools/'));
+  assert.equal(toolLocs.length, 70, 'sitemap.xml must list all 70 tool URLs');
+  for (const u of toolLocs) {
+    const slug = u.slice('https://amiyaaa.com/tools/'.length);
+    assert.ok(/^[a-z0-9-]+$/.test(slug), `Tool sitemap URL must be a clean extensionless slug: ${u}`);
+    assert.ok(fs.existsSync(path.join(DIST, 'tools', `${slug}.html`)), `Pretty URL ${u} must be backed by dist/tools/${slug}.html`);
+  }
+  console.log(`    SITEMAP_OK urls=${locMatches.length} unique=${new Set(locMatches).size} tools=${toolLocs.length} html_urls=0`);
 
   const hubHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
-  assert.ok(hubHtml.includes('65 Free Online Tools'), 'Homepage should advertise 65 Free Online Tools');
+  assert.ok(hubHtml.includes('70 Free Online Tools'), 'Homepage should advertise 70 Free Online Tools');
   assert.ok(hubHtml.includes('60 Privacy-First Products'), 'Homepage should advertise 60 Privacy-First Products');
+  assert.ok(hubHtml.includes('href="./tools/csv-cleaner-deduplicator-offline"'), 'Homepage tool cards must use extensionless ./tools/<slug> links');
 
   for (const slug of utilitySlugs) {
     const subHtml = fs.readFileSync(path.join(DIST, slug, 'index.html'), 'utf-8');
-    assert.ok(subHtml.includes('65 Free Online Tools'), `Top ecosystem nav bar on ${slug} should display 65 Free Online Tools`);
+    assert.ok(subHtml.includes('70 Free Online Tools'), `Top ecosystem nav bar on ${slug} should display 70 Free Online Tools`);
   }
   // Games must skip eco-bar & declare VideoGame JSON-LD
   for (const gameSlug of gameSlugs) {
@@ -2260,22 +2650,35 @@ test('All required dist files (65 tools + 60 subsites + metadata) exist & sitema
     const flHtml = fs.readFileSync(path.join(DIST, 'formloom', fn), 'utf-8');
     assert.ok(!flHtml.includes('/formloom/demo.html'), `Unrewritten /formloom/demo.html in formloom/${fn}`);
     assert.ok(
-      flHtml.includes('../tools/synthetic-qa-form-test-data-playwright-locator.html'),
-      `Missing rewritten tool link in formloom/${fn}`
+      flHtml.includes('../tools/synthetic-qa-form-test-data-playwright-locator"'),
+      `Missing rewritten extensionless tool link in formloom/${fn}`
     );
     const llHtml = fs.readFileSync(path.join(DIST, 'linkloom', fn), 'utf-8');
     assert.ok(!llHtml.includes('/linkloom/demo.html'), `Unrewritten /linkloom/demo.html in linkloom/${fn}`);
     assert.ok(
-      llHtml.includes('../tools/html-broken-link-noopener-seo-meta-auditor.html'),
-      `Missing rewritten tool link in linkloom/${fn}`
+      llHtml.includes('../tools/html-broken-link-noopener-seo-meta-auditor"'),
+      `Missing rewritten extensionless tool link in linkloom/${fn}`
     );
   }
 });
 
-test('Zero-SEO-warning audit: homepage + all 65 tools satisfy strict <title> 40-58 chars, <meta description> 120-155 chars & 4/4 OG tags', () => {
+test('Tool pages use extensionless canonical, og:url & SoftwareApplication.url (/tools/<slug>)', () => {
+  for (const f of toolFiles) {
+    const slug = f.replace(/\.html$/i, '');
+    const html = fs.readFileSync(path.join(DIST, 'tools', f), 'utf-8');
+    assert.ok(html.includes(`<link rel="canonical" href="https://amiyaaa.com/tools/${slug}" />`), `Canonical must be extensionless in tools/${f}`);
+    const app = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map((m) => JSON.parse(m[1]))
+      .find((b) => b['@type'] === 'SoftwareApplication');
+    assert.equal(app.url, `https://amiyaaa.com/tools/${slug}`, `SoftwareApplication.url must be extensionless in tools/${f}`);
+    assert.ok(!/href="\.\/[a-z0-9-]+\.html"/.test(html), `Related tool links must be extensionless in tools/${f}`);
+  }
+});
+
+test('Zero-SEO-warning audit: homepage + all 70 tools satisfy strict <title> 40-58 chars, <meta description> 120-155 chars & 4/4 OG tags', () => {
   const seoTargets = [
     { rel: 'index.html', expectedUrl: 'https://amiyaaa.com/' },
-    ...toolFiles.map((f) => ({ rel: `tools/${f}`, expectedUrl: `https://amiyaaa.com/tools/${f}` })),
+    ...toolFiles.map((f) => ({ rel: `tools/${f}`, expectedUrl: `https://amiyaaa.com/tools/${f.replace(/\.html$/i, '')}` })),
   ];
   let minTitle = Infinity;
   let maxTitle = 0;
@@ -2347,7 +2750,7 @@ test('All 60/60 product subsites satisfy SERP bounds, exact canonical, 4/4 OG ta
   console.log(`    SUBSITES_SEO_OK pages=${productSlugs.length} title=${minT}-${maxT}ch desc=${minD}-${maxD}ch warnings=0`);
 });
 
-test('All 65/65 tools include valid SoftwareApplication + FAQPage JSON-LD & valid inline JS', () => {
+test('All 70/70 tools include valid SoftwareApplication + FAQPage JSON-LD & valid inline JS', () => {
   for (const f of toolFiles) {
     const html = fs.readFileSync(path.join(DIST, 'tools', f), 'utf-8');
     const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -2377,7 +2780,7 @@ test('100% amiyaaa.com canonical coverage & 0 github.io leaks across all dist HT
     }
   }
   walk(DIST);
-  assert.ok(htmlFiles.length >= 180, `Expected >= 180 HTML files (hub + 65 tools + 60 subsites + 50 privacy), found ${htmlFiles.length}`);
+  assert.ok(htmlFiles.length >= 185, `Expected >= 185 HTML files (hub + 70 tools + 60 subsites + 50 privacy), found ${htmlFiles.length}`);
   for (const file of htmlFiles) {
     const rel = path.relative(DIST, file).replace(/\\/g, '/');
     const txt = fs.readFileSync(file, 'utf-8');
@@ -2389,7 +2792,7 @@ test('100% amiyaaa.com canonical coverage & 0 github.io leaks across all dist HT
   assert.ok(fs.readFileSync(path.join(DIST, 'tubeloom', 'index.html'), 'utf-8').includes('ncgebjbnmcfciaipjbalihhoblgjolln'));
 });
 
-test('Zero broken internal relative links across ALL dist HTML (hub, 65 tools & 60 product subsites)', () => {
+test('Zero broken internal links (Pretty URLs aware) & zero internal /tools/*.html 308 links across ALL dist HTML', () => {
   const pages = [];
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -2399,36 +2802,46 @@ test('Zero broken internal relative links across ALL dist HTML (hub, 65 tools & 
     }
   }
   walk(DIST);
-  assert.ok(pages.length >= 180, `Expected >= 180 dist HTML pages for link audit, found ${pages.length}`);
+  assert.ok(pages.length >= 185, `Expected >= 185 dist HTML pages for link audit, found ${pages.length}`);
+  const TOOLS_DIR = path.join(DIST, 'tools');
+  const broken = [];
+  const redirecting = [];
+  let checked = 0;
+  // Cloudflare Pages Pretty URLs: /tools/<slug> is served from dist/tools/<slug>.html (HTTP 200)
+  const resolveTarget = (absPath) => {
+    if (fs.existsSync(absPath) && fs.statSync(absPath).isDirectory()) return path.join(absPath, 'index.html');
+    return absPath;
+  };
+  const exists = (absPath) => fs.existsSync(absPath) || fs.existsSync(absPath + '.html');
+  const isToolHtml = (absPath) => path.dirname(absPath) === TOOLS_DIR && /\.html$/i.test(absPath);
   for (const page of pages) {
     const html = fs.readFileSync(page, 'utf-8');
+    const relPage = path.relative(DIST, page);
     const matches = [...html.matchAll(/(?:href|src)=["']([^"']+)["']/gi)];
     for (const m of matches) {
       const target = m[1];
       if (/^(mailto:|#|data:|javascript:|blob:)/i.test(target)) continue;
+      let absResolved;
       if (/^https?:\/\//i.test(target)) {
         if (!/^https:\/\/amiyaaa\.com\//i.test(target)) continue;
         const u = new URL(target);
-        const relPath = u.pathname.replace(/^\/+/, '');
-        let absResolved = relPath ? path.join(DIST, relPath) : path.join(DIST, 'index.html');
-        if (fs.existsSync(absResolved) && fs.statSync(absResolved).isDirectory()) {
-          absResolved = path.join(absResolved, 'index.html');
-        }
-        assert.ok(fs.existsSync(absResolved), `Broken amiyaaa.com link "${target}" in ${path.relative(DIST, page)} -> ${absResolved}`);
-        continue;
+        const relPath = decodeURIComponent(u.pathname).replace(/^\/+/, '');
+        absResolved = resolveTarget(relPath ? path.join(DIST, relPath) : path.join(DIST, 'index.html'));
+      } else {
+        const cleanPath = target.split('#')[0].split('?')[0];
+        if (!cleanPath) continue;
+        absResolved = resolveTarget(
+          cleanPath.startsWith('/') ? path.join(DIST, cleanPath.slice(1)) : path.resolve(path.dirname(page), cleanPath)
+        );
       }
-      const cleanPath = target.split('#')[0].split('?')[0];
-      if (!cleanPath) continue;
-      let resolved = cleanPath.startsWith('/')
-        ? path.join(DIST, cleanPath.slice(1))
-        : path.resolve(path.dirname(page), cleanPath);
-      if (fs.existsSync(resolved) && fs.statSync(resolved).isDirectory()) {
-        resolved = path.join(resolved, 'index.html');
-      }
-      assert.ok(fs.existsSync(resolved), `Broken link "${target}" in ${path.relative(DIST, page)} -> ${resolved}`);
+      checked += 1;
+      if (!exists(absResolved)) broken.push(`"${target}" in ${relPage} -> ${absResolved}`);
+      if (isToolHtml(absResolved)) redirecting.push(`"${target}" in ${relPage}`);
     }
   }
-  console.log(`    LINKS_AUDITED_OK pages=${pages.length} broken=0`);
+  assert.equal(broken.length, 0, `Broken internal links:\n${broken.slice(0, 20).join('\n')}`);
+  assert.equal(redirecting.length, 0, `Internal /tools/*.html links trigger Cloudflare Pages 308 redirects:\n${redirecting.slice(0, 20).join('\n')}`);
+  console.log(`    LINKS_AUDITED_OK pages=${pages.length} links=${checked} broken=0 tool_html_308_links=0`);
 });
 
 test('Zero eval()/new Function() in src/converters.mjs & refreshed v1.2.0 regexloom/jsonloom/sqlloom subsites', () => {
@@ -2481,7 +2894,7 @@ assert not any("\\\\" in n for n in names)
 assert not any(n.split("/")[-1].startswith(".") for n in names)
 print(f"ZIP_VERIFIED entries={len(names)} bytes=${size}")
 `;
-  const out = execFileSync('python', ['-c', py], { encoding: 'utf-8' });
+  const out = execFileSync(PYTHON_BIN, ['-c', py], { encoding: 'utf-8' });
   console.log('   ', out.trim());
 });
 

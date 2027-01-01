@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Erlang-C Queueing & SLO Burn-Rate Calc | Nana Studio</title>
   <meta name="description" content="Calculate Little Law, overflow-safe M/M/c Erlang-C queueing p50/p95/p99 latency, and Google SRE multi-window SLO burn-rate Prometheus YAML offline." />
-  <link rel="canonical" href="https://amiyaaa.com/tools/erlang-c-queueing-latency-slo-burn-rate-calculator.html" />
+  <link rel="canonical" href="https://amiyaaa.com/tools/erlang-c-queueing-latency-slo-burn-rate-calculator" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Erlang-C Queueing & SLO Burn-Rate Calc | Nana Studio" />
   <meta property="og:description" content="Calculate Little Law, overflow-safe M/M/c Erlang-C queueing p50/p95/p99 latency, and Google SRE multi-window SLO burn-rate Prometheus YAML offline." />
-  <meta property="og:url" content="https://amiyaaa.com/tools/erlang-c-queueing-latency-slo-burn-rate-calculator.html" />
+  <meta property="og:url" content="https://amiyaaa.com/tools/erlang-c-queueing-latency-slo-burn-rate-calculator" />
   <meta property="og:site_name" content="Nana Studio" />
   <link rel="stylesheet" href="../styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Erlang-C Queueing & SLO Burn-Rate Calc","url":"https://amiyaaa.com/tools/erlang-c-queueing-latency-slo-burn-rate-calculator.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Erlang-C Queueing & SLO Burn-Rate Calc","url":"https://amiyaaa.com/tools/erlang-c-queueing-latency-slo-burn-rate-calculator","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the M/M/c Erlang-C formula avoid factorial overflow at high server counts?","acceptedAnswer":{"@type":"Answer","text":"Instead of computing a^c / c! directly (which overflows IEEE-754 Infinity around c = 171), the calculator evaluates all Erlang-C terms in log-space with log-sum-exp stabilization, remaining accurate up to thousands of servers."}},{"@type":"Question","name":"What Google SRE multi-window SLO burn-rate alerts are generated in Prometheus YAML?","acceptedAnswer":{"@type":"Answer","text":"It produces ready-to-deploy multi-window Prometheus alerting rules for 14.4x critical fast burn (1h/5m), 6x high burn (6h/30m), and 1x slow budget drain (3d/6h) derived directly from your SLO target and rolling window."}}]}</script>
 </head>
 <body>
@@ -24,7 +24,7 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="../#pro-pass">Pro Bundle</a>
-        <a href="../#tools">65 Free Tools</a>
+        <a href="../#tools">70 Free Tools</a>
         <a href="../#products">60 Products</a>
         <a href="../mathloom/">MathLoom</a>
         <a href="../streamloom/">StreamLoom</a>
@@ -94,12 +94,12 @@
     </section>
     <section class="seo-copy" style="margin-top:0;">
       <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
-      <div class="related-tools"><a href="./synthetic-qa-form-test-data-playwright-locator.html">QA Form Fixtures & Playwright</a>
-<a href="./metro-transit-line-transfer-dijkstra-capacity-calculator.html">Metro Dijkstra & Capacity Map</a>
-<a href="./matrix-qr-svd-simplex-linear-programming-solver.html">Matrix LU/QR/SVD & Simplex LP</a>
-<a href="./token-bucket-rate-limiter-kafka-partition-calculator.html">Token Bucket & Kafka Partition Calc</a>
-<a href="./i18n-json-missing-key-icu-plural-auditor.html">i18n JSON Diff & ICU Plural Auditor</a>
-<a href="./html-broken-link-noopener-seo-meta-auditor.html">HTML Link, noopener & SEO Auditor</a></div>
+      <div class="related-tools"><a href="./synthetic-qa-form-test-data-playwright-locator">QA Form Fixtures & Playwright</a>
+<a href="./metro-transit-line-transfer-dijkstra-capacity-calculator">Metro Dijkstra & Capacity Map</a>
+<a href="./matrix-qr-svd-simplex-linear-programming-solver">Matrix LU/QR/SVD & Simplex LP</a>
+<a href="./token-bucket-rate-limiter-kafka-partition-calculator">Token Bucket & Kafka Partition Calc</a>
+<a href="./i18n-json-missing-key-icu-plural-auditor">i18n JSON Diff & ICU Plural Auditor</a>
+<a href="./html-broken-link-noopener-seo-meta-auditor">HTML Link, noopener & SEO Auditor</a></div>
     </section>
   
       <script type="module">

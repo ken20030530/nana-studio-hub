@@ -1,9 +1,10 @@
 /**
- * Builds the unified Nana Studio (amiyaaa.com) v3.7 Mega-Hub static site:
+ * Builds the unified Nana Studio (amiyaaa.com) v3.9 Mega-Hub static site:
  * - Official Brand Hub (dist/index.html)
- * - 65 Free Interactive Client-Side SEO Micro-Tools (dist/tools/*.html)
+ * - 70 Free Interactive Client-Side SEO Micro-Tools (dist/tools/*.html)
  * - All 60 product sub-sites (dist/<slug>/) post-processed with canonicals, JSON-LD & ecosystem nav
- * - sitemap.xml (126 canonical URLs), robots.txt, _headers, IndexNow key file
+ * - sitemap.xml (131 canonical extensionless URLs: /tools/<slug>, never /tools/<slug>.html which 308-redirects
+ *   on Cloudflare Pages Pretty URLs), robots.txt, _headers, IndexNow key file
  * - Flat-root release/nana-studio-hub.zip for Cloudflare Pages Direct Upload
  */
 import fs from 'node:fs';
@@ -19,6 +20,10 @@ const DIST = path.join(ROOT, 'dist');
 const RELEASE = path.join(ROOT, 'release');
 const DOMAIN = 'https://amiyaaa.com';
 const INDEXNOW_KEY = '8f4e2c9a1d7b6e3f5a0c8d2e4b6f9a1c';
+const PYTHON_BIN = process.platform === 'win32' ? 'python' : 'python3';
+// Cloudflare Pages Pretty URLs: dist/tools/<slug>.html is served at /tools/<slug> (HTTP 200);
+// legacy /tools/<slug>.html bookmarks get an automatic 308 to the clean URL. Always link the clean URL.
+const toolSlug = (file) => file.replace(/\.html$/i, '');
 
 const PRODUCTS = [
   {
@@ -34,7 +39,7 @@ const PRODUCTS = [
     secondaryLabel: 'Product Page',
     secondaryUrl: '/cellloom/',
     checkoutUrl: 'https://buy.polar.sh/polar_cl_qOzPNZP8ub10QcPO3pvOPOLyQsWPjsdtHqDYu2ZZn3Q',
-    toolUrl: '/tools/html-table-to-csv-markdown.html',
+    toolUrl: '/tools/html-table-to-csv-markdown',
     toolLabel: 'Free Table Converter',
     sourceDir: path.join(SCRATCH, 'cellloom-extension', 'website'),
   },
@@ -51,7 +56,7 @@ const PRODUCTS = [
     secondaryLabel: 'Product Page',
     secondaryUrl: '/tubeloom/',
     checkoutUrl: 'https://buy.polar.sh/polar_cl_umXwIxE1GtLkeGFwjfIqJVyeubKiw4nm12aUU0mkkzH',
-    toolUrl: '/tools/srt-vtt-to-markdown.html',
+    toolUrl: '/tools/srt-vtt-to-markdown',
     toolLabel: 'Free SRT → Markdown Tool',
     sourceDir: path.join(SCRATCH, 'tubeloom-extension', 'website'),
   },
@@ -68,7 +73,7 @@ const PRODUCTS = [
     secondaryLabel: 'Product & Pro Key',
     secondaryUrl: '/styleloom/',
     checkoutUrl: 'https://buy.polar.sh/polar_cl_BIbstfp87t4gzwYEeIffJey2sHHa1ValycTj32m3SWO',
-    toolUrl: '/tools/css-to-tailwind.html',
+    toolUrl: '/tools/css-to-tailwind',
     toolLabel: 'Free CSS → Tailwind Tool',
     sourceDir: path.join(SCRATCH, 'styleloom-extension', 'website'),
   },
@@ -85,7 +90,7 @@ const PRODUCTS = [
     secondaryLabel: 'Product & Pro Key',
     secondaryUrl: '/chatloom/',
     checkoutUrl: 'https://buy.polar.sh/polar_cl_OMEhDo7eaMXWZV3EbzIT2l9kxbeQfWRnr4KWN0pB2zy',
-    toolUrl: '/tools/ai-chat-markdown-cleaner.html',
+    toolUrl: '/tools/ai-chat-markdown-cleaner',
     toolLabel: 'Free AI Chat Cleaner',
     sourceDir: path.join(SCRATCH, 'chatloom-extension', 'website'),
   },
@@ -102,7 +107,7 @@ const PRODUCTS = [
     secondaryLabel: 'Product & Pro Key',
     secondaryUrl: '/assetloom/',
     checkoutUrl: 'https://buy.polar.sh/polar_cl_3CDXrey2d8HaprWDIUZlQrysz3TjI9SWTWbNO2Z85kz',
-    toolUrl: '/tools/svg-to-png-webp-square-pad.html',
+    toolUrl: '/tools/svg-to-png-webp-square-pad',
     toolLabel: 'Free SVG/WebP Padder',
     sourceDir: path.join(SCRATCH, 'assetloom-extension', 'website'),
   },
@@ -117,9 +122,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch VaultLoom Free',
     primaryUrl: '/vaultloom/',
     secondaryLabel: 'Offline Image Compressor',
-    secondaryUrl: '/tools/image-compressor-resizer-offline.html',
+    secondaryUrl: '/tools/image-compressor-resizer-offline',
     checkoutUrl: 'https://buy.polar.sh/polar_cl_nTeEnPK4X3glEeeTqKkmXU815jJmJYPwHoMkJ03qg1q',
-    toolUrl: '/tools/image-compressor-resizer-offline.html',
+    toolUrl: '/tools/image-compressor-resizer-offline',
     toolLabel: 'Free Offline Compressor',
     sourceDir: path.join(SCRATCH, 'vaultloom-web', 'dist'),
   },
@@ -151,9 +156,9 @@ const PRODUCTS = [
     primaryLabel: 'Explore PromptLoom',
     primaryUrl: '/promptloom/',
     secondaryLabel: 'Try Prompt Token Counter',
-    secondaryUrl: '/tools/prompt-template-token-counter.html',
+    secondaryUrl: '/tools/prompt-template-token-counter',
     checkoutUrl: null,
-    toolUrl: '/tools/prompt-template-token-counter.html',
+    toolUrl: '/tools/prompt-template-token-counter',
     toolLabel: 'Free Prompt & Token Counter',
     sourceDir: path.join(SCRATCH, 'promptloom-extension', 'website'),
   },
@@ -168,9 +173,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch RepoLoom Free',
     primaryUrl: '/repoloom/',
     secondaryLabel: 'Try Prompt Token Counter',
-    secondaryUrl: '/tools/prompt-template-token-counter.html',
+    secondaryUrl: '/tools/prompt-template-token-counter',
     checkoutUrl: null,
-    toolUrl: '/tools/prompt-template-token-counter.html',
+    toolUrl: '/tools/prompt-template-token-counter',
     toolLabel: 'Free Prompt & Token Counter',
     sourceDir: path.join(SCRATCH, 'repoloom-web', 'dist'),
   },
@@ -185,9 +190,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch RegexLoom Free',
     primaryUrl: '/regexloom/',
     secondaryLabel: 'Try Regex & ReDoS Audit',
-    secondaryUrl: '/tools/regex-explainer-redos-checker.html',
+    secondaryUrl: '/tools/regex-explainer-redos-checker',
     checkoutUrl: null,
-    toolUrl: '/tools/regex-explainer-redos-checker.html',
+    toolUrl: '/tools/regex-explainer-redos-checker',
     toolLabel: 'Free Regex & ReDoS Checker',
     sourceDir: path.join(SCRATCH, 'regexloom-web', 'dist'),
   },
@@ -202,9 +207,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch DataLoom Free',
     primaryUrl: '/dataloom/',
     secondaryLabel: 'Try CSV Diff Free',
-    secondaryUrl: '/tools/csv-diff-comparison-offline.html',
+    secondaryUrl: '/tools/csv-diff-comparison-offline',
     checkoutUrl: null,
-    toolUrl: '/tools/csv-diff-comparison-offline.html',
+    toolUrl: '/tools/csv-diff-comparison-offline',
     toolLabel: 'Free Offline CSV Diff Tool',
     sourceDir: path.join(SCRATCH, 'dataloom-web', 'dist'),
   },
@@ -219,9 +224,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch ApiLoom Free',
     primaryUrl: '/apiloom/',
     secondaryLabel: 'Try cURL Converter Free',
-    secondaryUrl: '/tools/curl-to-fetch-python-typescript.html',
+    secondaryUrl: '/tools/curl-to-fetch-python-typescript',
     checkoutUrl: null,
-    toolUrl: '/tools/curl-to-fetch-python-typescript.html',
+    toolUrl: '/tools/curl-to-fetch-python-typescript',
     toolLabel: 'Free cURL Code Converter',
     sourceDir: path.join(SCRATCH, 'apiloom-web', 'dist'),
   },
@@ -253,9 +258,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch DiagramLoom Free',
     primaryUrl: '/diagramloom/',
     secondaryLabel: 'Try SQL → ERD Free',
-    secondaryUrl: '/tools/sql-to-erd-mermaid-svg-diagram.html',
+    secondaryUrl: '/tools/sql-to-erd-mermaid-svg-diagram',
     checkoutUrl: null,
-    toolUrl: '/tools/sql-to-erd-mermaid-svg-diagram.html',
+    toolUrl: '/tools/sql-to-erd-mermaid-svg-diagram',
     toolLabel: 'Free SQL → ERD Generator',
     sourceDir: path.join(SCRATCH, 'diagramloom-web', 'dist'),
   },
@@ -270,9 +275,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch CryptoLoom Free',
     primaryUrl: '/cryptoloom/',
     secondaryLabel: 'Try JWT & CSP Auditor',
-    secondaryUrl: '/tools/jwt-decoder-csp-security-auditor.html',
+    secondaryUrl: '/tools/jwt-decoder-csp-security-auditor',
     checkoutUrl: null,
-    toolUrl: '/tools/jwt-decoder-csp-security-auditor.html',
+    toolUrl: '/tools/jwt-decoder-csp-security-auditor',
     toolLabel: 'Free JWT & CSP Auditor',
     sourceDir: path.join(SCRATCH, 'cryptoloom-web', 'dist'),
   },
@@ -289,7 +294,7 @@ const PRODUCTS = [
     secondaryLabel: 'Explore VaultLoom Too',
     secondaryUrl: '/vaultloom/',
     checkoutUrl: null,
-    toolUrl: '/tools/image-compressor-resizer-offline.html',
+    toolUrl: '/tools/image-compressor-resizer-offline',
     toolLabel: 'Free Offline Media Tools',
     sourceDir: path.join(SCRATCH, 'audioloom-web', 'dist'),
   },
@@ -304,9 +309,9 @@ const PRODUCTS = [
     primaryLabel: 'Explore DocLoom',
     primaryUrl: '/docloom/',
     secondaryLabel: 'Try Token Counter Free',
-    secondaryUrl: '/tools/prompt-template-token-counter.html',
+    secondaryUrl: '/tools/prompt-template-token-counter',
     checkoutUrl: null,
-    toolUrl: '/tools/prompt-template-token-counter.html',
+    toolUrl: '/tools/prompt-template-token-counter',
     toolLabel: 'Free Prompt & Token Counter',
     sourceDir: path.join(SCRATCH, 'docloom-extension', 'website'),
   },
@@ -321,9 +326,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch MarkdownLoom Free',
     primaryUrl: '/markdownloom/',
     secondaryLabel: 'Try Markdown → Slides',
-    secondaryUrl: '/tools/markdown-to-html-slides-deck.html',
+    secondaryUrl: '/tools/markdown-to-html-slides-deck',
     checkoutUrl: null,
-    toolUrl: '/tools/markdown-to-html-slides-deck.html',
+    toolUrl: '/tools/markdown-to-html-slides-deck',
     toolLabel: 'Free Markdown Slide Compiler',
     sourceDir: path.join(SCRATCH, 'markdownloom-web', 'dist'),
   },
@@ -338,9 +343,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch JsonLoom Free',
     primaryUrl: '/jsonloom/',
     secondaryLabel: 'Try JSON/YAML/TOML Tool',
-    secondaryUrl: '/tools/json-yaml-toml-schema-converter.html',
+    secondaryUrl: '/tools/json-yaml-toml-schema-converter',
     checkoutUrl: null,
-    toolUrl: '/tools/json-yaml-toml-schema-converter.html',
+    toolUrl: '/tools/json-yaml-toml-schema-converter',
     toolLabel: 'Free JSON/YAML/TOML Converter',
     sourceDir: path.join(SCRATCH, 'jsonloom-web', 'dist'),
   },
@@ -355,9 +360,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch CronLoom Free',
     primaryUrl: '/cronloom/',
     secondaryLabel: 'Try Cron Explainer Free',
-    secondaryUrl: '/tools/cron-expression-explainer-timezone.html',
+    secondaryUrl: '/tools/cron-expression-explainer-timezone',
     checkoutUrl: null,
-    toolUrl: '/tools/cron-expression-explainer-timezone.html',
+    toolUrl: '/tools/cron-expression-explainer-timezone',
     toolLabel: 'Free Cron Explainer',
     sourceDir: path.join(SCRATCH, 'cronloom-web', 'dist'),
   },
@@ -372,9 +377,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch ColorLoom Free',
     primaryUrl: '/colorloom/',
     secondaryLabel: 'Try OKLCH Palette Free',
-    secondaryUrl: '/tools/oklch-tailwind-palette-generator.html',
+    secondaryUrl: '/tools/oklch-tailwind-palette-generator',
     checkoutUrl: null,
-    toolUrl: '/tools/oklch-tailwind-palette-generator.html',
+    toolUrl: '/tools/oklch-tailwind-palette-generator',
     toolLabel: 'Free OKLCH Palette Generator',
     sourceDir: path.join(SCRATCH, 'colorloom-web', 'dist'),
   },
@@ -389,9 +394,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch SqlLoom Free',
     primaryUrl: '/sqlloom/',
     secondaryLabel: 'Try SQL Formatter Free',
-    secondaryUrl: '/tools/sql-formatter-dialect-index-advisor.html',
+    secondaryUrl: '/tools/sql-formatter-dialect-index-advisor',
     checkoutUrl: null,
-    toolUrl: '/tools/sql-formatter-dialect-index-advisor.html',
+    toolUrl: '/tools/sql-formatter-dialect-index-advisor',
     toolLabel: 'Free SQL Formatter & Advisor',
     sourceDir: path.join(SCRATCH, 'sqlloom-web', 'dist'),
   },
@@ -406,9 +411,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch SvgLoom Free',
     primaryUrl: '/svgloom/',
     secondaryLabel: 'Try SVG Optimizer Free',
-    secondaryUrl: '/tools/svg-path-optimizer-sprite-animator.html',
+    secondaryUrl: '/tools/svg-path-optimizer-sprite-animator',
     checkoutUrl: null,
-    toolUrl: '/tools/svg-path-optimizer-sprite-animator.html',
+    toolUrl: '/tools/svg-path-optimizer-sprite-animator',
     toolLabel: 'Free SVG Optimizer & Animator',
     sourceDir: path.join(SCRATCH, 'svgloom-web', 'dist'),
   },
@@ -457,9 +462,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch AlgoLoom Free',
     primaryUrl: '/algoloom/',
     secondaryLabel: 'Try Dijkstra & DP Tool',
-    secondaryUrl: '/tools/dijkstra-shortest-path-dp-table-visualizer.html',
+    secondaryUrl: '/tools/dijkstra-shortest-path-dp-table-visualizer',
     checkoutUrl: null,
-    toolUrl: '/tools/dijkstra-shortest-path-dp-table-visualizer.html',
+    toolUrl: '/tools/dijkstra-shortest-path-dp-table-visualizer',
     toolLabel: 'Free Dijkstra & DP Visualizer',
     sourceDir: path.join(SCRATCH, 'algoloom-web', 'dist'),
   },
@@ -474,9 +479,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch NetLoom Free',
     primaryUrl: '/netloom/',
     secondaryLabel: 'Try CIDR & VLSM Tool',
-    secondaryUrl: '/tools/ipv4-ipv6-cidr-vlsm-subnet-calculator.html',
+    secondaryUrl: '/tools/ipv4-ipv6-cidr-vlsm-subnet-calculator',
     checkoutUrl: null,
-    toolUrl: '/tools/ipv4-ipv6-cidr-vlsm-subnet-calculator.html',
+    toolUrl: '/tools/ipv4-ipv6-cidr-vlsm-subnet-calculator',
     toolLabel: 'Free CIDR & VLSM Planner',
     sourceDir: path.join(SCRATCH, 'netloom-web', 'dist'),
   },
@@ -491,9 +496,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch KanbanLoom Free',
     primaryUrl: '/kanbanloom/',
     secondaryLabel: 'Try Kanban & Gantt Tool',
-    secondaryUrl: '/tools/markdown-kanban-gantt-critical-path.html',
+    secondaryUrl: '/tools/markdown-kanban-gantt-critical-path',
     checkoutUrl: null,
-    toolUrl: '/tools/markdown-kanban-gantt-critical-path.html',
+    toolUrl: '/tools/markdown-kanban-gantt-critical-path',
     toolLabel: 'Free Kanban & CPM Gantt Tool',
     sourceDir: path.join(SCRATCH, 'kanbanloom-web', 'dist'),
   },
@@ -525,9 +530,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch FrameLoom Free',
     primaryUrl: '/sf6loom/',
     secondaryLabel: 'Try Frame Data Calc',
-    secondaryUrl: '/tools/fighting-game-frame-data-punish-calculator.html',
+    secondaryUrl: '/tools/fighting-game-frame-data-punish-calculator',
     checkoutUrl: null,
-    toolUrl: '/tools/fighting-game-frame-data-punish-calculator.html',
+    toolUrl: '/tools/fighting-game-frame-data-punish-calculator',
     toolLabel: 'Free Frame Data & Punish Calc',
     sourceDir: path.join(SCRATCH, 'sf6loom-web', 'dist'),
   },
@@ -542,9 +547,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch EvLoom Free',
     primaryUrl: '/evloom/',
     secondaryLabel: 'Try Monte Carlo & Kelly',
-    secondaryUrl: '/tools/monte-carlo-ev-kelly-criterion-calculator.html',
+    secondaryUrl: '/tools/monte-carlo-ev-kelly-criterion-calculator',
     checkoutUrl: null,
-    toolUrl: '/tools/monte-carlo-ev-kelly-criterion-calculator.html',
+    toolUrl: '/tools/monte-carlo-ev-kelly-criterion-calculator',
     toolLabel: 'Free Monte Carlo & Kelly Calc',
     sourceDir: path.join(SCRATCH, 'evloom-web', 'dist'),
   },
@@ -559,9 +564,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch LogLoom Free',
     primaryUrl: '/logloom/',
     secondaryLabel: 'Try Log Cluster & Scrub',
-    secondaryUrl: '/tools/log-parser-template-cluster-pii-redactor.html',
+    secondaryUrl: '/tools/log-parser-template-cluster-pii-redactor',
     checkoutUrl: null,
-    toolUrl: '/tools/log-parser-template-cluster-pii-redactor.html',
+    toolUrl: '/tools/log-parser-template-cluster-pii-redactor',
     toolLabel: 'Free Log Cluster & PII Scrubber',
     sourceDir: path.join(SCRATCH, 'logloom-web', 'dist'),
   },
@@ -576,9 +581,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch MergeLoom Free',
     primaryUrl: '/mergeloom/',
     secondaryLabel: 'Try Git Conflict Tool',
-    secondaryUrl: '/tools/git-merge-conflict-resolver-unified-diff.html',
+    secondaryUrl: '/tools/git-merge-conflict-resolver-unified-diff',
     checkoutUrl: null,
-    toolUrl: '/tools/git-merge-conflict-resolver-unified-diff.html',
+    toolUrl: '/tools/git-merge-conflict-resolver-unified-diff',
     toolLabel: 'Free Git Conflict & Diff Tool',
     sourceDir: path.join(SCRATCH, 'mergeloom-web', 'dist'),
   },
@@ -593,9 +598,9 @@ const PRODUCTS = [
     primaryLabel: 'Explore TabLoom',
     primaryUrl: '/tabloom/',
     secondaryLabel: 'Try URL Cleaner & Cite',
-    secondaryUrl: '/tools/url-tracking-stripper-bibtex-apa-citations.html',
+    secondaryUrl: '/tools/url-tracking-stripper-bibtex-apa-citations',
     checkoutUrl: null,
-    toolUrl: '/tools/url-tracking-stripper-bibtex-apa-citations.html',
+    toolUrl: '/tools/url-tracking-stripper-bibtex-apa-citations',
     toolLabel: 'Free URL Stripper & Citations',
     sourceDir: path.join(SCRATCH, 'tabloom-extension', 'website'),
   },
@@ -610,9 +615,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch PerfLoom Free',
     primaryUrl: '/perfloom/',
     secondaryLabel: 'Try HAR & CWV Analyzer',
-    secondaryUrl: '/tools/har-waterfall-core-web-vitals-analyzer.html',
+    secondaryUrl: '/tools/har-waterfall-core-web-vitals-analyzer',
     checkoutUrl: null,
-    toolUrl: '/tools/har-waterfall-core-web-vitals-analyzer.html',
+    toolUrl: '/tools/har-waterfall-core-web-vitals-analyzer',
     toolLabel: 'Free HAR & CWV Grader',
     sourceDir: path.join(SCRATCH, 'perfloom-web', 'dist'),
   },
@@ -627,9 +632,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch SchemaLoom Free',
     primaryUrl: '/schemaloom/',
     secondaryLabel: 'Try TS → Zod/GraphQL',
-    secondaryUrl: '/tools/typescript-zod-json-schema-graphql-converter.html',
+    secondaryUrl: '/tools/typescript-zod-json-schema-graphql-converter',
     checkoutUrl: null,
-    toolUrl: '/tools/typescript-zod-json-schema-graphql-converter.html',
+    toolUrl: '/tools/typescript-zod-json-schema-graphql-converter',
     toolLabel: 'Free TS → Zod & GraphQL Tool',
     sourceDir: path.join(SCRATCH, 'schemaloom-web', 'dist'),
   },
@@ -644,9 +649,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch TypeLoom Free',
     primaryUrl: '/typeloom/',
     secondaryLabel: 'Try clamp() & CLS Calc',
-    secondaryUrl: '/tools/fluid-clamp-typography-font-cls-calculator.html',
+    secondaryUrl: '/tools/fluid-clamp-typography-font-cls-calculator',
     checkoutUrl: null,
-    toolUrl: '/tools/fluid-clamp-typography-font-cls-calculator.html',
+    toolUrl: '/tools/fluid-clamp-typography-font-cls-calculator',
     toolLabel: 'Free clamp() & Font CLS Calc',
     sourceDir: path.join(SCRATCH, 'typeloom-web', 'dist'),
   },
@@ -661,9 +666,9 @@ const PRODUCTS = [
     primaryLabel: 'Explore SnipLoom',
     primaryUrl: '/sniploom/',
     secondaryLabel: 'Try Snippet Expander',
-    secondaryUrl: '/tools/vscode-snippet-generator-shell-parameterizer.html',
+    secondaryUrl: '/tools/vscode-snippet-generator-shell-parameterizer',
     checkoutUrl: null,
-    toolUrl: '/tools/vscode-snippet-generator-shell-parameterizer.html',
+    toolUrl: '/tools/vscode-snippet-generator-shell-parameterizer',
     toolLabel: 'Free VS Code Snippet Tool',
     sourceDir: path.join(SCRATCH, 'sniploom-extension', 'website'),
   },
@@ -678,7 +683,7 @@ const PRODUCTS = [
     primaryLabel: 'Play in Browser Now',
     primaryUrl: '/vectorloom/',
     secondaryLabel: 'Try Physics & Laser Lab',
-    secondaryUrl: '/tools/laser-grid-logic-puzzle-level-validator.html',
+    secondaryUrl: '/tools/laser-grid-logic-puzzle-level-validator',
     checkoutUrl: null,
     toolUrl: null,
     toolLabel: null,
@@ -695,9 +700,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch ChartLoom Free',
     primaryUrl: '/chartloom/',
     secondaryLabel: 'Try Box & Radar SVG',
-    secondaryUrl: '/tools/box-plot-sankey-radar-svg-chart-generator.html',
+    secondaryUrl: '/tools/box-plot-sankey-radar-svg-chart-generator',
     checkoutUrl: null,
-    toolUrl: '/tools/box-plot-sankey-radar-svg-chart-generator.html',
+    toolUrl: '/tools/box-plot-sankey-radar-svg-chart-generator',
     toolLabel: 'Free Box & Radar SVG Tool',
     sourceDir: path.join(SCRATCH, 'chartloom-web', 'dist'),
   },
@@ -712,9 +717,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch MockLoom Free',
     primaryUrl: '/mockloom/',
     secondaryLabel: 'Try Mock SQL & CSV',
-    secondaryUrl: '/tools/mock-sql-insert-csv-json-data-generator.html',
+    secondaryUrl: '/tools/mock-sql-insert-csv-json-data-generator',
     checkoutUrl: null,
-    toolUrl: '/tools/mock-sql-insert-csv-json-data-generator.html',
+    toolUrl: '/tools/mock-sql-insert-csv-json-data-generator',
     toolLabel: 'Free Mock SQL & CSV Tool',
     sourceDir: path.join(SCRATCH, 'mockloom-web', 'dist'),
   },
@@ -729,9 +734,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch GitLoom Free',
     primaryUrl: '/gitloom/',
     secondaryLabel: 'Try SemVer Changelog',
-    secondaryUrl: '/tools/git-rebase-dag-conventional-changelog-builder.html',
+    secondaryUrl: '/tools/git-rebase-dag-conventional-changelog-builder',
     checkoutUrl: null,
-    toolUrl: '/tools/git-rebase-dag-conventional-changelog-builder.html',
+    toolUrl: '/tools/git-rebase-dag-conventional-changelog-builder',
     toolLabel: 'Free Changelog & SemVer Tool',
     sourceDir: path.join(SCRATCH, 'gitloom-web', 'dist'),
   },
@@ -746,9 +751,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch A11yLoom Free',
     primaryUrl: '/a11yloom/',
     secondaryLabel: 'Try WCAG 2.2 Auditor',
-    secondaryUrl: '/tools/wcag-22-html-aria-accessibility-auditor.html',
+    secondaryUrl: '/tools/wcag-22-html-aria-accessibility-auditor',
     checkoutUrl: null,
-    toolUrl: '/tools/wcag-22-html-aria-accessibility-auditor.html',
+    toolUrl: '/tools/wcag-22-html-aria-accessibility-auditor',
     toolLabel: 'Free WCAG 2.2 A11y Auditor',
     sourceDir: path.join(SCRATCH, 'a11yloom-web', 'dist'),
   },
@@ -763,9 +768,9 @@ const PRODUCTS = [
     primaryLabel: 'Explore ReadLoom',
     primaryUrl: '/readloom/',
     secondaryLabel: 'Try Bionic & Flesch Tool',
-    secondaryUrl: '/tools/bionic-speed-reader-flesch-readability-score.html',
+    secondaryUrl: '/tools/bionic-speed-reader-flesch-readability-score',
     checkoutUrl: null,
-    toolUrl: '/tools/bionic-speed-reader-flesch-readability-score.html',
+    toolUrl: '/tools/bionic-speed-reader-flesch-readability-score',
     toolLabel: 'Free Bionic & Readability Tool',
     sourceDir: path.join(SCRATCH, 'readloom-extension', 'website'),
   },
@@ -797,9 +802,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch DockLoom Free',
     primaryUrl: '/dockloom/',
     secondaryLabel: 'Try Dockerfile Linter',
-    secondaryUrl: '/tools/dockerfile-docker-compose-security-linter.html',
+    secondaryUrl: '/tools/dockerfile-docker-compose-security-linter',
     checkoutUrl: null,
-    toolUrl: '/tools/dockerfile-docker-compose-security-linter.html',
+    toolUrl: '/tools/dockerfile-docker-compose-security-linter',
     toolLabel: 'Free Dockerfile & Compose Linter',
     sourceDir: path.join(SCRATCH, 'dockloom-web', 'dist'),
   },
@@ -814,9 +819,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch StatLoom Free',
     primaryUrl: '/statloom/',
     secondaryLabel: 'Try A/B & Welch t Calc',
-    secondaryUrl: '/tools/ab-test-sample-size-welch-t-bayesian-calculator.html',
+    secondaryUrl: '/tools/ab-test-sample-size-welch-t-bayesian-calculator',
     checkoutUrl: null,
-    toolUrl: '/tools/ab-test-sample-size-welch-t-bayesian-calculator.html',
+    toolUrl: '/tools/ab-test-sample-size-welch-t-bayesian-calculator',
     toolLabel: 'Free A/B & Welch t Calculator',
     sourceDir: path.join(SCRATCH, 'statloom-web', 'dist'),
   },
@@ -831,9 +836,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch TexLoom Free',
     primaryUrl: '/texloom/',
     secondaryLabel: 'Try LaTeX & BibTeX Tool',
-    secondaryUrl: '/tools/csv-to-latex-booktabs-bibtex-cleaner.html',
+    secondaryUrl: '/tools/csv-to-latex-booktabs-bibtex-cleaner',
     checkoutUrl: null,
-    toolUrl: '/tools/csv-to-latex-booktabs-bibtex-cleaner.html',
+    toolUrl: '/tools/csv-to-latex-booktabs-bibtex-cleaner',
     toolLabel: 'Free LaTeX & BibTeX Cleaner',
     sourceDir: path.join(SCRATCH, 'texloom-web', 'dist'),
   },
@@ -848,9 +853,9 @@ const PRODUCTS = [
     primaryLabel: 'Explore MarkLoom',
     primaryUrl: '/markloom/',
     secondaryLabel: 'Try QA Ticket Builder',
-    secondaryUrl: '/tools/qa-bug-report-github-jira-ticket-generator.html',
+    secondaryUrl: '/tools/qa-bug-report-github-jira-ticket-generator',
     checkoutUrl: null,
-    toolUrl: '/tools/qa-bug-report-github-jira-ticket-generator.html',
+    toolUrl: '/tools/qa-bug-report-github-jira-ticket-generator',
     toolLabel: 'Free QA Bug Ticket Builder',
     sourceDir: path.join(SCRATCH, 'markloom-extension', 'website'),
   },
@@ -865,7 +870,7 @@ const PRODUCTS = [
     primaryLabel: 'Play in Browser Now',
     primaryUrl: '/dungeonloom/',
     secondaryLabel: 'Try Dice EV Simulator',
-    secondaryUrl: '/tools/tactical-dice-probability-ev-simulator.html',
+    secondaryUrl: '/tools/tactical-dice-probability-ev-simulator',
     checkoutUrl: null,
     toolUrl: null,
     toolLabel: null,
@@ -882,9 +887,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch SheetLoom Free',
     primaryUrl: '/sheetloom/',
     secondaryLabel: 'Try DAG & NPV/IRR Calc',
-    secondaryUrl: '/tools/spreadsheet-formula-npv-irr-sensitivity-calculator.html',
+    secondaryUrl: '/tools/spreadsheet-formula-npv-irr-sensitivity-calculator',
     checkoutUrl: null,
-    toolUrl: '/tools/spreadsheet-formula-npv-irr-sensitivity-calculator.html',
+    toolUrl: '/tools/spreadsheet-formula-npv-irr-sensitivity-calculator',
     toolLabel: 'Free Spreadsheet DAG & NPV Calc',
     sourceDir: path.join(SCRATCH, 'sheetloom-web', 'dist'),
   },
@@ -899,9 +904,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch EvalLoom Free',
     primaryUrl: '/evalloom/',
     secondaryLabel: 'Try Arena & ROUGE Calc',
-    secondaryUrl: '/tools/llm-arena-bradley-terry-elo-rouge-kappa-calculator.html',
+    secondaryUrl: '/tools/llm-arena-bradley-terry-elo-rouge-kappa-calculator',
     checkoutUrl: null,
-    toolUrl: '/tools/llm-arena-bradley-terry-elo-rouge-kappa-calculator.html',
+    toolUrl: '/tools/llm-arena-bradley-terry-elo-rouge-kappa-calculator',
     toolLabel: 'Free Bradley-Terry & ROUGE Calc',
     sourceDir: path.join(SCRATCH, 'evalloom-web', 'dist'),
   },
@@ -916,9 +921,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch ArchLoom Free',
     primaryUrl: '/archloom/',
     secondaryLabel: 'Try Erlang-C & SLO Calc',
-    secondaryUrl: '/tools/erlang-c-queueing-latency-slo-burn-rate-calculator.html',
+    secondaryUrl: '/tools/erlang-c-queueing-latency-slo-burn-rate-calculator',
     checkoutUrl: null,
-    toolUrl: '/tools/erlang-c-queueing-latency-slo-burn-rate-calculator.html',
+    toolUrl: '/tools/erlang-c-queueing-latency-slo-burn-rate-calculator',
     toolLabel: 'Free Erlang-C & SLO Calculator',
     sourceDir: path.join(SCRATCH, 'archloom-web', 'dist'),
   },
@@ -933,9 +938,9 @@ const PRODUCTS = [
     primaryLabel: 'Explore FormLoom',
     primaryUrl: '/formloom/',
     secondaryLabel: 'Try QA Form Fixtures',
-    secondaryUrl: '/tools/synthetic-qa-form-test-data-playwright-locator.html',
+    secondaryUrl: '/tools/synthetic-qa-form-test-data-playwright-locator',
     checkoutUrl: null,
-    toolUrl: '/tools/synthetic-qa-form-test-data-playwright-locator.html',
+    toolUrl: '/tools/synthetic-qa-form-test-data-playwright-locator',
     toolLabel: 'Free QA Form & Locator Tool',
     sourceDir: path.join(SCRATCH, 'formloom-extension', 'website'),
   },
@@ -950,7 +955,7 @@ const PRODUCTS = [
     primaryLabel: 'Play in Browser Now',
     primaryUrl: '/railsloom/',
     secondaryLabel: 'Try Metro Graph Calc',
-    secondaryUrl: '/tools/metro-transit-line-transfer-dijkstra-capacity-calculator.html',
+    secondaryUrl: '/tools/metro-transit-line-transfer-dijkstra-capacity-calculator',
     checkoutUrl: null,
     toolUrl: null,
     toolLabel: null,
@@ -967,9 +972,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch MathLoom Free',
     primaryUrl: '/mathloom/',
     secondaryLabel: 'Try Matrix & LP Solver',
-    secondaryUrl: '/tools/matrix-qr-svd-simplex-linear-programming-solver.html',
+    secondaryUrl: '/tools/matrix-qr-svd-simplex-linear-programming-solver',
     checkoutUrl: null,
-    toolUrl: '/tools/matrix-qr-svd-simplex-linear-programming-solver.html',
+    toolUrl: '/tools/matrix-qr-svd-simplex-linear-programming-solver',
     toolLabel: 'Free Matrix & Simplex LP Solver',
     sourceDir: path.join(SCRATCH, 'mathloom-web', 'dist'),
   },
@@ -984,9 +989,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch StreamLoom Free',
     primaryUrl: '/streamloom/',
     secondaryLabel: 'Try Rate & Kafka Calc',
-    secondaryUrl: '/tools/token-bucket-rate-limiter-kafka-partition-calculator.html',
+    secondaryUrl: '/tools/token-bucket-rate-limiter-kafka-partition-calculator',
     checkoutUrl: null,
-    toolUrl: '/tools/token-bucket-rate-limiter-kafka-partition-calculator.html',
+    toolUrl: '/tools/token-bucket-rate-limiter-kafka-partition-calculator',
     toolLabel: 'Free Token Bucket & Kafka Calc',
     sourceDir: path.join(SCRATCH, 'streamloom-web', 'dist'),
   },
@@ -1001,9 +1006,9 @@ const PRODUCTS = [
     primaryLabel: 'Launch I18nLoom Free',
     primaryUrl: '/i18nloom/',
     secondaryLabel: 'Try i18n & ICU Auditor',
-    secondaryUrl: '/tools/i18n-json-missing-key-icu-plural-auditor.html',
+    secondaryUrl: '/tools/i18n-json-missing-key-icu-plural-auditor',
     checkoutUrl: null,
-    toolUrl: '/tools/i18n-json-missing-key-icu-plural-auditor.html',
+    toolUrl: '/tools/i18n-json-missing-key-icu-plural-auditor',
     toolLabel: 'Free i18n & ICU Plural Auditor',
     sourceDir: path.join(SCRATCH, 'i18nloom-web', 'dist'),
   },
@@ -1018,9 +1023,9 @@ const PRODUCTS = [
     primaryLabel: 'Explore LinkLoom',
     primaryUrl: '/linkloom/',
     secondaryLabel: 'Try HTML SEO Auditor',
-    secondaryUrl: '/tools/html-broken-link-noopener-seo-meta-auditor.html',
+    secondaryUrl: '/tools/html-broken-link-noopener-seo-meta-auditor',
     checkoutUrl: null,
-    toolUrl: '/tools/html-broken-link-noopener-seo-meta-auditor.html',
+    toolUrl: '/tools/html-broken-link-noopener-seo-meta-auditor',
     toolLabel: 'Free HTML Link & SEO Auditor',
     sourceDir: path.join(SCRATCH, 'linkloom-extension', 'website'),
   },
@@ -1035,7 +1040,7 @@ const PRODUCTS = [
     primaryLabel: 'Play in Browser Now',
     primaryUrl: '/factoryloom/',
     secondaryLabel: 'Try Belt Flow Calc',
-    secondaryUrl: '/tools/factory-conveyor-belt-splitter-throughput-calculator.html',
+    secondaryUrl: '/tools/factory-conveyor-belt-splitter-throughput-calculator',
     checkoutUrl: null,
     toolUrl: null,
     toolLabel: null,
@@ -1694,6 +1699,56 @@ const FREE_TOOLS = [
     ctaUrl: '/factoryloom/',
     ctaProductUrl: '/factoryloom/',
   },
+  {
+    file: 'csv-cleaner-deduplicator-offline.html',
+    title: 'CSV Cleaner & Deduplicator Offline',
+    shortTitle: 'CSV Cleaner & Deduplicator',
+    desc: 'Clean and deduplicate CSV or TSV files offline with RFC 4180 parsing, key-column dedupe, whitespace trim, ISO date normalization, and PII masking.',
+    ctaName: 'CellLoom Extension',
+    ctaDesc: 'Scrape live webpage tables and ARIA grids, then clean, dedupe and export native Excel (.xlsx), CSV & JSON in 1 click inside the Chrome Side Panel.',
+    ctaUrl: 'https://chromewebstore.google.com/detail/jjoegflcmcjndalnihcnhngkdpoaifdd',
+    ctaProductUrl: '/cellloom/',
+  },
+  {
+    file: 'og-image-social-card-generator.html',
+    title: 'OG Image & Social Card Generator',
+    shortTitle: 'OG Image & Social Card Kit',
+    desc: 'Design a 1200x630 Open Graph social card with 4 developer themes, export PNG, WebP, or SVG, and copy complete og and twitter meta tags 100% offline.',
+    ctaName: 'AssetLoom Extension',
+    ctaDesc: 'Grab high-res webpage images, SVG icons & social preview assets in bulk and export clean ZIP kits locally with the AssetLoom Side Panel extension.',
+    ctaUrl: '/assetloom/',
+    ctaProductUrl: '/assetloom/',
+  },
+  {
+    file: 'avif-webp-to-png-jpg-offline.html',
+    title: 'AVIF & WebP to PNG / JPG Converter',
+    shortTitle: 'AVIF / WebP → PNG / JPG + ZIP',
+    desc: 'Convert AVIF and WebP images to PNG or JPG in your browser, inspect magic bytes and pixel dimensions, and batch download a ZIP with zero uploads.',
+    ctaName: 'AssetLoom Extension',
+    ctaDesc: 'Batch-scrape every image on a webpage, convert AVIF/WebP to PNG/JPG and download tidy ZIP bundles 100% locally with AssetLoom.',
+    ctaUrl: '/assetloom/',
+    ctaProductUrl: '/assetloom/',
+  },
+  {
+    file: 'markdown-to-docx-word-offline.html',
+    title: 'Markdown to Word DOCX Converter',
+    shortTitle: 'Markdown → Word DOCX',
+    desc: 'Convert Markdown into a real Word .docx file offline with headings, bold and italic text, code blocks, nested lists, links, and GFM tables.',
+    ctaName: 'ChatLoom Extension',
+    ctaDesc: 'Export full ChatGPT, Claude, Gemini & DeepSeek threads to clean Markdown, Obsidian, Notion & Print-Clean PDF in 1 click, then turn them into Word docs.',
+    ctaUrl: '/chatloom/',
+    ctaProductUrl: '/chatloom/',
+  },
+  {
+    file: 'base64-file-hex-data-uri-offline.html',
+    title: 'Base64, Hex & Data URI Converter',
+    shortTitle: 'Base64, Hex & Data URI + SHA-256',
+    desc: 'Encode or decode Base64, Base64URL, hex, and data URIs offline, sniff PNG, JPEG, PDF, or ZIP magic bytes, and compute a SHA-256 digest locally.',
+    ctaName: 'VaultLoom Offline Workbench',
+    ctaDesc: 'Run batch offline PDF merge/split, image conversion & file inspection workflows with zero cloud uploads in the VaultLoom Offline Workbench.',
+    ctaUrl: '/vaultloom/',
+    ctaProductUrl: '/vaultloom/',
+  },
 ];
 
 function copyDirClean(src, dst) {
@@ -2030,7 +2085,7 @@ ${ldScripts}
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="${homeHref}#pro-pass">Pro Bundle</a>
-        <a href="${homeHref}#tools">65 Free Tools</a>
+        <a href="${homeHref}#tools">70 Free Tools</a>
         <a href="${homeHref}#products">60 Products</a>
         <a href="${isSubpage ? '../mathloom/' : './mathloom/'}">MathLoom</a>
         <a href="${isSubpage ? '../streamloom/' : './streamloom/'}">StreamLoom</a>
@@ -2086,15 +2141,15 @@ function buildHomepage() {
         <h3>${t.shortTitle}</h3>
         <p>${t.desc}</p>
         <div class="card-actions">
-          <a class="btn btn-primary" href="./tools/${t.file}">Open Free Tool</a>
+          <a class="btn btn-primary" href="./tools/${toolSlug(t.file)}">Open Free Tool</a>
           <a class="btn btn-secondary" href=".${t.ctaProductUrl}">About ${t.ctaName}</a>
         </div>
       </article>`).join('\n');
 
   const html = renderLayout({
-    title: 'Nana Studio — 65 Free Local Tools & 60 Privacy Products',
+    title: 'Nana Studio — 70 Free Local Tools & 60 Privacy Products',
     description:
-      '65 free 100% offline browser developer tools and 60 privacy-first Chrome extensions, web studios, and HTML5 games by Nana Studio — zero uploads.',
+      '70 free 100% offline browser developer tools and 60 privacy-first Chrome extensions, web studios, and HTML5 games by Nana Studio — zero uploads.',
     canonicalPath: '/',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -2102,17 +2157,17 @@ function buildHomepage() {
       name: 'Nana Studio',
       url: `${DOMAIN}/`,
       email: 'ku123912399asb@gmail.com',
-      description: 'Privacy-first local browser extensions, offline web studios, HTML5 micro-games, and 65 free developer utilities.',
+      description: 'Privacy-first local browser extensions, offline web studios, HTML5 micro-games, and 70 free developer utilities.',
     },
     bodyHtml: `
       <section class="hero">
         <span class="pill">100% Local Browser Execution &middot; Zero Cloud Uploads &middot; No Subscriptions</span>
-        <h1>65 Free Online Tools &amp; 60 Privacy-First Products</h1>
+        <h1>70 Free Online Tools &amp; 60 Privacy-First Products</h1>
         <p class="lead">
           Nana Studio builds fast, lightweight Chrome &amp; Edge extensions, offline web studios, and HTML5 micro-games that run strictly inside your browser — zero tracking, zero cloud uploads, and no recurring subscriptions.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#tools">Try 65 Free Online Tools</a>
+          <a class="btn btn-primary" href="#tools">Try 70 Free Online Tools</a>
           <a class="btn btn-secondary" href="#pro-pass">Unlock Flagship Pro Apps</a>
           <a class="btn btn-secondary" href="#products">Browse 60 Privacy-First Products</a>
         </div>
@@ -2166,7 +2221,7 @@ function buildHomepage() {
 
       <section id="tools" class="block">
         <div class="section-head">
-          <h2>65 Free Online Tools</h2>
+          <h2>70 Free Online Tools</h2>
           <p>Zero-upload converters, auditors, and developer utilities running directly in your tab — no account required.</p>
         </div>
         <div class="grid">${toolCards}</div>
@@ -2198,7 +2253,7 @@ function renderToolCta(tool) {
     picked.push(others[(start + i) % others.length]);
   }
   const relatedLinks = picked
-    .map((o) => `<a href="./${o.file}">${o.shortTitle}</a>`)
+    .map((o) => `<a href="./${toolSlug(o.file)}">${o.shortTitle}</a>`)
     .join('\n');
   return `
     <section class="cta-banner">
@@ -2245,7 +2300,7 @@ function writeToolPage(toolsDir, t, appCategory, innerHtml, faqs = null) {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: t.title,
-    url: `${DOMAIN}/tools/${t.file}`,
+    url: `${DOMAIN}/tools/${toolSlug(t.file)}`,
     applicationCategory: appCategory,
     operatingSystem: 'Any',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -2276,7 +2331,7 @@ function writeToolPage(toolsDir, t, appCategory, innerHtml, faqs = null) {
   const html = renderLayout({
     title: `${t.title} | Nana Studio`,
     description: t.desc,
-    canonicalPath: `/tools/${t.file}`,
+    canonicalPath: `/tools/${toolSlug(t.file)}`,
     isSubpage: true,
     jsonLd,
     bodyHtml: innerHtml,
@@ -9002,6 +9057,780 @@ function buildTools() {
       </script>
     `, faqs);
   }
+
+  const toolByFile = (file) => {
+    const found = FREE_TOOLS.find((x) => x.file === file);
+    if (!found) throw new Error(`Missing FREE_TOOLS entry for ${file}`);
+    return found;
+  };
+  const toolHero = (t, pill) => `
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">${pill}</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">${t.title}</h1>
+        <p class="lead" style="margin-left:0;">${t.desc}</p>
+      </section>`;
+
+  // 66. CSV Cleaner & Deduplicator (RFC 4180, key dedupe, ISO dates, PII masking)
+  {
+    const t = toolByFile('csv-cleaner-deduplicator-offline.html');
+    const faqs = [
+      {
+        q: 'How does the CSV deduplicator decide which rows are duplicates?',
+        a: 'Pick one or more key columns such as Email or SKU (leave the box empty to compare whole rows). Values are trimmed and whitespace-collapsed first, and the optional case-insensitive switch treats ALICE@EXAMPLE.COM and alice@example.com as the same key. The first occurrence is kept.',
+      },
+      {
+        q: 'Which date formats are normalized to ISO YYYY-MM-DD?',
+        a: 'Whole-cell dates such as 2026/12/31, 12/31/2026, 31.12.2026, Jan 5, 2026 and 5 January 2026 are validated (including leap years) and rewritten to 2026-12-31. Ambiguous 01/02/2026 style dates follow your MDY or DMY preference.',
+      },
+      {
+        q: 'Is my CSV uploaded anywhere when masking emails, phones or card numbers?',
+        a: 'No. Parsing, deduplication and PII masking (emails, phone numbers and Luhn-valid card numbers keep only the last 4 digits) all run in JavaScript inside your browser tab with zero network requests.',
+      },
+    ];
+    writeToolPage(toolsDir, t, 'UtilitiesApplication', `
+      ${toolHero(t, 'Free Data Utility &middot; RFC 4180 &middot; 100% Local Processing')}
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" accept=".csv,.tsv,.txt,text/csv" style="max-width:240px;" />
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample CSV</button>
+          <button id="btnClean" class="btn btn-primary" type="button">Clean &amp; Deduplicate</button>
+          <button id="btnCopy" class="btn btn-secondary" type="button">Copy CSV</button>
+          <button id="btnDownload" class="btn btn-secondary" type="button">Download UTF-8 CSV</button>
+        </div>
+        <div class="controls">
+          <label>Key columns: <input id="optKeys" type="text" placeholder="Email, SKU (empty = whole row)" style="width:220px;" /></label>
+          <label><input id="optCase" type="checkbox" checked /> Case-insensitive keys</label>
+          <label><input id="optWs" type="checkbox" checked /> Collapse whitespace</label>
+          <label><input id="optDates" type="checkbox" checked /> Dates to YYYY-MM-DD</label>
+          <label>Ambiguous dates:
+            <select id="optOrder" style="width:auto;">
+              <option value="MDY">MM/DD/YYYY</option>
+              <option value="DMY">DD/MM/YYYY</option>
+            </select>
+          </label>
+          <label><input id="optPii" type="checkbox" /> Mask PII (email, phone, card)</label>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste CSV, TSV or semicolon data</span></div>
+            <textarea id="inputBox" placeholder="Name,Email,Signup Date&#10;Alice,alice@example.com,12/31/2026"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Cleaned &amp; Deduplicated CSV</span></div>
+            <textarea id="outBox" readonly></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Summary, Warnings &amp; Removed Duplicates</span></div>
+          <textarea id="summaryBox" readonly style="min-height:140px;"></textarea>
+        </div>
+      </section>
+      ${renderToolCta(t)}
+      <script type="module">
+        import { cleanAndDeduplicateCsv } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const NL = String.fromCharCode(10);
+        const status = $('status');
+        let last = null;
+        function run() {
+          last = cleanAndDeduplicateCsv($('inputBox').value, {
+            keyColumns: $('optKeys').value,
+            caseInsensitive: $('optCase').checked,
+            collapseWhitespace: $('optWs').checked,
+            normalizeDates: $('optDates').checked,
+            dateOrder: $('optOrder').value,
+            maskPii: $('optPii').checked,
+          });
+          if (!last.ok) {
+            $('outBox').value = '';
+            $('summaryBox').value = '';
+            status.textContent = last.error;
+            return;
+          }
+          $('outBox').value = last.csvText;
+          const dupLines = last.duplicates.slice(0, 100).map((d) => 'Row ' + d.row + ' duplicates row ' + d.keptRow + ' (' + d.key + ')');
+          $('summaryBox').value = last.summary
+            + (last.warnings.length ? NL + NL + 'Warnings:' + NL + last.warnings.join(NL) : '')
+            + (dupLines.length ? NL + NL + 'Removed duplicates:' + NL + dupLines.join(NL) : '');
+          status.textContent = 'Cleaned ' + last.stats.inputRows + ' rows into ' + last.stats.outputRows + ' unique rows locally (' + last.stats.duplicatesRemoved + ' duplicates removed).';
+        }
+        $('btnSample').addEventListener('click', () => {
+          $('inputBox').value = [
+            'Name,Email,Phone,Signup Date,Plan',
+            '  Alice   Chen ,alice@example.com,+1 (415) 555-0100,12/31/2026,Pro',
+            'alice chen,ALICE@example.com,+1 415 555 0100,2026/12/31,Pro',
+            '"Bob, Jr.",bob@example.org,0912-345-678,"Jan 5, 2026",Free',
+            'Carol Diaz,carol@example.net,+44 20 7946 0958,31.01.2026,Team',
+            '',
+            'Bob Junior,BOB@EXAMPLE.ORG,0912 345 678,2026-01-05,Free',
+          ].join(NL);
+          $('optKeys').value = 'Email';
+          $('optCase').checked = true;
+          run();
+        });
+        $('filePick').addEventListener('change', async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          $('inputBox').value = await f.text();
+          run();
+        });
+        ['optCase', 'optWs', 'optDates', 'optOrder', 'optPii'].forEach((id) => $(id).addEventListener('change', run));
+        $('optKeys').addEventListener('change', run);
+        $('btnClean').addEventListener('click', run);
+        $('btnCopy').addEventListener('click', async () => {
+          if (!last || !last.ok) run();
+          if (!last || !last.ok) return;
+          await navigator.clipboard.writeText(last.csvText);
+          status.textContent = 'Copied cleaned CSV to clipboard.';
+        });
+        $('btnDownload').addEventListener('click', () => {
+          if (!last || !last.ok) run();
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.csv], { type: 'text/csv;charset=utf-8' }));
+          a.download = 'cleaned-deduplicated.csv';
+          a.click();
+          status.textContent = 'Downloaded cleaned-deduplicated.csv (UTF-8 BOM, Excel-safe).';
+        });
+      </script>
+      ${renderFaqSection(faqs)}
+    `, faqs);
+  }
+
+  // 67. OG Image & Social Card Generator (1200x630 SVG -> PNG/WebP + og/twitter meta)
+  {
+    const t = toolByFile('og-image-social-card-generator.html');
+    const faqs = [
+      {
+        q: 'What size should an Open Graph image be?',
+        a: 'Use 1200x630 pixels (1.91:1). This generator always renders exactly 1200x630, which Facebook, LinkedIn, Slack, Discord and X (Twitter summary_large_image) display without cropping.',
+      },
+      {
+        q: 'Which meta tags does the social card kit generate?',
+        a: 'It outputs og:type, og:title, og:description, og:url, og:site_name, og:image with width, height and alt, plus twitter:card, twitter:title, twitter:description, twitter:image, twitter:image:alt and twitter:site, all HTML-escaped.',
+      },
+      {
+        q: 'Are my titles or exported PNG files uploaded to a server?',
+        a: 'No. The SVG card is built by a deterministic JavaScript function and rasterized to PNG or WebP with a local browser canvas. Nothing leaves your device.',
+      },
+    ];
+    writeToolPage(toolsDir, t, 'DesignApplication', `
+      ${toolHero(t, 'Free Design Utility &middot; 1200x630 &middot; 100% Local Canvas Export')}
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Card</button>
+          <label>Theme:
+            <select id="ogTheme" style="width:auto;">
+              <option value="midnight">Midnight Indigo</option>
+              <option value="aurora">Aurora Gradient</option>
+              <option value="terminal">Terminal Green</option>
+              <option value="paper">Paper Light</option>
+            </select>
+          </label>
+          <button id="btnPng" class="btn btn-primary" type="button">Export PNG</button>
+          <button id="btnWebp" class="btn btn-secondary" type="button">Export WebP</button>
+          <button id="btnSvg" class="btn btn-secondary" type="button">Download SVG</button>
+          <button id="btnCopyMeta" class="btn btn-secondary" type="button">Copy Meta Tags</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Title</span></div>
+            <input id="ogTitle" type="text" placeholder="Ship local-first apps faster" />
+            <div class="field-label" style="margin-top:10px;"><span>Description</span></div>
+            <textarea id="ogDesc" style="min-height:90px;" placeholder="One or two sentences shown under the title"></textarea>
+            <div class="field-label" style="margin-top:10px;"><span>Badge / Site name / Domain / Author / X handle</span></div>
+            <input id="ogBadge" type="text" placeholder="New Release" />
+            <input id="ogSite" type="text" placeholder="Nana Studio" style="margin-top:6px;" />
+            <input id="ogDomain" type="text" placeholder="amiyaaa.com" style="margin-top:6px;" />
+            <input id="ogAuthor" type="text" placeholder="Author name" style="margin-top:6px;" />
+            <input id="ogHandle" type="text" placeholder="@handle" style="margin-top:6px;" />
+            <div class="field-label" style="margin-top:10px;"><span>Page URL &amp; hosted image URL (https)</span></div>
+            <input id="ogUrl" type="text" placeholder="https://example.com/blog/post" />
+            <input id="ogImage" type="text" placeholder="https://example.com/og/post.png" style="margin-top:6px;" />
+          </div>
+          <div>
+            <div class="field-label"><span>Live 1200x630 Preview</span></div>
+            <img id="preview" alt="Open Graph social card preview" width="1200" height="630" style="width:100%; height:auto; border-radius:12px; border:1px solid #e2e8f0; background:#0f172a;" />
+            <div class="field-label" style="margin-top:12px;"><span>Length Checks &amp; Warnings</span></div>
+            <textarea id="checksBox" readonly style="min-height:110px;"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>og:* &amp; twitter:* Meta Tags (paste into &lt;head&gt;)</span></div>
+          <textarea id="metaOut" readonly style="min-height:180px;"></textarea>
+        </div>
+      </section>
+      ${renderToolCta(t)}
+      <script type="module">
+        import { generateOgSocialCardKit } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const NL = String.fromCharCode(10);
+        const status = $('status');
+        const fields = ['ogTitle', 'ogDesc', 'ogBadge', 'ogSite', 'ogDomain', 'ogAuthor', 'ogHandle', 'ogUrl', 'ogImage', 'ogTheme'];
+        let last = null;
+        let previewUrl = '';
+        function run() {
+          last = generateOgSocialCardKit({
+            title: $('ogTitle').value,
+            description: $('ogDesc').value,
+            badge: $('ogBadge').value,
+            siteName: $('ogSite').value,
+            domain: $('ogDomain').value,
+            author: $('ogAuthor').value,
+            twitterHandle: $('ogHandle').value,
+            url: $('ogUrl').value,
+            imageUrl: $('ogImage').value,
+            theme: $('ogTheme').value,
+          });
+          if (!last.ok) {
+            status.textContent = last.error;
+            $('metaOut').value = '';
+            return;
+          }
+          if (previewUrl) URL.revokeObjectURL(previewUrl);
+          previewUrl = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          $('preview').src = previewUrl;
+          $('metaOut').value = last.metaTags;
+          const w = last.checks.warnings;
+          $('checksBox').value = 'Title: ' + last.checks.titleLength + ' chars | Description: ' + last.checks.descriptionLength + ' chars' + NL
+            + (w.length ? w.map((x) => '- ' + x).join(NL) : 'No warnings: title and description fit social preview limits.');
+          status.textContent = 'Rendered 1200x630 ' + last.theme + ' social card locally.';
+        }
+        function saveBlob(blob, name) {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = name;
+          a.click();
+          status.textContent = 'Downloaded ' + name + '.';
+        }
+        function exportRaster(type, ext) {
+          if (!last || !last.ok) run();
+          if (!last || !last.ok) return;
+          const url = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }));
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = 1200;
+            c.height = 630;
+            c.getContext('2d').drawImage(img, 0, 0, 1200, 630);
+            URL.revokeObjectURL(url);
+            c.toBlob((b) => {
+              if (!b) {
+                status.textContent = 'This browser cannot encode ' + ext.toUpperCase() + ' from canvas.';
+                return;
+              }
+              saveBlob(b, 'og-social-card-1200x630.' + ext);
+            }, type, 0.92);
+          };
+          img.onerror = () => { status.textContent = 'Could not rasterize the SVG card in this browser.'; };
+          img.src = url;
+        }
+        $('btnSample').addEventListener('click', () => {
+          $('ogTitle').value = 'Ship Privacy-First Local Tools Without a Backend';
+          $('ogDesc').value = 'Seventy free offline developer utilities that run 100% in your browser tab with zero uploads, zero tracking and zero subscriptions.';
+          $('ogBadge').value = 'Nana Studio v3.9';
+          $('ogSite').value = 'Nana Studio';
+          $('ogDomain').value = 'amiyaaa.com';
+          $('ogAuthor').value = 'Nana';
+          $('ogHandle').value = '@nanastudio';
+          $('ogUrl').value = 'https://amiyaaa.com/';
+          $('ogImage').value = 'https://amiyaaa.com/og/nana-studio-card.png';
+          run();
+        });
+        fields.forEach((id) => $(id).addEventListener('input', run));
+        $('ogTheme').addEventListener('change', run);
+        $('btnPng').addEventListener('click', () => exportRaster('image/png', 'png'));
+        $('btnWebp').addEventListener('click', () => exportRaster('image/webp', 'webp'));
+        $('btnSvg').addEventListener('click', () => {
+          if (!last || !last.ok) run();
+          if (!last || !last.ok) return;
+          saveBlob(new Blob([last.svg], { type: 'image/svg+xml;charset=utf-8' }), 'og-social-card-1200x630.svg');
+        });
+        $('btnCopyMeta').addEventListener('click', async () => {
+          if (!last || !last.ok) run();
+          if (!last || !last.ok) return;
+          await navigator.clipboard.writeText(last.metaTags);
+          status.textContent = 'Copied og:* and twitter:* meta tags.';
+        });
+      </script>
+      ${renderFaqSection(faqs)}
+    `, faqs);
+  }
+
+  // 68. AVIF / WebP -> PNG / JPG batch converter + magic-byte inspector + ZIP
+  {
+    const t = toolByFile('avif-webp-to-png-jpg-offline.html');
+    const faqs = [
+      {
+        q: 'How do I convert AVIF or WebP to PNG or JPG without uploading?',
+        a: 'Drop one or more .avif or .webp files, pick PNG (lossless) or JPG (with quality and background color), and click Convert. Your browser decodes each image and re-encodes it on a local canvas, then packs everything into a ZIP.',
+      },
+      {
+        q: 'What does the magic-byte inspector check?',
+        a: 'It reads file headers instead of trusting extensions: AVIF ftyp brands and the ispe size box, WebP VP8, VP8L and VP8X chunks, PNG IHDR, JPEG SOF0 and SOF2 frames and GIF logical screens, reporting the real format and pixel dimensions.',
+      },
+      {
+        q: 'Why did an AVIF file fail to convert?',
+        a: 'Decoding uses the native browser codec. Recent Chrome, Edge, Firefox and Safari support AVIF; older browsers may not. The inspector still shows the AVIF header and dimensions even when the browser cannot decode pixels.',
+      },
+    ];
+    writeToolPage(toolsDir, t, 'MultimediaApplication', `
+      ${toolHero(t, 'Free Image Utility &middot; Batch ZIP &middot; Zero Uploads')}
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" multiple accept="image/avif,image/webp,image/png,image/jpeg,image/gif,.avif,.webp" style="max-width:260px;" />
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample WebP</button>
+          <label>Output:
+            <select id="optFmt" style="width:auto;">
+              <option value="image/png">PNG (lossless)</option>
+              <option value="image/jpeg">JPG</option>
+            </select>
+          </label>
+          <label>JPG quality: <input id="optQuality" type="number" min="40" max="100" value="90" style="width:70px;" /></label>
+          <label>JPG background: <input id="optBg" type="color" value="#ffffff" /></label>
+          <label>Max width px: <input id="optMaxW" type="number" min="0" value="0" style="width:90px;" /></label>
+          <button id="btnConvert" class="btn btn-primary" type="button">Convert All</button>
+          <button id="btnZip" class="btn btn-secondary" type="button">Download ZIP</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="field-label"><span>Magic-Byte Header Inspection</span></div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead><tr><th style="text-align:left;">File</th><th style="text-align:left;">Format</th><th style="text-align:left;">Dimensions</th><th style="text-align:left;">Size</th><th style="text-align:left;">Header Details</th></tr></thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Conversion Log</span></div>
+          <textarea id="logBox" readonly style="min-height:120px;"></textarea>
+        </div>
+      </section>
+      ${renderToolCta(t)}
+      <script type="module">
+        import { inspectImageHeaderAndPackZip } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const NL = String.fromCharCode(10);
+        const status = $('status');
+        let files = [];
+        let lastZip = null;
+        function fmtBytes(n) {
+          return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(2) + ' MB';
+        }
+        function inspect() {
+          const res = inspectImageHeaderAndPackZip(files, { zip: false });
+          const tbody = $('tbody');
+          tbody.textContent = '';
+          if (!res.ok) {
+            status.textContent = res.error;
+            return res;
+          }
+          for (const im of res.images) {
+            const tr = document.createElement('tr');
+            [im.name, im.format.toUpperCase(), im.width + ' x ' + im.height, fmtBytes(im.bytes), im.details].forEach((v) => {
+              const td = document.createElement('td');
+              td.textContent = v;
+              td.style.padding = '6px 8px';
+              td.style.borderTop = '1px solid #e2e8f0';
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          }
+          status.textContent = 'Inspected ' + res.count + ' file(s): ' + res.validCount + ' valid image header(s). Click Convert All.';
+          return res;
+        }
+        async function loadSource(entry, mime) {
+          const blob = new Blob([entry.bytes], { type: mime });
+          if (typeof createImageBitmap === 'function') {
+            try {
+              return await createImageBitmap(blob);
+            } catch (err) {
+              /* fall back to HTMLImageElement decoding */
+            }
+          }
+          return await new Promise((resolve, reject) => {
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+            img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('decode failed')); };
+            img.src = url;
+          });
+        }
+        async function convertAll() {
+          if (!files.length) {
+            status.textContent = 'Add AVIF or WebP files first.';
+            return;
+          }
+          const info = inspect();
+          const type = $('optFmt').value;
+          const ext = type === 'image/png' ? 'png' : 'jpg';
+          const quality = Math.min(1, Math.max(0.4, Number($('optQuality').value) / 100));
+          const maxW = Math.max(0, Number($('optMaxW').value) || 0);
+          const out = [];
+          const log = [];
+          for (let i = 0; i < files.length; i += 1) {
+            const meta = info.images[i];
+            try {
+              const src = await loadSource(files[i], meta.mime);
+              let w = src.width;
+              let h = src.height;
+              if (maxW && w > maxW) {
+                h = Math.round((h * maxW) / w);
+                w = maxW;
+              }
+              const c = document.createElement('canvas');
+              c.width = w;
+              c.height = h;
+              const ctx = c.getContext('2d');
+              if (ext === 'jpg') {
+                ctx.fillStyle = $('optBg').value;
+                ctx.fillRect(0, 0, w, h);
+              }
+              ctx.drawImage(src, 0, 0, w, h);
+              const blob = await new Promise((resolve) => c.toBlob(resolve, type, quality));
+              if (!blob) throw new Error('encode failed');
+              const name = meta.name.replace(/[.][^.]+$/, '') + '.' + ext;
+              out.push({ name, bytes: new Uint8Array(await blob.arrayBuffer()) });
+              log.push('OK   ' + meta.name + ' (' + meta.format + ' ' + meta.width + 'x' + meta.height + ') -> ' + name + ' ' + w + 'x' + h + ' ' + fmtBytes(blob.size));
+            } catch (err) {
+              log.push('FAIL ' + meta.name + ' (' + meta.format + '): this browser could not decode it.');
+            }
+          }
+          if (!out.length) {
+            lastZip = null;
+            $('logBox').value = log.join(NL);
+            status.textContent = 'No files could be converted in this browser.';
+            return;
+          }
+          const packed = inspectImageHeaderAndPackZip(out, { zip: true, manifest: true, zipDate: new Date() });
+          lastZip = packed.zip;
+          $('logBox').value = log.join(NL) + NL + NL + 'ZIP ready: ' + packed.zipEntries.length + ' entries, ' + fmtBytes(packed.zip.length) + ' (PKZIP STORE + CRC32).';
+          status.textContent = 'Converted ' + out.length + ' of ' + files.length + ' image(s) locally. Click Download ZIP.';
+        }
+        $('filePick').addEventListener('change', async (e) => {
+          files = [];
+          for (const f of Array.from(e.target.files || [])) files.push({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
+          lastZip = null;
+          inspect();
+        });
+        $('btnSample').addEventListener('click', async () => {
+          const c = document.createElement('canvas');
+          c.width = 480;
+          c.height = 270;
+          const ctx = c.getContext('2d');
+          const g = ctx.createLinearGradient(0, 0, 480, 270);
+          g.addColorStop(0, '#4f46e5');
+          g.addColorStop(1, '#10b981');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 480, 270);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 34px sans-serif';
+          ctx.fillText('Nana Studio WebP', 70, 148);
+          const blob = await new Promise((resolve) => c.toBlob(resolve, 'image/webp', 0.9));
+          if (!blob) {
+            status.textContent = 'This browser cannot encode a sample WebP.';
+            return;
+          }
+          files = [{ name: 'sample-card.webp', bytes: new Uint8Array(await blob.arrayBuffer()) }];
+          lastZip = null;
+          inspect();
+        });
+        $('btnConvert').addEventListener('click', convertAll);
+        $('btnZip').addEventListener('click', async () => {
+          if (!lastZip) await convertAll();
+          if (!lastZip) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([lastZip], { type: 'application/zip' }));
+          a.download = 'converted-images.zip';
+          a.click();
+          status.textContent = 'Downloaded converted-images.zip.';
+        });
+      </script>
+      ${renderFaqSection(faqs)}
+    `, faqs);
+  }
+
+  // 69. Markdown -> Word .docx (pure-JS OOXML + PKZIP)
+  {
+    const t = toolByFile('markdown-to-docx-word-offline.html');
+    const faqs = [
+      {
+        q: 'Does the .docx open in Microsoft Word, Google Docs and LibreOffice?',
+        a: 'Yes. The converter writes a standards-based Office Open XML package ([Content_Types].xml, _rels/.rels, word/document.xml, word/styles.xml, word/numbering.xml and relationships) using real Heading 1-4, List Paragraph, Code Block and Table Grid styles.',
+      },
+      {
+        q: 'Which Markdown features are supported?',
+        a: 'Headings H1-H4 (H5 and H6 map to H4), paragraphs, bold, italic, inline code, links, fenced code blocks, bullet, numbered and task lists with nesting, blockquotes, horizontal rules and GFM pipe tables with column alignment.',
+      },
+      {
+        q: 'Is my Markdown uploaded to convert it?',
+        a: 'No. The DOCX XML and ZIP container are generated by dependency-free JavaScript inside your browser, so drafts, notes and AI chat exports never leave your device.',
+      },
+    ];
+    writeToolPage(toolsDir, t, 'BusinessApplication', `
+      ${toolHero(t, 'Free Document Utility &middot; Real OOXML .docx &middot; Zero Uploads')}
+      <section class="tool-workspace">
+        <div class="controls">
+          <button id="btnSample" class="btn btn-secondary" type="button">Load Sample Markdown</button>
+          <label>Page size:
+            <select id="optPage" style="width:auto;">
+              <option value="A4">A4</option>
+              <option value="Letter">US Letter</option>
+            </select>
+          </label>
+          <label>File name: <input id="optName" type="text" value="document" style="width:160px;" /></label>
+          <button id="btnDocx" class="btn btn-primary" type="button">Download .docx</button>
+          <button id="btnPreview" class="btn btn-secondary" type="button">Inspect document.xml</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Paste Markdown</span></div>
+            <textarea id="inputBox" placeholder="# Report&#10;&#10;Some **bold** text.&#10;&#10;- item one&#10;- item two"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Document Stats &amp; OOXML Preview</span></div>
+            <textarea id="statsBox" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      ${renderToolCta(t)}
+      <script type="module">
+        import { convertMarkdownToDocxBytes } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const NL = String.fromCharCode(10);
+        const BT = String.fromCharCode(96);
+        const status = $('status');
+        let last = null;
+        function run() {
+          last = convertMarkdownToDocxBytes($('inputBox').value, {
+            pageSize: $('optPage').value,
+            fileName: ($('optName').value || 'document').trim(),
+            zipDate: new Date(),
+          });
+          if (!last.ok) {
+            status.textContent = last.error;
+            $('statsBox').value = '';
+            return false;
+          }
+          const s = last.stats;
+          $('statsBox').value = [
+            'Headings: ' + s.headings + ' | Paragraphs: ' + s.paragraphs + ' | List items: ' + s.listItems,
+            'Tables: ' + s.tables + ' | Code blocks: ' + s.codeBlocks + ' | Quotes: ' + s.quotes + ' | Links: ' + s.links,
+            'Words: ' + s.words + ' | DOCX size: ' + s.bytes + ' bytes',
+            'Package parts: ' + last.parts.join(', '),
+            '',
+            'word/document.xml (first 2,000 chars):',
+            last.documentXml.slice(0, 2000),
+          ].join(NL);
+          status.textContent = 'Built ' + last.fileName + ' locally (' + s.bytes + ' bytes).';
+          return true;
+        }
+        $('btnSample').addEventListener('click', () => {
+          $('inputBox').value = [
+            '# Quarterly Product Report',
+            '',
+            'Prepared **offline** with *zero uploads*. Run ' + BT + 'npm run build' + BT + ' before shipping. See [Nana Studio](https://amiyaaa.com/).',
+            '',
+            '## Highlights',
+            '',
+            '- 70 free local tools',
+            '- 60 privacy-first products',
+            '  - 5/5 live on Edge Add-ons',
+            '- [x] Sitemap uses clean URLs',
+            '',
+            '1. Audit SEO bounds',
+            '2. Verify links',
+            '3. Ship',
+            '',
+            '### Metrics',
+            '',
+            '| Metric | Q3 | Q4 |',
+            '|:--|--:|--:|',
+            '| Tools | 65 | 70 |',
+            '| Canonical URLs | 126 | 131 |',
+            '',
+            '> Privacy-first means nothing leaves the browser tab.',
+            '',
+            '~~~js',
+            'const clean = (file) => file.replace(".html", "");',
+            'console.log(clean("tool.html"));',
+            '~~~',
+            '',
+            '#### Next Steps',
+            '',
+            'Ship the v3.9 release after verification passes.',
+          ].join(NL);
+          run();
+        });
+        $('inputBox').addEventListener('input', run);
+        $('optPage').addEventListener('change', run);
+        $('btnPreview').addEventListener('click', run);
+        $('btnDocx').addEventListener('click', () => {
+          if (!run()) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.bytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }));
+          a.download = last.fileName;
+          a.click();
+          status.textContent = 'Downloaded ' + last.fileName + ' (' + last.bytes.length + ' bytes).';
+        });
+      </script>
+      ${renderFaqSection(faqs)}
+    `, faqs);
+  }
+
+  // 70. Base64 / Base64URL / Hex / Data URI + MIME sniffing + SHA-256
+  {
+    const t = toolByFile('base64-file-hex-data-uri-offline.html');
+    const faqs = [
+      {
+        q: 'What is the difference between Base64 and Base64URL?',
+        a: 'Both follow RFC 4648. Standard Base64 uses + and / with = padding, while Base64URL swaps in - and _ and usually drops padding so the value is safe inside URLs, filenames and JWT segments. This tool outputs both.',
+      },
+      {
+        q: 'Can it detect what kind of file a Base64 string contains?',
+        a: 'Yes. After decoding, it sniffs magic bytes for PNG, JPEG, WebP, GIF, AVIF, PDF and ZIP, recognizes SVG, JSON and UTF-8 text, and builds a correct data URI plus a hex dump of the first 256 bytes.',
+      },
+      {
+        q: 'How is the SHA-256 digest computed without uploading the file?',
+        a: 'A pure JavaScript FIPS 180-4 SHA-256 implementation hashes the decoded bytes inside your browser. It matches the NIST test vector: abc hashes to ba7816bf...f20015ad.',
+      },
+    ];
+    writeToolPage(toolsDir, t, 'DeveloperApplication', `
+      ${toolHero(t, 'Free Developer Utility &middot; RFC 4648 &middot; FIPS 180-4 SHA-256')}
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="filePick" type="file" style="max-width:240px;" />
+          <label>Input is:
+            <select id="optFrom" style="width:auto;">
+              <option value="auto">Auto-detect</option>
+              <option value="text">Plain UTF-8 text</option>
+              <option value="base64">Base64</option>
+              <option value="base64url">Base64URL</option>
+              <option value="hex">Hex</option>
+              <option value="datauri">Data URI</option>
+            </select>
+          </label>
+          <label><input id="optWrap" type="checkbox" /> Wrap Base64 at 76 chars (MIME)</label>
+          <button id="btnConvert" class="btn btn-primary" type="button">Convert</button>
+          <button id="btnSampleText" class="btn btn-secondary" type="button">Sample Text</button>
+          <button id="btnSamplePng" class="btn btn-secondary" type="button">Sample PNG Data URI</button>
+          <button id="btnSampleHex" class="btn btn-secondary" type="button">Sample PDF Hex</button>
+          <button id="btnDownload" class="btn btn-secondary" type="button">Download Decoded File</button>
+        </div>
+        <div id="status" class="status-msg"></div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Input (text, Base64, Base64URL, hex or data: URI)</span></div>
+            <textarea id="inputBox" placeholder="Paste text, aGVsbG8=, 68 65 6c 6c 6f or data:image/png;base64,..."></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Decoded UTF-8 Text</span></div>
+            <textarea id="outText" readonly></textarea>
+          </div>
+        </div>
+        <div class="tool-grid" style="margin-top:16px;">
+          <div>
+            <div class="field-label"><span>Base64</span><button class="btn btn-secondary" type="button" data-copy="outB64">Copy Base64</button></div>
+            <textarea id="outB64" readonly style="min-height:110px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Base64URL</span><button class="btn btn-secondary" type="button" data-copy="outB64Url">Copy Base64URL</button></div>
+            <textarea id="outB64Url" readonly style="min-height:110px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Hex</span><button class="btn btn-secondary" type="button" data-copy="outHex">Copy Hex</button></div>
+            <textarea id="outHex" readonly style="min-height:110px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>Data URI</span><button class="btn btn-secondary" type="button" data-copy="outDataUri">Copy Data URI</button></div>
+            <textarea id="outDataUri" readonly style="min-height:110px;"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>SHA-256 Digest</span><button class="btn btn-secondary" type="button" data-copy="outSha">Copy SHA-256</button></div>
+          <input id="outSha" type="text" readonly />
+        </div>
+        <div style="margin-top:16px;">
+          <div class="field-label"><span>Hex Dump (first 256 bytes)</span></div>
+          <textarea id="outDump" readonly style="min-height:160px; font-family: Consolas, Menlo, monospace;"></textarea>
+        </div>
+      </section>
+      ${renderToolCta(t)}
+      <script type="module">
+        import { convertBase64HexDataUri } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const status = $('status');
+        const outIds = ['outText', 'outB64', 'outB64Url', 'outHex', 'outDataUri', 'outSha', 'outDump'];
+        let last = null;
+        function render() {
+          if (!last.ok) {
+            outIds.forEach((id) => { $(id).value = ''; });
+            status.textContent = last.error;
+            return;
+          }
+          $('outText').value = last.isUtf8 ? last.text : '(binary data is not valid UTF-8 text)';
+          $('outB64').value = last.base64;
+          $('outB64Url').value = last.base64url;
+          $('outHex').value = last.hex;
+          $('outDataUri').value = last.dataUri;
+          $('outSha').value = last.sha256;
+          $('outDump').value = last.hexDump;
+          status.textContent = 'Decoded ' + last.byteLength + ' bytes from ' + last.from + ' input: ' + last.mime.label + ' (' + last.mime.effective + ').';
+        }
+        function runText() {
+          last = convertBase64HexDataUri($('inputBox').value, { from: $('optFrom').value, lineWrap: $('optWrap').checked ? 76 : 0 });
+          render();
+        }
+        $('btnConvert').addEventListener('click', runText);
+        $('inputBox').addEventListener('input', runText);
+        $('optFrom').addEventListener('change', runText);
+        $('optWrap').addEventListener('change', runText);
+        $('btnSampleText').addEventListener('click', () => {
+          $('optFrom').value = 'auto';
+          $('inputBox').value = 'Hello from Nana Studio! 100% offline Base64, hex and SHA-256.';
+          runText();
+        });
+        $('btnSamplePng').addEventListener('click', () => {
+          $('optFrom').value = 'auto';
+          $('inputBox').value = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+          runText();
+        });
+        $('btnSampleHex').addEventListener('click', () => {
+          $('optFrom').value = 'hex';
+          $('inputBox').value = '25 50 44 46 2d 31 2e 37 0a 25 e2 e3 cf d3';
+          runText();
+        });
+        $('filePick').addEventListener('change', async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          last = convertBase64HexDataUri(new Uint8Array(await f.arrayBuffer()), { mime: f.type || '', lineWrap: $('optWrap').checked ? 76 : 0 });
+          $('inputBox').value = '';
+          render();
+          if (last.ok) status.textContent = 'Encoded ' + f.name + ' (' + last.byteLength + ' bytes, ' + last.mime.label + ') locally.';
+        });
+        document.querySelectorAll('[data-copy]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const el = $(btn.getAttribute('data-copy'));
+            if (!el.value) return;
+            await navigator.clipboard.writeText(el.value);
+            status.textContent = btn.textContent + ': copied to clipboard.';
+          });
+        });
+        $('btnDownload').addEventListener('click', () => {
+          if (!last || !last.ok) runText();
+          if (!last || !last.ok) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([last.bytes], { type: last.mime.effective }));
+          a.download = 'decoded.' + last.mime.ext;
+          a.click();
+          status.textContent = 'Downloaded decoded.' + last.mime.ext + ' (' + last.byteLength + ' bytes).';
+        });
+      </script>
+      ${renderFaqSection(faqs)}
+    `, faqs);
+  }
 }
 
 function postProcessProductSubsites() {
@@ -9023,45 +9852,53 @@ function postProcessProductSubsites() {
       if (p.slug === 'tabloom') {
         html = html.replace(
           /href=["']\.\.\/demo\/index\.html["']/gi,
-          'href="../tools/url-tracking-stripper-bibtex-apa-citations.html"'
+          'href="../tools/url-tracking-stripper-bibtex-apa-citations"'
         );
       }
       if (p.slug === 'sniploom') {
         html = html.replace(
           /href=["']https:\/\/amiyaaa\.com\/sniploom\/demo\.html["']/gi,
-          'href="../tools/vscode-snippet-generator-shell-parameterizer.html"'
+          'href="../tools/vscode-snippet-generator-shell-parameterizer"'
         );
       }
       if (p.slug === 'docloom') {
         html = html.replace(
           /href=["']https:\/\/amiyaaa\.com\/docloom\/demo\.html["']/gi,
-          'href="../tools/prompt-template-token-counter.html"'
+          'href="../tools/prompt-template-token-counter"'
         );
       }
       if (p.slug === 'readloom') {
         html = html.replace(
           /href=["']https:\/\/amiyaaa\.com\/readloom\/demo\.html["']/gi,
-          'href="../tools/bionic-speed-reader-flesch-readability-score.html"'
+          'href="../tools/bionic-speed-reader-flesch-readability-score"'
         );
       }
       if (p.slug === 'markloom') {
         html = html.replace(
           /href=["'](?:https:\/\/amiyaaa\.com\/markloom\/demo\.html|(?:\.\/)?demo\.html|markloom\/demo\.html)["']/gi,
-          'href="../tools/qa-bug-report-github-jira-ticket-generator.html"'
+          'href="../tools/qa-bug-report-github-jira-ticket-generator"'
         );
       }
       if (p.slug === 'formloom') {
         html = html.replace(
           /href=["'](?:https:\/\/amiyaaa\.com\/formloom\/demo\.html|(?:\.\/)?demo\.html|formloom\/demo\.html)["']/gi,
-          'href="../tools/synthetic-qa-form-test-data-playwright-locator.html"'
+          'href="../tools/synthetic-qa-form-test-data-playwright-locator"'
         );
       }
       if (p.slug === 'linkloom') {
         html = html.replace(
           /href=["'](?:https:\/\/amiyaaa\.com\/linkloom\/demo\.html|(?:\.\/)?demo\.html|linkloom\/demo\.html)["']/gi,
-          'href="../tools/html-broken-link-noopener-seo-meta-auditor.html"'
+          'href="../tools/html-broken-link-noopener-seo-meta-auditor"'
         );
       }
+
+      // 1c. Strip .html from every hub micro-tool link baked into upstream product pages
+      // (../tools/<slug>.html, /tools/<slug>.html, https://amiyaaa.com/tools/<slug>.html) so internal links
+      // hit the Cloudflare Pages Pretty URL directly (HTTP 200) and never trigger a 308 redirect.
+      html = html.replace(
+        /((?:href|src)=["'](?:https:\/\/amiyaaa\.com|\.\.)?\/tools\/[a-z0-9-]+)\.html(?=[#?"'])/gi,
+        '$1'
+      );
 
       // 2. Ensure exact canonical link on every sub-page
       const canonicalHref = entry === 'index.html' ? `${DOMAIN}/${p.slug}/` : `${DOMAIN}/${p.slug}/${entry}`;
@@ -9113,7 +9950,7 @@ function postProcessProductSubsites() {
           const ecoBar = `<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
   <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
   <span style="opacity:0.4;">|</span>
-  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">65 Free Online Tools</a>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">70 Free Online Tools</a>
   <span style="opacity:0.4;">|</span>
   <a href="https://amiyaaa.com/#pro-pass" style="color:#fde68a;font-weight:600;text-decoration:none;">Pro Apps &rarr;</a>
   ${p.toolUrl ? `<span style="opacity:0.4;">|</span><a href="https://amiyaaa.com${p.toolUrl}" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try ${p.toolLabel} &rarr;</a>` : ''}
@@ -9149,7 +9986,7 @@ function build404Page() {
   let html = renderLayout({
     title: '404 Page Not Found — Nana Studio Offline Browser Tools',
     description:
-      'The requested page was not found on Nana Studio. Explore 65 free 100% offline browser developer tools and 60 privacy-first web apps at amiyaaa.com.',
+      'The requested page was not found on Nana Studio. Explore 70 free 100% offline browser developer tools and 60 privacy-first web apps at amiyaaa.com.',
     canonicalPath: '/404.html',
     jsonLd: null,
     bodyHtml: `
@@ -9157,11 +9994,11 @@ function build404Page() {
         <span class="pill">HTTP 404 &middot; Page Not Found</span>
         <h1>We could not find that page</h1>
         <p class="lead">
-          That link may have moved or been mistyped. Explore all 65 free 100% offline browser tools, 5 live Microsoft Edge extensions, or 60 privacy-first products below.
+          That link may have moved or been mistyped. Explore all 70 free 100% offline browser tools, 5 live Microsoft Edge extensions, or 60 privacy-first products below.
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/">Go to Homepage</a>
-          <a class="btn btn-secondary" href="/#tools">Browse 65 Free Tools</a>
+          <a class="btn btn-secondary" href="/#tools">Browse 70 Free Tools</a>
           <a class="btn btn-secondary" href="/#pro-pass">View Pro Extensions</a>
         </div>
       </section>
@@ -9179,7 +10016,7 @@ function buildSeoMetadata() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     `${DOMAIN}/`,
-    ...FREE_TOOLS.map((t) => `${DOMAIN}/tools/${t.file}`),
+    ...FREE_TOOLS.map((t) => `${DOMAIN}/tools/${toolSlug(t.file)}`),
     ...PRODUCTS.map((p) => `${DOMAIN}/${p.slug}/`),
   ];
   const xml = [
@@ -9218,7 +10055,7 @@ with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
             count += 1
 print(f"ZIP_OK {out} files={count} bytes={os.path.getsize(out)}")
 `;
-  const out = execFileSync('python', ['-c', py], { encoding: 'utf-8' });
+  const out = execFileSync(PYTHON_BIN, ['-c', py], { encoding: 'utf-8' });
   console.log(out.trim());
 }
 
