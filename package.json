@@ -1,9 +1,9 @@
 {
   "name": "nana-studio-hub",
-  "version": "3.9.1",
+  "version": "3.10.0",
   "private": true,
   "type": "module",
-  "description": "Nana Studio (amiyaaa.com) v3.9 official brand mega-hub, 70 free client-side SEO micro-tools (clean extensionless /tools/<slug> URLs, 131 canonical sitemap URLs), 5/5 live Edge extensions, genuine 404.html, and 60 integrated privacy-first product sub-sites.",
+  "description": "Nana Studio (amiyaaa.com) v3.10 official brand mega-hub, 71 free client-side SEO micro-tools (clean extensionless /tools/<slug> URLs, 132 canonical sitemap URLs), 5/5 live Edge extensions, genuine 404.html, and 60 integrated privacy-first product sub-sites.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "verify": "node scripts/verify.mjs",

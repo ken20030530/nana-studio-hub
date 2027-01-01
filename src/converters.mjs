@@ -23056,3 +23056,563 @@ export function convertBase64HexDataUri(input, options = {}) {
     hexDump: v39HexDump(bytes, opts.dumpBytes),
   };
 }
+
+// ============================================================================
+// 71. Offline PDF Metadata Scrubber & PII Redactor (v3.10.0)
+// ============================================================================
+
+function v310LuhnValid(digits) {
+  if (!/^\d{13,19}$/.test(digits)) return false;
+  let sum = 0;
+  let alt = false;
+  for (let i = digits.length - 1; i >= 0; i -= 1) {
+    let n = digits.charCodeAt(i) - 48;
+    if (alt) {
+      n *= 2;
+      if (n > 9) n -= 9;
+    }
+    sum += n;
+    alt = !alt;
+  }
+  return sum % 10 === 0;
+}
+
+function v310MaskPreview(raw) {
+  const s = String(raw || '');
+  if (s.length <= 4) return '****';
+  return `${s.slice(0, 2)}***${s.slice(-2)}`;
+}
+
+function v310EscapeRegex(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * 71a. Pure-JS offline PII detector and redactor for extracted PDF text or content streams.
+ */
+export function redactPiiTextOffline(text, options = {}) {
+  const raw = String(text ?? '');
+  const opts = {
+    redactEmails: options.redactEmails !== false,
+    redactPhones: options.redactPhones !== false,
+    redactSsn: options.redactSsn !== false,
+    redactCards: options.redactCards !== false,
+    redactIps: options.redactIps !== false,
+    customTerms: Array.isArray(options.customTerms)
+      ? options.customTerms
+      : String(options.customTerms || '')
+          .split(/[\r\n,]+/)
+          .map((t) => t.trim())
+          .filter(Boolean),
+    replacement: String(options.replacement || '[REDACTED]'),
+  };
+
+  let out = raw;
+  const counts = { emails: 0, phones: 0, ssn: 0, cards: 0, ips: 0, custom: 0 };
+  const matches = [];
+  const pushMatch = (type, hit) => {
+    if (matches.length < 40) matches.push({ type, preview: v310MaskPreview(hit) });
+  };
+
+  if (opts.redactEmails) {
+    out = out.replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, (m) => {
+      counts.emails += 1;
+      pushMatch('email', m);
+      return opts.replacement;
+    });
+  }
+
+  if (opts.redactSsn) {
+    out = out.replace(/\b\d{3}-\d{2}-\d{4}\b/g, (m) => {
+      counts.ssn += 1;
+      pushMatch('ssn', m);
+      return opts.replacement;
+    });
+  }
+
+  if (opts.redactCards) {
+    out = out.replace(/\b(?:\d[ -]?){13,19}\b/g, (m) => {
+      const digits = m.replace(/\D/g, '');
+      if (v310LuhnValid(digits)) {
+        counts.cards += 1;
+        pushMatch('card', digits);
+        return opts.replacement;
+      }
+      return m;
+    });
+  }
+
+  if (opts.redactPhones) {
+    out = out.replace(/(?:\+\d{1,3}[-.\s]?)?(?:\(\d{2,4}\)|\d{2,4})[-.\s]\d{3,4}[-.\s]\d{3,4}\b/g, (m) => {
+      const digits = m.replace(/\D/g, '');
+      if (digits.length < 8 || digits.length > 15) return m;
+      counts.phones += 1;
+      pushMatch('phone', m);
+      return opts.replacement;
+    });
+  }
+
+  if (opts.redactIps) {
+    out = out.replace(/\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g, (m) => {
+      counts.ips += 1;
+      pushMatch('ipv4', m);
+      return opts.replacement;
+    });
+  }
+
+  for (const term of opts.customTerms) {
+    if (!term) continue;
+    const re = new RegExp(v310EscapeRegex(term), 'gi');
+    out = out.replace(re, (m) => {
+      counts.custom += 1;
+      pushMatch('custom', m);
+      return opts.replacement;
+    });
+  }
+
+  const totalRedactions = counts.emails + counts.phones + counts.ssn + counts.cards + counts.ips + counts.custom;
+  return {
+    ok: true,
+    redactedText: out,
+    totalRedactions,
+    counts,
+    matches,
+  };
+}
+
+function v310StripPdfDictEntry(dictStr, keyName) {
+  let out = dictStr;
+  const keyToken = `/${keyName}`;
+  let guard = 0;
+  while (guard < 24) {
+    guard += 1;
+    const re = new RegExp(`${v310EscapeRegex(keyToken)}(?=[\\s\\[<(\\/])`);
+    const m = re.exec(out);
+    if (!m) break;
+    const start = m.index;
+    let i = start + keyToken.length;
+    while (i < out.length && /\s/.test(out[i])) i += 1;
+    if (i >= out.length) {
+      out = out.slice(0, start);
+      break;
+    }
+    let end = i;
+    if (out.slice(i, i + 2) === '<<') {
+      let depth = 1;
+      end = i + 2;
+      while (end < out.length && depth > 0) {
+        if (out.slice(end, end + 2) === '<<') {
+          depth += 1;
+          end += 2;
+        } else if (out.slice(end, end + 2) === '>>') {
+          depth -= 1;
+          end += 2;
+        } else {
+          end += 1;
+        }
+      }
+    } else if (out[i] === '[') {
+      let depth = 1;
+      end = i + 1;
+      while (end < out.length && depth > 0) {
+        if (out[end] === '[') depth += 1;
+        else if (out[end] === ']') depth -= 1;
+        end += 1;
+      }
+    } else if (out[i] === '(') {
+      let depth = 1;
+      end = i + 1;
+      while (end < out.length && depth > 0) {
+        if (out[end] === '\\' && end + 1 < out.length) end += 2;
+        else {
+          if (out[end] === '(') depth += 1;
+          else if (out[end] === ')') depth -= 1;
+          end += 1;
+        }
+      }
+    } else if (out[i] === '<') {
+      end = out.indexOf('>', i + 1);
+      end = end === -1 ? out.length : end + 1;
+    } else {
+      const refMatch = /^\d+\s+\d+\s+R\b/.exec(out.slice(i));
+      if (refMatch) {
+        end = i + refMatch[0].length;
+      } else {
+        const tokMatch = /^[^\s<>[\]()/]+|^\/[^\s<>[\]()/]+/.exec(out.slice(i));
+        end = tokMatch ? i + tokMatch[0].length : i + 1;
+      }
+    }
+    out = `${out.slice(0, start)} ${out.slice(end)}`;
+  }
+  return out.replace(/\s{2,}/g, ' ');
+}
+
+function v310UnescapePdfLiteral(inner) {
+  return inner
+    .replace(/\\n/g, '\n')
+    .replace(/\\r/g, '\r')
+    .replace(/\\t/g, '\t')
+    .replace(/\\\(/g, '(')
+    .replace(/\\\)/g, ')')
+    .replace(/\\\\/g, '\\');
+}
+
+function v310TransformPdfLiteralStrings(streamBody, transformFn) {
+  let out = '';
+  let i = 0;
+  let changed = false;
+  while (i < streamBody.length) {
+    if (streamBody[i] === '(') {
+      let depth = 1;
+      let j = i + 1;
+      while (j < streamBody.length && depth > 0) {
+        if (streamBody[j] === '\\' && j + 1 < streamBody.length) {
+          j += 2;
+        } else {
+          if (streamBody[j] === '(') depth += 1;
+          else if (streamBody[j] === ')') depth -= 1;
+          j += 1;
+        }
+      }
+      const rawInner = streamBody.slice(i + 1, Math.max(i + 1, j - 1));
+      const plain = v310UnescapePdfLiteral(rawInner);
+      const next = transformFn(plain);
+      if (next !== plain) {
+        changed = true;
+        out += `(${escapePdfLiteralString(next)})`;
+      } else {
+        out += streamBody.slice(i, j);
+      }
+      i = j;
+    } else {
+      out += streamBody[i];
+      i += 1;
+    }
+  }
+  return { text: out, changed };
+}
+
+function v310AuditParsedPdf(latin1, bytes, objects, piiOpts) {
+  const baseInfo = inspectPdfBytesMetadata(bytes);
+  const infoFieldsFound = Object.entries(baseInfo.metadata || {})
+    .filter(([, v]) => Boolean(String(v || '').trim()))
+    .map(([k, v]) => ({ field: k, value: String(v) }));
+
+  const eofCount = (latin1.match(/%%EOF/g) || []).length;
+  let xmpCount = 0;
+  let jsCount = 0;
+  let openActionCount = 0;
+  let annotCount = 0;
+  let embeddedFileCount = 0;
+  let acroFormCount = 0;
+  let uriCount = 0;
+  let compressedStreamCount = 0;
+  const extractedTexts = [];
+
+  for (const obj of objects.values()) {
+    const pre = obj.preStream || '';
+    if (/\/Type\s*\/Metadata\b/.test(pre) || (obj.hasStream && /<x:xmpmeta\b/i.test(obj.streamBlock))) xmpCount += 1;
+    if (/\/JavaScript\b|\/JS\b/.test(pre)) jsCount += 1;
+    if (/\/OpenAction\b|\/AA\b/.test(pre)) openActionCount += 1;
+    if (/\/Type\s*\/Annot\b/.test(pre) || /\/Annots\s*(\[|\d+\s+\d+\s+R)/.test(pre)) annotCount += 1;
+    if (/\/EmbeddedFiles\b|\/Type\s*\/Filespec\b|\/Type\s*\/EmbeddedFile\b/.test(pre)) embeddedFileCount += 1;
+    if (/\/AcroForm\b/.test(pre)) acroFormCount += 1;
+    if (/\/URI\s*\(/.test(pre)) uriCount += 1;
+    if (obj.hasStream) {
+      if (/\/Filter\b/.test(pre)) {
+        compressedStreamCount += 1;
+      } else if (!/\/Type\s*\/Metadata\b/.test(pre)) {
+        const inner = obj.streamBlock.replace(/^stream\r?\n?/, '').replace(/\r?\n?endstream$/, '');
+        v310TransformPdfLiteralStrings(inner, (plain) => {
+          if (plain.trim()) extractedTexts.push(plain);
+          return plain;
+        });
+      }
+    }
+  }
+
+  const piiScan = redactPiiTextOffline(extractedTexts.join('\n'), piiOpts);
+  let riskScore = 0;
+  const findings = [];
+  if (infoFieldsFound.length > 0) {
+    riskScore += Math.min(25, infoFieldsFound.length * 5);
+    findings.push(`Info dictionary leaks ${infoFieldsFound.length} field(s): ${infoFieldsFound.map((f) => f.field).join(', ')}`);
+  }
+  if (xmpCount > 0) {
+    riskScore += 20;
+    findings.push(`Embedded XMP XML metadata stream detected (${xmpCount})`);
+  }
+  if (jsCount > 0 || openActionCount > 0) {
+    riskScore += 25;
+    findings.push(`Active PDF script/auto-action detected (JS=${jsCount}, OpenAction/AA=${openActionCount})`);
+  }
+  if (annotCount > 0) {
+    riskScore += 15;
+    findings.push(`Hidden comments or annotations present (${annotCount})`);
+  }
+  if (embeddedFileCount > 0) {
+    riskScore += 15;
+    findings.push(`Embedded file attachment/filespec present (${embeddedFileCount})`);
+  }
+  if (eofCount > 1) {
+    riskScore += 10;
+    findings.push(`Incremental update history detected (${eofCount} %%EOF markers)`);
+  }
+  if (piiScan.totalRedactions > 0) {
+    riskScore += Math.min(30, piiScan.totalRedactions * 8);
+    findings.push(`Uncompressed page text contains ${piiScan.totalRedactions} PII/custom match(es)`);
+  }
+  riskScore = Math.min(100, riskScore);
+  const riskLevel = riskScore === 0 ? 'CLEAN' : riskScore <= 25 ? 'LOW' : riskScore <= 55 ? 'MODERATE' : riskScore <= 80 ? 'HIGH' : 'CRITICAL';
+
+  return {
+    version: baseInfo.version,
+    byteLength: bytes.length,
+    pageCount: baseInfo.pageCount,
+    objectCount: objects.size,
+    isEncrypted: baseInfo.isEncrypted,
+    eofCount,
+    infoFieldsFound,
+    xmpCount,
+    jsCount,
+    openActionCount,
+    annotCount,
+    embeddedFileCount,
+    acroFormCount,
+    uriCount,
+    compressedStreamCount,
+    pii: {
+      totalMatches: piiScan.totalRedactions,
+      counts: piiScan.counts,
+      matches: piiScan.matches,
+    },
+    riskScore,
+    riskLevel,
+    findings,
+  };
+}
+
+/**
+ * 71b. Generates a synthetic sensitive 2-page PDF with leaked Info, XMP XML, OpenAction JS,
+ * comment annotations, and RFC-safe sample PII for offline demo & unit testing.
+ */
+export function createSampleSensitivePdfBytes() {
+  const xmpXml = [
+    '<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>',
+    '<x:xmpmeta xmlns:x="adobe:ns:meta/">',
+    '  <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">',
+    '    <rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmp="http://ns.adobe.com/xap/1.0/">',
+    '      <dc:creator><rdf:Seq><rdf:li>J. Doe (CORP-LAPTOP-42)</rdf:li></rdf:Seq></dc:creator>',
+    '      <xmp:CreatorTool>MacBookPro-Internal Word 365</xmp:CreatorTool>',
+    '    </rdf:Description>',
+    '  </rdf:RDF>',
+    '</x:xmpmeta>',
+    '<?xpacket end="w"?>',
+  ].join('\n');
+
+  const p1Stream = [
+    'BT',
+    '/F1 16 Tf',
+    '54 740 Td',
+    '(Confidential HR Memo - Project Helios) Tj',
+    '/F1 11 Tf',
+    '0 -26 Td',
+    '(Contact: alex.chen@example.com | Phone: +1-555-019-2834) Tj',
+    '0 -20 Td',
+    '(Tax Ref SSN: 000-12-3456 | Audit Server IP: 192.0.2.45) Tj',
+    'ET',
+    '',
+  ].join('\n');
+
+  const p2Stream = [
+    'BT',
+    '/F1 15 Tf',
+    '54 740 Td',
+    '(Appendix B - Vendor Payout Notes) Tj',
+    '/F1 11 Tf',
+    '0 -26 Td',
+    '(Billing email: finance.ops@example.org for Project Helios review.) Tj',
+    'ET',
+    '',
+  ].join('\n');
+
+  const objects = [
+    { num: 1, body: '<< /Type /Catalog /Pages 2 0 R /Metadata 8 0 R /OpenAction << /S /JavaScript /JS (app.alert\\(1\\);) >> >>' },
+    { num: 2, body: '<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>' },
+    {
+      num: 3,
+      body:
+        '<< /Title (Q4 Salary Review - Internal) /Author (J. Doe - CORP-LAPTOP-42) /Subject (Confidential HR) ' +
+        '/Keywords (salary, helios, internal) /Creator (Microsoft Word 365) /Producer (Acrobat Distiller 24.0) ' +
+        '/CreationDate (D:20261215093000+08\'00\') /ModDate (D:20261229184500+08\'00\') >>',
+    },
+    { num: 4, body: '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>' },
+    { num: 5, body: '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 6 0 R /Annots [9 0 R] >>' },
+    { num: 6, body: `<< /Length ${p1Stream.length} >>\nstream\n${p1Stream}endstream` },
+    { num: 7, body: '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 10 0 R >>' },
+    { num: 8, body: `<< /Type /Metadata /Subtype /XML /Length ${xmpXml.length} >>\nstream\n${xmpXml}\nendstream` },
+    { num: 9, body: '<< /Type /Annot /Subtype /Text /Rect [54 680 78 704] /T (Legal Reviewer) /Contents (Remove salary notes before sharing!) >>' },
+    { num: 10, body: `<< /Length ${p2Stream.length} >>\nstream\n${p2Stream}endstream` },
+  ];
+
+  return assemblePdfBinary(objects, 1, 3);
+}
+
+/**
+ * 71c. Pure-JS offline PDF hidden metadata scrubber, active-script/annotation stripper,
+ * incremental-history flattener, and uncompressed text PII redactor.
+ */
+export function auditAndSanitizePdfBytes(bytes, options = {}) {
+  const arr = bytes instanceof Uint8Array ? bytes : bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : null;
+  const infoCheck = inspectPdfBytesMetadata(arr);
+  if (!infoCheck.valid) {
+    return { ok: false, error: infoCheck.error || 'Invalid PDF input.', before: null, after: null, sanitizedBytes: new Uint8Array(0), actions: [], markdownReport: '' };
+  }
+  if (infoCheck.isEncrypted) {
+    return {
+      ok: false,
+      error: 'Encrypted/password-protected PDF detected. Decrypt it locally first before scrubbing metadata or redacting streams.',
+      before: null,
+      after: null,
+      sanitizedBytes: new Uint8Array(0),
+      actions: [],
+      markdownReport: '',
+    };
+  }
+
+  const opts = {
+    stripInfo: options.stripInfo !== false,
+    stripXmp: options.stripXmp !== false,
+    stripScripts: options.stripScripts !== false,
+    stripAnnots: options.stripAnnots !== false,
+    stripEmbeddedFiles: options.stripEmbeddedFiles !== false,
+    redactContentPii: options.redactContentPii !== false,
+    redactEmails: options.redactEmails !== false,
+    redactPhones: options.redactPhones !== false,
+    redactSsn: options.redactSsn !== false,
+    redactCards: options.redactCards !== false,
+    redactIps: options.redactIps !== false,
+    customTerms: options.customTerms || '',
+    replacement: String(options.replacement || '[REDACTED]'),
+  };
+
+  const latin1 = bytesToLatin1(arr);
+  const objects = parsePdfObjects(latin1);
+  if (!objects.size) {
+    return { ok: false, error: 'Could not parse indirect PDF objects (document may use compressed object streams only).', before: null, after: null, sanitizedBytes: new Uint8Array(0), actions: [], markdownReport: '' };
+  }
+
+  const before = v310AuditParsedPdf(latin1, arr, objects, opts);
+  const { catalogNum } = collectPdfPageEntries(latin1, objects);
+  if (!catalogNum || !objects.has(catalogNum)) {
+    return { ok: false, error: 'Missing PDF /Catalog root object.', before, after: null, sanitizedBytes: new Uint8Array(0), actions: [], markdownReport: '' };
+  }
+
+  const infoObjNums = new Set();
+  for (const m of latin1.matchAll(/\/Info\s+(\d+)\s+\d+\s+R/g)) {
+    infoObjNums.add(parseInt(m[1], 10));
+  }
+  for (const [num, obj] of objects) {
+    if (!obj.hasStream && !/\/Type\s*\//.test(obj.preStream) && /\/(Author|Creator|Producer|CreationDate|ModDate)\s*(\(|<)/.test(obj.preStream)) {
+      infoObjNums.add(num);
+    }
+  }
+
+  const dropNums = new Set();
+  const actions = [];
+  if (opts.stripInfo && infoObjNums.size > 0) {
+    for (const n of infoObjNums) dropNums.add(n);
+    actions.push(`Scrubbed /Info dictionary (${before.infoFieldsFound.length} metadata field(s) removed)`);
+  }
+
+  for (const [num, obj] of objects) {
+    const pre = obj.preStream || '';
+    if (opts.stripXmp && (/\/Type\s*\/Metadata\b/.test(pre) || (obj.hasStream && /<x:xmpmeta\b/i.test(obj.streamBlock)))) {
+      dropNums.add(num);
+    }
+    if (opts.stripAnnots && /\/Type\s*\/Annot\b/.test(pre)) {
+      dropNums.add(num);
+    }
+    if (opts.stripScripts && /\/S\s*\/JavaScript\b/.test(pre) && !/\/Type\s*\/(Catalog|Page|Pages)\b/.test(pre)) {
+      dropNums.add(num);
+    }
+    if (opts.stripEmbeddedFiles && /\/Type\s*\/(Filespec|EmbeddedFile)\b/.test(pre)) {
+      dropNums.add(num);
+    }
+  }
+
+  let totalStreamRedactions = 0;
+  const keptObjects = [];
+  for (const [num, obj] of [...objects.entries()].sort((a, b) => a[0] - b[0])) {
+    if (dropNums.has(num)) continue;
+    let pre = obj.preStream || '';
+    let streamBlock = obj.streamBlock || '';
+    const post = obj.postStream || '';
+
+    if (opts.stripXmp) pre = v310StripPdfDictEntry(pre, 'Metadata');
+    if (opts.stripScripts) {
+      pre = v310StripPdfDictEntry(pre, 'OpenAction');
+      pre = v310StripPdfDictEntry(pre, 'AA');
+      pre = v310StripPdfDictEntry(pre, 'JavaScript');
+      pre = v310StripPdfDictEntry(pre, 'JS');
+    }
+    if (opts.stripAnnots) pre = v310StripPdfDictEntry(pre, 'Annots');
+    if (opts.stripEmbeddedFiles) pre = v310StripPdfDictEntry(pre, 'EmbeddedFiles');
+
+    if (obj.hasStream && opts.redactContentPii && !/\/Filter\b/.test(pre)) {
+      const inner = streamBlock.replace(/^stream\r?\n?/, '').replace(/\r?\n?endstream$/, '');
+      const { text: updatedInner, changed } = v310TransformPdfLiteralStrings(inner, (plain) => {
+        const res = redactPiiTextOffline(plain, opts);
+        if (res.totalRedactions > 0) {
+          totalStreamRedactions += res.totalRedactions;
+          return res.redactedText;
+        }
+        return plain;
+      });
+      if (changed) {
+        const finalInner = updatedInner.endsWith('\n') ? updatedInner : `${updatedInner}\n`;
+        streamBlock = `stream\n${finalInner}endstream`;
+        if (/\/Length\s+\d+(?!\s+\d+\s+R)/.test(pre)) {
+          pre = pre.replace(/\/Length\s+\d+(?!\s+\d+\s+R)/, `/Length ${finalInner.length}`);
+        }
+      }
+    }
+
+    const body = obj.hasStream ? `${pre.trim()}\n${streamBlock}${post ? `\n${post.trim()}` : ''}` : pre.trim();
+    keptObjects.push({ num, body });
+  }
+
+  if (opts.stripXmp && before.xmpCount > 0) actions.push(`Removed ${before.xmpCount} embedded XMP XML metadata stream(s)`);
+  if (opts.stripScripts && (before.jsCount > 0 || before.openActionCount > 0)) actions.push(`Stripped active JS/OpenAction triggers (JS=${before.jsCount}, OpenAction=${before.openActionCount})`);
+  if (opts.stripAnnots && before.annotCount > 0) actions.push(`Removed ${before.annotCount} comment/annotation object(s)`);
+  if (opts.stripEmbeddedFiles && before.embeddedFileCount > 0) actions.push(`Removed ${before.embeddedFileCount} embedded attachment reference(s)`);
+  if (before.eofCount > 1) actions.push(`Flattened ${before.eofCount} incremental PDF revisions into a single clean xref table`);
+  if (totalStreamRedactions > 0) actions.push(`Redacted ${totalStreamRedactions} PII/custom match(es) inside uncompressed text streams`);
+
+  const keptInfoNum = opts.stripInfo ? null : [...infoObjNums][0] || null;
+  const sanitizedBytes = assemblePdfBinary(keptObjects, catalogNum, keptInfoNum);
+  const afterLatin1 = bytesToLatin1(sanitizedBytes);
+  const afterObjects = parsePdfObjects(afterLatin1);
+  const after = v310AuditParsedPdf(afterLatin1, sanitizedBytes, afterObjects, opts);
+
+  const mdLines = [
+    '### Offline PDF Privacy & Redaction Audit Report',
+    `- **Pages**: ${after.pageCount} · **Before Risk**: **${before.riskScore}/100 (${before.riskLevel})** -> **After Risk**: **${after.riskScore}/100 (${after.riskLevel})**`,
+    `- **File Size**: ${before.byteLength} bytes -> ${after.byteLength} bytes · **Revisions (%%EOF)**: ${before.eofCount} -> ${after.eofCount}`,
+    `- **Actions Applied**: ${actions.length ? actions.join('; ') : 'No risky metadata or uncompressed PII found.'}`,
+    before.compressedStreamCount > 0
+      ? `- **Note**: Detected ${before.compressedStreamCount} compressed (/Filter) stream(s). Metadata, XMP, annotations, scripts, and revision history were scrubbed cleanly; for text inside compressed streams or scanned images, burn redactions visually in VaultLoom.`
+      : '- **Stream Coverage**: All content streams were uncompressed and directly scanned/redacted.',
+  ];
+
+  return {
+    ok: true,
+    error: '',
+    before,
+    after,
+    sanitizedBytes,
+    totalStreamRedactions,
+    actions,
+    markdownReport: mdLines.join('\n'),
+  };
+}

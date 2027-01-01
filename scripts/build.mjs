@@ -1,9 +1,9 @@
 /**
- * Builds the unified Nana Studio (amiyaaa.com) v3.9 Mega-Hub static site:
+ * Builds the unified Nana Studio (amiyaaa.com) v3.10 Mega-Hub static site:
  * - Official Brand Hub (dist/index.html)
- * - 70 Free Interactive Client-Side SEO Micro-Tools (dist/tools/*.html)
+ * - 71 Free Interactive Client-Side SEO Micro-Tools (dist/tools/*.html)
  * - All 60 product sub-sites (dist/<slug>/) post-processed with canonicals, JSON-LD & ecosystem nav
- * - sitemap.xml (131 canonical extensionless URLs: /tools/<slug>, never /tools/<slug>.html which 308-redirects
+ * - sitemap.xml (132 canonical extensionless URLs: /tools/<slug>, never /tools/<slug>.html which 308-redirects
  *   on Cloudflare Pages Pretty URLs), robots.txt, _headers, IndexNow key file
  * - Flat-root release/nana-studio-hub.zip for Cloudflare Pages Direct Upload
  */
@@ -1749,6 +1749,16 @@ const FREE_TOOLS = [
     ctaUrl: '/vaultloom/',
     ctaProductUrl: '/vaultloom/',
   },
+  {
+    file: 'pdf-metadata-pii-redactor-offline.html',
+    title: 'PDF Metadata Scrubber & PII Redactor',
+    shortTitle: 'PDF Metadata Scrubber & PII Redactor',
+    desc: 'Strip hidden PDF author metadata, XMP XML, comments, and redact emails or PII locally in your browser with zero cloud uploads and instant audit.',
+    ctaName: 'VaultLoom Offline Workbench',
+    ctaDesc: 'Scrub hidden metadata, merge/split PDFs, and process sensitive local files in batch with zero cloud uploads inside VaultLoom — or unlock all 6 Pro apps in one $14.99 bundle.',
+    ctaUrl: '/vaultloom/',
+    ctaProductUrl: '/vaultloom/',
+  },
 ];
 
 function copyDirClean(src, dst) {
@@ -2085,7 +2095,7 @@ ${ldScripts}
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="${homeHref}#pro-pass">Pro Bundle</a>
-        <a href="${homeHref}#tools">70 Free Tools</a>
+        <a href="${homeHref}#tools">71 Free Tools</a>
         <a href="${homeHref}#products">60 Products</a>
         <a href="${isSubpage ? '../mathloom/' : './mathloom/'}">MathLoom</a>
         <a href="${isSubpage ? '../streamloom/' : './streamloom/'}">StreamLoom</a>
@@ -2147,9 +2157,9 @@ function buildHomepage() {
       </article>`).join('\n');
 
   const html = renderLayout({
-    title: 'Nana Studio — 70 Free Local Tools & 60 Privacy Products',
+    title: 'Nana Studio — 71 Free Local Tools & 60 Privacy Products',
     description:
-      '70 free 100% offline browser developer tools and 60 privacy-first Chrome extensions, web studios, and HTML5 games by Nana Studio — zero uploads.',
+      '71 free 100% offline browser developer tools and 60 privacy-first Chrome extensions, web studios, and HTML5 games by Nana Studio — zero uploads.',
     canonicalPath: '/',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -2157,17 +2167,17 @@ function buildHomepage() {
       name: 'Nana Studio',
       url: `${DOMAIN}/`,
       email: 'ku123912399asb@gmail.com',
-      description: 'Privacy-first local browser extensions, offline web studios, HTML5 micro-games, and 70 free developer utilities.',
+      description: 'Privacy-first local browser extensions, offline web studios, HTML5 micro-games, and 71 free developer utilities.',
     },
     bodyHtml: `
       <section class="hero">
         <span class="pill">100% Local Browser Execution &middot; Zero Cloud Uploads &middot; No Subscriptions</span>
-        <h1>70 Free Online Tools &amp; 60 Privacy-First Products</h1>
+        <h1>71 Free Online Tools &amp; 60 Privacy-First Products</h1>
         <p class="lead">
           Nana Studio builds fast, lightweight Chrome &amp; Edge extensions, offline web studios, and HTML5 micro-games that run strictly inside your browser — zero tracking, zero cloud uploads, and no recurring subscriptions.
         </p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="#tools">Try 70 Free Online Tools</a>
+          <a class="btn btn-primary" href="#tools">Try 71 Free Online Tools</a>
           <a class="btn btn-secondary" href="#pro-pass">All 6 Pro Apps · $14.99 (Save 76%)</a>
           <a class="btn btn-secondary" href="#products">Browse 60 Privacy-First Products</a>
         </div>
@@ -2222,7 +2232,7 @@ function buildHomepage() {
 
       <section id="tools" class="block">
         <div class="section-head">
-          <h2>70 Free Online Tools</h2>
+          <h2>71 Free Online Tools</h2>
           <p>Zero-upload converters, auditors, and developer utilities running directly in your tab — no account required.</p>
         </div>
         <div class="grid">${toolCards}</div>
@@ -9832,6 +9842,188 @@ function buildTools() {
       ${renderFaqSection(faqs)}
     `, faqs);
   }
+
+  // 71. Offline PDF Metadata Scrubber & PII Redactor
+  {
+    const t = toolByFile('pdf-metadata-pii-redactor-offline.html');
+    const faqs = [
+      {
+        q: 'Why is a black rectangle in a PDF editor not real redaction?',
+        a: 'Drawing a black box over text leaves the original PDF text strings, Author/Creator Info dictionary, XMP XML stream, reviewer comments, and incremental %%EOF revision history inside the file bytes. This tool structurally deletes hidden metadata objects, strips scripts/annotations, flattens xref revisions, and rewrites uncompressed PII text strings locally.',
+      },
+      {
+        q: 'Does my sensitive PDF ever leave my computer?',
+        a: 'No. Every byte is parsed, audited, scrubbed, and rebuilt strictly inside your browser tab using pure client-side JavaScript. You can disconnect Wi-Fi or inspect the DevTools Network tab to confirm zero uploads.',
+      },
+      {
+        q: 'What if my PDF uses FlateDecode compressed streams or scanned images?',
+        a: 'Hidden /Info metadata, XMP XML packets, comments/annotations, JavaScript OpenAction triggers, embedded files, and incremental update trails are always scrubbed regardless of stream compression. The audit report also flags how many compressed (/Filter) streams exist so you know when visual rasterization or text extraction is needed.',
+      },
+    ];
+    writeToolPage(toolsDir, t, 'SecurityApplication', `
+      ${toolHero(t, '100% Offline PDF Privacy Scrubber &middot; Zero Cloud Uploads &middot; Before/After Forensic Audit')}
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="pdfPick" type="file" accept=".pdf,application/pdf" style="max-width:250px;" />
+          <button id="btnSamplePdf" class="btn btn-secondary" type="button">Load Sensitive Sample PDF</button>
+          <button id="btnScrubPdf" class="btn btn-primary" type="button">Audit &amp; Scrub PDF</button>
+          <button id="btnDownloadPdf" class="btn btn-secondary" type="button" disabled>Download Scrubbed PDF</button>
+          <button id="btnCopyReport" class="btn btn-secondary" type="button" disabled>Copy Audit Report</button>
+        </div>
+        <div class="controls" style="margin-top:8px;">
+          <label><input id="optInfo" type="checkbox" checked /> Strip /Info (Author, Creator, Dates)</label>
+          <label><input id="optXmp" type="checkbox" checked /> Strip XMP XML Metadata</label>
+          <label><input id="optScripts" type="checkbox" checked /> Strip JS / OpenAction</label>
+          <label><input id="optAnnots" type="checkbox" checked /> Strip Comments &amp; Annotations</label>
+          <label><input id="optFiles" type="checkbox" checked /> Strip Embedded Files</label>
+          <label><input id="optPii" type="checkbox" checked /> Redact Uncompressed PII (Email/Phone/SSN/Card/IP)</label>
+        </div>
+        <div class="controls" style="margin-top:8px;">
+          <label>Custom Keywords (comma-separated): <input id="customTerms" type="text" value="Project Helios" placeholder="e.g. Project Helios, Client Name" style="width:240px;" /></label>
+          <label>Replacement Mask: <input id="maskToken" type="text" value="[REDACTED]" style="width:140px;" /></label>
+        </div>
+        <div id="status" class="status-msg">Choose a local PDF or click "Load Sensitive Sample PDF" to run a before/after metadata and PII privacy audit offline.</div>
+        <div id="statGrid" class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Before Risk</div><div id="statBefore" class="stat-val">&mdash;</div></div>
+          <div class="stat-card"><div class="stat-label">After Risk</div><div id="statAfter" class="stat-val">&mdash;</div></div>
+          <div class="stat-card"><div class="stat-label">Hidden Objects Scrubbed</div><div id="statObjects" class="stat-val">&mdash;</div></div>
+          <div class="stat-card"><div class="stat-label">Stream PII Redactions</div><div id="statPii" class="stat-val">&mdash;</div></div>
+        </div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Before Scrubbing — Forensic Findings</span></div>
+            <textarea id="beforeOut" readonly style="min-height:220px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>After Scrubbing — Verification &amp; Markdown Report</span></div>
+            <textarea id="afterOut" readonly style="min-height:220px;"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+          <div class="field-label">
+            <span>Companion Offline Text PII Redactor (for pasted PDF paragraphs or compressed text)</span>
+            <button id="btnRedactText" class="btn btn-secondary" type="button">Redact Pasted Text</button>
+          </div>
+          <div class="tool-grid">
+            <textarea id="rawTextBox" style="min-height:130px;" placeholder="Paste extracted PDF text with emails, phone numbers, SSNs, card numbers, or IPs...">Contact alex.chen@example.com or +1-555-019-2834 regarding Project Helios (ref 000-12-3456, server 192.0.2.45).</textarea>
+            <textarea id="cleanTextBox" readonly style="min-height:130px;"></textarea>
+          </div>
+        </div>
+      </section>
+      ${renderToolCta(t)}
+      <script type="module">
+        import { createSampleSensitivePdfBytes, auditAndSanitizePdfBytes, redactPiiTextOffline } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const status = $('status');
+        let currentBytes = null;
+        let currentFileName = 'sample-sensitive.pdf';
+        let lastResult = null;
+
+        function readOpts() {
+          return {
+            stripInfo: $('optInfo').checked,
+            stripXmp: $('optXmp').checked,
+            stripScripts: $('optScripts').checked,
+            stripAnnots: $('optAnnots').checked,
+            stripEmbeddedFiles: $('optFiles').checked,
+            redactContentPii: $('optPii').checked,
+            customTerms: $('customTerms').value,
+            replacement: $('maskToken').value || '[REDACTED]',
+          };
+        }
+
+        function formatAuditSummary(audit) {
+          const lines = [
+            'Risk Score: ' + audit.riskScore + '/100 (' + audit.riskLevel + ')',
+            'PDF Version: ' + (audit.version || '1.4') + ' | Pages: ' + audit.pageCount + ' | Size: ' + audit.byteLength + ' bytes | %%EOF Revisions: ' + audit.eofCount,
+            'Info Fields (' + audit.infoFieldsFound.length + '): ' + (audit.infoFieldsFound.length ? audit.infoFieldsFound.map((f) => f.field + '=' + f.value).join(' | ') : 'None'),
+            'XMP Streams: ' + audit.xmpCount + ' | JS/OpenAction: ' + (audit.jsCount + audit.openActionCount) + ' | Annotations: ' + audit.annotCount + ' | Embedded Files: ' + audit.embeddedFileCount,
+            'Compressed (/Filter) Streams: ' + audit.compressedStreamCount + ' | Uncompressed PII Hits: ' + audit.pii.totalMatches,
+            '',
+            'Findings:',
+            ...(audit.findings.length ? audit.findings.map((f) => '- ' + f) : ['- Clean: no metadata leaks, active triggers, or uncompressed PII detected.']),
+          ];
+          return lines.join('\\n');
+        }
+
+        function runScrub() {
+          if (!currentBytes) {
+            status.textContent = 'Select a local PDF file or click "Load Sensitive Sample PDF" first.';
+            return;
+          }
+          const res = auditAndSanitizePdfBytes(currentBytes, readOpts());
+          lastResult = res;
+          if (!res.ok) {
+            $('beforeOut').value = res.error;
+            $('afterOut').value = '';
+            $('btnDownloadPdf').disabled = true;
+            $('btnCopyReport').disabled = true;
+            status.textContent = res.error;
+            return;
+          }
+          $('statBefore').textContent = res.before.riskScore + '/100 (' + res.before.riskLevel + ')';
+          $('statAfter').textContent = res.after.riskScore + '/100 (' + res.after.riskLevel + ')';
+          const scrubbedCount =
+            (res.before.infoFieldsFound.length - res.after.infoFieldsFound.length) +
+            (res.before.xmpCount - res.after.xmpCount) +
+            (res.before.jsCount + res.before.openActionCount - res.after.jsCount - res.after.openActionCount) +
+            (res.before.annotCount - res.after.annotCount) +
+            (res.before.embeddedFileCount - res.after.embeddedFileCount);
+          $('statObjects').textContent = String(Math.max(0, scrubbedCount));
+          $('statPii').textContent = String(res.totalStreamRedactions);
+          $('beforeOut').value = formatAuditSummary(res.before);
+          $('afterOut').value = formatAuditSummary(res.after) + '\\n\\n--- Markdown Audit Report ---\\n' + res.markdownReport;
+          $('btnDownloadPdf').disabled = false;
+          $('btnCopyReport').disabled = false;
+          status.textContent = 'Scrubbed ' + currentFileName + ' locally: Risk ' + res.before.riskScore + ' -> ' + res.after.riskScore + ' (' + res.after.byteLength + ' bytes).';
+        }
+
+        function runTextRedactor() {
+          const opts = readOpts();
+          const res = redactPiiTextOffline($('rawTextBox').value, opts);
+          $('cleanTextBox').value = res.redactedText;
+        }
+
+        $('pdfPick').addEventListener('change', async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          currentFileName = f.name;
+          currentBytes = new Uint8Array(await f.arrayBuffer());
+          runScrub();
+        });
+        $('btnSamplePdf').addEventListener('click', () => {
+          currentFileName = 'sample-sensitive-hr-memo.pdf';
+          currentBytes = createSampleSensitivePdfBytes();
+          runScrub();
+        });
+        $('btnScrubPdf').addEventListener('click', runScrub);
+        ['optInfo', 'optXmp', 'optScripts', 'optAnnots', 'optFiles', 'optPii', 'customTerms', 'maskToken'].forEach((id) => {
+          $(id).addEventListener('change', () => {
+            if (currentBytes) runScrub();
+            runTextRedactor();
+          });
+        });
+        $('btnDownloadPdf').addEventListener('click', () => {
+          if (!lastResult || !lastResult.ok) return;
+          const outName = currentFileName.replace(/\\.pdf$/i, '') + '-scrubbed.pdf';
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([lastResult.sanitizedBytes], { type: 'application/pdf' }));
+          a.download = outName;
+          a.click();
+          status.textContent = 'Downloaded ' + outName + ' (' + lastResult.sanitizedBytes.length + ' bytes).';
+        });
+        $('btnCopyReport').addEventListener('click', async () => {
+          if (!lastResult || !lastResult.ok) return;
+          await navigator.clipboard.writeText(lastResult.markdownReport);
+          status.textContent = 'Copied Markdown audit report to clipboard.';
+        });
+        $('btnRedactText').addEventListener('click', runTextRedactor);
+        $('rawTextBox').addEventListener('input', runTextRedactor);
+        runTextRedactor();
+      </script>
+      ${renderFaqSection(faqs)}
+    `, faqs);
+  }
 }
 
 function postProcessProductSubsites() {
@@ -9951,7 +10143,7 @@ function postProcessProductSubsites() {
           const ecoBar = `<div data-nana-eco-bar style="background:#0f172a;color:#e2e8f0;font-size:12.5px;padding:7px 16px;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;font-family:Inter,-apple-system,sans-serif;">
   <a href="https://amiyaaa.com/" style="color:#ffffff;font-weight:700;text-decoration:none;">&larr; Nana Studio (amiyaaa.com)</a>
   <span style="opacity:0.4;">|</span>
-  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">70 Free Online Tools</a>
+  <a href="https://amiyaaa.com/#tools" style="color:#a5b4fc;text-decoration:none;">71 Free Online Tools</a>
   <span style="opacity:0.4;">|</span>
   <a href="https://amiyaaa.com/#pro-pass" style="color:#fde68a;font-weight:600;text-decoration:none;">Pro Apps &rarr;</a>
   ${p.toolUrl ? `<span style="opacity:0.4;">|</span><a href="https://amiyaaa.com${p.toolUrl}" style="color:#6ee7b7;font-weight:600;text-decoration:none;">Try ${p.toolLabel} &rarr;</a>` : ''}
@@ -9987,7 +10179,7 @@ function build404Page() {
   let html = renderLayout({
     title: '404 Page Not Found — Nana Studio Offline Browser Tools',
     description:
-      'The requested page was not found on Nana Studio. Explore 70 free 100% offline browser developer tools and 60 privacy-first web apps at amiyaaa.com.',
+      'The requested page was not found on Nana Studio. Explore 71 free 100% offline browser developer tools and 60 privacy-first web apps at amiyaaa.com.',
     canonicalPath: '/404.html',
     jsonLd: null,
     bodyHtml: `
@@ -9995,11 +10187,11 @@ function build404Page() {
         <span class="pill">HTTP 404 &middot; Page Not Found</span>
         <h1>We could not find that page</h1>
         <p class="lead">
-          That link may have moved or been mistyped. Explore all 70 free 100% offline browser tools, 5 live Microsoft Edge extensions, or 60 privacy-first products below.
+          That link may have moved or been mistyped. Explore all 71 free 100% offline browser tools, 5 live Microsoft Edge extensions, or 60 privacy-first products below.
         </p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/">Go to Homepage</a>
-          <a class="btn btn-secondary" href="/#tools">Browse 70 Free Tools</a>
+          <a class="btn btn-secondary" href="/#tools">Browse 71 Free Tools</a>
           <a class="btn btn-secondary" href="/#pro-pass">View Pro Extensions</a>
         </div>
       </section>

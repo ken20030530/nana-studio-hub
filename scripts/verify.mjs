@@ -1,9 +1,9 @@
 /**
- * Comprehensive verification suite for Nana Studio (amiyaaa.com) v3.9 Mega-Hub:
- * 1. Real unit tests for all 68 pure JS converter engines (70 free tools) in src/converters.mjs
- * 2. Full dist/ file completeness checks (root, 70 SEO tools, 60 product apps, sitemap 131 extensionless URLs, robots/IndexNow)
- * 3. Zero-SEO-warning audit across homepage + all 70 tools: <title> 40-58 chars, <meta description> 120-155 chars,
- *    complete OpenGraph tags, SoftwareApplication + FAQPage JSON-LD on 70/70 tools, VideoGame JSON-LD on 10 games, valid inline JS
+ * Comprehensive verification suite for Nana Studio (amiyaaa.com) v3.10 Mega-Hub:
+ * 1. Real unit tests for all 69 pure JS converter engines (71 free tools) in src/converters.mjs
+ * 2. Full dist/ file completeness checks (root, 71 SEO tools, 60 product apps, sitemap 132 extensionless URLs, robots/IndexNow)
+ * 3. Zero-SEO-warning audit across homepage + all 71 tools: <title> 40-58 chars, <meta description> 120-155 chars,
+ *    complete OpenGraph tags, SoftwareApplication + FAQPage JSON-LD on 71/71 tools, VideoGame JSON-LD on 10 games, valid inline JS
  * 4. Canonical SEO audit: 0 ken20030530.github.io leaks, 100% amiyaaa.com canonical coverage, 0 broken relative links
  *    (Cloudflare Pages Pretty URLs aware) and 0 internal /tools/*.html links that would trigger 308 redirects
  * 5. Strict secret/PEM/JWT literal scan across all dist/, zero-eval check on src/converters.mjs & flat-root ZIP integrity check
@@ -95,6 +95,9 @@ import {
   base64Rfc4648ToBytes,
   sha256HexFips,
   sniffBinaryMime,
+  redactPiiTextOffline,
+  createSampleSensitivePdfBytes,
+  auditAndSanitizePdfBytes,
 } from '../src/converters.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -111,7 +114,7 @@ function test(name, fn) {
   console.log(`  PASS: ${name}`);
 }
 
-console.log('=== 1. All 68 Converter Engine Unit Tests (70 Tools) ===');
+console.log('=== 1. All 69 Converter Engine Unit Tests (71 Tools) ===');
 test('1. HTML table with colspan -> CSV (UTF-8 BOM + formula guard) & GFM Markdown', () => {
   const res = htmlOrTsvToCsvAndMarkdown(
     '<table><tr><th>Name</th><th colspan="2">Metrics</th></tr><tr><td>=SUM(A1)</td><td>100|ok</td><td>200</td></tr></table>'
@@ -2453,6 +2456,56 @@ test('69. Base64/Base64URL/Hex/Data URI: RFC 4648 vectors, strict errors, MIME s
   assert.equal(sniffBinaryMime(new TextEncoder().encode('plain words')).mime, 'text/plain');
 });
 
+test('70. Offline PDF Metadata Scrubber & PII Redactor (Info/XMP/OpenAction/Annots/PII scrub + verification)', () => {
+  const sampleBytes = createSampleSensitivePdfBytes();
+  assert.ok(sampleBytes instanceof Uint8Array && sampleBytes.length > 500, 'Sample sensitive PDF must be non-empty');
+
+  const res = auditAndSanitizePdfBytes(sampleBytes, { customTerms: 'Project Helios' });
+  assert.equal(res.ok, true, 'Scrubbing sample sensitive PDF must succeed');
+  assert.ok(res.before.riskScore >= 80, `Expected high pre-scrub risk score, got ${res.before.riskScore}`);
+  assert.ok(res.before.infoFieldsFound.length >= 6, 'Expected pre-scrub /Info metadata fields');
+  assert.equal(res.before.xmpCount, 1, 'Expected 1 pre-scrub XMP metadata stream');
+  assert.ok(res.before.jsCount >= 1 && res.before.openActionCount >= 1, 'Expected pre-scrub JS + OpenAction');
+  assert.ok(res.before.annotCount >= 1, 'Expected pre-scrub annotation object');
+  assert.ok(res.totalStreamRedactions >= 6, `Expected >= 6 uncompressed stream PII redactions, got ${res.totalStreamRedactions}`);
+
+  // Re-inspect scrubbed PDF bytes with real PDF metadata parser
+  const postMeta = inspectPdfBytesMetadata(res.sanitizedBytes);
+  assert.equal(postMeta.valid, true, 'Scrubbed PDF must remain structurally valid');
+  assert.equal(postMeta.pageCount, 2, 'Scrubbed PDF must preserve both pages');
+  assert.equal(res.after.riskScore, 0, `Expected post-scrub riskScore 0, got ${res.after.riskScore}`);
+  assert.equal(res.after.riskLevel, 'CLEAN');
+  assert.equal(res.after.infoFieldsFound.length, 0, 'All /Info fields must be stripped');
+  assert.equal(res.after.xmpCount, 0, 'XMP metadata stream must be stripped');
+  assert.equal(res.after.jsCount, 0, 'JavaScript triggers must be stripped');
+  assert.equal(res.after.openActionCount, 0, 'OpenAction triggers must be stripped');
+  assert.equal(res.after.annotCount, 0, 'Annotations must be stripped');
+  assert.equal(res.after.eofCount, 1, 'Scrubbed PDF must have a single %%EOF revision');
+
+  const scrubbedText = Buffer.from(res.sanitizedBytes).toString('latin1');
+  for (const leaked of ['alex.chen@example.com', 'finance.ops@example.org', '000-12-3456', '192.0.2.45', 'Project Helios', 'CORP-LAPTOP-42', 'Legal Reviewer', 'app.alert']) {
+    assert.ok(!scrubbedText.includes(leaked), `Sensitive literal "${leaked}" leaked in scrubbed PDF bytes`);
+  }
+  assert.ok(scrubbedText.includes('[REDACTED]'), 'Scrubbed stream should contain replacement marker');
+  assert.ok(res.markdownReport.includes('After Risk') && res.markdownReport.includes('CLEAN'));
+
+  // Reject invalid PDF input cleanly
+  const bad = auditAndSanitizePdfBytes(new TextEncoder().encode('not a pdf'));
+  assert.equal(bad.ok, false);
+
+  // Verify standalone PII redactor across emails, SSN, Luhn credit card, phone, IPv4 & custom keyword
+  const piiText = 'Mail a@example.com, call +1-555-010-9988, SSN 123-45-6789, card 4111-1111-1111-1111, IP 203.0.113.7, Codename Apollo.';
+  const piiRes = redactPiiTextOffline(piiText, { customTerms: 'Codename Apollo', replacement: '[MASK]' });
+  assert.equal(piiRes.counts.emails, 1);
+  assert.equal(piiRes.counts.phones, 1);
+  assert.equal(piiRes.counts.ssn, 1);
+  assert.equal(piiRes.counts.cards, 1);
+  assert.equal(piiRes.counts.ips, 1);
+  assert.equal(piiRes.counts.custom, 1);
+  assert.equal(piiRes.totalRedactions, 6);
+  assert.ok(!piiRes.redactedText.includes('4111-1111-1111-1111') && !piiRes.redactedText.includes('Codename Apollo'));
+});
+
 console.log('\n=== 2. Dist Completeness, SEO Canonicals, SERP Bounds & Link Checks ===');
 const toolFiles = [
   'html-table-to-csv-markdown.html',
@@ -2525,6 +2578,7 @@ const toolFiles = [
   'avif-webp-to-png-jpg-offline.html',
   'markdown-to-docx-word-offline.html',
   'base64-file-hex-data-uri-offline.html',
+  'pdf-metadata-pii-redactor-offline.html',
 ];
 
 const productSlugs = [
@@ -2606,8 +2660,8 @@ const requiredFiles = [
   ...utilitySlugs.map((slug) => `${slug}/privacy.html`),
 ];
 
-test('All required dist files (70 tools + 60 subsites + metadata) exist & sitemap has 131 unique extensionless URLs', () => {
-  assert.equal(toolFiles.length, 70, 'Must test all 70 SEO tool files');
+test('All required dist files (71 tools + 60 subsites + metadata) exist & sitemap has 132 unique extensionless URLs', () => {
+  assert.equal(toolFiles.length, 71, 'Must test all 71 SEO tool files');
   assert.equal(productSlugs.length, 60, 'Must test all 60 product subsites');
   assert.equal(gameSlugs.length, 10, 'Must cover all 10 HTML5 game subsites');
   assert.equal(utilitySlugs.length, 50, 'Must cover all 50 utility/extension subsites');
@@ -2617,12 +2671,12 @@ test('All required dist files (70 tools + 60 subsites + metadata) exist & sitema
   }
   const sitemap = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf-8');
   const locMatches = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locMatches.length, 131, `Expected 131 canonical URLs in sitemap.xml, got ${locMatches.length}`);
-  assert.equal(new Set(locMatches).size, 131, 'All 131 sitemap URLs must be unique');
+  assert.equal(locMatches.length, 132, `Expected 132 canonical URLs in sitemap.xml, got ${locMatches.length}`);
+  assert.equal(new Set(locMatches).size, 132, 'All 132 sitemap URLs must be unique');
   assert.ok(locMatches.every((u) => u.startsWith('https://amiyaaa.com/')), 'All sitemap URLs must use https://amiyaaa.com/');
   assert.ok(!locMatches.some((u) => u.endsWith('.html')), 'sitemap.xml must not contain .html URLs (prevents Cloudflare Pages 308 redirects)');
   const toolLocs = locMatches.filter((u) => u.startsWith('https://amiyaaa.com/tools/'));
-  assert.equal(toolLocs.length, 70, 'sitemap.xml must list all 70 tool URLs');
+  assert.equal(toolLocs.length, 71, 'sitemap.xml must list all 71 tool URLs');
   for (const u of toolLocs) {
     const slug = u.slice('https://amiyaaa.com/tools/'.length);
     assert.ok(/^[a-z0-9-]+$/.test(slug), `Tool sitemap URL must be a clean extensionless slug: ${u}`);
@@ -2631,13 +2685,14 @@ test('All required dist files (70 tools + 60 subsites + metadata) exist & sitema
   console.log(`    SITEMAP_OK urls=${locMatches.length} unique=${new Set(locMatches).size} tools=${toolLocs.length} html_urls=0`);
 
   const hubHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
-  assert.ok(hubHtml.includes('70 Free Online Tools'), 'Homepage should advertise 70 Free Online Tools');
+  assert.ok(hubHtml.includes('71 Free Online Tools'), 'Homepage should advertise 71 Free Online Tools');
   assert.ok(hubHtml.includes('60 Privacy-First Products'), 'Homepage should advertise 60 Privacy-First Products');
   assert.ok(hubHtml.includes('href="./tools/csv-cleaner-deduplicator-offline"'), 'Homepage tool cards must use extensionless ./tools/<slug> links');
+  assert.ok(hubHtml.includes('href="./tools/pdf-metadata-pii-redactor-offline"'), 'Homepage tool cards must link to new Tool #71');
 
   for (const slug of utilitySlugs) {
     const subHtml = fs.readFileSync(path.join(DIST, slug, 'index.html'), 'utf-8');
-    assert.ok(subHtml.includes('70 Free Online Tools'), `Top ecosystem nav bar on ${slug} should display 70 Free Online Tools`);
+    assert.ok(subHtml.includes('71 Free Online Tools'), `Top ecosystem nav bar on ${slug} should display 71 Free Online Tools`);
   }
   // Games must skip eco-bar & declare VideoGame JSON-LD
   for (const gameSlug of gameSlugs) {
@@ -2675,7 +2730,7 @@ test('Tool pages use extensionless canonical, og:url & SoftwareApplication.url (
   }
 });
 
-test('Zero-SEO-warning audit: homepage + all 70 tools satisfy strict <title> 40-58 chars, <meta description> 120-155 chars & 4/4 OG tags', () => {
+test('Zero-SEO-warning audit: homepage + all 71 tools satisfy strict <title> 40-58 chars, <meta description> 120-155 chars & 4/4 OG tags', () => {
   const seoTargets = [
     { rel: 'index.html', expectedUrl: 'https://amiyaaa.com/' },
     ...toolFiles.map((f) => ({ rel: `tools/${f}`, expectedUrl: `https://amiyaaa.com/tools/${f.replace(/\.html$/i, '')}` })),
@@ -2750,7 +2805,7 @@ test('All 60/60 product subsites satisfy SERP bounds, exact canonical, 4/4 OG ta
   console.log(`    SUBSITES_SEO_OK pages=${productSlugs.length} title=${minT}-${maxT}ch desc=${minD}-${maxD}ch warnings=0`);
 });
 
-test('All 70/70 tools include valid SoftwareApplication + FAQPage JSON-LD & valid inline JS', () => {
+test('All 71/71 tools include valid SoftwareApplication + FAQPage JSON-LD & valid inline JS', () => {
   for (const f of toolFiles) {
     const html = fs.readFileSync(path.join(DIST, 'tools', f), 'utf-8');
     const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -2780,7 +2835,7 @@ test('100% amiyaaa.com canonical coverage & 0 github.io leaks across all dist HT
     }
   }
   walk(DIST);
-  assert.ok(htmlFiles.length >= 185, `Expected >= 185 HTML files (hub + 70 tools + 60 subsites + 50 privacy), found ${htmlFiles.length}`);
+  assert.ok(htmlFiles.length >= 186, `Expected >= 186 HTML files (hub + 71 tools + 60 subsites + 50 privacy), found ${htmlFiles.length}`);
   for (const file of htmlFiles) {
     const rel = path.relative(DIST, file).replace(/\\/g, '/');
     const txt = fs.readFileSync(file, 'utf-8');
@@ -2802,7 +2857,7 @@ test('Zero broken internal links (Pretty URLs aware) & zero internal /tools/*.ht
     }
   }
   walk(DIST);
-  assert.ok(pages.length >= 185, `Expected >= 185 dist HTML pages for link audit, found ${pages.length}`);
+  assert.ok(pages.length >= 186, `Expected >= 186 dist HTML pages for link audit, found ${pages.length}`);
   const TOOLS_DIR = path.join(DIST, 'tools');
   const broken = [];
   const redirecting = [];

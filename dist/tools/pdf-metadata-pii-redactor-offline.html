@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Metadata Scrubber & PII Redactor | Nana Studio</title>
+  <meta name="description" content="Strip hidden PDF author metadata, XMP XML, comments, and redact emails or PII locally in your browser with zero cloud uploads and instant audit." />
+  <link rel="canonical" href="https://amiyaaa.com/tools/pdf-metadata-pii-redactor-offline" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PDF Metadata Scrubber & PII Redactor | Nana Studio" />
+  <meta property="og:description" content="Strip hidden PDF author metadata, XMP XML, comments, and redact emails or PII locally in your browser with zero cloud uploads and instant audit." />
+  <meta property="og:url" content="https://amiyaaa.com/tools/pdf-metadata-pii-redactor-offline" />
+  <meta property="og:site_name" content="Nana Studio" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PDF Metadata Scrubber & PII Redactor","url":"https://amiyaaa.com/tools/pdf-metadata-pii-redactor-offline","applicationCategory":"SecurityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Nana Studio","url":"https://amiyaaa.com/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is a black rectangle in a PDF editor not real redaction?","acceptedAnswer":{"@type":"Answer","text":"Drawing a black box over text leaves the original PDF text strings, Author/Creator Info dictionary, XMP XML stream, reviewer comments, and incremental %%EOF revision history inside the file bytes. This tool structurally deletes hidden metadata objects, strips scripts/annotations, flattens xref revisions, and rewrites uncompressed PII text strings locally."}},{"@type":"Question","name":"Does my sensitive PDF ever leave my computer?","acceptedAnswer":{"@type":"Answer","text":"No. Every byte is parsed, audited, scrubbed, and rebuilt strictly inside your browser tab using pure client-side JavaScript. You can disconnect Wi-Fi or inspect the DevTools Network tab to confirm zero uploads."}},{"@type":"Question","name":"What if my PDF uses FlateDecode compressed streams or scanned images?","acceptedAnswer":{"@type":"Answer","text":"Hidden /Info metadata, XMP XML packets, comments/annotations, JavaScript OpenAction triggers, embedded files, and incremental update trails are always scrubbed regardless of stream compression. The audit report also flags how many compressed (/Filter) streams exist so you know when visual rasterization or text extraction is needed."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">N</span>
+        <span>Nana Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../#pro-pass">Pro Bundle</a>
+        <a href="../#tools">71 Free Tools</a>
+        <a href="../#products">60 Products</a>
+        <a href="../mathloom/">MathLoom</a>
+        <a href="../streamloom/">StreamLoom</a>
+        <a href="../i18nloom/">I18nLoom</a>
+        <a href="../linkloom/">LinkLoom</a>
+        <a href="../factoryloom/">FactoryLoom</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      
+      <section class="hero" style="padding: 36px 0 12px; text-align: left;">
+        <span class="pill">100% Offline PDF Privacy Scrubber &middot; Zero Cloud Uploads &middot; Before/After Forensic Audit</span>
+        <h1 style="margin-left:0; font-size: clamp(26px, 4vw, 38px);">PDF Metadata Scrubber & PII Redactor</h1>
+        <p class="lead" style="margin-left:0;">Strip hidden PDF author metadata, XMP XML, comments, and redact emails or PII locally in your browser with zero cloud uploads and instant audit.</p>
+      </section>
+      <section class="tool-workspace">
+        <div class="controls">
+          <input id="pdfPick" type="file" accept=".pdf,application/pdf" style="max-width:250px;" />
+          <button id="btnSamplePdf" class="btn btn-secondary" type="button">Load Sensitive Sample PDF</button>
+          <button id="btnScrubPdf" class="btn btn-primary" type="button">Audit &amp; Scrub PDF</button>
+          <button id="btnDownloadPdf" class="btn btn-secondary" type="button" disabled>Download Scrubbed PDF</button>
+          <button id="btnCopyReport" class="btn btn-secondary" type="button" disabled>Copy Audit Report</button>
+        </div>
+        <div class="controls" style="margin-top:8px;">
+          <label><input id="optInfo" type="checkbox" checked /> Strip /Info (Author, Creator, Dates)</label>
+          <label><input id="optXmp" type="checkbox" checked /> Strip XMP XML Metadata</label>
+          <label><input id="optScripts" type="checkbox" checked /> Strip JS / OpenAction</label>
+          <label><input id="optAnnots" type="checkbox" checked /> Strip Comments &amp; Annotations</label>
+          <label><input id="optFiles" type="checkbox" checked /> Strip Embedded Files</label>
+          <label><input id="optPii" type="checkbox" checked /> Redact Uncompressed PII (Email/Phone/SSN/Card/IP)</label>
+        </div>
+        <div class="controls" style="margin-top:8px;">
+          <label>Custom Keywords (comma-separated): <input id="customTerms" type="text" value="Project Helios" placeholder="e.g. Project Helios, Client Name" style="width:240px;" /></label>
+          <label>Replacement Mask: <input id="maskToken" type="text" value="[REDACTED]" style="width:140px;" /></label>
+        </div>
+        <div id="status" class="status-msg">Choose a local PDF or click "Load Sensitive Sample PDF" to run a before/after metadata and PII privacy audit offline.</div>
+        <div id="statGrid" class="stat-grid">
+          <div class="stat-card"><div class="stat-label">Before Risk</div><div id="statBefore" class="stat-val">&mdash;</div></div>
+          <div class="stat-card"><div class="stat-label">After Risk</div><div id="statAfter" class="stat-val">&mdash;</div></div>
+          <div class="stat-card"><div class="stat-label">Hidden Objects Scrubbed</div><div id="statObjects" class="stat-val">&mdash;</div></div>
+          <div class="stat-card"><div class="stat-label">Stream PII Redactions</div><div id="statPii" class="stat-val">&mdash;</div></div>
+        </div>
+        <div class="tool-grid">
+          <div>
+            <div class="field-label"><span>Before Scrubbing — Forensic Findings</span></div>
+            <textarea id="beforeOut" readonly style="min-height:220px;"></textarea>
+          </div>
+          <div>
+            <div class="field-label"><span>After Scrubbing — Verification &amp; Markdown Report</span></div>
+            <textarea id="afterOut" readonly style="min-height:220px;"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border);">
+          <div class="field-label">
+            <span>Companion Offline Text PII Redactor (for pasted PDF paragraphs or compressed text)</span>
+            <button id="btnRedactText" class="btn btn-secondary" type="button">Redact Pasted Text</button>
+          </div>
+          <div class="tool-grid">
+            <textarea id="rawTextBox" style="min-height:130px;" placeholder="Paste extracted PDF text with emails, phone numbers, SSNs, card numbers, or IPs...">Contact alex.chen@example.com or +1-555-019-2834 regarding Project Helios (ref 000-12-3456, server 192.0.2.45).</textarea>
+            <textarea id="cleanTextBox" readonly style="min-height:130px;"></textarea>
+          </div>
+        </div>
+      </section>
+      
+    <section class="cta-banner">
+      <div>
+        <h3>Upgrade Your Workflow with VaultLoom Offline Workbench</h3>
+        <p>Scrub hidden metadata, merge/split PDFs, and process sensitive local files in batch with zero cloud uploads inside VaultLoom — or unlock all 6 Pro apps in one $14.99 bundle.</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="../vaultloom/">Get VaultLoom Offline Workbench</a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_8ZISpCsA4asj8v2JEC3VnzVtGcX1HrBpqUZ8l3pEkWq" target="_blank" rel="noopener noreferrer">All 6 Pro Apps · $14.99</a>
+        <a class="btn btn-secondary" href="../vaultloom/">Learn More</a>
+      </div>
+    </section>
+    <section class="seo-copy" style="margin-top:0;">
+      <h3>More Free 100% Local Browser Tools on Nana Studio</h3>
+      <div class="related-tools"><a href="./html-table-to-csv-markdown">HTML Table → CSV & Markdown</a>
+<a href="./srt-vtt-to-markdown">SRT / VTT → Markdown Notes</a>
+<a href="./css-to-tailwind">CSS → Tailwind & JSX</a>
+<a href="./ai-chat-markdown-cleaner">AI Chat & LaTeX Cleaner</a>
+<a href="./svg-to-png-webp-square-pad">SVG/Image → PNG/WebP & Square Pad</a>
+<a href="./json-to-csv-excel-markdown">JSON → CSV, Excel & Markdown</a></div>
+    </section>
+  
+      <script type="module">
+        import { createSampleSensitivePdfBytes, auditAndSanitizePdfBytes, redactPiiTextOffline } from './converters.js';
+        const $ = (id) => document.getElementById(id);
+        const status = $('status');
+        let currentBytes = null;
+        let currentFileName = 'sample-sensitive.pdf';
+        let lastResult = null;
+
+        function readOpts() {
+          return {
+            stripInfo: $('optInfo').checked,
+            stripXmp: $('optXmp').checked,
+            stripScripts: $('optScripts').checked,
+            stripAnnots: $('optAnnots').checked,
+            stripEmbeddedFiles: $('optFiles').checked,
+            redactContentPii: $('optPii').checked,
+            customTerms: $('customTerms').value,
+            replacement: $('maskToken').value || '[REDACTED]',
+          };
+        }
+
+        function formatAuditSummary(audit) {
+          const lines = [
+            'Risk Score: ' + audit.riskScore + '/100 (' + audit.riskLevel + ')',
+            'PDF Version: ' + (audit.version || '1.4') + ' | Pages: ' + audit.pageCount + ' | Size: ' + audit.byteLength + ' bytes | %%EOF Revisions: ' + audit.eofCount,
+            'Info Fields (' + audit.infoFieldsFound.length + '): ' + (audit.infoFieldsFound.length ? audit.infoFieldsFound.map((f) => f.field + '=' + f.value).join(' | ') : 'None'),
+            'XMP Streams: ' + audit.xmpCount + ' | JS/OpenAction: ' + (audit.jsCount + audit.openActionCount) + ' | Annotations: ' + audit.annotCount + ' | Embedded Files: ' + audit.embeddedFileCount,
+            'Compressed (/Filter) Streams: ' + audit.compressedStreamCount + ' | Uncompressed PII Hits: ' + audit.pii.totalMatches,
+            '',
+            'Findings:',
+            ...(audit.findings.length ? audit.findings.map((f) => '- ' + f) : ['- Clean: no metadata leaks, active triggers, or uncompressed PII detected.']),
+          ];
+          return lines.join('\n');
+        }
+
+        function runScrub() {
+          if (!currentBytes) {
+            status.textContent = 'Select a local PDF file or click "Load Sensitive Sample PDF" first.';
+            return;
+          }
+          const res = auditAndSanitizePdfBytes(currentBytes, readOpts());
+          lastResult = res;
+          if (!res.ok) {
+            $('beforeOut').value = res.error;
+            $('afterOut').value = '';
+            $('btnDownloadPdf').disabled = true;
+            $('btnCopyReport').disabled = true;
+            status.textContent = res.error;
+            return;
+          }
+          $('statBefore').textContent = res.before.riskScore + '/100 (' + res.before.riskLevel + ')';
+          $('statAfter').textContent = res.after.riskScore + '/100 (' + res.after.riskLevel + ')';
+          const scrubbedCount =
+            (res.before.infoFieldsFound.length - res.after.infoFieldsFound.length) +
+            (res.before.xmpCount - res.after.xmpCount) +
+            (res.before.jsCount + res.before.openActionCount - res.after.jsCount - res.after.openActionCount) +
+            (res.before.annotCount - res.after.annotCount) +
+            (res.before.embeddedFileCount - res.after.embeddedFileCount);
+          $('statObjects').textContent = String(Math.max(0, scrubbedCount));
+          $('statPii').textContent = String(res.totalStreamRedactions);
+          $('beforeOut').value = formatAuditSummary(res.before);
+          $('afterOut').value = formatAuditSummary(res.after) + '\n\n--- Markdown Audit Report ---\n' + res.markdownReport;
+          $('btnDownloadPdf').disabled = false;
+          $('btnCopyReport').disabled = false;
+          status.textContent = 'Scrubbed ' + currentFileName + ' locally: Risk ' + res.before.riskScore + ' -> ' + res.after.riskScore + ' (' + res.after.byteLength + ' bytes).';
+        }
+
+        function runTextRedactor() {
+          const opts = readOpts();
+          const res = redactPiiTextOffline($('rawTextBox').value, opts);
+          $('cleanTextBox').value = res.redactedText;
+        }
+
+        $('pdfPick').addEventListener('change', async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          currentFileName = f.name;
+          currentBytes = new Uint8Array(await f.arrayBuffer());
+          runScrub();
+        });
+        $('btnSamplePdf').addEventListener('click', () => {
+          currentFileName = 'sample-sensitive-hr-memo.pdf';
+          currentBytes = createSampleSensitivePdfBytes();
+          runScrub();
+        });
+        $('btnScrubPdf').addEventListener('click', runScrub);
+        ['optInfo', 'optXmp', 'optScripts', 'optAnnots', 'optFiles', 'optPii', 'customTerms', 'maskToken'].forEach((id) => {
+          $(id).addEventListener('change', () => {
+            if (currentBytes) runScrub();
+            runTextRedactor();
+          });
+        });
+        $('btnDownloadPdf').addEventListener('click', () => {
+          if (!lastResult || !lastResult.ok) return;
+          const outName = currentFileName.replace(/\.pdf$/i, '') + '-scrubbed.pdf';
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([lastResult.sanitizedBytes], { type: 'application/pdf' }));
+          a.download = outName;
+          a.click();
+          status.textContent = 'Downloaded ' + outName + ' (' + lastResult.sanitizedBytes.length + ' bytes).';
+        });
+        $('btnCopyReport').addEventListener('click', async () => {
+          if (!lastResult || !lastResult.ok) return;
+          await navigator.clipboard.writeText(lastResult.markdownReport);
+          status.textContent = 'Copied Markdown audit report to clipboard.';
+        });
+        $('btnRedactText').addEventListener('click', runTextRedactor);
+        $('rawTextBox').addEventListener('input', runTextRedactor);
+        runTextRedactor();
+      </script>
+      
+    <section class="seo-copy">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+      <div class="faq-item">
+        <h4>Why is a black rectangle in a PDF editor not real redaction?</h4>
+        <p>Drawing a black box over text leaves the original PDF text strings, Author/Creator Info dictionary, XMP XML stream, reviewer comments, and incremental %%EOF revision history inside the file bytes. This tool structurally deletes hidden metadata objects, strips scripts/annotations, flattens xref revisions, and rewrites uncompressed PII text strings locally.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>Does my sensitive PDF ever leave my computer?</h4>
+        <p>No. Every byte is parsed, audited, scrubbed, and rebuilt strictly inside your browser tab using pure client-side JavaScript. You can disconnect Wi-Fi or inspect the DevTools Network tab to confirm zero uploads.</p>
+      </div>
+
+      <div class="faq-item">
+        <h4>What if my PDF uses FlateDecode compressed streams or scanned images?</h4>
+        <p>Hidden /Info metadata, XMP XML packets, comments/annotations, JavaScript OpenAction triggers, embedded files, and incremental update trails are always scrubbed regardless of stream compression. The audit report also flags how many compressed (/Filter) streams exist so you know when visual rasterization or text extraction is needed.</p>
+      </div></div>
+    </section>
+  
+    
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>&copy; 2026 Nana Studio (amiyaaa.com) &middot; 100% Local Privacy-First Browser Tools.</div>
+      <div>Support: <a href="mailto:ku123912399asb@gmail.com">ku123912399asb@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>
